@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pyri - Read Deeper, Think Clearer</title>
+  
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+   
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./assets/css/lp-style.css">
+  
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/svg" href="./assets/images/20250424-NH-Symbol.svg">
+  
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index">
+                <img src="./assets/images/logos/pyri-logo-dark.png" alt="Pyri" height="40">
+            </a>
+
+            <a href="#" class="btn btn-primary btn-pyri my-3 my-md-0 ms-auto me-4 signin-btn d-lg-none" onclick="handleSignIn(event)">Sign In</a>
+        
+            <button class="navbar-toggler hamburger-menu" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto me-md-4 mt-4 mt-lg-0">
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="#outcomes">Features</a>
+                    </li>
+                    <li class="nav-item me-2">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+                </ul>
+                <a href="#" class="btn btn-primary btn-pyri my-3 my-md-0 signin-btn d-none d-lg-block" onclick="handleSignIn(event)">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-section mb-5">
+        <div class="row align-items-center min-vh-50 mx-0 mt-5 mt-xxl-0">
+            <div class="col-xl-6 col-lg-7 px-xl-5 pe-lg-5 d-lg-flex justify-content-lg-end">
+                <div class="hero-text-wrapper">
+                    <h1 class="hero-title-main">Pages fly, notes pile up —<br>
+                    does it build <span class="text-pyri-blue">wisdom</span> or <span class="text-orange">clutter?</span></h1>
+                    <p class="fst-italic text-muted my-4 font-20">"Reading is for understanding"</p>
+                
+                    <p class="mt-4 mb-5 font-20 mw-540">Pyri app turns every highlight and note into a living knowledge network you can search, revisit, and build on.</p>
+
+                    <div class="email-signup mb-1">
+                        <form id="emailForm">
+                            <div class="input-group-custom">
+                                <input 
+                                    type="email" 
+                                    class="email-input" 
+                                    id="emailInput"
+                                    placeholder="Enter your email address"
+                                    required
+                                >
+                                <button type="submit" class="btn btn-primary btn-pyri btn-get-access" id="getAccessBtn">Join the private beta</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-6 col-lg-5 mt-5 mt-lg-0 pt-5 pt-lg-0 pe-lg-0">
+                <img class="img-fluid rounded-3 shadow" 
+                src="https://images.unsplash.com/photo-1546074177-ffdda98d214f?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80" 
+                alt="Digital reading and note-taking">
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-section mb-5 d-none">
+        <div class="row align-items-center min-vh-50 mx-0 mt-5 mt-xxl-0">
+            <div class="col-xl-6 col-lg-7 px-xl-5 pe-lg-5 d-lg-flex justify-content-lg-end">
+                <div class="hero-text-wrapper">
+                    <h1 class="hero-title-main">You read constantly, ideas accumulate —<br>
+                    but are you getting <span class="text-pyri-blue">smarter</span> or just <span class="text-orange">busier?</span></h1>
+                    <p class="fst-italic text-muted my-4 font-20">"Reading is for understanding"</p>
+                
+                    <p class="mt-4 mb-5 font-20 mw-540">Transform every highlight and note into a living knowledge network you can search, revisit, and build on.</p>
+    
+                    <div class="email-signup mb-1">
+                        <form id="emailForm">
+                            <div class="input-group-custom">
+                                <input 
+                                    type="email" 
+                                    class="email-input" 
+                                    id="emailInput"
+                                    placeholder="Enter your email address"
+                                    required
+                                >
+                                <button type="submit" class="btn btn-primary btn-pyri btn-get-access" id="getAccessBtn">Join the private beta</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-6 col-lg-5 mt-5 mt-lg-0 pt-5 pt-lg-0 pe-lg-0">
+                <img class="img-fluid rounded-3 shadow" 
+                src="https://images.unsplash.com/photo-1546074177-ffdda98d214f?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80" 
+                alt="Digital reading and note-taking">
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-section mb-5 d-none">
+        <div class="row align-items-center min-vh-50 mx-0 mt-5 mt-xxl-0">
+            <div class="col-xl-6 col-lg-7 px-xl-5 pe-lg-5 d-lg-flex justify-content-lg-end">
+                <div class="hero-text-wrapper">
+                    <h1 class="hero-title-main">Hours reading, highlights everywhere —<br>
+                    does it create <span class="text-pyri-blue">insight</span> or <span class="text-orange">chaos?</span></h1>
+                    <p class="fst-italic text-muted my-4 font-20">"Reading is for understanding"</p>
+                
+                    <p class="mt-4 mb-5 font-20 mw-540">Pyri turns every highlight and note into a connected knowledge network you can search, revisit, and grow.</p>
+    
+                    <div class="email-signup mb-1">
+                        <form id="emailForm">
+                            <div class="input-group-custom">
+                                <input 
+                                    type="email" 
+                                    class="email-input" 
+                                    id="emailInput"
+                                    placeholder="Enter your email address"
+                                    required
+                                >
+                                <button type="submit" class="btn btn-primary btn-pyri btn-get-access" id="getAccessBtn">Start building wisdom</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-6 col-lg-5 mt-5 mt-lg-0 pt-5 pt-lg-0 pe-lg-0">
+                <img class="img-fluid rounded-3 shadow" 
+                src="https://images.unsplash.com/photo-1546074177-ffdda98d214f?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80" 
+                alt="Digital reading and note-taking">
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-section mb-5 d-none">
+        <div class="row align-items-center min-vh-50 mx-0 mt-5 mt-xxl-0">
+            <div class="col-xl-6 col-lg-7 px-xl-5 pe-lg-5 d-lg-flex justify-content-lg-end">
+                <div class="hero-text-wrapper">
+                    <h1 class="hero-title-main">Stop forgetting what you read —<br>
+                    start building <span class="text-pyri-blue">lasting knowledge</span></h1>
+                    <p class="fst-italic text-muted my-4 font-20">"Reading is for understanding"</p>
+                
+                    <p class="mt-4 mb-3 font-20 mw-540">Pyri app turns every highlight and note into a living knowledge network you can search, revisit, and build on.</p>
+                    
+                    <p class="mb-5 text-muted font-16">✓ Remember what matters ✓ Connect ideas across books ✓ Find insights instantly</p>
+    
+                    <div class="email-signup mb-1">
+                        <form id="emailForm">
+                            <div class="input-group-custom">
+                                <input 
+                                    type="email" 
+                                    class="email-input" 
+                                    id="emailInput"
+                                    placeholder="Enter your email address"
+                                    required
+                                >
+                                <button type="submit" class="btn btn-primary btn-pyri btn-get-access" id="getAccessBtn">Get early access</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-xl-6 col-lg-5 mt-5 mt-lg-0 pt-5 pt-lg-0 pe-lg-0">
+                <img class="img-fluid rounded-3 shadow" 
+                src="https://images.unsplash.com/photo-1546074177-ffdda98d214f?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&q=80" 
+                alt="Digital reading and note-taking">
+            </div>
+        </div>
+    </div>
+
+    <!-- Problems Section -->
+    <div id="problems" class="py-5 mb-5">
+        <div class="container">
+            <div class="text-center my-5">
+                <h2 class="fw-bold mb-5">Moments Every Reader Dreads</h2>
+            </div>
+        
+            <div class="row g-5">
+                
+                <div class="col-md-6">
+                    <div class="card h-100 card-hover border-start-primary">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                        <img src="./assets/images/icons/wine-glass.png" alt="Knowledge that doesn't age well">
+                        <h5 class="text-primary ms-3">"Dozens books read. Zero ability to articulate growth."</h5>
+                        </div>
+                        <p>Someone asks how reading changed your thinking this year. You freeze. 300+ hours invested, but all you manage is something vague about "broadening perspectives."</p>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100 card-hover border-start-primary">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                        <img src="./assets/images/icons/book.png" alt="Lost insights">
+                        <h5 class="text-primary ms-3">"Third time reading this passage. Still lost."</h5>
+                        </div>
+                        <p>Rereading Kahneman again. Writing "think more about this..." in the margin. You'll see this same note next year, still unresolved.</p>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100 card-hover border-start-primary">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                        <img src="./assets/images/icons/hearts.png" alt="Forgotten moments">
+                        <h5 class="text-primary ms-3">"Perfect quote for Sarah. Already forgotten by dinner."</h5>
+                        </div>
+                        <p>That Alain de Botton passage about marriage — she'd love it. By evening, you can't remember which book, which page, which insight.</p>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100 card-hover border-start-primary">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                        <img src="./assets/images/icons/moon.png" alt="Isolated ideas">
+                        <h5 class="text-primary ms-3">"2am epiphany. No one to share it with."</h5>
+                        </div>
+                        <p>Marcus Aurelius on mortality hits deep. Your spouse sleeps. Your friends won't understand. You're alone with profound thoughts and Reddit strangers.</p>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <!-- How it Works Section -->
+  <div id="how-it-works" class="bg-light py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold">How Pyri Works</h2>
+        <p class="mt-3">
+          Three simple steps that transform how you absorb and apply knowledge
+        </p>
+      </div>
+      
+      <!-- Steps -->
+      <div class="position-relative mt-5">
+        <!-- Timeline connector for large screens -->
+        <div class="timeline-connector d-none d-lg-block"></div>
+        
+        <!-- Step 1: Read -->
+        <div class="row align-items-center mb-5 pb-5">
+          <div class="d-none d-lg-flex position-absolute start-50 translate-middle step-number bg-primary text-white z-3">1</div>
+          
+          <div class="col-lg-6 mb-4 mb-lg-0 ">
+            <div class="card shadow card-hover me-5">
+              <div class="card-body p-4 ">
+                <h3 class="h3 fw-bold d-flex align-items-center">
+                  <span class="d-lg-none step-number bg-primary text-white me-3">1</span>
+                  Read
+                </h3>
+                <p class="mt-3">
+                  <strong>Highlight as usual.</strong> Pyri watches you read, automatically capturing context: your reading speed, what you skip, and your emotional state when you highlight.
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-6">
+            <div class="ms-5 ms-lg-6 w-100">
+              <img class="img-fluid rounded-4 shadow img-hover w-100 object-fit-cover " 
+                   src="./assets/images/reading-page-screen.webp" 
+                   alt="Reading interface">
+            </div>
+          </div>
+        </div>
+        
+        <!-- Step 2: Reflect -->
+        <div class="row align-items-center mb-5 pb-5">
+          <div class="d-none d-lg-flex position-absolute start-50 translate-middle step-number bg-primary text-white z-3">2</div>
+          
+          <div class="col-lg-6 order-2 order-lg-1 d-flex align-items-center">
+            <div class="me-5 me-lg-6 w-100">
+              <img class="img-fluid rounded-4 shadow img-hover w-100 object-fit-cover " 
+                   src="./assets/images/knowledge-page-screen.webp" 
+                   alt="Reflection tools">
+            </div>
+          </div>
+          
+          <div class="col-lg-6 order-1 order-lg-2 mb-4 mb-lg-0">
+            <div class="card shadow card-hover ms-5 ms-lg-6">
+              <div class="card-body p-4">
+                <h3 class="h3 fw-bold d-flex align-items-center">
+                  <span class="d-lg-none step-number bg-primary text-white me-3">2</span>
+                  Remember
+                </h3>
+                <p class="mt-3">
+                  <strong>Pyri connects the dots.</strong> Your highlights become nodes in your personal knowledge graph. Pyri links new insights to previous readings. Connect ideas across different sources.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Step 3: Write -->
+        <div class="row align-items-center">
+          <div class="d-none d-lg-flex position-absolute start-50 translate-middle step-number bg-primary text-white z-3">3</div>
+          
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="card shadow card-hover me-5">
+              <div class="card-body p-4">
+                <h3 class="h3 fw-bold d-flex align-items-center">
+                  <span class="d-lg-none step-number bg-primary text-white me-3">3</span>
+                  Write
+                </h3>
+                <p class="mt-3">
+                  <strong>Pyri assembles your insights.</strong> Writing a report? Pyri surfaces relevant quotes, connects related concepts, and helps you build arguments.
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-6">
+            <div class="ms-5 ms-lg-6 w-100">
+              <img class="img-fluid rounded-4 shadow img-hover w-100 object-fit-cover " 
+                   src="./assets/images/writing-page-screen.webp" 
+                   alt="Writing interface">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outcomes Section -->
+  <div class="py-5 bg-light mb-5 outcome-section" id="outcomes">
+    <div class="container py-5">
+      <div class="text-center mb-5">
+        <div class="text-uppercase fw-semibold text-primary small mb-3">YOUR INTELLECTUAL TRANSFORMATION</div>
+        <h2 class="display-5 fw-bold">From Reader to Thinker</h2>
+        <p class="mt-3">
+          With Pyri, you read voraciously, think profoundly, and write in flow.
+        </p>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card h-100 shadow card-hover">
+            <div class="card-body p-4">
+                <img src="./assets/images/icons/knowledge.png" alt="Living Knowledge">
+              <h3 class="h4 fw-bold mb-3">Living Knowledge</h3>
+              <p class="mb-4">
+                Your insights evolve from scattered notes into a living, breathing knowledge graph that grows with every book.
+              </p>
+              <ul class="list-unstyled">
+                <li class="d-flex align-items-start mb-2">
+                  <span class="text-primary me-2">→</span>
+                  <span>See patterns across years of reading</span>
+                </li>
+                <li class="d-flex align-items-start mb-2">
+                  <span class="text-primary me-2">→</span>
+                  <span>Discover unexpected connections</span>
+                </li>
+                <li class="d-flex align-items-start">
+                  <span class="text-primary me-2">→</span>
+                  <span>Build on past insights naturally</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4">
+          <div class="card h-100 shadow card-hover">
+            <div class="card-body p-4">
+                <img src="./assets/images/icons/understanding.png" alt="Deeper Understanding">
+              <h3 class="h4 fw-bold mb-3">Deeper Understanding</h3>
+              <p class="mb-4">
+                Master analytical reading within books and synoptic reading across them—transforming how you think and act.
+              </p>
+              <ul class="list-unstyled">
+                <li class="d-flex align-items-start mb-2">
+                  <span class="text-primary me-2">→</span>
+                  <span>Internalize complex ideas effortlessly</span>
+                </li>
+                <li class="d-flex align-items-start mb-2">
+                  <span class="text-primary me-2">→</span>
+                  <span>Apply insights to real challenges</span>
+                </li>
+                <li class="d-flex align-items-start">
+                  <span class="text-primary me-2">→</span>
+                  <span>Develop original perspectives</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4">
+          <div class="card h-100 shadow card-hover">
+            <div class="card-body p-4">
+                <img src="./assets/images/icons/write-in-flow.png" alt="Write in Flow">
+              <h3 class="h4 fw-bold mb-3">Write in Flow</h3>
+              <p class="mb-4">
+                Create in perfect sync with your past self. Pyri recalls not just what you read, but how it moved you.
+              </p>
+              <ul class="list-unstyled">
+                <li class="d-flex align-items-start mb-2">
+                  <span class="text-primary me-2">→</span>
+                  <span>Write with emotional resonance</span>
+                </li>
+                <li class="d-flex align-items-start mb-2">
+                  <span class="text-primary me-2">→</span>
+                  <span>Access the perfect quote instantly</span>
+                </li>
+                <li class="d-flex align-items-start">
+                  <span class="text-primary me-2">→</span>
+                  <span>Channel past inspiration on demand</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  <div class="py-5 mb-5">
+    <div class="container">
+      <div class="bg-primary bg-opacity-10 rounded-3 py-5 px-4 text-center">
+        <h3 class="fw-bold text-primary mb-3">Ready to transform your reading?</h3>
+        <p class="fs-6 mb-4">Start your journey with Pyri today.</p>
+        
+        <div class="email-signup d-flex justify-content-center">
+            <form id="emailForm" class="w-100 mw-480">
+                <div class="input-group-custom">
+                    <input 
+                        type="email" 
+                        class="email-input" 
+                        id="emailInput"
+                        placeholder="Enter your email address"
+                        required
+                    >
+                    <button type="submit" class="btn btn-primary btn-pyri btn-get-access" id="getAccessBtn">Join the private beta</button>
+                </div>
+            </form>
+         </div>
+        
+        <div class="d-flex justify-content-center gap-4 mt-4 flex-wrap">
+          <span><i class="bi bi-check-circle text-primary me-1"></i>No spam, ever</span>
+          <span><i class="bi bi-check-circle text-primary me-1"></i>Exclusive updates</span>
+          <span><i class="bi bi-check-circle text-primary me-1"></i>Be first to try Pyri</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-5">
+    <div class="container">
+        
+        <div class="d-flex align-items-center justify-content-center gap-5">
+            <a href="#" class="footer-logo">
+                <img src="./assets/images/logos/pyri-logo-white.png" alt="Pyri" height="30">
+            </a>
+            <a href="mailto:hello@pyri.com" class="text-decoration-none">hello@pyri.com</a>
+            <a href="privacy" class="text-decoration-none">Privacy</a>
+            <a href="terms" class="text-decoration-none">Terms</a>
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <div class="text-center">
+            <p class="mb-0 font-12 text-muted">&copy; 2025 Pyri, Inc. All rights reserved.</p>
+        </div>
+    </div>
+      
+      
+  </footer>
+
+  <!-- Bootstrap Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- OpenAPI Generated Client with Interceptor -->
+  <script src="./assets/js/logger-bundle.js"></script>
+  <script src="./assets/js/pyri-api-client-bundle.js"></script>
+
+  <!-- Centralized Auth Configuration -->
+  <script src="./assets/js/auth-config.js"></script>
+  
+  <!-- Import oidc-client-ts and initialize Cognito authentication -->
+  <script type="module">
+    import { UserManager, WebStorageStateStore } from 'https://cdn.skypack.dev/oidc-client-ts';
+    
+    // Create global CognitoAuth instance
+    class CognitoAuth {
+        constructor() {
+            this.userManager = null;
+            this.currentUser = null;
+            this.isInitialized = false;
+            this.initializeWithConfig();
+        }
+        
+        async initializeWithConfig() {
+            try {
+                console.log('Initializing with centralized auth config...');
+                
+                // Wait for auth config to be initialized
+                await window.authConfig.waitForInitialization();
+                
+                console.log('Centralized auth config loaded for index page');
+                
+                // Get OIDC configuration from centralized config
+                const cognitoAuthConfig = await window.authConfig.getOidcConfig();
+                
+                // Add additional OIDC client settings
+                cognitoAuthConfig.userStore = new WebStorageStateStore({ store: window.sessionStorage });
+                
+                this.userManager = new UserManager(cognitoAuthConfig);
+                this.setupEventHandlers();
+                this.isInitialized = true;
+                
+                console.log('Cognito Authentication initialized with centralized config');
+                
+            } catch (error) {
+                console.error('Failed to initialize Cognito authentication:', error);
+            }
+        }
+        
+        setupEventHandlers() {
+            this.userManager.events.addUserLoaded((user) => {
+                console.log('User loaded:', user.profile);
+                this.currentUser = user;
+            });
+            
+            this.userManager.events.addUserUnloaded(() => {
+                console.log('User unloaded');
+                this.currentUser = null;
+            });
+            
+            this.userManager.events.addAccessTokenExpired(() => {
+                console.log('Access token expired');
+                this.signOut();
+            });
+        }
+        
+        async signIn() {
+            try {
+                console.log('Initiating Cognito sign-in...');
+                // Let oidc-client-ts handle state generation internally
+                await this.userManager.signinRedirect();
+            } catch (error) {
+                console.error('Sign-in initiation failed:', error);
+                throw error;
+            }
+        }
+        
+        async signOut() {
+            try {
+                console.log('Signing out user...');
+                await this.userManager.signoutRedirect();
+            } catch (error) {
+                console.error('Sign-out failed:', error);
+                await this.userManager.removeUser();
+                window.location.href = '/';
+            }
+        }
+        
+        async getUser() {
+            if (!this.currentUser) {
+                this.currentUser = await this.userManager.getUser();
+            }
+            return this.currentUser;
+        }
+        
+        async isAuthenticated() {
+            const user = await this.getUser();
+            return user && !user.expired;
+        }
+        
+        async getAccessToken() {
+            const user = await this.getUser();
+            return user && !user.expired ? user.access_token : null;
+        }
+    }
+    
+    // Create global instance
+    window.cognitoAuth = new CognitoAuth();
+  </script>
+  
+  <script src="./assets/js/app-core.js"></script>
+
+</body>
+</html>

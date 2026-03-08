@@ -1,0 +1,5 @@
+Create a KindleNotebookParser.php next to the GooglePlayBookParser.php in components/parsers/notes. it should use the AnnotatoinParserInterface to adapt it for the AnnotationTextMatcher
+
+Use the file config/features/references/034/How Emotions Are Made The Secret Life of the Brai - Notebook.html as a reference. In order to extract the chapters, maybe we can parse the html content of the book we're looking for and find out the chapter in which a page is, if the page number is somewhere in the html. If not - then just look for highlights in all chapters - no specific sections. There is also color information in the html, so we can pass the color of the highlight to the annotation importer as well.
+
+Also - in the s3/assets/js/components/ImportAnnotationsModal.js - we need to add a dropdown to select the source of the notes - so we have Google Play Book and Kindle (search the web for the correct name of these exported files - is it notes, notebook...I don't know). Then based on the user selection, save the file. You may need to add an enum column to the annotation_import_files with a migration for the type of export.

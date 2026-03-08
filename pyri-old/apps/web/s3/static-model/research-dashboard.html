@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pyri - Research Dashboard</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="../assets/css/custom-style.css">
+</head>
+
+<body class="bg-gray-light">
+
+  <div class="min-h-screen flex">
+    <!-- Dark overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="left-sidebar" id="left-sidebar">
+      <div class="d-flex flex-column min-vh-100">
+        <div class="brand-logo d-flex align-items-center justify-content-between px-3 py-3">
+          <a href="./home-app-user.html" class="text-nowrap logo-img">
+            <img src="../assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo">
+          </a>
+          <!-- Close button for mobile -->
+          <button class="sidebar-close-btn d-lg-none" id="sidebarCloseBtn" aria-label="Close Sidebar">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <nav class="sidebar-nav p-3">
+          <ul id="sidebarnav" class="p-0">
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./home-app-user.html">
+                <i class="ti ti-home"></i>
+                <span class="hide-menu">Home</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="#" data-submenu="reading-submenu">
+                <i class="ti ti-book"></i>
+                <span class="hide-menu">Reading</span>
+                <i class="ti ti-chevron-down ms-auto"></i>
+              </a>
+              <ul class="sidebar-submenu" id="reading-submenu">
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./library.html">
+                    <i class="ti ti-book-2"></i>
+                    <span class="hide-menu">Library</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./global-search.html">
+                    <i class="ti ti-search"></i>
+                    <span class="hide-menu">Search</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./reading-queue.html">
+                    <i class="ti ti-list-check"></i>
+                    <span class="hide-menu">Reading Queue</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./knowledge-graph.html">
+                <i class="ti ti-hierarchy"></i>
+                <span class="hide-menu">Knowledge Graph</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link active" href="#" data-submenu="write-submenu">
+                <i class="ti ti-pencil"></i>
+                <span class="hide-menu">Write</span>
+                <i class="ti ti-chevron-down ms-auto"></i>
+              </a>
+              <ul class="sidebar-submenu show" id="write-submenu">
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./research-creator.html">
+                    <i class="ti ti-pencil-plus"></i>
+                    <span class="hide-menu">Create</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link active" href="./research-dashboard.html">
+                    <i class="ti ti-layout-dashboard"></i>
+                    <span class="hide-menu">Dashboard</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 main-content-with-sidebar">
+      <!-- Header -->
+      <header class="app-header bg-white">
+        <div class="container-xxl px-4">
+          <div class="d-flex align-items-center justify-content-between">
+            <!-- Left side - Sidebar toggle -->
+            <div class="d-flex align-items-center">
+              <button class="header-sidebar-toggle" id="headerSidebarToggle" aria-label="Toggle Sidebar">
+                <i class="ti ti-menu-2"></i>
+              </button>
+            </div>
+
+            <!-- Right side - User Profile -->
+            <div class="d-flex align-items-center gap-4">
+              <a href="home-app-user.html" title="Home">
+                  <i class="ti ti-home fs-5"></i>
+              </a>
+              <div class="dropdown">
+                  <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                      <div class="profile-image-wrapper progress-25">
+                          <img src="../assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+                      </div>
+                  </div>
+                  <div class="dropdown-menu dropdown-menu-end">
+                      <!-- Profile Header -->
+                      <div class="p-3">
+                          <h6 class="mb-0 fw-semibold">User Profile</h6>
+                      </div>
+                      <!-- User Info Section -->
+                      <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                          <img src="../assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+                          <div class="ms-3">
+                              <h6 class="mb-1 fw-semibold">Mathew Anderson</h6>
+                              <small class="text-muted d-flex align-items-center gap-1">
+                                  <i class="ti ti-mail"></i> info@modernize.com
+                              </small>
+                          </div>
+                      </div>
+                      <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                          <small class="text-muted">Profile 30% complete</small>
+                          <span>&#8212;</span>
+                          <a href="./personal-goal-setup.html" class="small text-link text-decoration-none">Complete now</a>
+                      </div>
+                      <!-- Menu Items -->
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                          <i class="ti ti-user"></i>
+                          <span>My Profile</span>
+                      </a>
+                      <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                          <i class="ti ti-settings"></i>
+                          <span>Settings</span>
+                      </a>
+                      <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                          <i class="ti ti-chart-line"></i>
+                          <span>Analytics</span>
+                      </a>
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="#">
+                          <i class="ti ti-logout"></i>
+                          <span>Logout</span>
+                      </a>
+                  </div>
+              </div>
+          </div>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Main Content -->
+      <div class="container-xxl p-4">
+        <!-- Page Title and Actions -->
+        <div class="row mb-4">
+          <div class="col-12">
+            <div class="d-flex align-items-center">
+              <h1 class="mb-0 fs-4">Research Dashboard</h1>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="row">
+          <div class="col-12">
+            <!-- Project Summary Stats -->
+            <div class="bg-white rounded-3 p-4 shadow-sm mb-4">
+              <h2 class="fs-5 mb-4">Project Overview</h2>
+              <div class="row g-3">
+                <div class="col-12 col-sm-6 col-lg-3">
+                  <div class="card p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <p class="text-muted">Active Projects</p>
+                        <h3 class="h2 fw-bold">4</h3>
+                      </div>
+                      <div class="p-2 badge badge-notes concept round-32 rounded-circle ">
+                        <i class="ti ti-rocket"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                  <div class="card p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <p class="text-muted">Completed Projects</p>
+                        <h3 class="h2 fw-bold">7</h3>
+                      </div>
+                      <div class="p-2 rounded-circle badge badge-notes success round-32 ">
+                        <i class="ti ti-circle-check text-green"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                  <div class="card p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <p class="text-muted">Sources Analyzed</p>
+                        <h3 class="h2 fw-bold">48</h3>
+                      </div>
+                      <div class="p-2 rounded-circle badge badge-notes analysis round-32 ">
+                        <i class="ti ti-book-2 text-purple"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                  <div class="card p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div>
+                        <p class="text-muted">Deadlines</p>
+                        <h3 class="h2 fw-bold">3</h3>
+                      </div>
+                      <div class="p-2 rounded-circle badge badge-notes warning round-32">
+                        <i class="ti ti-clock-hour-4 text-red"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Projects -->
+            <div class="bg-white rounded-3 p-4 shadow-sm mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fs-5">Active Research Projects</h2>
+                <div class="d-flex align-items-center">
+                  <div class="dropdown me-3">
+                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                      <i class="ti ti-sort-ascending me-1"></i>
+                      Sort by: Priority
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="sortDropdown">
+                      <li><a class="dropdown-item" href="#"><i class="ti ti-flag me-2"></i>Priority</a></li>
+                      <li><a class="dropdown-item" href="#"><i class="ti ti-calendar me-2"></i>Due Date</a></li>
+                      <li><a class="dropdown-item" href="#"><i class="ti ti-chart-bar me-2"></i>Progress</a></li>
+                      <li><a class="dropdown-item" href="#"><i class="ti ti-sort-a-z me-2"></i>Alphabetical</a></li>
+                    </ul>
+                  </div>
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="showCompleted">
+                    <label class="form-check-label small" for="showCompleted">
+                      <i class="ti ti-check me-1"></i>
+                      Show Completed
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="row g-3">
+                <!-- Project Card 1 -->
+                <div class="col-md-6 col-lg-4">
+                  <div class="card h-100 d-flex flex-column p-3">
+                    <div class="d-flex align-items-start mb-3">
+                      <span class="badge badge-notes warning">High Priority</span>
+                    </div>
+                    <h5>Digital Reading Behavior Study</h5>
+                    <p class="text-muted">Academic research on digital reading patterns</p>
+                    <div class="mt-auto">
+                      <div class="d-flex justify-content-end align-items-center">
+                        <a href="./writing-workspace.html" class="btn btn-sm btn-blue-light me-2">View</a>
+                        <div class="dropdown">
+                          <button class="btn btn-sm btn-light dropdown-toggle" type="button" id="projectActions1" data-bs-toggle="dropdown" aria-expanded="false">
+                          </button>
+                          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="projectActions1">
+                            <li><a class="dropdown-item" href="#">Edit</a></li>
+                            <li><a class="dropdown-item" href="#">Duplicate</a></li>
+                            <li><a class="dropdown-item" href="#">Archive</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#">Delete</a></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Project Card 2 -->
+                <div class="col-md-6 col-lg-4">
+                  <div class="card h-100 d-flex flex-column p-3">
+                    <div class="d-flex align-items-start mb-3">
+                      <span class="badge badge-notes orange">Medium Priority</span>
+                    </div>
+                    <h5>AI Impact on Learning Retention</h5>
+                    <p class="text-muted">Investigating AI effects on information processing</p>
+                    <div class="mt-auto">
+                      <div class="d-flex justify-content-end align-items-center">
+                        <a href="./writing-workspace.html" class="btn btn-sm btn-blue-light me-2">View</a>
+                        <div class="dropdown">
+                          <button class="btn btn-sm btn-light dropdown-toggle" type="button" id="projectActions2" data-bs-toggle="dropdown" aria-expanded="false">
+                          </button>
+                          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="projectActions2">
+                            <li><a class="dropdown-item" href="#">Edit</a></li>
+                            <li><a class="dropdown-item" href="#">Duplicate</a></li>
+                            <li><a class="dropdown-item" href="#">Archive</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#">Delete</a></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Project Card 3 -->
+                <div class="col-md-6 col-lg-4">
+                  <div class="card h-100 d-flex flex-column p-3">
+                    <div class="d-flex align-items-start mb-3">
+                      <span class="badge badge-notes success">Low Priority</span>
+                    </div>
+                    <h5>Digital Literacy Framework</h5>
+                    <p class="text-muted">Development of new literacy assessment tools</p>
+                    <div class="mt-auto">
+                      <div class="d-flex justify-content-end align-items-center">
+                        <a href="./writing-workspace.html" class="btn btn-sm btn-blue-light me-2">View</a>
+                        <div class="dropdown">
+                          <button class="btn btn-sm btn-light dropdown-toggle" type="button" id="projectActions3" data-bs-toggle="dropdown" aria-expanded="false">
+                          </button>
+                          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="projectActions3">
+                            <li><a class="dropdown-item" href="#">Edit</a></li>
+                            <li><a class="dropdown-item" href="#">Duplicate</a></li>
+                            <li><a class="dropdown-item" href="#">Archive</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="./index.html">Delete</a></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upcoming Deadlines -->
+            <div class="bg-white rounded-3 p-4 shadow-sm mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fs-5">Upcoming Deadlines</h2>
+                <button class="btn btn-sm btn-outline-secondary">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-1">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  View Calendar
+                </button>
+              </div>
+              <div class="list-group list-group-flush">
+                <div class="list-group-item p-3">
+                  <div class="row align-items-center">
+                    <div class="col-md-1 text-center">
+                      <div class="p-4 badge badge-notes warning round-32 rounded-circle d-inline-flex align-items-center justify-content-center" >
+                        <span class="fw-bold">15</span>
+                      </div>
+                      <div class="small">May</div>
+                    </div>
+                    <div class="col-md-6">
+                      <h5 class="mb-1">Literature Review Completion</h5>
+                      <p class="text-muted mb-0">Digital Reading Behavior Study</p>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="d-flex align-items-center">
+                        <div class="progress flex-grow-1 me-2">
+                          <div class="progress-bar bg-green" role="progressbar" style="width: 70%;" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <span class="text-muted">70%</span>
+                      </div>
+                    </div>
+                    <div class="col-md-2">
+                      <div class="d-flex justify-content-end">
+                        <button class="btn btn-sm btn-primary btn-pyri">Update</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="list-group-item p-3">
+                  <div class="row align-items-center">
+                    <div class="col-md-1 text-center">
+                      <div class="p-4 badge badge-notes orange round-32 rounded-circle d-inline-flex align-items-center justify-content-center">
+                        <span class="fw-bold">26</span>
+                      </div>
+                      <div class="small">May</div>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="mb-1">Survey Data Collection</h5>
+                      <p class="text-muted mb-0">Digital Reading Behavior Study</p>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="d-flex align-items-center">
+                        <div class="progress flex-grow-1 me-2">
+                          <div class="progress-bar bg-red" role="progressbar" style="width: 40%;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <span class="text-muted">40%</span>
+                      </div>
+                    </div>
+                    <div class="col-md-2">
+                      <div class="d-flex justify-content-end">
+                        <button class="btn btn-sm btn-primary btn-pyri">Update</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="list-group-item p-3">
+                  <div class="row align-items-center">
+                    <div class="col-md-1 text-center">
+                      <div class="p-4 badge badge-notes concept round-32 rounded-circle d-inline-flex align-items-center justify-content-center">
+                        <span class="fw-bold">30</span>
+                      </div>
+                      <div class="small">May</div>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="mb-1">Market Analysis Draft</h5>
+                        <p class="text-muted mb-0">Reading Tech Market Trends</p>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="d-flex align-items-center">
+                        <div class="progress flex-grow-1 me-2">
+                          <div class="progress-bar bg-orange" role="progressbar" style="width: 45%;" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <span class="text-muted">45%</span>
+                      </div>
+                    </div>
+                    <div class="col-md-2">
+                      <div class="d-flex justify-content-end">
+                        <button class="btn btn-sm btn-primary btn-pyri">Update</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/custom.js"></script>
+
+</body>
+</html> 

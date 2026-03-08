@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Settings - Pyri</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="assets/images/20250424-NH-Symbol.svg">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/custom-style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SettingsPage",
+      "name": "Notification Settings",
+      "description": "Configure reading reminders and reflection prompts"
+    }
+    </script>
+</head>
+
+<body class="bg-gray-light">
+    <header class="app-header bg-white sticky-top shadow-sm">
+        <div class="container-xxl px-4">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <!-- Logo on the left -->
+                <a href="./home-app-user" class="text-nowrap logo-img">
+                    <img src="assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo" height="32">
+                </a>
+                <!-- Right side - User Profile Dropdown -->
+                <div class="d-flex align-items-center gap-4">
+                    <a href="home-app-user" class="icon-hover-bg d-flex align-items-center justify-content-center" title="Home">
+                        <i class="ti ti-home fs-5"></i>
+                    </a>
+                    <div id="profile-menu-container"><!-- Profile menu will be loaded here --></div>
+                </div>
+              </div>
+            </div>
+          </header>
+    <main class="container-xxl p-4">
+        <!-- Tabs Navigation -->
+        <div class="bg-white p-3 rounded-3 mb-4">
+            <ul class="nav nav-pills" id="settingsTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <a class="nav-link" href="./settings-user-profile-preferences" role="tab">Profile</a>
+            </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link active" href="./settings-notification" role="tab">Notification</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-integrations-hub" role="tab">Integrations</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="settings-ai-companion" role="tab">AI Companion</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-billing-subscription" role="tab">Billing</a>
+                </li>
+            </ul>
+        </div>
+        <!-- Main Content -->
+        <div class="bg-white card p-4 mb-4">
+            <div class="card-header">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h4 class="card-title fw-bold d-flex align-items-center mb-0">
+                        <div class="icon-frame me-3">
+                            <i class="ti ti-bell"></i>
+                        </div>
+                        Reading Reminders
+                    </h4>
+                    <div class="form-check form-switch ms-2">
+                        <input class="form-check-input" type="checkbox" id="reading-toggle" checked>
+                    </div>
+                </div>
+                <p>Get gentle reminders to help maintain your reading schedule</p>
+            </div>
+            
+            <div class="row align-items-start">
+                <div class="col-sm-6 col-lg-3 col-xl-2 mb-3 mb-xl-0">
+                    <label for="reading-frequency" class="form-label">Reminder Frequency</label>
+                    <select id="reading-frequency" class="form-select">
+                        <option value="daily">Daily</option>
+                        <option value="weekday">Weekdays Only</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="custom">Custom Schedule</option>
+                    </select>
+                </div>
+                <div class="col-sm-6 col-lg-3 col-xl-2 mb-3 mb-xl-0">
+                    <label for="reading-time" class="form-label">Time of Day</label>
+                    <input type="time" id="reading-time" value="19:00" class="form-control">
+                </div>
+                <div class="col-lg-6" id="days-of-week-container">
+                    <label class="form-label">Days of Week</label>
+                    <div id="frequency-summary" class="text-muted mt-lg-2 d-none"></div>
+                    <div class="d-flex flex-wrap gap-2 mt-lg-2" id="days-checkboxes">
+                        <div class="form-check me-2">
+                            <input class="form-check-input" type="checkbox" id="mon" checked>
+                            <label class="form-check-label" for="mon">Mon</label>
+                        </div>
+                        <div class="form-check me-2">
+                            <input class="form-check-input" type="checkbox" id="tue" checked>
+                            <label class="form-check-label" for="tue">Tue</label>
+                        </div>
+                        <div class="form-check me-2">
+                            <input class="form-check-input" type="checkbox" id="wed" checked>
+                            <label class="form-check-label" for="wed">Wed</label>
+                        </div>
+                        <div class="form-check me-2">
+                            <input class="form-check-input" type="checkbox" id="thu" checked>
+                            <label class="form-check-label" for="thu">Thu</label>
+                        </div>
+                        <div class="form-check me-2">
+                            <input class="form-check-input" type="checkbox" id="fri" checked>
+                            <label class="form-check-label" for="fri">Fri</label>
+                        </div>
+                        <div class="form-check me-2">
+                            <input class="form-check-input" type="checkbox" id="sat">
+                            <label class="form-check-label" for="sat">Sat</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="sun">
+                            <label class="form-check-label" for="sun">Sun</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Reflection Prompts Section -->
+        <div class="bg-white card p-4 mb-4">
+            <div class="card-header">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h4 class="card-title fw-bold d-flex align-items-center mb-0">
+                        <div class="icon-frame me-3">
+                            <i class="ti ti-message-dots"></i>
+                        </div>
+                        Reflection Prompts
+                    </h4>
+                    <div class="form-check form-switch ms-2">
+                        <input class="form-check-input" type="checkbox" id="reflection-toggle" checked>
+                    </div>
+                </div>
+                <p>Receive AI-generated prompts to deepen your understanding of your readings</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label class="form-label">Prompt Frequency</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="reflection_frequency" id="reflection-freq-completion" checked>
+                        <label class="form-check-label" for="reflection-freq-completion">After Reading Completion</label>
+                        </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="reflection_frequency" id="reflection-freq-daily">
+                        <label class="form-check-label" for="reflection-freq-daily">Daily Summary</label>
+                        </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="reflection_frequency" id="reflection-freq-weekly">
+                        <label class="form-check-label" for="reflection-freq-weekly">Weekly Digest</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Prompt Types</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="prompt-type-questions" checked>
+                        <label class="form-check-label" for="prompt-type-questions">Thought-provoking questions</label>
+                        </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="prompt-type-insights" checked>
+                        <label class="form-check-label" for="prompt-type-insights">Synthesized insights</label>
+                        </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="prompt-type-challenges" checked>
+                        <label class="form-check-label" for="prompt-type-challenges">Challenge assumptions</label>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mt-3" id="reflection-time-container">
+                    <label for="reflection-time" class="form-label">Delivery Time</label>
+                    <input type="time" id="reflection-time" value="20:00" class="form-control">
+                    <div class="form-text">When should we send you reflection prompts?</div>
+                </div>
+            </div>
+        </div>
+        <!-- Insight Connection Opportunities Section -->
+        <div class="bg-white card p-4 mb-4">
+            <div class="card-header">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h4 class="card-title fw-bold d-flex align-items-center mb-0">
+                        <div class="icon-frame me-3">
+                            <i class="ti ti-hierarchy"></i>
+                        </div>
+                        Insight Connection Opportunities
+                    </h4>
+                    <div class="form-check form-switch ms-2">
+                        <input class="form-check-input" type="checkbox" id="insight-toggle">
+                    </div>
+                </div>
+                <p>Get notified when AI identifies potential connections between your readings</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <label for="connection-threshold" class="form-label">Connection Threshold</label>
+                    <select id="connection-threshold" class="form-select">
+                        <option value="high">High Relevance Only</option>
+                        <option value="medium" selected>Medium Relevance</option>
+                        <option value="low">All Potential Connections</option>
+                    </select>
+                    <div class="form-text">Higher threshold means fewer but more relevant suggestions</div>
+                </div>
+                <div class="col-md-4">
+                    <label for="insight-frequency" class="form-label">Notification Frequency</label>
+                    <select id="insight-frequency" class="form-select" disabled>
+                        <option value="immediate">Immediate</option>
+                        <option value="daily" selected>Daily Digest</option>
+                        <option value="weekly">Weekly Summary</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="insight-time" class="form-label">Time of Day</label>
+                    <input type="time" id="insight-time" value="09:00" class="form-control opacity-50" disabled>
+                    <div class="form-text">When should we send connection insights?</div>
+                </div>
+            </div>
+        </div>
+        <!-- Save Changes Button -->
+        <div class="d-flex justify-content-end mb-4">
+            <button type="button" class="btn btn-outline-secondary btn-pyri py-2 me-4" id="cancelBtn">Cancel</button>
+            <button type="button" class="btn btn-primary btn-pyri py-2" id="saveChangesBtn">
+                <span class="spinner-border spinner-border-sm me-2 d-none" id="saveLoader"></span>
+                Save changes
+            </button>
+        </div>
+
+        <!-- Success/Error Messages -->
+        <div id="globalSuccess" class="alert alert-success d-none"></div>
+        <div id="globalError" class="alert alert-danger d-none"></div>
+      </main>
+
+   
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    
+    <!-- API Client -->
+    <script src="/assets/js/logger-bundle.js"></script>
+    <script src="/assets/js/pyri-api-client-bundle.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="/assets/js/sidebar-navigation.js"></script>
+    <script src="/assets/js/profile-menu.js"></script>
+    <script src="/assets/js/top-toolbar.js"></script>
+  <script src="/assets/js/fab-chat-loader.js"></script>
+    
+    <!-- Notification Settings JavaScript -->
+    <script>
+        let settingsData = null;
+        let isDirty = false;
+
+        // Initialize page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeProfileMenu('profile-menu-container');
+            loadNotificationSettings();
+            setupEventListeners();
+        });
+
+
+        // Load notification settings from API
+        function loadNotificationSettings() {
+            // Note: No loader for initial load since form should appear ready
+            
+            fetch('/api/settings-notification---', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showGlobalError('Failed to load notification settings: ' + data.message);
+                } else {
+                    settingsData = data;
+                    populateForm(data);
+                }
+            })
+            .catch(error => {
+                console.error('Error loading settings:', error);
+                showGlobalError('Failed to load notification settings. Please refresh the page.');
+            })
+            .finally(() => {
+                // No loader to hide for initial load
+            });
+        }
+
+        // Helper function to convert HH:MM:SS to HH:MM
+        function formatTimeForInput(timeString) {
+            if (!timeString) return '';
+            // If time includes seconds, remove them
+            return timeString.substring(0, 5);
+        }
+
+        // Populate form with loaded data
+        function populateForm(data) {
+            const settings = data.settings;
+            
+            // Reading Reminders
+            document.getElementById('reading-toggle').checked = settings.readingReminders.enabled;
+            populateSelect('reading-frequency', data.options.reminderFrequencies, settings.readingReminders.frequencyId);
+            document.getElementById('reading-time').value = formatTimeForInput(settings.readingReminders.time);
+            populateWeekDays(settings.readingReminders.daysFlags, data.options.weekDays);
+            
+            // Reflection Prompts
+            document.getElementById('reflection-toggle').checked = settings.reflectionPrompts.enabled;
+            populateRadioButtons('reflection_frequency', data.options.promptFrequencies, settings.reflectionPrompts.frequencyId);
+            populatePromptTypes(settings.reflectionPrompts.typesFlags, data.options.promptTypes);
+            document.getElementById('reflection-time').value = formatTimeForInput(settings.reflectionPrompts.deliveryTime);
+            
+            // Insight Connections
+            document.getElementById('insight-toggle').checked = settings.insightConnections.enabled;
+            populateSelect('connection-threshold', data.options.connectionThresholds, settings.insightConnections.thresholdId);
+            populateSelect('insight-frequency', data.options.insightFrequencies, settings.insightConnections.frequencyId);
+            document.getElementById('insight-time').value = formatTimeForInput(settings.insightConnections.deliveryTime);
+            
+            // Update dependent field states
+            updateDependentFields();
+        }
+
+        // Populate select dropdown
+        function populateSelect(selectId, options, selectedId) {
+            const select = document.getElementById(selectId);
+            select.innerHTML = '';
+            
+            options.forEach(option => {
+                const optionElement = document.createElement('option');
+                optionElement.value = option.id;
+                optionElement.textContent = option.frequency_name || option.threshold_name;
+                optionElement.selected = option.id == selectedId;
+                select.appendChild(optionElement);
+            });
+        }
+
+        // Populate radio buttons
+        function populateRadioButtons(name, options, selectedId) {
+            options.forEach((option, index) => {
+                const radioId = `reflection-freq-${option.frequency_key}`;
+                const radio = document.getElementById(radioId);
+                if (radio) {
+                    radio.value = option.id;
+                    radio.checked = option.id == selectedId;
+                }
+            });
+        }
+
+        // Populate week days checkboxes
+        function populateWeekDays(daysFlags, weekDays) {
+            weekDays.forEach(day => {
+                const checkbox = document.getElementById(day.day_key.substring(0, 3)); // mon, tue, etc.
+                if (checkbox) {
+                    checkbox.checked = (daysFlags & day.bit_value) !== 0;
+                }
+            });
+        }
+
+        // Populate prompt types checkboxes
+        function populatePromptTypes(typesFlags, promptTypes) {
+            promptTypes.forEach(type => {
+                const checkbox = document.getElementById(`prompt-type-${type.type_key}`);
+                if (checkbox) {
+                    checkbox.checked = (typesFlags & type.bit_value) !== 0;
+                }
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Toggle switches
+            document.getElementById('reading-toggle').addEventListener('change', handleReadingToggle);
+            document.getElementById('reflection-toggle').addEventListener('change', handleReflectionToggle);
+            document.getElementById('insight-toggle').addEventListener('change', handleInsightToggle);
+            
+            // Frequency dropdown
+            document.getElementById('reading-frequency').addEventListener('change', handleFrequencyChange);
+            
+            // Update summary when time changes
+            document.getElementById('reading-time').addEventListener('change', handleFrequencyChange);
+            
+            // Form submission
+            document.getElementById('saveChangesBtn').addEventListener('click', saveSettings);
+            document.getElementById('cancelBtn').addEventListener('click', handleCancel);
+            
+            // Track changes for dirty state
+            const formElements = document.querySelectorAll('input, select');
+            formElements.forEach(element => {
+                element.addEventListener('change', () => isDirty = true);
+            });
+            
+            // Validate time inputs
+            document.getElementById('reading-time').addEventListener('blur', validateTimeInput);
+            document.getElementById('reflection-time').addEventListener('blur', validateTimeInput);
+            document.getElementById('insight-time').addEventListener('blur', validateTimeInput);
+        }
+
+        // Handle reading reminders toggle
+        function handleReadingToggle() {
+            updateDependentFields();
+            isDirty = true;
+        }
+
+        // Handle reflection prompts toggle
+        function handleReflectionToggle() {
+            updateDependentFields();
+            isDirty = true;
+        }
+
+        // Handle insight connections toggle
+        function handleInsightToggle() {
+            const isEnabled = document.getElementById('insight-toggle').checked;
+            document.getElementById('insight-frequency').disabled = !isEnabled;
+            document.getElementById('insight-time').disabled = !isEnabled;
+            
+            if (!isEnabled) {
+                document.getElementById('insight-frequency').classList.add('opacity-50');
+                document.getElementById('insight-time').classList.add('opacity-50');
+            } else {
+                document.getElementById('insight-frequency').classList.remove('opacity-50');
+                document.getElementById('insight-time').classList.remove('opacity-50');
+            }
+            isDirty = true;
+        }
+
+        // Handle frequency change for Days of Week visibility
+        function handleFrequencyChange() {
+            const frequencySelect = document.getElementById('reading-frequency');
+            const selectedOption = frequencySelect.options[frequencySelect.selectedIndex];
+            const frequencyText = selectedOption ? selectedOption.text.toLowerCase() : '';
+            const daysContainer = document.getElementById('days-checkboxes');
+            const summaryElement = document.getElementById('frequency-summary');
+            const timeValue = document.getElementById('reading-time').value || '19:00';
+            
+            // Hide/show days checkboxes and summary based on frequency
+            if (frequencyText.includes('custom')) {
+                // Show checkboxes for custom schedule
+                daysContainer.style.setProperty('display', 'flex', 'important');
+                summaryElement.classList.add('d-none');
+            } else {
+                // Hide checkboxes and show summary for preset frequencies
+                daysContainer.style.setProperty('display', 'none', 'important');
+                summaryElement.classList.remove('d-none');
+                
+                // Set appropriate summary message
+                let summaryText = '';
+                if (frequencyText.includes('daily')) {
+                    summaryText = `You'll receive reminders every day at ${timeValue}`;
+                } else if (frequencyText.includes('weekday')) {
+                    summaryText = `You'll receive reminders Monday to Friday at ${timeValue}`;
+                } else if (frequencyText.includes('weekly')) {
+                    summaryText = `You'll receive reminders once per week at ${timeValue}`;
+                } else {
+                    summaryText = `You'll receive reminders at ${timeValue}`;
+                }
+                summaryElement.textContent = summaryText;
+            }
+            
+            isDirty = true;
+        }
+
+        // Update dependent field states
+        function updateDependentFields() {
+            // Reading reminders fields
+            const readingEnabled = document.getElementById('reading-toggle').checked;
+            const readingFields = ['reading-frequency', 'reading-time'];
+            const readingCheckboxes = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+            
+            readingFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                field.disabled = !readingEnabled;
+                field.classList.toggle('opacity-50', !readingEnabled);
+            });
+            
+            readingCheckboxes.forEach(checkId => {
+                const checkbox = document.getElementById(checkId);
+                checkbox.disabled = !readingEnabled;
+                checkbox.parentElement.classList.toggle('opacity-50', !readingEnabled);
+            });
+            
+            // Reflection prompts fields
+            const reflectionEnabled = document.getElementById('reflection-toggle').checked;
+            const reflectionRadios = document.querySelectorAll('input[name="reflection_frequency"]');
+            const reflectionCheckboxes = ['prompt-type-questions', 'prompt-type-insights', 'prompt-type-challenges'];
+            
+            reflectionRadios.forEach(radio => {
+                radio.disabled = !reflectionEnabled;
+                radio.parentElement.classList.toggle('opacity-50', !reflectionEnabled);
+            });
+            
+            reflectionCheckboxes.forEach(checkId => {
+                const checkbox = document.getElementById(checkId);
+                checkbox.disabled = !reflectionEnabled;
+                checkbox.parentElement.classList.toggle('opacity-50', !reflectionEnabled);
+            });
+            
+            document.getElementById('reflection-time').disabled = !reflectionEnabled;
+            document.getElementById('reflection-time').classList.toggle('opacity-50', !reflectionEnabled);
+            
+            // Insight connections already handled by handleInsightToggle
+            handleInsightToggle();
+            
+            // Update Days of Week visibility based on frequency
+            if (readingEnabled) {
+                handleFrequencyChange();
+            } else {
+                // Hide days section when reading reminders are disabled
+                const daysContainer = document.getElementById('days-checkboxes');
+                const summaryElement = document.getElementById('frequency-summary');
+                daysContainer.style.setProperty('display', 'none', 'important');
+                summaryElement.classList.add('d-none');
+            }
+        }
+
+        // Validate time input format
+        function validateTimeInput(event) {
+            const timeInput = event.target;
+            
+            // Skip validation if the field is disabled
+            if (timeInput.disabled) {
+                timeInput.classList.remove('is-invalid');
+                clearFieldError(timeInput);
+                return;
+            }
+            
+            const timePattern = /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/;
+            
+            if (timeInput.value && !timePattern.test(timeInput.value)) {
+                timeInput.classList.add('is-invalid');
+                showFieldError(timeInput, 'Please enter a valid time in HH:MM format');
+            } else {
+                timeInput.classList.remove('is-invalid');
+                clearFieldError(timeInput);
+            }
+        }
+
+        // Save settings
+        function saveSettings() {
+            const saveBtn = document.getElementById('saveChangesBtn');
+            const loader = document.getElementById('saveLoader');
+            
+            saveBtn.disabled = true;
+            loader.classList.remove('d-none');
+            
+            // Clear previous errors
+            clearValidationErrors();
+            hideGlobalMessages();
+            
+            if (!validateForm()) {
+                saveBtn.disabled = false;
+                loader.classList.add('d-none');
+                scrollToFirstError();
+                return;
+            }
+            
+            const formData = collectFormData();
+            fetch('/api/settings-notification---', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    if (data.errors) {
+                        displayValidationErrors(data.errors);
+                        scrollToFirstError();
+                    } else {
+                        showGlobalError('Failed to save settings: ' + data.message);
+                    }
+                } else {
+                    showGlobalSuccess('Notification settings updated successfully');
+                    isDirty = false;
+                }
+            })
+            .catch(error => {
+                console.error('Error saving settings:', error);
+                showGlobalError('Failed to save settings. Please try again.');
+            })
+            .finally(() => {
+                saveBtn.disabled = false;
+                loader.classList.add('d-none');
+            });
+        }
+
+        // Collect form data
+        function collectFormData() {
+            return {
+                readingReminders: {
+                    enabled: document.getElementById('reading-toggle').checked,
+                    frequencyId: parseInt(document.getElementById('reading-frequency').value),
+                    time: document.getElementById('reading-time').value,
+                    daysFlags: getWeekDaysFlags()
+                },
+                reflectionPrompts: {
+                    enabled: document.getElementById('reflection-toggle').checked,
+                    frequencyId: parseInt(document.querySelector('input[name="reflection_frequency"]:checked')?.value || 1),
+                    typesFlags: getPromptTypesFlags(),
+                    deliveryTime: document.getElementById('reflection-time').value
+                },
+                insightConnections: {
+                    enabled: document.getElementById('insight-toggle').checked,
+                    thresholdId: parseInt(document.getElementById('connection-threshold').value),
+                    frequencyId: parseInt(document.getElementById('insight-frequency').value),
+                    deliveryTime: document.getElementById('insight-time').value
+                }
+            };
+        }
+
+        // Get week days flags (bitwise OR)
+        function getWeekDaysFlags() {
+            let flags = 0;
+            const dayMappings = {
+                'mon': 1, 'tue': 2, 'wed': 4, 'thu': 8, 
+                'fri': 16, 'sat': 32, 'sun': 64
+            };
+            
+            Object.entries(dayMappings).forEach(([day, bitValue]) => {
+                const checkbox = document.getElementById(day);
+                if (checkbox && checkbox.checked) {
+                    flags |= bitValue;
+                }
+            });
+            
+            return flags;
+        }
+
+        // Get prompt types flags (bitwise OR)
+        function getPromptTypesFlags() {
+            let flags = 0;
+            const typeMappings = {
+                'prompt-type-questions': 1,
+                'prompt-type-insights': 2,
+                'prompt-type-challenges': 4
+            };
+            
+            Object.entries(typeMappings).forEach(([typeId, bitValue]) => {
+                const checkbox = document.getElementById(typeId);
+                if (checkbox && checkbox.checked) {
+                    flags |= bitValue;
+                }
+            });
+            
+            return flags;
+        }
+
+        // Validate form
+        function validateForm() {
+            let isValid = true;
+            
+            // Validate time inputs (only if they are enabled)
+            const timeInputs = ['reading-time', 'reflection-time', 'insight-time'];
+            timeInputs.forEach(inputId => {
+                const input = document.getElementById(inputId);
+                // Skip validation if the input is disabled
+                if (input.disabled) {
+                    return;
+                }
+                if (input.value) {
+                    const timePattern = /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/;
+                    if (!timePattern.test(input.value)) {
+                        input.classList.add('is-invalid');
+                        showFieldError(input, 'Please enter a valid time in HH:MM format');
+                        isValid = false;
+                    }
+                }
+            });
+            
+            // Validate at least one day selected for reading reminders
+            if (document.getElementById('reading-toggle').checked) {
+                const daysSelected = getWeekDaysFlags() > 0;
+                if (!daysSelected) {
+                    showGlobalError('Please select at least one day for reading reminders');
+                    isValid = false;
+                }
+            }
+            
+            // Validate at least one prompt type selected for reflection prompts
+            if (document.getElementById('reflection-toggle').checked) {
+                const typesSelected = getPromptTypesFlags() > 0;
+                if (!typesSelected) {
+                    showGlobalError('Please select at least one prompt type for reflection prompts');
+                    isValid = false;
+                }
+            }
+            
+            return isValid;
+        }
+
+        // Handle cancel button
+        function handleCancel() {
+            window.location.href = './home-app-user';
+        }
+
+        // Utility functions
+        function showLoader(loaderId) {
+            document.getElementById(loaderId).classList.remove('d-none');
+        }
+        
+        function hideLoader(loaderId) {
+            document.getElementById(loaderId).classList.add('d-none');
+        }
+        
+        function hideGlobalMessages() {
+            const successElement = document.getElementById('globalSuccess');
+            const errorElement = document.getElementById('globalError');
+            
+            if (successElement) {
+                successElement.classList.add('d-none');
+            }
+            if (errorElement) {
+                errorElement.classList.add('d-none');
+            }
+        }
+
+        function showGlobalSuccess(message) {
+            const element = document.getElementById('globalSuccess');
+            if (element) {
+                element.textContent = message;
+                element.classList.remove('d-none');
+                setTimeout(() => element.classList.add('d-none'), 5000);
+            }
+        }
+
+        function showGlobalError(message) {
+            const element = document.getElementById('globalError');
+            if (element) {
+                element.textContent = message;
+                element.classList.remove('d-none');
+            }
+        }
+
+        function showFieldError(field, message) {
+            let feedback = field.nextElementSibling;
+            if (!feedback || !feedback.classList.contains('invalid-feedback')) {
+                feedback = document.createElement('div');
+                feedback.className = 'invalid-feedback';
+                field.parentNode.insertBefore(feedback, field.nextSibling);
+            }
+            feedback.textContent = message;
+        }
+
+        function clearFieldError(field) {
+            const feedback = field.nextElementSibling;
+            if (feedback && feedback.classList.contains('invalid-feedback')) {
+                feedback.textContent = '';
+            }
+        }
+
+        function displayValidationErrors(errors) {
+            errors.forEach(error => {
+                const fieldPath = error.field.split('.');
+                let fieldId = '';
+                
+                if (fieldPath[0] === 'readingReminders') {
+                    fieldId = 'reading-' + fieldPath[1].replace('Id', '').replace('Time', '-time');
+                } else if (fieldPath[0] === 'reflectionPrompts') {
+                    fieldId = 'reflection-' + fieldPath[1].replace('Id', '').replace('Time', '-time').replace('DeliveryTime', 'time');
+                } else if (fieldPath[0] === 'insightConnections') {
+                    fieldId = fieldPath[1].includes('threshold') ? 'connection-threshold' : 
+                             fieldPath[1].includes('frequency') ? 'insight-frequency' : 'insight-time';
+                }
+                
+                const field = document.getElementById(fieldId);
+                if (field) {
+                    field.classList.add('is-invalid');
+                    showFieldError(field, error.message);
+                }
+            });
+        }
+
+        function clearValidationErrors() {
+            document.querySelectorAll('.is-invalid').forEach(field => {
+                field.classList.remove('is-invalid');
+                clearFieldError(field);
+            });
+            
+            // Remove any existing global error alerts
+            document.querySelectorAll('.alert-danger').forEach(alert => alert.remove());
+        }
+
+        function scrollToFirstError() {
+            const firstError = document.querySelector('.is-invalid');
+            if (firstError) {
+                firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstError.focus();
+            }
+        }
+
+    </script>
+</body>
+</html>

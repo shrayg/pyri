@@ -1,0 +1,93 @@
+<!-- Admin Sidebar Navigation Partial -->
+<aside class="left-sidebar" id="left-sidebar">
+  <div class="d-flex flex-column min-vh-100">
+    <div class="brand-logo d-flex align-items-center justify-content-between px-3 py-3">
+      <a href="/home-app-user" class="text-nowrap logo-img">
+        <img src="/assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo">
+      </a>
+      <!-- Close button for mobile -->
+      <button class="sidebar-close-btn d-lg-none" id="sidebarCloseBtn" aria-label="Close Sidebar">
+        <i class="ti ti-x"></i>
+      </button>
+    </div>
+    <nav class="sidebar-nav p-3">
+      <ul id="sidebarnav" class="p-0">
+        <li class="sidebar-item">
+          <a class="sidebar-link" href="/home-app-user" data-page="home-app-user">
+            <i class="ti ti-home"></i>
+            <span class="hide-menu">Home</span>
+          </a>
+        </li>
+
+        <li class="sidebar-item mt-3">
+          <div class="text-uppercase text-muted small px-2">Admin</div>
+        </li>
+
+        <li class="sidebar-item">
+          <a class="sidebar-link" href="/admin-ai-performance-metrics" data-page="admin-ai-performance-metrics">
+            <i class="ti ti-activity"></i>
+            <span class="hide-menu">AI Performance</span>
+          </a>
+        </li>
+
+        <li class="sidebar-item">
+          <a class="sidebar-link" href="/admin-user-management" data-page="admin-user-management">
+            <i class="ti ti-users"></i>
+            <span class="hide-menu">Users</span>
+          </a>
+        </li>
+
+        <li class="sidebar-item">
+          <a class="sidebar-link" href="/admin-usage-analytics" data-page="admin-usage-analytics">
+            <i class="ti ti-chart-line"></i>
+            <span class="hide-menu">Usage Analytics</span>
+          </a>
+        </li>
+
+        <li class="sidebar-item">
+          <a class="sidebar-link" href="/admin-system-logs" data-page="admin-system-logs">
+            <i class="ti ti-file-text"></i>
+            <span class="hide-menu">System Logs</span>
+          </a>
+        </li>
+
+        <li class="sidebar-item">
+          <a class="sidebar-link" href="/admin-bug-reports" data-page="admin-bug-reports">
+            <i class="ti ti-bug"></i>
+            <span class="hide-menu">Auto Bug Reports</span>
+          </a>
+        </li>
+
+        <li class="sidebar-item">
+          <a class="sidebar-link" href="/admin-queue-metrics" data-page="admin-queue-metrics">
+            <i class="ti ti-database"></i>
+            <span class="hide-menu">Queue Metrics</span>
+          </a>
+        </li>
+
+        <!-- Add more admin links as needed -->
+      </ul>
+    </nav>
+  </div>
+</aside>
+
+<script>
+// Sidebar Navigation Management (Admin)
+(function() {
+  function getCurrentPageName() {
+    const path = window.location.pathname;
+    const pageName = path.replace(/^\/+|\/+$/g, '');
+    return pageName || 'index';
+  }
+
+  function setActiveStates() {
+    const currentPage = getCurrentPageName();
+    document.querySelectorAll('.sidebar-link').forEach(link => link.classList.remove('active'));
+    const currentPageLink = document.querySelector(`[data-page="${currentPage}"]`);
+    if (currentPageLink) currentPageLink.classList.add('active');
+  }
+
+  document.addEventListener('DOMContentLoaded', setActiveStates);
+  if (document.readyState !== 'loading') setActiveStates();
+})();
+</script>

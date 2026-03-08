@@ -1,0 +1,147 @@
+{
+  "executor": "claude-code",
+  "timestamp": "2026-01-27T16:03:00Z",
+  "git_commit": "ffa00d4",
+  "environment": {
+    "pyri_app_port": 8080,
+    "persona_port": 8002,
+    "dspy_port": 8001,
+    "note": "Ports differ from spec (80, 8000, 8001) - spec needs update"
+  },
+  "results": [
+    {
+      "category": "1. Docker Health",
+      "test": "1.1 All containers running",
+      "command": "docker ps --format '{{.Names}}' | grep -E '(pyri|persona)'",
+      "expected": "All key containers present",
+      "actual": "pyri_app_claude (healthy), pyri_mysql_claude (healthy), pyri_dspy (healthy), persona-app (running), persona-neo4j (running), pyri-chat (running), pyri_redis (healthy), pyri_mlflow (unhealthy)",
+      "status": "pass",
+      "notes": "mlflow unhealthy but not critical for Journey 2"
+    },
+    {
+      "category": "2. Service Health",
+      "test": "2.1 Pyri main app",
+      "command": "curl http://localhost:8080/",
+      "expected": "200 with HTML",
+      "actual": "200 - HTML landing page returned",
+      "status": "pass",
+      "notes": "/api/health endpoint does not exist - returns 500"
+    },
+    {
+      "category": "2. Service Health",
+      "test": "2.2 Persona Lattice Service",
+      "command": "curl http://localhost:8002/api/v1/lattice/health",
+      "expected": "200 with healthy status",
+      "actual": "{\"status\":\"healthy\",\"neo4j_connected\":true,\"graphiti_initialized\":false}",
+      "status": "pass",
+      "notes": "graphiti_initialized=false is expected (not yet implemented)"
+    },
+    {
+      "category": "2. Service Health",
+      "test": "2.3 DSPy Microservice",
+      "command": "curl http://localhost:8001/health",
+      "expected": "200 with healthy status",
+      "actual": "{\"status\":\"healthy\",\"version\":\"1.0.0\",\"mlflow_connected\":true,\"redis_connected\":true,\"posthog_enabled\":true}",
+      "status": "pass",
+      "notes": null
+    },
+    {
+      "category": "3. Journey 2 Session API",
+      "test": "3.1 Start session",
+      "command": "POST /api/journey2/session?action=start with book_id=1, chapter_id=1",
+      "expected": "session_id returned, status=initializing",
+      "actual": "{\"success\":true,\"data\":{\"session_id\":\"j2-20260127-377b0e99de242bd6\",\"status\":\"initializing\",\"resumed\":false}}",
+      "status": "pass",
+      "notes": null
+    },
+    {
+      "category": "3. Journey 2 Session API",
+      "test": "3.2 Get session status",
+      "command": "GET /api/journey2/session?action=status&session_id=...",
+      "expected": "Returns session details",
+      "actual": "{\"success\":true,\"data\":{\"session_id\":\"j2-20260127-377b0e99de242bd6\",\"status\":\"initializing\",\"book_id\":1,\"chapter_id\":1,\"preread_phase\":\"not_started\"}}",
+      "status": "pass",
+      "notes": null
+    },
+    {
+      "category": "4. DSPy Module Endpoints",
+      "test": "4.1 Chapter PreRead endpoint",
+      "command": "POST /dspy/chapter-preread with minimal payload",
+      "expected": "Endpoint exists (returns validation error or result)",
+      "actual": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"chapter_id\"],\"msg\":\"Field required\"},...]}",
+      "status": "pass",
+      "notes": "422 validation error confirms endpoint exists and expects chapter_id, chapter_title"
+    },
+    {
+      "category": "4. DSPy Module Endpoints",
+      "test": "4.2 Response endpoint",
+      "command": "POST /dspy/response with minimal payload",
+      "expected": "Endpoint exists (returns validation error or result)",
+      "actual": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"session_id\"],\"msg\":\"Field required\"}]}",
+      "status": "pass",
+      "notes": "422 validation error confirms endpoint exists and expects session_id"
+    },
+    {
+      "category": "5. Lattice Service CRUD",
+      "test": "5.1 Get user lattice",
+      "command": "GET /api/v1/users/1/lattice",
+      "expected": "Returns array of nodes",
+      "actual": "Returned 26 lattice nodes with full property data",
+      "status": "pass",
+      "notes": "User 1 has existing lattice from previous sessions"
+    },
+    {
+      "category": "5. Lattice Service CRUD",
+      "test": "5.2 Shadow graph endpoint",
+      "command": "GET /api/v1/users/1/shadow-graph",
+      "expected": "Returns array or validation error",
+      "actual": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"session_id\"],\"msg\":\"Field required\"}]}",
+      "status": "pass",
+      "notes": "422 confirms endpoint exists, requires session_id parameter"
+    },
+    {
+      "category": "6. Database Connectivity",
+      "test": "6.1 MySQL connection",
+      "command": "docker exec pyri_mysql_claude mysql ... -e 'SHOW TABLES LIKE journey2%'",
+      "expected": "Journey 2 tables exist",
+      "actual": "Found: journey2_behavioral_signals, journey2_lattice_write_failures, journey2_sessions",
+      "status": "partial",
+      "notes": "Missing tables: journey2_session_transcripts, journey2_user_sketches (mentioned in architecture but not present)"
+    }
+  ],
+  "summary": {
+    "total": 11,
+    "passed": 10,
+    "partial": 1,
+    "failed": 0,
+    "categories_with_issues": ["6. Database Connectivity"]
+  },
+  "findings": [
+    {
+      "severity": "info",
+      "issue": "Port mapping differs from spec",
+      "detail": "Pyri app on 8080, Persona on 8002. Spec assumed 80 and 8000.",
+      "action": "Update smoke test spec with correct ports"
+    },
+    {
+      "severity": "info",
+      "issue": "/api/health endpoint missing",
+      "detail": "Pyri PHP app has no health endpoint - returns 500",
+      "action": "Consider adding or remove from spec"
+    },
+    {
+      "severity": "warning",
+      "issue": "Missing MySQL tables",
+      "detail": "journey2_session_transcripts and journey2_user_sketches tables not found, but referenced in architecture",
+      "action": "Verify migrations ran or check if tables were renamed/removed"
+    },
+    {
+      "severity": "info",
+      "issue": "mlflow container unhealthy",
+      "detail": "pyri_mlflow shows unhealthy status",
+      "action": "Not blocking for Journey 2 tests but should investigate"
+    }
+  ],
+  "recommendation": "proceed",
+  "recommendation_reason": "All critical services operational. DSPy, Lattice, and Session APIs respond correctly. Missing tables may be migration issue but core functionality available."
+}

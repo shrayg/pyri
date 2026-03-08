@@ -1,0 +1,49 @@
+# Environment files
+.env
+apps/web/.env
+apps/web/.env.development
+apps/web/.env.example
+
+# Claude Code / AI tooling
+CLAUDE.md
+CLAUDE.md.backup
+# Claude Code settings (ignore all except Playwright agents/prompts)
+.claude/*
+!.claude/agents/
+!.claude/prompts/
+.claude/agents/*
+.claude/prompts/*
+!.claude/agents/playwright-test-*.md
+!.claude/prompts/playwright-test-*.md
+.claude-backup/
+.omc/
+apps/ai/.omc/
+apps/web/.omc/
+
+# Sisyphus orchestration state
+.sisyphus/
+.sisyphus-backup/
+apps/ai/.sisyphus/
+apps/web/.sisyphus/
+
+# OS files
+.DS_Store
+*/.DS_Store
+**/.DS_Store
+
+# Python cache
+**/__pycache__/
+apps/ai/assertion.log
+apps/ai/azure_openai_usage.log
+apps/ai/openai_usage.log
+
+# Syncfusion vendor assets (self-hosted WASM + CSS, ~4MB)
+apps/web/s3/assets/lib/syncfusion/ej2-pdfviewer-lib/
+
+# Playwright
+tests/.auth/
+test-results/
+playwright-report/
+
+# Backups
+backups/

@@ -1,0 +1,1 @@
+remove unnecessary reloadings of the library id="books-grid". It should only be reloaded when I add or delete a book, not when I add or delete notes/annotations. In addition - see if we can load book info in parallel asynchroneously for quicker loading time. think, devise a plan, see how the api endpoints are organized. test with puppeteer.

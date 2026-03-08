@@ -1,0 +1,97 @@
+/**
+ * Apple Rings Component Styles
+ */
+
+.apple-rings-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.apple-rings-svg {
+    display: block;
+}
+
+.apple-rings-container .ring-outer,
+.apple-rings-container .ring-middle,
+.apple-rings-container .ring-inner {
+    transition: stroke-dashoffset 0.6s ease-in-out;
+}
+
+.apple-rings-container:hover .ring-outer,
+.apple-rings-container:hover .ring-middle,
+.apple-rings-container:hover .ring-inner {
+    opacity: 0.9;
+}
+
+/* Tooltip styling with high z-index */
+.apple-rings-tooltip {
+    z-index: 2000 !important;
+}
+
+.apple-rings-tooltip .tooltip-inner {
+    text-align: left !important;
+    max-width: 200px !important;
+}
+
+/* Size variants */
+.apple-rings-container.size-small {
+    width: 24px;
+    height: 24px;
+}
+
+.apple-rings-container.size-medium {
+    width: 32px;
+    height: 32px;
+}
+
+.apple-rings-container.size-large {
+    width: 48px;
+    height: 48px;
+}
+
+.apple-rings-container.size-xl {
+    width: 64px;
+    height: 64px;
+}
+
+/* Animation variants */
+.apple-rings-container.animate-slow .ring-outer,
+.apple-rings-container.animate-slow .ring-middle,
+.apple-rings-container.animate-slow .ring-inner {
+    transition: stroke-dashoffset 1.2s ease-in-out;
+}
+
+.apple-rings-container.animate-fast .ring-outer,
+.apple-rings-container.animate-fast .ring-middle,
+.apple-rings-container.animate-fast .ring-inner {
+    transition: stroke-dashoffset 0.3s ease-in-out;
+}
+
+.apple-rings-container.no-animation .ring-outer,
+.apple-rings-container.no-animation .ring-middle,
+.apple-rings-container.no-animation .ring-inner {
+    transition: none;
+}
+
+/* Progress color variants */
+.apple-rings-container.theme-dark .ring-outer {
+    stroke: #FCD34D; /* Darker yellow */
+}
+
+.apple-rings-container.theme-dark .ring-middle {
+    stroke: #34D399; /* Darker green */
+}
+
+.apple-rings-container.theme-dark .ring-inner {
+    stroke: #60A5FA; /* Darker blue */
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .apple-rings-container .ring-outer,
+    .apple-rings-container .ring-middle,
+    .apple-rings-container .ring-inner {
+        transition: none;
+    }
+}

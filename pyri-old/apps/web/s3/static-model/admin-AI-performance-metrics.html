@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Performance Metrics - Pyri</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../assets/css/custom-style.css">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+</head>
+<body class="bg-gray-light">
+    <div class="min-h-screen flex">
+        <!-- Dark overlay for mobile sidebar -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar" id="left-sidebar">
+            <div class="d-flex flex-column min-vh-100">
+                <div class="brand-logo d-flex align-items-center justify-content-between px-3 py-3">
+                    <a href="./index.html" class="text-nowrap logo-img">
+                        <img src="../assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo">
+                    </a>
+                    <!-- Close button for mobile -->
+                    <button class="sidebar-close-btn d-lg-none" id="sidebarCloseBtn" aria-label="Close Sidebar">
+                        <i class="ti ti-x"></i>
+                    </button>
+                </div>
+                <nav class="sidebar-nav p-3">
+                    <ul id="sidebarnav" class="p-0">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-dashboard.html">
+                                <i class="ti ti-layout-dashboard"></i>
+                                <span class="hide-menu">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-user-management.html">
+                                <i class="ti ti-users"></i>
+                                <span class="hide-menu">Users</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-content-management.html">
+                                <i class="ti ti-file-text"></i>
+                                <span class="hide-menu">Content</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-knowledge-graph-management.html">
+                                <i class="ti ti-hierarchy"></i>
+                                <span class="hide-menu">Knowledge Graph</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link active" href="./admin-AI-performance-metrics.html">
+                                <i class="ti ti-brain"></i>
+                                <span class="hide-menu">AI Metrics</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-usage-analytics.html">
+                                <i class="ti ti-chart-line"></i>
+                                <span class="hide-menu">Usage Analytics</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-feature-flags.html">
+                                <i class="ti ti-flag"></i>
+                                <span class="hide-menu">Feature Flags</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-system-logs-monitoring.html">
+                                <i class="ti ti-clipboard-list"></i>
+                                <span class="hide-menu">System Logs</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-support-ticket-management.html">
+                                <i class="ti ti-headset"></i>
+                                <span class="hide-menu">Support</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 main-content-with-sidebar">
+            <!-- Header -->
+            <header class="app-header bg-white">
+                <div class="container-xxl px-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <!-- Left side - Sidebar toggle -->
+                        <div class="d-flex align-items-center">
+                            <button class="header-sidebar-toggle" id="headerSidebarToggle" aria-label="Toggle Sidebar">
+                                <i class="ti ti-menu-2"></i>
+                            </button>
+                        </div>
+
+                        <!-- Right side - User Profile -->
+                        <div class="d-flex align-items-center gap-4">
+                           
+                            <div class="dropdown">
+                                <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="profile-image-wrapper progress-25">
+                                        <img src="../assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+                                    </div>
+                                </div>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <!-- Profile Header -->
+                                    <div class="p-3">
+                                        <h6 class="mb-0 ">Admin Profile</h6>
+                                    </div>
+                                    <!-- User Info Section -->
+                                    <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                                        <img src="../assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+                                        <div class="ms-3">
+                                            <h6 class="mb-1 fw-semibold">Admin User</h6>
+                                            <small class="d-flex align-items-center gap-1">
+                                                <i class="ti ti-mail"></i> admin@pyri.com
+                                            </small>
+                  </div>
+                </div>
+                                    <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                                        <small>Profile 100% complete</small>
+                                    </div>
+                                    <!-- Menu Items -->
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                                        <i class="ti ti-user"></i>
+                                        <span>My Profile</span>
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                                        <i class="ti ti-settings"></i>
+                                        <span>Settings</span>
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                                        <i class="ti ti-chart-line"></i>
+                                        <span>Analytics</span>
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="./index.html">
+                                        <i class="ti ti-logout"></i>
+                                        <span>Logout</span>
+                                    </a>
+                                </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+            <!-- Main Content -->
+            <div class="container-xxl p-4 mb-4">
+        <!-- Page Title -->
+                <div class="mb-4">
+                    <h1 class="fs-4">AI Performance Metrics</h1>
+                    <p class="text-muted">Monitor accuracy, user feedback, and training opportunities</p>
+        </div>
+        
+        <!-- Section 1: Accuracy Stats -->
+                <div class="bg-white rounded-3 card p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fs-5 mb-0">Accuracy Statistics</h2>
+                        <div class="d-flex gap-2">
+                            <select class="form-select form-select-sm">
+                        <option>Last 7 days</option>
+                        <option>Last 30 days</option>
+                        <option>Last 90 days</option>
+                        <option>Year to date</option>
+                    </select>
+                </div>
+            </div>
+            
+                    <div class="row g-4">
+                <!-- Stat Card 1: Satisfaction Rate -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="bg-white p-3 rounded-3 border card-sm">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <p class="small fw-medium">User Satisfaction</p>
+                                    <span class="badge badge-light bg-purple-light">
+                                        <i class="ti ti-arrow-up me-1"></i>
+                                        2.1%
+                                    </span>
+                                </div>
+                                <div class="mt-3">
+                                    <p class="display-6 fw-bold">92.4%</p>
+                                    <p class="small text-muted">+2.1% from last period</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                <!-- Stat Card 2: Response Accuracy -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="bg-white p-3 rounded-3 border card-sm">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <p class="small fw-medium">Response Accuracy</p>
+                                    <span class="badge badge-light bg-green-light">
+                                        <i class="ti ti-arrow-up me-1"></i>
+                                        1.4%
+                                    </span>
+                                </div>
+                                <div class="mt-3">
+                                    <p class="display-6 fw-bold">87.6%</p>
+                                    <p class="small text-muted">+1.4% from last period</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                <!-- Stat Card 3: Avg. Response Time -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="bg-white p-3 rounded-3 border card-sm">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <p class="small fw-medium">Avg. Response Time</p>
+                                    <span class="badge badge-light bg-blue-light">
+                                        <i class="ti ti-arrow-down me-1"></i>
+                                        0.3s
+                                    </span>
+                                </div>
+                                <div class="mt-3">
+                                    <p class="display-6 fw-bold">1.6s</p>
+                                    <p class="small text-muted">-0.3s from last period</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                <!-- Stat Card 4: User Corrections -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="bg-white p-3 rounded-3 border card-sm">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <p class="small fw-medium">User Corrections</p>
+                                    <span class="badge badge-light bg-red-light">
+                                        <i class="ti ti-arrow-down me-1"></i>
+                                        1.8%
+                                    </span>
+                                </div>
+                                <div class="mt-3">
+                                    <p class="display-6 fw-bold">12.4%</p>
+                                    <p class="small text-muted">-1.8% from last period</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            
+            <!-- Performance Chart Section -->
+                    <div class="row g-4 mt-4">
+                <!-- Chart 1: Performance by Domain -->
+                        <div class="col-12 col-md-6">
+                            <div class="bg-light rounded-3 p-4">
+                                <h3 class="fs-6 mb-3">Performance by Domain</h3>
+                                <div class="d-flex align-items-center justify-content-center h-100">
+                                    <p class="text-muted small">Domain performance radar chart would appear here</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                <!-- Chart 2: Confidence Score Distribution -->
+                        <div class="col-12 col-md-6">
+                            <div class="bg-light rounded-3 p-4">
+                                <h3 class="fs-6 mb-3">Confidence Score Distribution</h3>
+                                <div class="d-flex align-items-center justify-content-center h-100">
+                                    <p class="text-muted small">Confidence score distribution chart would appear here</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+        </div>
+        
+        <!-- Section 2: Feedback Highlights -->
+                <div class="bg-white rounded-3 card p-4 mb-4">
+                    <h2 class="fs-5 mb-4">Feedback Highlights</h2>
+            
+                    <div class="row g-4">
+                <!-- Positive Feedback Column -->
+                        <div class="col-12 col-md-6">
+                            <h3 class="fs-6 text-green mb-3">
+                                <i class="ti ti-thumb-up me-2"></i>Most Helpful Responses
+                            </h3>
+                            <div class="list-group-item py-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <span class="badge badge-light bg-green-light">98%</span>
+                                    </div>
+                                    <div class="ms-3 flex-grow-1">
+                                        <p class="small mb-1">"The detailed explanation of cognitive biases in decision-making with real-world examples helped me understand the concept perfectly."</p>
+                                        <p class="small">Psychology domain • May 10, 2025</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="list-group-item py-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <span class="badge badge-light bg-green-light">96%</span>
+                                    </div>
+                                    <div class="ms-3 flex-grow-1">
+                                        <p class="small mb-1">"The step-by-step walkthrough of solving differential equations made a complex topic much more approachable. I especially appreciated the visual analogies."</p>
+                                        <p class="small">Mathematics domain • May 9, 2025</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="list-group-item py-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <span class="badge badge-light bg-green-light">95%</span>
+                                    </div>
+                                    <div class="ms-3 flex-grow-1">
+                                        <p class="small mb-1">"The perfect balance of scientific explanation and accessible language in the quantum physics summary. It correctly identified where I was struggling."</p>
+                                        <p class="small">Physics domain • May 8, 2025</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Negative Feedback Column -->
+                        <div class="col-12 col-md-6">
+                            <h3 class="fs-6 text-red mb-3">
+                                <i class="ti ti-thumb-down me-2"></i>
+                                Areas for Improvement
+                            </h3>
+
+                            <div class="list-group-item py-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <span class="badge badge-light bg-red-light">23%</span>
+                                    </div>
+                                    <div class="ms-3 flex-grow-1">
+                                        <p class="small mb-1">"The explanation of blockchain technology contained factual errors about the consensus mechanisms used in newer protocols."</p>
+                                        <p class="small">Computer Science domain • May 10, 2025</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="list-group-item py-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <span class="badge badge-light bg-red-light">32%</span>
+                                    </div>
+                                    <div class="ms-3 flex-grow-1">
+                                        <p class="small mb-1">"The response about recent legislation was outdated and didn't account for the amendments passed in March 2025."</p>
+                                        <p class="small">Law domain • May 9, 2025</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="list-group-item py-3">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <span class="badge badge-light bg-red-light">40%</span>
+                                    </div>
+                                    <div class="ms-3 flex-grow-1">
+                                        <p class="small mb-1">"The explanation was too complex for an introductory level question. Technical terms were used without adequate explanation for beginners."</p>
+                                        <p class="small">Biology domain • May 7, 2025</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>       
+                </div>
+
+                        <!-- Section 3: Training Need Signals -->
+                        <div class="bg-white rounded-3 card p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h2 class="fs-5 mb-0">Training Need Signals</h2>
+                                <button class="btn btn-primary btn-pyri">
+                            Generate Training Plan
+                        </button>
+                    </div>
+                    
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th scope="col">Domain</th>
+                                            <th scope="col">Topic</th>
+                                            <th scope="col">Accuracy</th>
+                                            <th scope="col">Example Query</th>
+                                            <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                                    <tbody>
+                                <tr>
+                                            <td>
+                                                <div class="fw-medium">Computer Science</div>
+                                    </td>
+                                            <td>Quantum Computing Algorithms</td>
+                                            <td>
+                                                <span class="badge badge-light bg-red-light">58%</span>
+                                    </td>
+                                            <td>"How does Shor's algorithm impact current encryption standards?"</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary btn-pyri">Review</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                            <td>
+                                                <div class="fw-medium">Law</div>
+                                    </td>
+                                            <td>International Privacy Regulations</td>
+                                            <td>
+                                                <span class="badge badge-light bg-red-light">62%</span>
+                                    </td>
+                                            <td>"How do GDPR and CCPA requirements differ for data processors?"</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary btn-pyri">Review</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                            <td>
+                                                <div class="fw-medium">Medicine</div>
+                                    </td>
+                                            <td>Emerging Treatment Protocols</td>
+                                            <td>
+                                                <span class="badge badge-light bg-orange-light">71%</span>
+                                    </td>
+                                            <td>"What are the latest approaches to treating treatment-resistant depression?"</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary btn-pyri">Review</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                            <td>
+                                                <div class="fw-medium">Environmental Science</div>
+                                    </td>
+                                            <td>Carbon Capture Technologies</td>
+                                            <td>
+                                                <span class="badge badge-light bg-orange-light">75%</span>
+                                    </td>
+                                            <td>"Compare the efficiency of direct air capture vs. natural sequestration methods."</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary btn-pyri">Review</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/custom.js"></script>
+</body>
+</html> 

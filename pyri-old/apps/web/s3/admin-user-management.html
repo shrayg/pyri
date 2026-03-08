@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Pyri</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="s3/assets/css/custom-style.css">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="s3/assets/images/20250424-NH-Symbol.svg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "User Management Dashboard",
+      "description": "Administrator interface for managing user accounts and permissions",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "/" },
+          { "@type": "ListItem", "position": 2, "name": "Admin", "item": "/admin" },
+          { "@type": "ListItem", "position": 3, "name": "User Management" }
+        ]
+      }
+    }
+    </script>
+</head>
+<body class="bg-gray-light">
+    <div class="min-h-screen flex">
+        <!-- Dark overlay for mobile sidebar -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar Navigation Partial -->
+        <div id="sidebar-navigation-container">
+            <!-- Sidebar will be loaded here -->
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 main-content-with-sidebar">
+            <!-- Header -->
+            <header class="app-header bg-white">
+                <div class="container-xxl px-4">
+                    <div class="d-flex align-items-center justify-content-between py-2">
+                        <!-- Left side - Sidebar toggle -->
+                        <div class="d-flex align-items-center">
+                            <button class="header-sidebar-toggle" id="headerSidebarToggle" aria-label="Toggle Sidebar">
+                                <i class="ti ti-menu-2"></i>
+                            </button>
+                        </div>
+
+                        <!-- Right side - User Profile -->
+                        <div class="d-flex align-items-center gap-4">
+                            <div id="profile-menu-container">
+                                <!-- Profile menu will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <div class="container-xxl p-4 mb-4">
+                <!-- Page Title -->
+                <div class="mb-4">
+                    <h1 class="fs-4">User Management</h1>
+                    <p class="text-muted">View and manage user accounts and permissions</p>
+                </div>
+                
+                <!-- User Table Section -->
+                <div class="bg-white rounded-3 card p-4 card-hover-none">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <h2 class="fs-5 mb-0">User Accounts</h2>
+                        <a href="#" class="text-decoration-none text-link" id="auditLogLink">
+                            <i class="ti ti-clipboard"></i>
+                            View user activity audit log 
+                        </a>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="ti ti-search"></i>
+                                </span>
+                                <input type="text" class="form-control" placeholder="Search users by name or email" id="searchInput">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3 col-xl-2">
+                            <select class="form-select" id="roleFilter">
+                                <option value="">All Roles</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Editor">Editor</option>
+                                <option value="Viewer">Viewer</option>
+                                <option value="Trial">Trial</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3 col-xl-2">
+                            <select class="form-select" id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="suspended">Suspended</option>
+                                <option value="pending">Pending</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="text-nowrap sortable" style="min-width: 200px; cursor: pointer; user-select: none;" data-sort="name">
+                                        Name <i class="ti ti-chevron-down sort-icon" id="sort-name"></i>
+                                    </th>
+                                    <th class="text-nowrap sortable" style="min-width: 250px; cursor: pointer; user-select: none;" data-sort="email">
+                                        Email <i class="ti ti-chevron-down sort-icon" id="sort-email"></i>
+                                    </th>
+                                    <th class="text-nowrap sortable" style="min-width: 100px; cursor: pointer; user-select: none;" data-sort="role">
+                                        Role <i class="ti ti-chevron-down sort-icon" id="sort-role"></i>
+                                    </th>
+                                    <th class="text-nowrap sortable" style="min-width: 100px; cursor: pointer; user-select: none;" data-sort="status">
+                                        Status <i class="ti ti-chevron-down sort-icon" id="sort-status"></i>
+                                    </th>
+                                    <th class="text-nowrap sortable" style="min-width: 120px; cursor: pointer; user-select: none;" data-sort="last_login">
+                                        Last Login <i class="ti ti-chevron-down sort-icon" id="sort-last_login"></i>
+                                    </th>
+                                    <th class="text-nowrap" style="min-width: 150px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTableBody">
+                                <!-- Users will be loaded here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination Controls -->
+                    <div class="d-flex justify-content-between align-items-center p-4 pb-0">
+                        <div class="text-muted">
+                            <p class="small mb-0" id="paginationInfo">Loading...</p>
+                        </div>
+                        <nav aria-label="User pagination" id="paginationNav">
+                            <!-- Pagination will be loaded here -->
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal fade" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmationModalLabel">Confirm Action</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        <i class="ti ti-alert-circle text-warning fs-1 mb-3"></i>
+                        <p id="confirmationMessage">Are you sure you want to perform this action?</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-pyri me-3" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-pyri" id="confirmAction">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Role Promotion Modal -->
+    <div class="modal fade" id="roleModal" tabindex="-1" aria-labelledby="roleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="roleModalLabel">Change User Role</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="roleSelect" class="form-label">Select new role:</label>
+                        <select class="form-select" id="roleSelect">
+                            <option value="Admin">Admin</option>
+                            <option value="Editor">Editor</option>
+                            <option value="Viewer">Viewer</option>
+                            <option value="Trial">Trial</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-pyri me-3" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-pyri" id="updateRole">Update Role</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- API Client -->
+    <script src="s3/assets/js/logger-bundle.js"></script>
+    <script src="s3/assets/js/pyri-api-client-bundle.js"></script>
+
+    <script src="s3/assets/js/sidebar-navigation.js"></script>
+    <script src="s3/assets/js/profile-menu.js"></script>
+    <script src="s3/assets/js/top-toolbar.js"></script>
+    <script>
+        // Initialize profile menu on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeProfileMenu('profile-menu-container');
+        });
+        
+        // Continue with existing script...
+        // User Management JavaScript
+        let currentPage = 1;
+        let currentUserId = null;
+        let searchTimeout = null;
+        let currentSort = 'id';
+        let currentDir = 'DESC';
+        
+        // Load users on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUsers();
+            setupEventListeners();
+        });
+        
+        function setupEventListeners() {
+            // Search functionality with debounce
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    currentPage = 1;
+                    loadUsers();
+                }, 150);
+            });
+            
+            // Filter functionality
+            document.getElementById('roleFilter').addEventListener('change', function() {
+                currentPage = 1;
+                loadUsers();
+            });
+            
+            document.getElementById('statusFilter').addEventListener('change', function() {
+                currentPage = 1;
+                loadUsers();
+            });
+            
+            // Sorting functionality
+            document.querySelectorAll('.sortable').forEach(header => {
+                header.addEventListener('click', function() {
+                    const sortColumn = this.dataset.sort;
+                    
+                    if (currentSort === sortColumn) {
+                        // Toggle direction if same column
+                        currentDir = currentDir === 'DESC' ? 'ASC' : 'DESC';
+                    } else {
+                        // New column, default to DESC
+                        currentSort = sortColumn;
+                        currentDir = 'DESC';
+                    }
+                    
+                    currentPage = 1;
+                    loadUsers();
+                });
+            });
+            
+            // Confirmation modal
+            document.getElementById('confirmAction').addEventListener('click', function() {
+                const action = this.dataset.action;
+                const userId = this.dataset.userId;
+                
+                if (action === 'suspend') {
+                    suspendUser(userId);
+                } else if (action === 'reactivate') {
+                    reactivateUser(userId);
+                }
+                
+                bootstrap.Modal.getInstance(document.getElementById('confirmationModal')).hide();
+            });
+            
+            // Role update modal
+            document.getElementById('updateRole').addEventListener('click', function() {
+                const userId = this.dataset.userId;
+                const newRole = document.getElementById('roleSelect').value;
+                updateUserRole(userId, newRole);
+                bootstrap.Modal.getInstance(document.getElementById('roleModal')).hide();
+            });
+        }
+        
+        function loadUsers() {
+            const search = document.getElementById('searchInput').value;
+            const roleFilter = document.getElementById('roleFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            
+            const params = new URLSearchParams({
+                action: 'list',
+                page: currentPage,
+                limit: 10,
+                search: search,
+                role: roleFilter,
+                status: statusFilter,
+                sort: currentSort,
+                dir: currentDir
+            });
+            
+            fetch(`api/admin-user-management---?${params}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        renderUsers(data.data.users);
+                        renderPagination(data.data.pagination);
+                        updateSortIcons(data.data.sorting);
+                    } else {
+                        console.error('Error loading users:', data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Network error:', error);
+                });
+        }
+        
+        function renderUsers(users) {
+            const tbody = document.getElementById('userTableBody');
+            tbody.innerHTML = '';
+            
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                
+                const initials = (user.first_name.charAt(0) + user.last_name.charAt(0)).toUpperCase();
+                const statusBadge = getStatusBadge(user.status);
+                const roleBadge = getRoleBadge(user.role);
+                const lastLogin = user.last_login ? new Date(user.last_login).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }) : 'Never';
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="p-4 rounded-circle badge badge-light ${getBadgeColor(user.status)} round-32 d-flex align-items-center justify-content-center me-3">
+                                <span class="fw-medium">${initials}</span>
+                            </div>
+                            <div>
+                                <div class="fw-medium">${user.first_name} ${user.last_name}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${user.email}</td>
+                    <td>${roleBadge}</td>
+                    <td>${statusBadge}</td>
+                    <td class="text-muted">${lastLogin}</td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-outline-secondary btn-pyri" title="View" onclick="viewUser(${user.id})">
+                                <i class="ti ti-eye"></i>
+                            </button>
+                            ${user.status === 'active' ? 
+                                `<button class="btn btn-sm btn-outline-secondary btn-pyri" title="Suspend" onclick="showConfirmation('suspend', ${user.id}, '${user.first_name} ${user.last_name}')">
+                                    <i class="ti ti-ban"></i>
+                                </button>` :
+                                `<button class="btn btn-sm btn-outline-secondary btn-pyri" title="Reactivate" onclick="showConfirmation('reactivate', ${user.id}, '${user.first_name} ${user.last_name}')">
+                                    <i class="ti ti-player-play"></i>
+                                </button>`
+                            }
+                            <button class="btn btn-sm btn-outline-secondary btn-pyri ${user.status === 'suspended' ? 'disabled' : ''}" title="Promote" onclick="showRoleModal(${user.id}, '${user.role}')" ${user.status === 'suspended' ? 'disabled' : ''}>
+                                <i class="ti ti-plus"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+        
+        function renderPagination(pagination) {
+            const info = document.getElementById('paginationInfo');
+            const nav = document.getElementById('paginationNav');
+            
+            const start = ((pagination.current_page - 1) * pagination.per_page) + 1;
+            const end = Math.min(pagination.current_page * pagination.per_page, pagination.total);
+            
+            info.textContent = `Showing ${start} to ${end} of ${pagination.total} users`;
+            
+            let paginationHtml = '<ul class="pagination pagination-sm mb-0">';
+            
+            // Previous button
+            if (pagination.current_page > 1) {
+                paginationHtml += `<li class="page-item"><a class="page-link" href="#" onclick="changePage(${pagination.current_page - 1})" aria-label="Previous"><i class="ti ti-chevron-left"></i></a></li>`;
+            } else {
+                paginationHtml += `<li class="page-item"><span class="page-link disabled"><i class="ti ti-chevron-left"></i></span></li>`;
+            }
+            
+            // Page numbers
+            for (let i = 1; i <= pagination.total_pages; i++) {
+                if (i === pagination.current_page) {
+                    paginationHtml += `<li class="page-item active"><span class="page-link">${i}</span></li>`;
+                } else if (i <= 3 || i > pagination.total_pages - 3 || Math.abs(i - pagination.current_page) <= 1) {
+                    paginationHtml += `<li class="page-item"><a class="page-link" href="#" onclick="changePage(${i})">${i}</a></li>`;
+                } else if (i === 4 || i === pagination.total_pages - 3) {
+                    paginationHtml += `<li class="page-item"><span class="page-link">...</span></li>`;
+                }
+            }
+            
+            // Next button
+            if (pagination.current_page < pagination.total_pages) {
+                paginationHtml += `<li class="page-item"><a class="page-link" href="#" onclick="changePage(${pagination.current_page + 1})" aria-label="Next"><i class="ti ti-chevron-right"></i></a></li>`;
+            } else {
+                paginationHtml += `<li class="page-item"><span class="page-link disabled"><i class="ti ti-chevron-right"></i></span></li>`;
+            }
+            
+            paginationHtml += '</ul>';
+            nav.innerHTML = paginationHtml;
+        }
+        
+        function changePage(page) {
+            currentPage = page;
+            loadUsers();
+        }
+        
+        function updateSortIcons(sorting) {
+            // Reset all sort icons
+            document.querySelectorAll('.sort-icon').forEach(icon => {
+                icon.className = 'ti ti-chevron-down sort-icon';
+            });
+            
+            // Update current sort icon
+            const currentIcon = document.getElementById(`sort-${sorting.column}`);
+            if (currentIcon) {
+                if (sorting.direction === 'DESC') {
+                    currentIcon.className = 'ti ti-chevron-down sort-icon text-primary';
+                } else {
+                    currentIcon.className = 'ti ti-chevron-up sort-icon text-primary';
+                }
+            }
+        }
+        
+        function findUserPage(userId, callback) {
+            const search = document.getElementById('searchInput').value;
+            const roleFilter = document.getElementById('roleFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            
+            const params = new URLSearchParams({
+                action: 'find_user_page',
+                user_id: userId,
+                limit: 10,
+                search: search,
+                role: roleFilter,
+                status: statusFilter,
+                sort: currentSort,
+                dir: currentDir
+            });
+            
+            fetch(`api/admin-user-management---?${params}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && callback) {
+                        callback(data.data.page);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error finding user page:', error);
+                    if (callback) callback(1);
+                });
+        }
+        
+        function getStatusBadge(status) {
+            const badges = {
+                'active': '<span class="badge badge-light bg-green-light">Active</span>',
+                'suspended': '<span class="badge badge-light bg-red-light">Suspended</span>',
+                'pending': '<span class="badge badge-light bg-orange-light">Pending</span>'
+            };
+            return badges[status] || '<span class="badge badge-light bg-gray-light">Unknown</span>';
+        }
+        
+        function getRoleBadge(role) {
+            const badges = {
+                'Admin': '<span class="badge badge-light bg-blue-light">Admin</span>',
+                'Editor': '<span class="badge badge-light bg-purple-light">Editor</span>',
+                'Viewer': '<span class="badge badge-light bg-green-light">Viewer</span>',
+                'Trial': '<span class="badge badge-light bg-orange-light">Trial</span>'
+            };
+            return badges[role] || '<span class="badge badge-light bg-gray-light">Unknown</span>';
+        }
+        
+        function getBadgeColor(status) {
+            const colors = {
+                'active': 'bg-green-light',
+                'suspended': 'bg-red-light',
+                'pending': 'bg-orange-light'
+            };
+            return colors[status] || 'bg-gray-light';
+        }
+        
+        function showConfirmation(action, userId, userName) {
+            const modal = document.getElementById('confirmationModal');
+            const message = document.getElementById('confirmationMessage');
+            const confirmBtn = document.getElementById('confirmAction');
+            
+            if (action === 'suspend') {
+                message.textContent = `Are you sure you want to suspend ${userName}?`;
+                confirmBtn.className = 'btn btn-warning btn-pyri';
+                confirmBtn.textContent = 'Suspend';
+            } else if (action === 'reactivate') {
+                message.textContent = `Are you sure you want to reactivate ${userName}?`;
+                confirmBtn.className = 'btn btn-success btn-pyri';
+                confirmBtn.textContent = 'Reactivate';
+            }
+            
+            confirmBtn.dataset.action = action;
+            confirmBtn.dataset.userId = userId;
+            
+            new bootstrap.Modal(modal).show();
+        }
+        
+        function showRoleModal(userId, currentRole) {
+            const modal = document.getElementById('roleModal');
+            const roleSelect = document.getElementById('roleSelect');
+            const updateBtn = document.getElementById('updateRole');
+            
+            roleSelect.value = currentRole;
+            updateBtn.dataset.userId = userId;
+            
+            new bootstrap.Modal(modal).show();
+        }
+        
+        function suspendUser(userId) {
+            fetch('api/admin-user-management---?action=suspend', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ user_id: parseInt(userId) })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Find the page where this user should be after update
+                    findUserPage(userId, (page) => {
+                        currentPage = page;
+                        loadUsers();
+                    });
+                    showNotification('User suspended successfully', 'success');
+                } else {
+                    showNotification('Error suspending user: ' + data.message, 'error');
+                }
+            });
+        }
+        
+        function reactivateUser(userId) {
+            fetch('api/admin-user-management---?action=reactivate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ user_id: parseInt(userId) })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Find the page where this user should be after update
+                    findUserPage(userId, (page) => {
+                        currentPage = page;
+                        loadUsers();
+                    });
+                    showNotification('User reactivated successfully', 'success');
+                } else {
+                    showNotification('Error reactivating user: ' + data.message, 'error');
+                }
+            });
+        }
+        
+        function updateUserRole(userId, newRole) {
+            fetch('api/admin-user-management---?action=promote', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ user_id: parseInt(userId), role: newRole })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Find the page where this user should be after update
+                    findUserPage(userId, (page) => {
+                        currentPage = page;
+                        loadUsers();
+                    });
+                    showNotification('User role updated successfully', 'success');
+                } else {
+                    showNotification('Error updating user role: ' + data.message, 'error');
+                }
+            });
+        }
+        
+        function viewUser(userId) {
+            window.location.href = `user-profile?id=${userId}`;
+        }
+        
+        function showNotification(message, type) {
+            // Simple notification system
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show position-fixed`;
+            notification.style.top = '20px';
+            notification.style.right = '20px';
+            notification.style.zIndex = '9999';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+    </script>
+  <script src="/assets/js/fab-chat-loader.js"></script>
+</body>
+</html>

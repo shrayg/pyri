@@ -1,0 +1,5025 @@
+/* Font Imports */
+@import url('https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Piazzolla:ital,opsz,wght@0,8..30,100..900;1,8..30,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+/* OpenDyslexic Font - Using local font file */
+@font-face {
+    font-family: 'OpenDyslexic';
+    src: url('../fonts/opendyslexic-regular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --pyri-primary: #3b82f6;
+    --pyri-primary-hover: #2563EB;
+    --pyri-gray-light: #e5e7eb;
+    --pyri-secondary-gray: #6B7280;
+    --pyri-text-light-gray: #9CA3AF;
+    --pyri-bg-hover: #f8f9fa;
+    --pyri-text-primary: #1f2937;
+    --pyri-text-secondary: #475569;
+    --pyri-text-muted: #6d727a;
+    --pyri-green: #10B981;
+    --pyri-gray-dark: #374151;
+    --pyri-blue-light: #DBEAFE;
+    --pyri-bg-gray-light: #f3f4f6;
+    --pyri-orange: #F59E0B;
+    --pyri-bg-orange-light: #FEF3C7;
+    --pyri-purple: #8B5CF6;
+    --pyri-red: #EF4444;
+    --pyri-border-gray: #dee2e6;
+    --pyri-text-theme-dark: #d3d7dc;
+    --pyri-gray-theme-dark: #adb3b9;
+    --pyri-bg-gray-theme-dark: #334155;
+    --pyri-bg-dark-slate: #1e293b;
+    --pyri-border-dark-theme: #475569;
+}
+
+.font-inter {
+    font-family: "Inter", sans-serif;
+}
+
+.border-gray-light {
+    border-color: var(--pyri-border-gray);
+}
+
+.text-danger {
+    color: var(--pyri-red);
+}
+
+.modal-body p {
+    font-size: 0.9375rem;
+}
+
+.modal-footer .btn-secondary {
+    border-color: var(--pyri-bg-gray-light);
+    background-color: var(--pyri-bg-gray-light);
+    color: inherit;
+}
+
+.modal-footer .btn-secondary:hover {
+    background-color: var(--pyri-gray-light);
+}
+
+.btn-danger {
+    background-color: var(--pyri-red);
+    border-color: var(--pyri-red);
+}
+
+.btn-light:hover,
+.btn.show {
+    background-color: var(--pyri-gray-light);
+    color: inherit;
+    border: none;
+}
+
+/* Reading Interface Styles */
+.reading-page {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background-color: var(--pyri-bg-hover);
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Dark theme reading page background */
+.theme-dark.reading-page {
+    background-color: #0f172a;
+}
+
+/* Fix dropdown menu z-index to appear above left pane */
+.reading-page .header-controls .dropdown-menu {
+    z-index: 1200 !important;
+    position: absolute !important;
+    top: 47px !important;
+    left: 0 !important;
+    right: auto !important;
+    transform: none !important;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    background: white;
+    border-radius: 0.375rem;
+    padding: 0.5rem;
+    min-width: 280px;
+    max-width: 300px;
+    width: fit-content;
+}
+
+/* Dark theme dropdown fixes */
+.theme-dark.reading-page .header-controls .dropdown-menu {
+    background-color: var(--pyri-bg-dark-slate) !important;
+    border: none;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4) !important;
+}
+
+.theme-dark .reading-page .dropdown-menu .text-style-card {
+    /*background: #1e293b !important;
+    border: 1px solid #334155 !important;*/
+}
+
+.theme-dark.reading-page .dropdown-menu .text-style-row {
+    border-color: var(--pyri-border-dark-theme);
+}
+
+/* Dark theme text style labels - enhanced for better readability */
+.theme-dark .reading-page .dropdown-menu .text-style-label,
+.theme-dark.reading-page .dropdown-menu .text-style-label,
+.theme-dark .dropdown-menu .text-style-label,
+.theme-dark .text-style-label.small {
+    color: #f1f5f9 !important;
+}
+
+.theme-dark .reading-page .dropdown-menu .text-style-btn,
+.theme-dark .reading-page .dropdown-menu .text-style-dropdown,
+.theme-dark .reading-page .dropdown-menu select {
+    background: #334155 !important;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+}
+
+.theme-dark .reading-page .dropdown-menu .text-style-btn:hover,
+.theme-dark .reading-page .dropdown-menu .text-style-dropdown:hover {
+    background: #475569 !important;
+}
+
+.theme-dark .reading-page .dropdown-menu .theme-selection span {
+    color: #94a3b8 !important;
+}
+
+/* Ensure dropdown positioning works correctly */
+.reading-page .dropdown-menu.show {
+    display: block !important;
+    z-index: 1200 !important;
+}
+
+/* Fix dropdown menu end positioning */
+.reading-page .dropdown-menu-end {
+    right: 0 !important;
+    left: auto !important;
+}
+
+/* Theme Selection Fixes */
+.reading-page .theme-selection {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 1rem;
+}
+
+.reading-page .theme-selection>div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 4px;
+}
+
+.reading-page .theme-button {
+    width: 100%;
+    height: 44px;
+    padding: 8px;
+    border: 1px solid var(--pyri-border-gray);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.reading-page .theme-button.bg-dark {
+    background-color: rgb(33, 37, 41) !important;
+    border-color: #495057 !important;
+}
+
+.reading-page .theme-button.active-theme {
+    border-color: var(--pyri-primary-hover);
+    background-color: #e3f2fd !important;
+}
+
+.reading-page .theme-button:hover {
+    border-color: var(--pyri-primary-hover);
+}
+
+.reading-page .theme-button i {
+    font-size: 1.1rem !important;
+}
+
+.reading-page .theme-button .bi-sun-fill+.bi-moon-fill {
+    margin-left: 2px !important;
+}
+
+.reading-page .theme-selection span {
+    font-size: 0.75rem !important;
+    margin-top: 4px !important;
+    color: #6b7280 !important;
+}
+
+/* Text Style Controls */
+.reading-page .text-style-dropdown {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.875rem;
+    min-width: 120px;
+    cursor: pointer;
+}
+
+.reading-page .text-style-dropdown:hover {
+    background: #e9ecef;
+}
+
+.reading-page .text-style-dropdown:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+/* Text style card within dropdown */
+.reading-page .dropdown-menu .text-style-card {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    margin-bottom: 0;
+    width: 100%;
+}
+
+.reading-page .dropdown-menu .text-style-row {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-top: 1px solid #e9ecef;
+}
+
+.reading-page .dropdown-menu .text-style-row:first-child {
+    border-top: none;
+}
+
+.reading-page .dropdown-menu .text-style-icon {
+    width: 32px;
+    text-align: center;
+    font-size: 1rem;
+    margin-right: 12px;
+    color: #6c757d;
+}
+
+.reading-page .dropdown-menu .text-style-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.reading-page .dropdown-menu .text-style-label {
+    flex: 1;
+    font-size: 0.875rem;
+    color: #495057;
+}
+
+.reading-page .dropdown-menu .text-style-btn-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reading-page .dropdown-menu .text-style-btn {
+    background: var(--pyri-gray-light);
+    border: none;
+    border-radius: 4px;
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+    color: #6c757d;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reading-page .dropdown-menu .text-style-btn:hover {
+    background: var(--pyri-bg-gray-light);
+}
+
+.reading-page .dropdown-menu select.text-style-dropdown {
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 0.875rem;
+    color: #374151;
+    min-width: 140px;
+}
+
+/* Enhance dropdown toggle button styling */
+.reading-page .dropdown-toggle {
+    position: relative;
+    z-index: 1101;
+}
+
+.reading-page .dropdown-toggle:focus {
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* TOC Font Fix */
+.reading-page .toc-item,
+.reading-page .toc-sub-item,
+.reading-page #chapter-search {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.reading-page #chapter-search {
+    padding-right: 65px; /* Space for search icon + clear button */
+}
+
+/* Reading Mode Styles */
+.reading-page.reading-mode .left-pane {
+    left: -300px !important;
+}
+
+.reading-page.reading-mode .right-pane {
+    transform: translateX(100%) !important;
+}
+
+.reading-page.reading-mode .center-pane {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Toolbar icon buttons */
+.reading-page .toolbar-icon-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #666666;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.reading-page .toolbar-icon-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: #4b5563;
+}
+
+.reading-page .toolbar-icon-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+.theme-dark.reading-page .toolbar-icon-btn,
+.theme-dark .reading-page .toolbar-icon-btn {
+    color: #aaaaaa;
+}
+
+.theme-dark.reading-page .toolbar-icon-btn:hover,
+.theme-dark .reading-page .toolbar-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+}
+
+/* Sidebar Toggle Button Styles - positioned in left-pane-nav or header */
+.reading-page #sidebar-toggle {
+    margin-right: 0;
+    flex-shrink: 0;
+}
+
+
+.left-pane {
+    width: 300px;
+    background: white;
+    border-right: 1px solid #e9ecef;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.left-pane.collapsed {
+    left: -300px;
+}
+
+/* Reading page center pane styling */
+.reading-page .center-pane {
+    transition: all 0.3s ease;
+}
+
+/* When left pane is collapsed, remove left margin but keep centering */
+.reading-page .left-pane.collapsed~.center-pane {
+    margin: 0 auto !important;
+}
+
+/* When left pane is open, reduce max-width to keep content centered */
+.reading-page .center-pane.with-left-pane {
+    /*max-width: calc(100vw - 330px);*/
+    margin-left: 300px;
+    width: calc(100vw - 300px);
+}
+
+/* When right pane is open, adjust center-pane width so scrollbar is in middle */
+.reading-page .center-pane.with-right-pane {
+    width: calc(100vw - 380px);
+}
+
+/* When both panes are open */
+.reading-page .center-pane.with-left-pane.with-right-pane {
+    width: calc(100vw - 680px);
+}
+
+.center-pane.expanded {
+    margin-left: 0;
+}
+
+/* Right pane base styles - consistent across all page types */
+.right-pane {
+    width: 380px;
+    background: white;
+    border-left: 1px solid #e5e7eb;
+    position: fixed;
+    /*right: 16px;*/
+    right: 0;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+    z-index: 1100;
+}
+
+/* Collapsed state - use transform for smooth animation */
+.right-pane.collapsed {
+    transform: translateX(100%);
+}
+
+/* Header/Toolbar Styles */
+.reading-page .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 998;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    height: 47px;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+.reading-page .header-left-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Left pane navigation inside left pane - unified toolbar height */
+.reading-page .left-pane-nav {
+    height: 47px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+/* Left pane nav layout */
+.reading-page .left-pane-nav {
+    justify-content: flex-start;
+}
+
+/* Left Pane Positioning */
+.reading-page .left-pane {
+    width: 300px;
+    background: white;
+    border-right: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    order: 0;
+    /* Ensure left pane comes before toggle button */
+    bottom: 0;
+    left: 0;
+    transition: left 0.3s ease;
+    z-index: 1000;
+    height: 100vh;
+}
+
+.reading-page .left-pane.collapsed {
+    left: -300px;
+}
+
+/* Center Pane Positioning */
+.reading-page .center-pane {
+    margin: 0 auto;
+    transition: margin-left 0.3s ease, width 0.3s ease;
+    min-height: 100vh;
+    height: 100vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.reading-page .left-pane.collapsed~.center-pane {
+    margin-left: 0;
+}
+
+/* Main content row styling */
+.reading-page .main-content-row {
+    padding-top: 0;
+    min-height: auto;
+}
+
+/* Theme Support for Unified Toolbar */
+.theme-dark .unified-toolbar {
+    background: #1e293b !important;
+    border-bottom-color: #334155 !important;
+}
+
+.theme-sepia .unified-toolbar {
+    background: #f9f6f0 !important;
+    border-bottom-color: #e6ddd4 !important;
+}
+
+.theme-dark .reading-page .left-pane {
+    background: #1e293b;
+    border-right-color: #334155;
+}
+
+.theme-sepia .reading-page .left-pane {
+    background: #f9f6f0;
+    border-right-color: #e6ddd4;
+}
+
+/* Pane Tabs */
+.pane-tabs {
+    display: flex;
+}
+
+.pane-tab {
+    flex: 1;
+    padding: 12px 16px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #6c757d;
+    border-bottom: none;
+    transition: all 0.2s ease;
+}
+
+.reading-page .right-pane .pane-tab {
+    font-size: 0.78rem;
+    padding: 0 8px;
+    white-space: nowrap;
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.pane-tab.active {
+    color: #495057;
+    border-bottom-color: transparent;
+}
+
+.pane-tab:hover {
+    background-color: var(--pyri-bg-hover);
+}
+
+/* Right pane tabs need padding for external toggle button */
+#right-pane .pane-tabs {
+    padding-right: 40px;
+    flex: 1;
+    align-items: flex-end;
+    height: 100%;
+}
+
+#right-pane .pane-tab {
+    border-bottom: none;
+}
+
+#right-pane .pane-tab.active {
+    border-bottom: none;
+    box-shadow: none;
+}
+
+#right-pane .pane-tab.active::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: -1px;
+    height: 1px;
+    background: var(--pyri-primary);
+    border-radius: 2px;
+}
+
+/* Working page specific pane tab styles */
+.working-page .pane-tab {
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--pyri-secondary-gray);
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.working-page .pane-tab.active {
+    color: var(--pyri-primary);
+    border-bottom-color: var(--pyri-primary);
+}
+
+.working-page .tab-content {
+    flex: 1;
+    overflow-y: auto;
+    display: none;
+}
+
+.working-page .tab-content.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.search-wrapper div.position-absolute {
+    right: 24px;
+}
+
+.toc-item {
+    padding: 8px 16px;
+    cursor: pointer;
+    /*border-bottom: 1px solid #f8f9fa;*/
+    /*font-weight: 500;*/
+    font-size: 14px;
+    color: var(--pyri-text-secondary);
+}
+
+.toc-item:hover,
+.toc-sub-item:hover {
+    background-color: var(--pyri-bg-gray-light);
+}
+
+.toc-item.active {
+    /*background-color: var(--pyri-blue-light);
+    border-left: 3px solid var(--pyri-primary);*/
+    color: var(--pyri-primary);
+}
+
+.toc-item.completed::before {
+    content: "✓";
+    margin-right: .25rem;
+    color: var(--pyri-green);
+}
+
+.toc-sub-item {
+    padding: 6px 1rem 6px 3rem;
+    cursor: pointer;
+    color: var(--pyri-secondary-gray);
+    font-size: 13px;
+    position: relative;
+}
+
+.toc-sub-item.active {
+    color: var(--pyri-primary) !important;
+}
+
+.toc-sub-item.completed {
+    color: inherit;
+}
+
+.toc-sub-item.completed::before {
+    content: "";
+    position: absolute;
+    left: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%2310b981' viewBox='0 0 16 16'%3E%3Cpath d='M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* PDF Thumbnail TOC */
+.toc-thumbnails {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+}
+
+.toc-thumbnail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.toc-thumbnail-item:hover {
+    background-color: var(--pyri-hover-bg, rgba(0, 0, 0, 0.04));
+}
+
+.toc-thumbnail-item.active {
+    border-color: var(--pyri-primary, #4a90d9);
+    background-color: var(--pyri-hover-bg, rgba(74, 144, 217, 0.08));
+}
+
+.toc-thumbnail-canvas {
+    max-width: 120px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    border-radius: 2px;
+    background: white;
+}
+
+.toc-thumbnail-page {
+    font-size: 11px;
+    color: var(--pyri-text-secondary, #666);
+    margin-top: 4px;
+}
+
+/* Volume Header Styles */
+.volume-header {
+    font-weight: 600;
+    font-size: 14px;
+    color: #495057;
+    cursor: default !important;
+    background: none !important;
+    border: none !important;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.volume-header:hover {
+    background: none !important;
+    color: #495057 !important;
+    cursor: default !important;
+}
+
+/* Reading Header */
+.reading-header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    backdrop-filter: blur(10px);
+    background-color: white;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* Dark theme reading header */
+.theme-dark .reading-header {
+    background-color: #1e293b !important;
+    border-bottom-color: #334155 !important;
+}
+
+.book-info h6 {
+    font-weight: 600;
+    color: #212529;
+}
+
+.book-info small {
+    color: #6c757d;
+}
+
+/* Progress Rings */
+.apple-rings-container {
+    position: relative;
+}
+
+.ring-outer,
+.ring-middle,
+.ring-inner {
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+/* Theme Controls */
+.theme-selection {
+    gap: 8px;
+}
+
+/* Override general theme-button styles for reading page */
+
+.reading-page .theme-button.bg-dark {
+    background-color: rgb(33, 37, 41) !important;
+    border-color: #495057 !important;
+}
+
+.reading-page .theme-button:hover {
+    border-color: #007bff !important;
+}
+
+.reading-page .theme-button i {
+    font-size: 1.1rem !important;
+}
+
+.reading-page .theme-button .bi-sun-fill+.bi-moon-fill {
+    margin-left: 2px !important;
+}
+
+.reading-page .theme-selection span {
+    font-size: 0.75rem !important;
+    margin-top: 4px !important;
+    color: #6b7280 !important;
+}
+
+.text-style-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.control-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.control-row label {
+    font-weight: 500;
+    color: #495057;
+    margin: 0;
+}
+
+/* Book Content */
+.book-content-container {
+    min-height: calc(100vh - 120px);
+    padding: 2rem;
+    background: white;
+    margin: 0 auto;
+    max-width: 100%;
+}
+
+/* Apply book-content styles to both class and ID */
+.book-content,
+#book-content {
+    max-width: 900px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-size: 18px;
+    color: #212529;
+    transition: max-width 0.3s ease;
+    /* Disable default context menu and text selection toolbar on mobile */
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Fix nested book-content elements (EPUB issue) */
+.book-content .book-content {
+    max-width: none;
+    margin: 0;
+}
+
+/* Ensure content container has proper layout */
+#book-content {
+    padding: 2rem;
+    padding-top: calc(47px + 2rem); /* Account for fixed header (47px) + standard padding */
+}
+
+/* Line width variations - REMOVED: These are duplicate rules, correct ones are at the end of file */
+
+.book-content h1,
+.book-content h2,
+.book-content h3,
+.book-content h4,
+.book-content h5,
+.book-content h6 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    color: #212529;
+}
+
+.book-content p {
+    margin-bottom: 1.5rem;
+    text-align: justify;
+}
+
+.book-content img {
+    max-width: 100%;
+    height: auto;
+    margin: 1rem 0;
+    border-radius: 8px;
+}
+
+.book-content blockquote {
+    margin: 1.5rem 0;
+    padding: 1rem 1.5rem;
+    border-left: 4px solid #007bff;
+    background-color: #f8f9fa;
+    font-style: italic;
+}
+
+.book-content ul,
+.book-content ol {
+    margin-bottom: 1.5rem;
+    padding-left: 2rem;
+}
+
+.book-content li {
+    margin-bottom: 0.5rem;
+}
+
+.book-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+}
+
+.book-content th,
+.book-content td {
+    padding: 0.75rem;
+    border: 1px solid #dee2e6;
+    text-align: left;
+}
+
+.book-content th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.book-content code {
+    background-color: #f8f9fa;
+    padding: 0.2rem 0.4rem;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+}
+
+.book-content pre {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    max-width: 100%;
+    overflow-x: visible;
+    margin: 1.5rem 0;
+}
+
+.book-content em {
+    font-style: italic;
+}
+
+.book-content strong {
+    font-weight: 600;
+}
+
+.book-content hr {
+    border: none;
+    height: 1px;
+    background-color: #dee2e6;
+    margin: 2rem 0;
+}
+
+/* Make text selection match highlight styling */
+.book-content ::selection {
+    background-color: rgba(255, 235, 59, 0.4);
+    color: inherit;
+}
+
+.book-content ::-moz-selection {
+    background-color: rgba(255, 235, 59, 0.4);
+    color: inherit;
+}
+
+/* Text Selection and Highlights */
+/* Base highlight styles - inherit all text properties from parent */
+.highlight-yellow,
+.highlight-green,
+.highlight-blue,
+.highlight-purple {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    font-style: inherit;
+    font-variant: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    word-spacing: inherit;
+    text-transform: inherit;
+    text-decoration: inherit;
+    text-align: inherit;
+    text-indent: inherit;
+    color: inherit;
+    padding: 2px 0;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.highlight-yellow {
+    background-color: var(--pyri-bg-orange-light);
+}
+
+.highlight-green {
+    background-color: rgba(76, 175, 80, 0.3);
+}
+
+.highlight-blue {
+    background-color: rgba(33, 150, 243, 0.3);
+}
+
+.highlight-purple {
+    background-color: rgba(156, 39, 176, 0.3);
+}
+
+/* Pulse highlight animation for clicked notes */
+.highlight-yellow.pulse-highlight {
+    background-color: #F9E48D;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.highlight-green.pulse-highlight {
+    background-color: rgba(76, 175, 80, 0.5);
+    transition: background-color 0.3s ease-in-out;
+}
+
+.highlight-blue.pulse-highlight {
+    background-color: rgba(33, 150, 243, 0.5);
+    transition: background-color 0.3s ease-in-out;
+}
+
+.highlight-purple.pulse-highlight {
+    background-color: rgba(156, 39, 176, 0.5);
+    transition: background-color 0.3s ease-in-out;
+}
+
+/* Dark theme highlight styles - only override background and minimum contrast */
+.theme-dark .highlight-yellow {
+    background-color: rgba(251, 191, 36, 0.5);
+}
+
+.theme-dark .highlight-green {
+    background-color: rgba(16, 185, 129, 0.5);
+}
+
+.theme-dark .highlight-blue {
+    background-color: rgba(59, 130, 246, 0.5);
+}
+
+.theme-dark .highlight-purple {
+    background-color: rgba(139, 92, 246, 0.5);
+}
+
+/* Dark theme pulse highlight animation for clicked notes */
+.theme-dark .highlight-yellow.pulse-highlight {
+    background-color: rgba(251, 191, 36, 0.8);
+    transition: background-color 0.3s ease-in-out;
+}
+
+.theme-dark .highlight-green.pulse-highlight {
+    background-color: rgba(16, 185, 129, 0.8);
+    transition: background-color 0.3s ease-in-out;
+}
+
+.theme-dark .highlight-blue.pulse-highlight {
+    background-color: rgba(59, 130, 246, 0.8);
+    transition: background-color 0.3s ease-in-out;
+}
+
+.theme-dark .highlight-purple.pulse-highlight {
+    background-color: rgba(139, 92, 246, 0.8);
+    transition: background-color 0.3s ease-in-out;
+}
+
+/* ==========================================
+   Notification Highlight Animations
+   For thought capture and objective shift events
+   ========================================== */
+
+/* Chat message flash highlight */
+.pyri-message.notification-highlight .pyri-message-bubble {
+    animation: message-flash 2s ease-out;
+}
+
+@keyframes message-flash {
+    0%, 15% {
+        background-color: rgba(93, 135, 255, 0.4);
+        box-shadow: 0 0 10px rgba(93, 135, 255, 0.5);
+    }
+    100% {
+        background-color: transparent;
+        box-shadow: inset 0 -1px var(--pyri-primary);
+    }
+}
+
+/* Tab attention pulse for drawing user attention */
+.pane-tab.tab-attention {
+    animation: tab-pulse 0.5s ease-in-out 4;
+}
+
+@keyframes tab-pulse {
+    0%, 100% {
+        background-color: var(--pyri-bg-secondary, #f8f9fa);
+    }
+    50% {
+        background-color: rgba(93, 135, 255, 0.3);
+    }
+}
+
+/* Objective banner highlight pulse */
+.objective-retrieved-banner.highlight-pulse {
+    animation: banner-pulse 2s ease-out;
+}
+
+@keyframes banner-pulse {
+    0%, 15% {
+        transform: scale(1.02);
+        box-shadow: 0 0 15px rgba(40, 167, 69, 0.5);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: inset 0 -1px var(--pyri-primary);
+    }
+}
+
+/* Scene checkpoint item highlight when updated */
+.checkpoint-item.checkpoint-highlight {
+    animation: checkpoint-flash 2s ease-out;
+}
+
+@keyframes checkpoint-flash {
+    0%, 15% {
+        background-color: rgba(93, 135, 255, 0.3);
+        transform: translateX(3px);
+    }
+    100% {
+        background-color: transparent;
+        transform: translateX(0);
+    }
+}
+
+/* Dark theme adjustments for notification animations */
+.theme-dark .pyri-message.notification-highlight .pyri-message-bubble {
+    animation: message-flash-dark 2s ease-out;
+}
+
+@keyframes message-flash-dark {
+    0%, 15% {
+        background-color: rgba(93, 135, 255, 0.3);
+        box-shadow: 0 0 15px rgba(93, 135, 255, 0.4);
+    }
+    100% {
+        background-color: transparent;
+        box-shadow: inset 0 -1px var(--pyri-primary);
+    }
+}
+
+.theme-dark .pane-tab.tab-attention {
+    animation: tab-pulse-dark 0.5s ease-in-out 4;
+}
+
+@keyframes tab-pulse-dark {
+    0%, 100% {
+        background-color: var(--pyri-bg-secondary, #2d3748);
+    }
+    50% {
+        background-color: rgba(93, 135, 255, 0.4);
+    }
+}
+
+/* Selection Toolbar */
+.selection-toolbar {
+    position: fixed;
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 8px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+#pyri-selection-toolbar {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 24px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    z-index: 1000;
+}
+
+.selection-btn {
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+    border: none;
+    background: none;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.selection-btn:hover {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.selection-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+
+.book-header-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pyri-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 350px;
+}
+
+.book-header-author {
+    font-size: 12px;
+    color: var(--pyri-text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 250px;
+}
+
+.pyri-breathing-orb {
+    width: 8px;
+    height: 8px;
+    background: var(--pyri-primary);
+    border-radius: 50%;
+    opacity: 0;
+    margin-left: 4px;
+    transition: opacity 0.3s ease;
+}
+
+.pyri-breathing-orb.active {
+    opacity: 1;
+    animation: breathe 2s ease-in-out infinite;
+}
+
+/* External orb for collapsed right pane */
+.pyri-breathing-orb.external-orb {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    margin-left: 0;
+}
+
+@keyframes breathe {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Thinking indicator styles - for thought process events */
+.thinking-indicator-highlight {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+.thinking-indicator-highlight .thinking-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--pyri-primary);
+    border-radius: 50%;
+    animation: thinking-bounce 1.4s ease-in-out infinite;
+}
+
+.thinking-indicator-highlight .thinking-dot:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.thinking-indicator-highlight .thinking-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.thinking-indicator-highlight .thinking-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Thinking indicator in chat pane */
+.thinking-indicator-chat {
+    padding: 12px 16px;
+    background: linear-gradient(135deg, rgba(var(--pyri-primary-rgb), 0.08), rgba(var(--pyri-primary-rgb), 0.04));
+    border-left: 3px solid var(--pyri-primary);
+    border-radius: 8px;
+    margin: 12px 0;
+    animation: thinking-fade-in 0.3s ease-out;
+}
+
+.thinking-indicator-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.thinking-indicator-chat .thinking-dots {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.thinking-indicator-chat .thinking-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--pyri-primary);
+    border-radius: 50%;
+    animation: thinking-bounce 1.4s ease-in-out infinite;
+}
+
+.thinking-indicator-chat .thinking-dot:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.thinking-indicator-chat .thinking-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.thinking-indicator-chat .thinking-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.thinking-indicator-chat .thinking-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--pyri-primary);
+}
+
+.thinking-context {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.thinking-context-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.thinking-context-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--pyri-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.thinking-context-text {
+    font-size: 0.85rem;
+    color: var(--pyri-text-primary);
+    font-style: italic;
+    line-height: 1.4;
+    padding-left: 8px;
+    border-left: 2px solid rgba(var(--pyri-primary-rgb), 0.3);
+}
+
+@keyframes thinking-bounce {
+    0%, 80%, 100% {
+        transform: scale(0.6);
+        opacity: 0.4;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes thinking-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.thinking-indicator-highlight.fade-out,
+.thinking-indicator-chat.fade-out {
+    animation: thinking-fade-out 0.3s ease-out forwards;
+}
+
+@keyframes thinking-fade-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* Dark theme adjustments for thinking indicators */
+.theme-dark .thinking-indicator-chat {
+    background: linear-gradient(135deg, rgba(var(--pyri-primary-rgb), 0.15), rgba(var(--pyri-primary-rgb), 0.08));
+}
+
+/* Objective change card in chat */
+.objective-change-card {
+    padding: 16px;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(34, 197, 94, 0.05));
+    border-left: 3px solid var(--pyri-green, #22c55e);
+    border-radius: 8px;
+    margin: 12px 0;
+    animation: thinking-fade-in 0.3s ease-out;
+}
+
+.objective-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.objective-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--pyri-green, #22c55e);
+    border-radius: 50%;
+    color: white;
+    font-size: 0.875rem;
+}
+
+.objective-card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--pyri-green, #22c55e);
+}
+
+.objective-card-content {
+    margin-bottom: 12px;
+}
+
+.objective-card-text {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--pyri-text-primary);
+    margin: 0;
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.objective-card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.objective-card-approve {
+    background: var(--pyri-green, #22c55e) !important;
+    border-color: var(--pyri-green, #22c55e) !important;
+}
+
+.objective-card-approve:hover {
+    background: #16a34a !important;
+    border-color: #16a34a !important;
+}
+
+.objective-change-card.fade-out {
+    animation: thinking-fade-out 0.3s ease-out forwards;
+}
+
+/* Dark theme adjustments for objective card */
+.theme-dark .objective-change-card {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.08));
+}
+
+.theme-dark .objective-card-text {
+    color: var(--pyri-text-theme-dark);
+}
+
+.color-picker {
+    display: flex;
+    gap: 4px;
+}
+
+.color-btn {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #dee2e6;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.color-btn[data-color="yellow"] {
+    background-color: #fbbf24;
+}
+
+.color-btn[data-color="green"] {
+    background-color: #10b981;
+}
+
+.color-btn[data-color="blue"] {
+    background-color: #3b82f6;
+}
+
+.color-btn[data-color="purple"] {
+    background-color: #8b5cf6;
+}
+
+.color-btn:hover,
+.color-btn.active {
+    border-color: #007bff;
+    transform: scale(1.1);
+}
+
+/* Selection Toolbar Color Buttons */
+#pyri-selection-toolbar .toolbar-colors {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+#pyri-selection-toolbar .color-btn {
+    width: 18px;
+    height: 18px;
+    margin: 0 2px;
+    border-width: 1.5px;
+}
+
+#pyri-selection-toolbar .toolbar-divider {
+    width: 1px;
+    height: 20px;
+    background: #dee2e6;
+    margin: 0 6px;
+}
+
+/* Notes Panel */
+.color-filters {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.color-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #dee2e6;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.color-dot[data-color="all"] {
+    background: linear-gradient(45deg, 
+    #F9E48D 25%, 
+        rgba(76, 175, 80, 0.4) 25%, 
+        rgba(76, 175, 80, 0.4) 50%, 
+        rgba(33, 150, 243, 0.4) 50%, 
+        rgba(33, 150, 243, 0.4) 75%, 
+        rgba(156, 39, 176, 0.4) 75%
+    );
+}
+
+.color-dot[data-color="yellow"] {
+    background-color: #F9E48D;
+}
+
+.color-dot[data-color="green"] {
+    background-color: rgba(76, 175, 80, 0.4);
+}
+
+.color-dot[data-color="blue"] {
+    background-color: rgba(33, 150, 243, 0.4);
+}
+
+.color-dot[data-color="purple"] {
+    background-color: rgba(156, 39, 176, 0.4);
+}
+
+.color-dot:hover,
+.color-dot.active {
+    border: 1px solid var(--pyri-text-secondary);
+    border-width: 1px;
+    transform: scale(1.2);
+}
+
+.note-item {
+    padding: 12px;
+    border-bottom: 1px solid #f8f9fa;
+    cursor: pointer;
+}
+
+.note-item:hover {
+    background-color: #f8f9fa;
+}
+
+.note-quote {
+    font-style: italic;
+    color: var(--pyri-text-muted);
+    margin-bottom: 8px;
+    padding: 8px;
+   /*border-left: 3px solid #dee2e6;*/
+    background-color: #f8f9fa;
+}
+
+.note-content {
+    color: #495057;
+    margin-bottom: 8px;
+}
+
+.note-meta {
+    font-size: 12px;
+    color: var(--pyri-text-muted);
+}
+
+/* Chapter Navigation */
+.chapter-navigation {
+    position: sticky;
+    bottom: 0;
+    backdrop-filter: blur(10px);
+}
+
+/* Main container positioning for sidebar toggle */
+.reading-page .d-flex {
+    position: relative;
+}
+
+/* Reading Mode */
+.reading-mode .left-pane,
+.reading-mode .right-pane {
+    display: none !important;
+}
+
+.reading-mode .app-header {
+    left: 0 !important;
+    width: 100% !important;
+}
+
+.reading-mode .center-pane {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+.reading-mode .book-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.reading-mode .main-content-row {
+    min-height: 100vh;
+    background: white;
+    justify-content: center;
+}
+
+.reading-mode.theme-dark .main-content-row {
+    background: #0f172a;
+}
+
+.reading-mode.theme-sepia .main-content-row {
+    background: #f4f1e8;
+}
+
+.reading-mode #sidebar-toggle {
+    display: none !important;
+}
+
+/* Theme Variations */
+.theme-dark,
+.theme-dark.reading-page {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+}
+
+/* Override any conflicting light theme classes when dark theme is active */
+.theme-dark.bg-light,
+.theme-dark.theme-light {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+}
+
+.theme-dark .left-pane,
+.theme-dark .right-pane,
+.theme-dark .reading-header,
+.theme-dark .chapter-navigation,
+.theme-dark .app-header,
+.theme-dark .center-pane,
+.theme-dark.reading-page .left-pane,
+.theme-dark.reading-page .right-pane,
+.theme-dark.reading-page .reading-header,
+.theme-dark.reading-page .chapter-navigation,
+.theme-dark.reading-page .app-header,
+.theme-dark.reading-page .center-pane {
+    background-color: #1e293b;
+    border-color: #334155;
+}
+
+.theme-dark .book-content-container {
+    background-color: #0f172a;
+}
+
+.theme-dark .book-content,
+.theme-dark #book-content {
+    color: #f8fafc !important;
+}
+
+.theme-dark .book-content p,
+.theme-dark .book-content h1,
+.theme-dark .book-content h2,
+.theme-dark .book-content h3,
+.theme-dark .book-content h4,
+.theme-dark .book-content h5,
+.theme-dark .book-content h6,
+.theme-dark #book-content p,
+.theme-dark #book-content h1,
+.theme-dark #book-content h2,
+.theme-dark #book-content h3,
+.theme-dark #book-content h4,
+.theme-dark #book-content h5,
+.theme-dark #book-content h6 {
+    color: var(--pyri-text-theme-dark) !important;
+}
+
+/* Ensure all book content elements are properly styled in dark mode */
+.theme-dark .book-content div,
+.theme-dark .book-content span,
+.theme-dark .book-content a,
+.theme-dark .book-content li,
+.theme-dark .book-content td,
+.theme-dark .book-content th,
+.theme-dark #book-content div,
+.theme-dark #book-content span,
+.theme-dark #book-content a,
+.theme-dark #book-content li,
+.theme-dark #book-content td,
+.theme-dark #book-content th {
+    color: var(--pyri-text-theme-dark) !important;
+}
+
+.theme-dark .book-content a:hover,
+.theme-dark #book-content a:hover {
+    color: #60a5fa !important;
+}
+
+.theme-dark .book-content blockquote,
+.theme-dark #book-content blockquote {
+    background-color: #334155 !important;
+    border-left-color: #60a5fa !important;
+    color: #e2e8f0 !important;
+}
+
+.theme-dark .book-content pre,
+.theme-dark .book-content code,
+.theme-dark #book-content pre,
+.theme-dark #book-content code {
+    background-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+.theme-dark .book-content table,
+.theme-dark #book-content table {
+    border-color: #475569 !important;
+}
+
+.theme-dark .book-content th,
+.theme-dark #book-content th {
+    background-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+.theme-dark .book-content td,
+.theme-dark #book-content td {
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+}
+
+.theme-dark .toc-item {
+    color: #cbd5e1;
+}
+
+.theme-dark .toc-item:hover {
+    background-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+.theme-dark .toc-item.active {
+    /*background-color: #1e40af !important;
+    border-left-color: #60a5fa !important;*/
+    color: #dbeafe !important;
+}
+
+.theme-dark .toc-sub-item:hover {
+    background-color: #334155 !important;
+    color: #60a5fa !important;
+}
+
+.theme-dark .toc-sub-item.active {
+    background-color: #1e40af !important;
+    color: #dbeafe !important;
+}
+
+.theme-dark .toc-thumbnail-item:hover {
+    background-color: #334155;
+}
+
+.theme-dark .toc-thumbnail-item.active {
+    border-color: #60a5fa;
+    background-color: rgba(96, 165, 250, 0.12);
+}
+
+.theme-dark .toc-thumbnail-canvas {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.theme-dark .toc-thumbnail-page {
+    color: #94a3b8;
+}
+
+.theme-dark .pane-tab {
+    color: #94a3b8;
+}
+
+.theme-dark .pane-tab.active {
+    color: #60a5fa;
+    border-bottom-color: #60a5fa;
+}
+
+.theme-dark .pane-tab:hover {
+    background-color: #334155;
+    color: #e2e8f0;
+}
+
+.theme-dark .dropdown-menu {
+    background-color: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.theme-dark .dropdown-menu .dropdown-item {
+    color: #e2e8f0;
+}
+
+.theme-dark .dropdown-menu .dropdown-item:hover {
+    background-color: #334155;
+    color: #f1f5f9;
+}
+
+.theme-dark .theme-button {
+    /*background-color: #334155;
+    border-color: #475569;
+    color: #e2e8f0;*/
+}
+
+.theme-dark .theme-button:hover {
+    border-color: #60a5fa;
+    background-color: #475569;
+}
+
+.theme-dark .theme-button.active {
+    background-color: #1e40af;
+    border-color: #60a5fa;
+}
+
+.theme-dark .text-style-card,
+.theme-dark .text-style-card.mb-0 {
+    background-color: #1e293b ;
+    border-color: #334155;
+}
+
+.theme-dark .text-style-btn,
+.theme-dark .text-style-dropdown {
+    background-color: #334155;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+.theme-dark .text-style-btn:hover,
+.theme-dark .text-style-dropdown:hover {
+    background-color: #475569;
+}
+
+.theme-dark .selection-toolbar,
+.theme-dark #pyri-selection-toolbar {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+.theme-dark .selection-btn {
+    color: #94a3b8;
+}
+
+.theme-dark .selection-btn:hover {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+.theme-dark .pyri-chat-panel {
+    background-color: #2d2d2d;
+}
+
+.theme-dark .pyri-chat-input {
+    background: #2d2d2d;
+    border-color: #404040;
+}
+
+.theme-dark .pyri-message.human .pyri-message-bubble {
+    background: #3b82f6;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.theme-dark .pyri-message.ai .pyri-message-bubble {
+    background-color: #404040;
+    border-color: #606060;
+    color: #e0e0e0;
+}
+
+.theme-dark .pyri-input-container {
+    background-color: #404040;
+    border-color: #606060;
+}
+
+.theme-dark .pyri-message-input {
+    color: #e0e0e0;
+}
+
+.theme-dark .pyri-message-input::placeholder {
+    color: #888;
+}
+
+.theme-dark .notes-container-minimal {
+    background-color: #1e293b !important;
+}
+
+.theme-dark .notes-header-minimal {
+    border-color: #334155 !important;
+}
+
+.theme-dark .notes-title-minimal {
+    color: #f8fafc !important;
+}
+
+.theme-dark .note-item,
+.theme-dark .note-item-minimal {
+    /*color: #f8fafc !important;
+    border-color: #334155 !important;
+    background-color: transparent !important;*/
+}
+
+.theme-dark .note-item:hover,
+.theme-dark .note-item-minimal:hover {
+    background-color: #334155 !important;
+}
+
+.theme-dark .note-item.active,
+.theme-dark .note-item-minimal.active {
+    background-color: #121823;
+}
+
+.theme-dark .note-quote,
+.theme-dark .note-quote-minimal {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+    color: #e2e8f0 !important;
+}
+
+.theme-dark .note-content,
+.theme-dark .note-content-minimal,
+.theme-dark .note-text-minimal {
+    color: #f8fafc !important;
+}
+
+.theme-dark .note-meta,
+.theme-dark .note-meta-minimal,
+.theme-dark .note-type-minimal,
+.theme-dark .note-page-minimal {
+    color: #94a3b8 !important;
+}
+
+.theme-dark .note-actions-btn {
+    color: #94a3b8;
+}
+
+.theme-dark .note-actions-btn:hover {
+    background-color: #334155;
+    color: #e2e8f0;
+}
+
+.theme-dark .note-edit-mode {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+.theme-dark .note-edit-textarea {
+    background: #0f172a;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+
+.theme-dark .note-edit-btn.cancel {
+    background: #334155;
+    border-color: #475569;
+    color: #cbd5e1;
+}
+
+.theme-dark .note-edit-btn.cancel:hover {
+    background: #475569;
+}
+
+.theme-dark .main-content-row {
+    background: #0f172a;
+}
+
+.theme-dark .form-control {
+    background-color: #404040;
+    border-color: #606060;
+    color: #e0e0e0;
+}
+
+.theme-dark .form-control:focus {
+    background-color: #404040;
+    border-color: #64b5f6;
+    color: #e0e0e0;
+    box-shadow: 0 0 0 0.2rem rgba(100, 181, 246, 0.25);
+}
+
+.theme-dark .form-control::placeholder {
+    color: #888;
+}
+
+.theme-dark .btn-outline-secondary {
+    color: #b0b0b0;
+    border-color: #606060;
+}
+
+.theme-dark .btn-outline-secondary:hover {
+    background-color: #606060;
+    border-color: #606060;
+    color: #e0e0e0;
+}
+
+.theme-dark .btn-light,
+.theme-dark.reading-page #sidebar-toggle {
+    color: var(--pyri-gray-theme-dark);
+    background: transparent;
+}
+
+.theme-dark .btn-light:hover {
+    background-color: #606060;
+    border-color: #606060;
+    color: #e0e0e0;
+}
+
+.theme-dark .modal-content {
+    background-color: #2d2d2d;
+    border-color: #404040;
+}
+
+.theme-dark .modal-header {
+    border-color: #404040;
+}
+
+.theme-dark .modal-title {
+    color: #e0e0e0;
+}
+
+.theme-dark .modal-body {
+    color: #e0e0e0;
+}
+
+.theme-dark .modal-footer {
+    border-color: #404040;
+}
+
+.theme-dark .form-label {
+    color: #e0e0e0;
+}
+
+.theme-dark .bg-light {
+    /*background-color: #404040 !important;*/
+}
+
+.theme-dark .text-muted {
+    color: #888 !important;
+}
+
+.theme-sepia {
+    background-color: #f4f1e8;
+    color: #5c4b37;
+}
+
+.theme-sepia .left-pane,
+.theme-sepia .right-pane,
+.theme-sepia .reading-header,
+.theme-sepia .chapter-navigation,
+.theme-sepia .app-header,
+.theme-sepia .center-pane {
+    background-color: #f9f6f0;
+    border-color: #e6ddd4;
+}
+
+.theme-sepia .book-content-container {
+    background-color: #f4f1e8;
+}
+
+.theme-sepia .book-content {
+    color: #5c4b37;
+}
+
+.theme-sepia .toc-item {
+    color: #5c4b37;
+}
+
+.theme-sepia .toc-item:hover {
+    background-color: #f0ead8;
+}
+
+.theme-sepia .toc-item.active {
+    /*background-color: #e8dcc0;
+    border-left-color: #cd853f;*/
+    color: #8b4513;
+}
+
+.theme-sepia .toc-thumbnail-item:hover {
+    background-color: #f0ead8;
+}
+
+.theme-sepia .toc-thumbnail-item.active {
+    border-color: #cd853f;
+    background-color: rgba(205, 133, 63, 0.1);
+}
+
+.theme-sepia .toc-thumbnail-page {
+    color: #8b7355;
+}
+
+.theme-sepia .pane-tab {
+    color: #8b7355;
+}
+
+.theme-sepia .pane-tab.active {
+    color: #5c4b37;
+    border-bottom-color: #cd853f;
+}
+
+.theme-sepia .pane-tab:hover {
+    background-color: #f0ead8;
+}
+
+.theme-sepia .dropdown-menu {
+    background-color: #f9f6f0;
+    border-color: #e6ddd4;
+}
+
+.theme-sepia .dropdown-menu .dropdown-item {
+    color: #5c4b37;
+}
+
+.theme-sepia .dropdown-menu .dropdown-item:hover {
+    background-color: #f0ead8;
+    color: #5c4b37;
+}
+
+.theme-sepia .theme-button {
+    background-color: #f9f6f0;
+    border-color: #d4c4a8;
+    color: #5c4b37;
+}
+
+.theme-sepia .theme-button:hover {
+    border-color: #cd853f;
+}
+
+.theme-sepia .theme-button.active {
+    background-color: #e8dcc0;
+    border-color: #cd853f;
+}
+
+.theme-sepia .text-style-card {
+    background-color: #f9f6f0;
+    border-color: #e6ddd4;
+}
+
+.theme-sepia .text-style-btn,
+.theme-sepia .text-style-dropdown {
+    background-color: #f0ead8;
+    color: #5c4b37;
+}
+
+.theme-sepia .text-style-btn:hover,
+.theme-sepia .text-style-dropdown:hover {
+    background-color: #e8dcc0;
+}
+
+.theme-sepia .selection-toolbar,
+.theme-sepia #pyri-selection-toolbar {
+    background: #faf6ee;
+    border-color: #d4c5a9;
+}
+
+.theme-sepia .selection-btn {
+    color: #8b7355;
+}
+
+.theme-sepia .selection-btn:hover {
+    background: #f0e8d8;
+    color: #5c4b37;
+}
+
+.theme-sepia .pyri-chat-panel {
+    background-color: #f9f6f0;
+}
+
+.theme-sepia .pyri-message.human .pyri-message-bubble {
+    background: #3b82f6;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.theme-sepia .pyri-message.ai .pyri-message-bubble {
+    background-color: #f0ead8;
+    border-color: #e6ddd4;
+    color: #5c4b37;
+}
+
+.theme-sepia .pyri-input-container {
+    background-color: #f0ead8;
+    border-color: #e6ddd4;
+}
+
+.theme-sepia .pyri-message-input {
+    color: #5c4b37;
+}
+
+.theme-sepia .pyri-message-input::placeholder {
+    color: #8b7355;
+}
+
+.theme-sepia .notes-container-minimal {
+    background-color: #f9f6f0;
+}
+
+.theme-sepia .notes-header-minimal {
+    border-color: #e6ddd4;
+}
+
+.theme-sepia .notes-title-minimal {
+    color: #5c4b37;
+}
+
+.theme-sepia .note-item {
+    color: #5c4b37;
+    border-color: #e6ddd4;
+}
+
+.theme-sepia .note-item:hover {
+    background-color: #f0ead8;
+}
+
+.theme-sepia .note-quote {
+    background-color: #f0ead8;
+    border-color: #d4c4a8;
+    color: #8b7355;
+}
+
+.theme-sepia .note-content {
+    color: #5c4b37;
+}
+
+.theme-sepia .note-meta {
+    color: #8b7355;
+}
+
+.theme-sepia .main-content-row {
+    background: #f4f1e8;
+}
+
+.theme-sepia .form-control {
+    background-color: #f9f6f0;
+    border-color: #e6ddd4;
+    color: #5c4b37;
+}
+
+.theme-sepia .form-control:focus {
+    background-color: #f9f6f0;
+    border-color: #cd853f;
+    color: #5c4b37;
+    box-shadow: 0 0 0 0.2rem rgba(205, 133, 63, 0.25);
+}
+
+.theme-sepia .form-control::placeholder {
+    color: #8b7355;
+}
+
+.theme-sepia .btn-outline-secondary {
+    color: #8b7355;
+    border-color: #d4c4a8;
+}
+
+.theme-sepia .btn-outline-secondary:hover {
+    background-color: #e8dcc0;
+    border-color: #d4c4a8;
+    color: #5c4b37;
+}
+
+.theme-sepia .btn-light {
+    background-color: #f9f6f0;
+    border-color: #e6ddd4;
+    color: #5c4b37;
+}
+
+.theme-sepia .btn-light:hover {
+    background-color: #f0ead8;
+    border-color: #e6ddd4;
+    color: #5c4b37;
+}
+
+.theme-sepia .modal-content {
+    background-color: #f9f6f0;
+    border-color: #e6ddd4;
+}
+
+.theme-sepia .modal-header {
+    border-color: #e6ddd4;
+}
+
+.theme-sepia .modal-title {
+    color: #5c4b37;
+}
+
+.theme-sepia .modal-body {
+    color: #5c4b37;
+}
+
+.theme-sepia .modal-footer {
+    border-color: #e6ddd4;
+}
+
+.theme-sepia .form-label {
+    color: #5c4b37;
+}
+
+.theme-sepia .bg-light {
+    background-color: #f0ead8 !important;
+}
+
+.theme-sepia .text-muted {
+    color: #8b7355 !important;
+}
+
+/* Responsive Design */
+@media (min-width: 1300px) {
+    /* When right pane is open, reduce max-width to keep content centered */
+    .reading-page .center-pane.with-right-pane {
+        max-width: calc(100vw - 400px);
+    }
+}
+
+@media (max-width: 1299.98px) {
+    .reading-page .center-pane.with-left-pane {
+        /*margin-left: 300px;*/
+    }
+}
+
+@media (min-width: 992px) {
+    .reading-page .center-pane.with-left-pane.with-right-pane {
+        max-width: calc(100vw - 680px);
+    }
+}
+
+@media (max-width: 991.98px) {
+    #reading-mode-toggle {
+        display: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .left-pane {
+        width: 100%;
+    }
+
+    .left-pane.show {
+        transform: translateX(0);
+    }
+
+    .center-pane {
+        margin-left: 0;
+    }
+
+    .right-pane {
+        width: 100%;
+        transform: translateX(100%);
+    }
+
+    .right-pane.show,
+    .right-pane:not(.collapsed) {
+        transform: translateX(0);
+    }
+
+    .book-content-container {
+        padding: 1rem;
+    }
+
+    /* Mobile responsiveness for external sidebar toggle */
+    .working-page .external-sidebar-toggle,
+    .working-page .external-sidebar-toggle.right {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    /* Reading page specific mobile styles */
+    .reading-page .external-sidebar-toggle.right {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    .reading-page.right-pane-open .external-sidebar-toggle.right {
+        right: 16px !important;
+    }
+
+    .book-content {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .center-pane.with-left-pane .header-controls {
+        display: none !important;
+    }
+}
+
+@media (max-width: 389.98px) {
+    .working-page .right-pane {
+        width: 95%;
+    }
+}
+
+/* Animation for smooth transitions */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Custom scrollbar */
+.left-pane::-webkit-scrollbar,
+.right-pane::-webkit-scrollbar {
+    width: 6px;
+}
+
+.left-pane::-webkit-scrollbar-track,
+.right-pane::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.left-pane::-webkit-scrollbar-thumb,
+.right-pane::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.left-pane::-webkit-scrollbar-thumb:hover,
+.right-pane::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* Floating note positioning */
+.reading-page .floating-note {
+    font-family: "Inter", sans-serif;
+}
+
+.reading-page .floating-note.desktop-note {
+    position: fixed;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    z-index: 500;
+    pointer-events: auto;
+    max-width: 180px;
+    width: 180px;
+    white-space: normal;
+    overflow: hidden;
+    display: block;
+    line-height: 1.2;
+    opacity: 0.8;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-left: 2px solid var(--pyri-orange);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+}
+
+/* Floating note when in editing mode - make it larger and more usable */
+/* Removed :has(textarea) selector to prevent width persistence issue */
+/* Now only uses .active-editing class for edit mode styling */
+
+/* Active floating note with textarea - enhanced highlighting */
+.reading-page .floating-note.desktop-note.active-editing,
+.floating-note.active-editing {
+    min-width: 250px;
+    min-height: 80px;
+    padding: 12px 16px;
+    opacity: 1;
+    font-size: 14px;
+    line-height: 1.4;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5), 0 4px 20px rgba(59, 130, 246, 0.15) !important;
+    transform: scale(1.02);
+}
+
+/* Active floating note highlighting for dark theme */
+.theme-dark .reading-page .floating-note.desktop-note.active-editing,
+.theme-dark .floating-note.active-editing {
+    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.6), 0 4px 20px rgba(96, 165, 250, 0.25) !important;
+}
+
+/* Floating note positioning for dark theme */
+.theme-dark .reading-page .floating-note.desktop-note,
+.theme-dark .floating-note {
+    background: #334155 !important;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    color: #e2e8f0 !important;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Floating note positioning for sepia theme */
+.theme-sepia .reading-page .floating-note.desktop-note {
+    background: rgba(250, 243, 228, 0.95);
+    border: 1px solid rgba(139, 129, 107, 0.2);
+    border-left: 2px solid #f97316;
+    color: #5c4e37;
+}
+
+/* Desktop floating note color borders */
+.reading-page .floating-note.desktop-note.note-yellow {
+    border-left-color: var(--pyri-orange);
+}
+
+.reading-page .floating-note.desktop-note.note-green {
+    border-left-color: var(--pyri-green);
+    border-left-color: rgba(76, 175, 80, 0.5);
+}
+
+.reading-page .floating-note.desktop-note.note-blue {
+    border-left-color: var(--pyri-primary);
+    border-left-color: rgba(33, 150, 243, 0.5);
+}
+
+.reading-page .floating-note.desktop-note.note-purple {
+    border-left-color: var(--pyri-purple);
+    border-left-color: rgba(156, 39, 176, 0.5);
+}
+
+/* Empty desktop note styling */
+.reading-page .floating-note.desktop-note.empty-note {
+    /*opacity: 0.7;*/
+}
+
+.reading-page .floating-note.desktop-note.empty-note:hover {
+    /*opacity: 0.9;*/
+}
+
+.reading-page .floating-note.desktop-note.empty-note em {
+    font-size: 11px;
+    color: var(--pyri-text-muted);
+}
+
+/* Mobile chat icon styling */
+.reading-page .mobile-note-icon {
+    vertical-align: middle;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+    margin-left: 4px;
+    color: var(--pyri-primary);
+    font-size: 0.875rem;
+}
+
+.reading-page .mobile-note-icon:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* Note positioning improvements */
+.note-item {
+    position: relative;
+    z-index: 1;
+}
+
+/* Ensure proper layering */
+.book-content {
+    position: relative;
+    z-index: 2;
+}
+
+.right-pane {
+    z-index: 1100;
+}
+
+.left-pane {
+    z-index: 999;
+}
+
+/* Fix color codes for note modal and notes */
+.color-btn[data-color="yellow"] {
+    background-color: #fbbf24;
+}
+
+.color-btn[data-color="green"] {
+    background-color: #10b981;
+}
+
+.color-btn[data-color="blue"] {
+    background-color: #3b82f6;
+}
+
+.color-btn[data-color="purple"] {
+    background-color: #8b5cf6;
+}
+
+/* Floating notes styling */
+.floating-note {
+    position: absolute;
+    background: white;
+    border: 1px solid #e9ecef;
+    border-left: 4px solid #f97316;
+    /* Default orange border */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    max-width: 200px;
+    min-width: 120px;
+    min-height: 1.4em; /* Match highlight span height */
+    padding: 2px 8px; /* Reduce padding to match highlight spans */
+    line-height: 1.4;
+}
+
+.floating-note.note-yellow {
+    border-left-color: #fbbf24;
+}
+
+.floating-note.note-green {
+    border-left-color: #10b981;
+}
+
+.floating-note.note-blue {
+    border-left-color: #3b82f6;
+}
+
+.floating-note.note-purple {
+    border-left-color: #8b5cf6;
+}
+
+/* Empty note styling */
+.floating-note.empty-note {
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.floating-note.empty-note:hover {
+    opacity: 0.9;
+}
+
+.floating-note.empty-note em {
+    font-size: 11px;
+}
+
+/* Readwise-style save/cancel buttons for floating notes */
+.floating-note-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+.floating-note-save-btn,
+.floating-note-cancel-btn {
+    font-size: 11px !important;
+    padding: 4px 12px !important;
+    line-height: 1.2 !important;
+    border-radius: 4px !important;
+    min-width: 50px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.floating-note-save-btn {
+    background-color: var(--pyri-primary);
+    color: white;
+}
+
+.floating-note-save-btn:hover {
+    background-color: var(--pyri-primary-hover);
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+}
+
+.floating-note-cancel-btn {
+    background-color: var(--pyri-bg-gray-light);
+    color: var(--pyri-text-primary);
+}
+
+.floating-note-cancel-btn:hover {
+    background-color: var(--pyri-gray-light);
+}
+
+/* Dark theme support for buttons */
+.theme-dark .floating-note-buttons {
+    border-top-color: rgba(255,255,255,0.1);
+}
+
+.theme-dark .floating-note-cancel-btn {
+    background-color: var(--pyri-bg-gray-theme-dark);
+    color: var(--pyri-text-theme-dark);
+}
+
+.theme-dark .floating-note-cancel-btn:hover {
+    background-color: var(--pyri-gray-theme-dark);
+}
+
+/* Selection drag handles - only show on hover */
+.selection-handle {
+    position: absolute;
+    width: 12px;
+    height: 20px;
+    min-height: 20px;
+    /* Ensure height is never 0 */
+    background: #3b82f6;
+    border: 2px solid white;
+    border-radius: 6px;
+    cursor: col-resize;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    display: block;
+    /* Ensure it's a block element */
+}
+
+.pyri-highlight-handle-layer,
+#pyri-highlight-handle-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1200;
+}
+
+.pyri-highlight-handle {
+    position: absolute;
+    width: 4px;
+    background: transparent;
+    border-radius: 2px;
+    cursor: ew-resize;
+    opacity: 0;
+    transition: opacity 0.15s ease, transform 0.12s ease;
+    pointer-events: auto;
+    touch-action: none;
+}
+
+.pyri-highlight-handle__inner {
+    position: absolute;
+    inset: 0;
+    background-color: var(--pyri-highlight-handle-color, #d79c00);
+    border-radius: 2px;
+}
+
+.pyri-highlight-handle::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: var(--pyri-highlight-handle-color, #d79c00);
+    border-radius: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.pyri-highlight-handle--start::after {
+    top: -6px;
+}
+
+.pyri-highlight-handle--end::after {
+    bottom: -6px;
+}
+
+.pyri-highlight-handle::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translateY(-50%);
+    background: transparent;
+}
+
+.pyri-highlight-handle--visible {
+    opacity: 1;
+}
+
+.pyri-highlight-handle--start {
+    margin-left: -2px;
+}
+
+.pyri-highlight-handle--end {
+    margin-left: -2px;
+}
+
+.pyri-highlight-handle--dragging {
+    opacity: 1;
+    transform: scaleX(1.5);
+}
+
+.pyri-highlight-handle--yellow {
+    --pyri-highlight-handle-color: #d79c00;
+}
+
+.pyri-highlight-handle--green {
+    --pyri-highlight-handle-color: #2e7d32;
+}
+
+.pyri-highlight-handle--blue {
+    --pyri-highlight-handle-color: #1565c0;
+}
+
+.pyri-highlight-handle--purple {
+    --pyri-highlight-handle-color: #6a1b9a;
+}
+
+.selection-handle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 8px;
+    background: white;
+    transform: translate(-50%, -50%);
+    border-radius: 1px;
+}
+
+.selection-handle.start {
+    margin-left: -6px;
+}
+
+.selection-handle.end {
+    margin-left: -6px;
+}
+
+.selection-handle.dragging {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Show handles when hovering the container */
+.highlight-container:hover .selection-handle {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Also show handles when hovering individual highlights */
+.highlight-yellow:hover~.selection-handle,
+.highlight-green:hover~.selection-handle,
+.highlight-blue:hover~.selection-handle,
+.highlight-purple:hover~.selection-handle {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Notes list styling */
+.note-item-minimal.note-yellow {
+    border-left-color: var(--pyri-orange);
+}
+
+.note-item-minimal.note-green {
+    border-left-color: rgba(76, 175, 80, 0.8);
+}
+
+.note-item-minimal.note-blue {
+    border-left-color: rgba(33, 150, 243, 0.8);
+}
+
+.note-item-minimal.note-purple {
+    border-left-color: rgba(156, 39, 176, 0.6);
+}
+
+/* Fix font family for menus */
+.reading-page .pane-tabs,
+.reading-page .pane-tab,
+.reading-page .dropdown-menu,
+.reading-page .text-style-card,
+.reading-page .notes-container-minimal {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Dropdown menu styles from working-interface.css */
+.dropdown-menu {
+    width: fit-content;
+    min-width: 280px;
+    padding: 0.5rem;
+    z-index: 1200 !important;
+    position: absolute;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Ensure dropdown toggle button has proper z-index */
+.dropdown-toggle {
+    z-index: 1201 !important;
+    position: relative;
+}
+
+/* Make sure header controls are above left pane */
+.header-controls {
+    z-index: 1002 !important;
+    position: relative;
+}
+
+.reading-page .header-right-controls {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    gap: 8px;
+}
+
+/* Ensure dropdown shows properly */
+.reading-page .dropdown.show .dropdown-menu {
+    display: block !important;
+}
+
+.dropdown-menu .px-3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.dropdown-menu .text-link {
+    color: var(--pyri-secondary-gray);
+}
+
+.dropdown-menu .text-link:hover {
+    color: var(--pyri-gray-dark);
+}
+
+/* Fix line width functionality */
+.book-content {
+    transition: max-width 0.3s ease;
+}
+
+/* Center images in book content by default */
+.book-content img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+}
+
+#book-content.line-width-narrow.flex-grow-1,
+#book-content.line-width-narrow,
+.book-content.line-width-narrow.flex-grow-1,
+.book-content.line-width-narrow {
+    max-width: 500px !important;
+}
+
+#book-content.line-width-medium.flex-grow-1,
+#book-content.line-width-medium,
+.book-content.line-width-medium.flex-grow-1,
+.book-content.line-width-medium {
+    max-width: 650px !important;
+}
+
+#book-content.line-width-wide.flex-grow-1,
+#book-content.line-width-wide,
+.book-content.line-width-wide.flex-grow-1,
+.book-content.line-width-wide {
+    max-width: 800px !important;
+}
+
+#book-content.line-width-full.flex-grow-1,
+#book-content.line-width-full,
+.book-content.line-width-full.flex-grow-1,
+.book-content.line-width-full {
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Full-width mode with open panes - adjust max-width to account for sidebars */
+.reading-page .center-pane.with-left-pane .book-content.line-width-full {
+    max-width: calc(100vw - 300px) !important; /* Account for left pane */
+    margin-left: 0 !important;
+}
+
+.reading-page .center-pane.with-right-pane .book-content.line-width-full {
+    max-width: calc(100vw - 350px) !important; /* Account for right pane */
+    margin-right: 0 !important;
+}
+
+.reading-page .center-pane.with-left-pane.with-right-pane .book-content.line-width-full {
+    max-width: calc(100vw - 650px) !important; /* Account for both panes */
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Fix progress bar positioning */
+.reading-page .sidebar-toggle-wrapper~.center-pane .header-controls {
+    margin-left: 60px;
+    transition: margin-left 0.3s ease;
+}
+
+/* Selection toolbar positioning */
+#pyri-selection-toolbar {
+    position: fixed;
+    z-index: 9999;
+    display: none;
+}
+
+#pyri-selection-toolbar.show {
+    display: flex !important;
+}
+
+/* Highlight Context Menu */
+#highlight-context-menu {
+    position: fixed;
+    background-color: var(--pyri-red);
+    border-radius: 50%;
+    padding: 0;
+    z-index: 1001;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    width: 24px;
+    height: 24px;
+    display: none;
+}
+
+.highlight-context-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: none;
+    width: 100%;
+    height: 100%;
+    color: #fff;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    font-size: 12px;
+    border-radius: 50%;
+}
+
+.highlight-context-menu-item:hover {
+    opacity: 0.8;
+}
+
+/* Theme support for context menu */
+.theme-dark #highlight-context-menu {
+    background: #dc3545;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+
+/* Floating Note Color Selector */
+.floating-note-color-selector {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    background: white;
+    padding: 4px 8px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    z-index: 1002;
+}
+
+/* Fixed positioned color selector */
+.floating-note-color-selector-fixed {
+    position: fixed;
+    display: flex !important;
+    gap: 6px;
+    background: white;
+    padding: 4px 8px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    z-index: 1003;
+}
+
+.floating-note-color-circle {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.floating-note-color-circle:hover {
+    transform: scale(1.1);
+}
+
+.floating-note-color-circle.active {
+    border-color: #333;
+    transform: scale(1.2);
+}
+
+.floating-note-color-circle[data-color="yellow"] {
+    background-color: var(--pyri-bg-orange-light);
+    background-color: #F9E48D;
+}
+
+.floating-note-color-circle[data-color="green"] {
+    background-color: rgba(76, 175, 80, 0.4);;
+}
+
+.floating-note-color-circle[data-color="blue"] {
+    background-color: rgba(33, 150, 243, 0.4);
+}
+
+.floating-note-color-circle[data-color="purple"] {
+    background-color: rgba(156, 39, 176, 0.4);
+}
+
+/* Theme support for color selector */
+.theme-dark .floating-note-color-selector,
+.theme-dark .floating-note-color-selector-fixed {
+    background: #2d2d2d;
+    border: 1px solid #404040;
+}
+
+.theme-dark .floating-note-color-circle.active {
+    border-color: #fff;
+}
+
+/* Infinite scroll styles */
+.chapter-container {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.chapter-separator {
+    margin: 2rem 0;
+    padding: 1rem 0;
+}
+
+.chapter-separator hr {
+    border-color: #e0e0e0;
+    margin: 1rem 0;
+}
+
+.chapter-title {
+    color: #2c3e50;
+    font-weight: 600;
+    margin: 1rem 0;
+}
+
+.chapter-title h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #2c3e50;
+}
+
+/* Smooth scrolling for better UX */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Prevent document-level scrolling on reading page - scrolling happens in center-pane */
+.reading-page,
+.reading-page body,
+html:has(.reading-page) {
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* When both panes are collapsed, enable document-level scrolling for full-width scroll capture */
+body.both-panes-collapsed,
+body.both-panes-collapsed.reading-page,
+html:has(body.both-panes-collapsed) {
+    overflow-y: auto;
+    height: auto;
+}
+
+body.both-panes-collapsed .center-pane {
+    overflow-y: visible;
+    height: auto;
+}
+
+/* Loading states */
+.chapter-container.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Chapter Loading Animation */
+.chapter-loader {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    transform: translateY(-100px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chapter-loader.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.chapter-loader.hide {
+    transform: translateY(-100px);
+    opacity: 0;
+}
+
+/* Animated Loading Spinner */
+.chapter-loader-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #e5e7eb;
+    border-top: 2px solid #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Pulsing dots animation */
+.chapter-loader-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.chapter-loader-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #3b82f6;
+    border-radius: 50%;
+    animation: pulse-dot 1.4s ease-in-out infinite both;
+}
+
+.chapter-loader-dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.chapter-loader-dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+.chapter-loader-dot:nth-child(3) {
+    animation-delay: 0s;
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Chapter direction indicator */
+.chapter-loader.loading-prev .chapter-loader-spinner {
+    border-top-color: #8b5cf6;
+}
+
+.chapter-loader.loading-next .chapter-loader-spinner {
+    border-top-color: #10b981;
+}
+
+.chapter-loader.loading-prev .chapter-loader-dot {
+    background-color: #8b5cf6;
+}
+
+.chapter-loader.loading-next .chapter-loader-dot {
+    background-color: #10b981;
+}
+
+/* Progress bar style loader */
+.chapter-loader-progress {
+    width: 100px;
+    height: 3px;
+    background-color: #e5e7eb;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+.chapter-loader-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    border-radius: 2px;
+    animation: progress-load 2s ease-in-out infinite;
+    transform: translateX(-100%);
+}
+
+@keyframes progress-load {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    50% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .chapter-loader {
+        top: 10px;
+        right: 10px;
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+
+    .chapter-loader-spinner {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/* Dark theme support */
+[data-bs-theme="dark"] .chapter-loader,
+.bg-dark .chapter-loader {
+    background: rgba(31, 41, 55, 0.95);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #d1d5db;
+}
+
+[data-bs-theme="dark"] .chapter-loader-progress,
+.bg-dark .chapter-loader-progress {
+    background-color: #374151;
+}
+
+/* Essential working-page styles for compatibility */
+.working-page .main-content-with-sidebar {
+    transition: margin-left 0.3s ease, margin-right 0.3s ease;
+    min-height: 100vh;
+}
+
+.reading-page .main-content-with-sidebar {
+    transition: margin-left 0.3s ease, margin-right 0.3s ease;
+    min-height: 100vh;
+    padding-top: 47px;
+    /* Account for fixed unified toolbar */
+}
+
+.working-page .main-content-with-sidebar.expanded {
+    margin-left: 0;
+}
+
+/* External sidebar toggle - matching static page exactly */
+.external-sidebar-toggle {
+    position: fixed;
+    top: 0;
+    left: 16px;
+    z-index: 150;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Enhanced styling for reading page external sidebar toggle */
+.reading-page .right-pane-header {
+    height: 47px;
+    gap: 8px;
+    border-bottom: 1px solid #e5e7eb;
+    align-items: stretch;
+}
+
+.reading-page .right-pane-header .pane-tabs {
+    border-bottom: none;
+}
+
+.working-page .external-sidebar-toggle button.pane-open {
+    transform: rotate(180deg);
+}
+
+/* Text style controls from working-interface.css */
+.working-page .text-style-card {
+    border-radius: 12px;
+    width: 320px;
+    margin-bottom: 2rem;
+}
+
+.working-page .text-style-row:first-of-type {
+    border-top: none;
+}
+
+.working-page .text-style-icon {
+    width: 32px;
+    text-align: center;
+    font-size: 1.125rem;
+    margin-right: 8px;
+    color: #9ca3af;
+}
+
+.working-page .text-style-icon svg {
+    fill: #9ca3af;
+    width: 20px;
+}
+
+.working-page .text-style-label {
+    flex: 1;
+}
+
+.working-page .text-style-value {
+    min-width: 48px;
+    text-align: right;
+    color: #222;
+    font-weight: 500;
+    margin: 0 8px;
+}
+
+.working-page .text-style-btn-group {
+    display: flex;
+    align-items: center;
+}
+
+.working-page .text-style-btn {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    font-size: 1.1em;
+    color: #666;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.working-page .text-style-btn:hover {
+    background: #e0e0e0;
+}
+
+.working-page .text-style-dropdown,
+.working-page .text-style-btn {
+    background: #f3f4f6;
+    border: none;
+    border-radius: 6px;
+    padding: 0 10px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: .875rem;
+}
+
+.working-page .text-style-dropdown svg {
+    margin-left: 4px;
+    font-size: 1.2em;
+}
+
+/* App header styles */
+.working-page .app-header,
+.reading-page .app-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 300px;
+    right: 0;
+    z-index: 1100;
+    /* Increased z-index to be above left pane but below dropdown */
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    transition: left 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+    width: calc(100% - 300px) !important;
+    height: 47px;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* Constrain header when right pane is open */
+.center-pane.with-right-pane .app-header {
+    right: 380px;
+    width: calc(100% - 680px) !important;
+}
+
+/* Dark theme app header */
+.theme-dark .working-page .app-header,
+.theme-dark .reading-page .app-header {
+    background: #1e293b !important;
+    border-bottom-color: #334155 !important;
+}
+
+/* Dark theme left-pane-nav */
+.theme-dark.reading-page .left-pane-nav,
+.theme-dark .reading-page .left-pane-nav {
+    background: #1e293b !important;
+    border-bottom-color: #334155 !important;
+    border-right-color: #334155 !important;
+}
+
+/* Dark theme sidebar toggle button */
+
+.theme-dark.reading-page #sidebar-toggle:hover,
+.theme-dark .reading-page #sidebar-toggle:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Dark theme font family select dropdown - high specificity */
+.theme-dark.reading-page .dropdown-menu #font-family-select,
+.theme-dark .reading-page .dropdown-menu #font-family-select,
+.theme-dark.reading-page select#font-family-select,
+.theme-dark .reading-page select#font-family-select,
+.theme-dark .dropdown-menu select#font-family-select,
+.theme-dark body.reading-page #font-family-select.text-style-dropdown {
+    background: #334155 !important;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+}
+
+.theme-dark.reading-page .dropdown-menu #font-family-select:hover,
+.theme-dark .reading-page .dropdown-menu #font-family-select:hover,
+.theme-dark body.reading-page #font-family-select.text-style-dropdown:hover {
+    background: #475569 !important;
+}
+
+.theme-dark.reading-page .dropdown-menu #font-family-select option,
+.theme-dark .reading-page .dropdown-menu #font-family-select option,
+.theme-dark body.reading-page #font-family-select.text-style-dropdown option {
+    background: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+.theme-dark.reading-page .dropdown-menu #font-family-select optgroup,
+.theme-dark .reading-page .dropdown-menu #font-family-select optgroup,
+.theme-dark body.reading-page #font-family-select.text-style-dropdown optgroup {
+    background: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+/* Ensure header controls can show dropdowns properly */
+.working-page .app-header .header-controls {
+    position: relative;
+    z-index: 1100;
+}
+
+.working-page .left-pane.collapsed~.center-pane .app-header,
+.working-page .center-pane.collapsed .app-header {
+    left: 0 !important;
+    width: 100% !important;
+}
+
+.center-pane.collapsed .app-header .header-controls {
+    /*margin-left: 50px;*/
+}
+
+/* Button styles */
+.btn-sm.btn-outline-secondary
+/*#reading-mode-toggle.btn-secondary*/ {
+    padding: 2px 6px;
+}
+
+.btn-sm.btn-outline-secondary i.bi {
+    color: var(--pyri-secondary-gray);
+}
+
+.btn-sm.btn-outline-secondary:hover i.bi {
+    color: #fff;
+}
+
+.btn-secondary.bg-white:hover {
+    background-color: var(--pyri-gray-light) !important;
+    color: inherit;
+}
+
+/*.working-page #reading-mode-toggle.btn-secondary,
+.reading-page #reading-mode-toggle.btn-secondary {
+    background-color: var(--pyri-secondary-gray);
+    border-color: var(--pyri-secondary-gray);
+    color: white;
+}
+
+.working-page #reading-mode-toggle.btn-secondary .bi-book,
+.reading-page #reading-mode-toggle.btn-secondary .bi-book {
+    color: #fff;
+}*/
+
+/* Dark theme button improvements */
+.theme-dark .btn-sm.btn-outline-secondary {
+    color: var(--pyri-gray-theme-dark);
+    border-color: var(--pyri-gray-theme-dark);
+    background-color: transparent;
+}
+
+.theme-dark .btn-sm.btn-outline-secondary:hover {
+    color: #f8fafc !important;
+    border-color: #60a5fa !important;
+    background-color: #334155 !important;
+}
+
+.theme-dark .btn-sm.btn-outline-secondary i.bi {
+    color: var(--pyri-gray-theme-dark);
+}
+
+.theme-dark .btn-sm.btn-outline-secondary:hover i.bi {
+    color: #f8fafc !important;
+}
+
+/*.theme-dark #reading-mode-toggle.btn-secondary {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+}
+
+.theme-dark #reading-mode-toggle.btn-secondary:hover {
+    background-color: #475569 !important;
+    border-color: #60a5fa !important;
+}*/
+
+.theme-dark.reading-page .external-sidebar-toggle.right button {
+    color: var(--pyri-gray-theme-dark);
+}
+
+/* Close Book Button - Prominent session completion */
+.close-book-btn {
+    border-color: var(--pyri-green, #22c55e) !important;
+    color: var(--pyri-green, #22c55e) !important;
+    transition: all 0.2s ease;
+}
+
+.close-book-btn:hover {
+    background-color: var(--pyri-green, #22c55e) !important;
+    border-color: var(--pyri-green, #22c55e) !important;
+    color: white !important;
+    transform: scale(1.05);
+}
+
+.close-book-btn:active {
+    transform: scale(0.98);
+}
+
+.theme-dark .close-book-btn {
+    border-color: var(--pyri-green, #22c55e) !important;
+    color: var(--pyri-green, #22c55e) !important;
+}
+
+.theme-dark .close-book-btn:hover {
+    background-color: var(--pyri-green, #22c55e) !important;
+    border-color: var(--pyri-green, #22c55e) !important;
+    color: white !important;
+}
+
+/* Close Book Button - Completing state */
+.close-book-btn.completing,
+.close-book-btn:disabled {
+    background-color: var(--pyri-green, #22c55e) !important;
+    border-color: var(--pyri-green, #22c55e) !important;
+    color: white !important;
+    opacity: 0.8;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.theme-dark .close-book-btn.completing,
+.theme-dark .close-book-btn:disabled {
+    background-color: var(--pyri-green, #22c55e) !important;
+    border-color: var(--pyri-green, #22c55e) !important;
+    color: white !important;
+}
+
+/* Notes container from working-interface.css */
+.notes-container-minimal {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: white;
+}
+
+.notes-header-minimal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 20px 16px 20px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.notes-title-minimal {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pyri-text-secondary);
+    margin: 0;
+}
+
+.color-filters-minimal {
+    display: flex;
+    gap: 8px;
+}
+
+.notes-list-minimal {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+}
+
+.note-item-minimal {
+    position: relative;
+    border-bottom: 1px solid #e9ecef;
+    padding: 20px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    font-size: .875rem;
+}
+
+.note-item-minimal:hover {
+    background-color: rgba(93, 135, 255, 0.05);
+}
+
+.note-item-minimal.active {
+    /*background-color: rgba(93, 135, 255, 0.1);*/
+    background-color: var(--pyri-blue-ligh);
+    /*border-left-color: #5d87ff;
+    transform: translateX(4px);
+    box-shadow: 0 2px 8px rgba(93, 135, 255, 0.15);*/
+}
+
+/* Highlight emphasis animation for navigation */
+.highlight-emphasis {
+    animation: highlight-pulse 2s ease-in-out;
+    position: relative;
+}
+
+@keyframes highlight-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(93, 135, 255, 0.7);
+        transform: scale(1);
+    }
+
+    25% {
+        box-shadow: 0 0 0 8px rgba(93, 135, 255, 0.3);
+        transform: scale(1.02);
+    }
+
+    50% {
+        box-shadow: 0 0 0 12px rgba(93, 135, 255, 0.1);
+        transform: scale(1);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(93, 135, 255, 0);
+        transform: scale(1);
+    }
+}
+
+/* Inline note editor styles */
+.inline-note-editor {
+    width: 100% !important;
+    min-height: 60px !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    color: inherit !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    resize: vertical !important;
+    overflow: auto !important;
+    box-shadow: none !important;
+}
+
+.inline-note-editor:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.note-item-minimal:last-child {
+    border-bottom: none;
+}
+
+.note-meta-minimal {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: .75rem;
+    color: var(--pyri-text-muted);
+}
+
+.note-meta-text {
+    flex: 1;
+    margin-right: 8px;
+}
+
+.note-actions-menu {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.note-item-minimal:hover .note-actions-menu {
+    opacity: 1;
+}
+
+/* Always show three-dot menu on touch devices and mobile */
+@media (hover: none), (pointer: coarse), (max-width: 768px) {
+    .note-actions-menu {
+        opacity: 1;
+    }
+}
+
+/* Modal floating note styles */
+.modal-floating-note-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-floating-note {
+    position: relative;
+    max-width: 400px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.floating-note.modal-style {
+    position: relative;
+    margin-top: 10px;
+    cursor: text;
+    pointer-events: auto;
+    min-width: 180px;
+    max-width: 300px;
+    width: 100%;
+    font-size: 12px;
+    padding: 8px;
+    line-height: 1.3;
+    z-index: 2000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.note-actions-btn {
+    border: none;
+    background: none;
+    color: var(--pyri-secondary-gray);
+    font-size: 1rem;
+    padding: 2px 6px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.note-actions-btn:hover {
+    background-color: #fff;
+    border: 1px solid var(--pyri-border-gray);
+    color: var(--pyri-text-secondary);
+}
+
+.note-actions-btn::after {
+    display: none;
+}
+
+.note-actions-menu .dropdown-menu {
+    min-width: 160px;
+}
+
+.note-actions-menu .dropdown-menu .dropdown-item {
+    font-size: 0.875rem;
+    padding: .25rem .5rem;
+}
+
+.note-type-minimal {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #9ca3af;
+}
+
+.note-page-minimal {
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+.note-content-minimal {
+    margin-bottom: 0;
+}
+
+.note-quote-minimal {
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #495057;
+    margin-bottom: 12px;
+    padding-left: 12px;
+    border-left: 2px solid #e9ecef;
+    border-radius: 4px;
+}
+
+.note-text-minimal {
+    font-size: .875rem;
+    line-height: 1.4;
+}
+
+/* Inline editing styles */
+.note-edit-mode {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 12px;
+    background: #f9fafb;
+}
+
+.note-edit-textarea {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    min-height: 80px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.note-edit-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    justify-content: flex-end;
+}
+
+.note-edit-btn {
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    border-radius: 4px;
+    border: 1px solid;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.note-edit-btn.cancel {
+    background: #fff;
+    border-color: #d1d5db;
+    color: #6b7280;
+}
+
+.note-edit-btn.cancel:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+}
+
+.note-edit-btn.save {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: white;
+}
+
+.note-edit-btn.save:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.note-content-minimal.active-editing {
+    background: transparent;
+}
+
+/* Chat panel from working-interface.css */
+.pyri-chat-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: white;
+    font-family: "Inter", sans-serif;
+}
+
+.pyri-chat-messages {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0%;
+    padding: 1rem;
+    gap: 20px;
+}
+
+.pyri-message {
+    display: flex;
+    flex-direction: column;
+    max-width: 85%;
+}
+
+.pyri-message.human {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.pyri-message.ai {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+.pyri-message-bubble {
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.pyri-message.human .pyri-message-bubble {
+    background: #3b82f6;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.pyri-message.ai .pyri-message-bubble {
+    background: #f8f9fa;
+    color: #6c757d;
+    border: 1px solid #e9ecef;
+    border-bottom-left-radius: 4px;
+}
+
+.pyri-chat-input {
+    padding: 20px;
+    border-top: 1px solid #e9ecef;
+    background: white;
+}
+
+.pyri-input-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 24px;
+    padding: 12px 16px;
+    transition: border-color 0.2s;
+}
+
+.pyri-input-container:focus-within {
+    border-color: #3b82f6;
+}
+
+.pyri-message-input {
+    flex: 1;
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 14px;
+    color: #6c757d;
+}
+
+.pyri-message-input::placeholder {
+    color: #9ca3af;
+}
+
+.pyri-input-btn {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pyri-input-btn:hover {
+    color: #3b82f6;
+}
+
+/* Utility classes */
+.font-12 {
+    font-size: .75rem;
+}
+
+.bg-gray-light {
+    background-color: #f8f9fa;
+}
+
+/* Dark theme bg-gray-light override */
+.theme-dark .bg-gray-light,
+.theme-dark .text-style-card.bg-gray-light {
+    background-color: var(--pyri-bg-gray-theme-dark);
+    border-color: var(--pyri-border-dark-theme) !important;
+}
+
+/* Enhanced Search Results Styling */
+.search-result-item {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.search-result-item:hover {
+    background-color: var(--pyri-bg-hover) !important;
+}
+
+.search-result-item.search-result-active {
+    background-color: #e3f2fd !important;
+    border-left: 3px solid #2196f3;
+    animation: search-result-pulse 1.5s ease-in-out;
+}
+
+@keyframes search-result-pulse {
+
+    0%,
+    100% {
+        background-color: #e3f2fd;
+    }
+
+    50% {
+        background-color: #bbdefb;
+    }
+}
+
+/* Search highlight in chapter content */
+.search-highlight {
+    background-color: #ffeb3b !important;
+    color: #000 !important;
+    padding: 2px 4px;
+    border-radius: 3px;
+    box-shadow: 0 0 8px rgba(255, 235, 59, 0.6);
+    animation: search-highlight-pulse 2s ease-in-out;
+}
+
+@keyframes search-highlight-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 8px rgba(255, 235, 59, 0.6);
+    }
+
+    50% {
+        box-shadow: 0 0 15px rgba(255, 235, 59, 0.9);
+    }
+}
+
+.search-reset-btn:hover {
+    color: var(--pyri-primary-hover);
+}
+
+/* Search Results Styling */
+.search-summary {
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--pyri-gray-light);
+    background-color: #f8f9fa;
+}
+
+.search-chapter-group {
+    margin-bottom: 10px;
+}
+
+.search-chapter-header {
+    padding: 8px 15px;
+    background-color: #f3f4f6;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--pyri-text-primary);
+    border-bottom: 1px solid var(--pyri-gray-light);
+}
+
+.search-result-snippet mark {
+    background-color: #ffeb3b;
+    padding: 2px 0;
+    font-weight: 500;
+}
+
+/* Ensure search results use notes styling */
+.search-results {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.search-results .note-item-minimal {
+    border-bottom: 1px solid #e9ecef;
+    padding: 16px 20px;
+    transition: all 0.2s ease;
+}
+
+.search-results .note-item-minimal:hover {
+    background-color: #f8f9fa;
+}
+
+.search-results .note-color-indicator {
+    width: 4px;
+    height: 100%;
+    border-radius: 2px;
+    margin-right: 12px;
+    min-height: 40px;
+}
+
+.search-results .note-header-minimal {
+    display: flex;
+    justify-content: between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.search-results .note-chapter-minimal {
+    font-size: 13px;
+    font-weight: 600;
+    color: #007bff;
+}
+
+.search-results .note-date-minimal {
+    font-size: 11px;
+    margin-left: auto;
+}
+
+.search-results .note-content-minimal {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.search-results .note-highlight-minimal {
+    padding: 4px 6px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+    display: inline-block;
+}
+
+.search-results .note-text-minimal {
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* Theme support for search results */
+.theme-dark .search-result-item.search-result-active {
+    background-color: #1e3a8a !important;
+    border-left-color: #3b82f6;
+}
+
+.theme-dark .search-highlight {
+    background-color: #fbbf24 !important;
+    color: #000 !important;
+}
+
+.theme-dark .search-results .note-item-minimal:hover {
+    background-color: #334155 !important;
+}
+
+/* Dark theme improvements for forms and inputs */
+.theme-dark .form-control,
+.theme-dark input[type="text"],
+.theme-dark input[type="search"],
+.theme-dark textarea {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+}
+
+.theme-dark .form-control:focus,
+.theme-dark input[type="text"]:focus,
+.theme-dark input[type="search"]:focus,
+.theme-dark textarea:focus {
+    background-color: #334155 !important;
+    border-color: #60a5fa !important;
+    color: #f8fafc !important;
+    box-shadow: 0 0 0 0.2rem rgba(96, 165, 250, 0.25) !important;
+}
+
+.theme-dark .form-control::placeholder,
+.theme-dark input::placeholder,
+.theme-dark textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+/* Improve search input styling */
+.theme-dark #chapter-search {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+}
+
+.theme-dark #chapter-search::placeholder {
+    color: #94a3b8 !important;
+}
+
+.theme-dark .search-wrapper .btn {
+    background-color: #475569 !important;
+    border-color: #475569 !important;
+    color: #f8fafc !important;
+}
+
+.theme-dark .search-wrapper .btn:hover {
+    background-color: #60a5fa !important;
+    border-color: #60a5fa !important;
+}
+
+.theme-sepia .search-result-item.search-result-active {
+    background-color: #f0ead8 !important;
+    border-left-color: #8b4513;
+}
+
+.theme-sepia .search-highlight {
+    background-color: #daa520 !important;
+    color: #000 !important;
+}
+
+/* Content layout fixes for PDF and all book formats */
+.book-content {
+    max-width: 100%;
+    overflow-x: hidden;
+    word-wrap: break-word;
+}
+
+/* Ensure all content elements respect container boundaries */
+.book-content img,
+.book-content video,
+.book-content iframe,
+.book-content table,
+.book-content pre {
+    max-width: 100% !important;
+    box-sizing: border-box;
+}
+
+/* PDF-specific content styling fixes */
+.book-content .pdf-image-container {
+    max-width: 100% !important;
+    margin: 1rem 0 !important;
+    text-align: center;
+    overflow: hidden;
+}
+
+.book-content .pdf-image-container img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Ensure paragraphs and text content don't overflow */
+.book-content p {
+    max-width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Fix for any potential absolute positioned elements */
+.book-content [style*="position: absolute"] {
+    position: relative !important;
+}
+
+/* REMOVED: Problematic margin rules that make content too narrow */
+
+/* Ensure content doesn't have additional margins */
+body.reading-page .center-pane .main-content-row {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+}
+
+/* Mobile positioned floating notes */
+.reading-page .floating-note.mobile-positioned {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    max-width: 90vw !important;
+    max-height: 80vh !important;
+    min-width: 280px !important;
+    z-index: 1001 !important;
+    padding: 16px !important;
+    font-size: 14px !important;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Mobile positioned active editing state */
+.reading-page .floating-note.mobile-positioned.active-editing {
+    min-width: 320px !important;
+    min-height: 120px !important;
+    transform: translate(-50%, -50%) scale(1.0) !important;
+}
+
+/* Mobile positioned dark theme */
+.theme-dark .reading-page .floating-note.mobile-positioned {
+    background: rgba(30, 41, 59, 0.98) !important;
+    border: 1px solid rgba(148, 163, 184, 0.3) !important;
+    color: #e2e8f0 !important;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Mobile positioned sepia theme */
+.theme-sepia .reading-page .floating-note.mobile-positioned {
+    background: rgba(250, 243, 228, 0.98) !important;
+    border: 1px solid rgba(139, 129, 107, 0.3) !important;
+    color: #5c4e37 !important;
+}
+
+/* Bubble positioned floating notes */
+.reading-page .floating-note.bubble-positioned {
+    position: fixed !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    max-width: 200px !important;
+    min-width: 120px !important;
+    min-height: 40px !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    z-index: 1000 !important;
+    cursor: pointer;
+}
+
+/* Overlay for bubble-positioned notes on mobile */
+.bubble-note-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 500;
+    pointer-events: auto;
+}
+
+/* Disable scrolling when modal/overlay is active */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* Bubble positioned active editing state */
+.reading-page .floating-note.bubble-positioned.active-editing {
+    min-width: 250px !important;
+    max-width: 350px !important;
+    min-height: 80px !important;
+    font-size: 14px !important;
+    padding: 12px 16px !important;
+}
+
+/* Prevent modal closure during mobile keyboard transitions */
+.reading-page .floating-note.bubble-positioned.keyboard-active,
+.reading-page .floating-note.bubble-positioned.keyboard-protection {
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 1001 !important;
+    display: block !important;
+    position: fixed !important;
+}
+
+/* Ensure overlay stays during keyboard interactions */
+.bubble-note-overlay:has(+ .floating-note.keyboard-protection),
+.bubble-note-overlay:has(+ .floating-note.keyboard-active) {
+    pointer-events: auto !important;
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* Bubble positioned dark theme */
+.theme-dark .reading-page .floating-note.bubble-positioned {
+    background: rgba(30, 41, 59, 0.95) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    color: #e2e8f0 !important;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Bubble positioned sepia theme */
+.theme-sepia .reading-page .floating-note.bubble-positioned {
+    background: rgba(250, 243, 228, 0.95) !important;
+    border: 1px solid rgba(139, 129, 107, 0.2) !important;
+    color: #5c4e37 !important;
+}
+
+/* ========================================
+   Reading Progress Indicator (WS-3)
+   ======================================== */
+
+/* Thin book-level progress line at top of reading pane */
+.book-progress-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+    transition: width 0.3s ease;
+    z-index: 999;
+}
+
+/* Bottom progress bar - fixed to bottom of reading content area */
+.reading-progress-bar {
+    position: fixed;
+    bottom: 0;
+    left: 300px; /* Matches left-pane width */
+    right: 0;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    color: #6b7280;
+    z-index: 997;
+    transition: all 0.3s ease;
+}
+
+/* Adjust when left pane is collapsed */
+.left-pane.collapsed ~ .center-pane .reading-progress-bar {
+    left: 0;
+}
+
+/* Adjust when right pane is open */
+.right-pane:not(.collapsed) ~ .reading-progress-bar {
+    right: 380px;
+}
+
+.progress-chapter {
+    font-weight: 500;
+    color: #374151;
+}
+
+.progress-time {
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+/* Dark theme */
+.theme-dark .reading-progress-bar {
+    background: rgba(30, 41, 59, 0.95);
+    border-top-color: #334155;
+}
+
+.theme-dark .progress-chapter {
+    color: #e2e8f0;
+}
+
+.theme-dark .progress-time {
+    color: #94a3b8;
+}
+
+/* Fade slightly when actively scrolling */
+.reading-progress-bar.scrolling {
+    opacity: 0.8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .reading-progress-bar {
+        left: 0;
+        padding: 0 1rem;
+        font-size: 12px;
+    }
+}
+
+/* Mark confusion button */
+#mark-confusion-btn.mark-active {
+    color: #dc3545;
+}
+
+#mark-confusion-btn.mark-active i {
+    animation: mark-pulse 0.3s ease-out;
+}
+
+@keyframes mark-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.mark-pin-icon:hover {
+    opacity: 1 !important;
+}
+
+/* ========================================
+   PDF Viewer Mode
+   ======================================== */
+#book-content.pdf-viewer-mode {
+    max-width: 100% !important;
+    padding: 0 !important;
+    line-height: normal !important;
+    font-size: inherit !important;
+    overflow: hidden !important;
+    /* Fill remaining viewport below the header (47px header + 3px progress line) */
+    height: calc(100vh - 50px) !important;
+}
+
+/* Syncfusion PDF Viewer container */
+#pdf-viewer-container {
+    width: 100%;
+    height: 100%;
+}
+
+/* Override Syncfusion viewer background to match our theme */
+.e-pv-viewer-container {
+    background: var(--bs-body-bg) !important;
+}
+
+/* Hide Syncfusion's default context menu (we use our own toolbar) */
+.e-pv-annotation-popup {
+    display: none !important;
+}
+
+/* PDF Toolbar - Readwise-style clean design */
+/* ─── PDF Header Controls (injected into shared header bar) ────────── */
+
+.pdf-header-controls {
+    gap: 4px;
+}
+
+.pdf-header-controls .btn {
+    min-width: 32px;
+    min-height: 32px;
+}
+
+.pdf-header-controls .btn svg {
+    display: block;
+}
+
+/* PDF Zoom Controls */
+.pdf-zoom-wrapper {
+    position: relative;
+}
+
+.pdf-zoom-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 14px;
+}
+
+.pdf-zoom-trigger .pdf-zoom-level {
+    font-size: 14px;
+    margin-right: 2px;
+}
+
+/* Zoom dropdown panel */
+.pdf-zoom-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bs-body-bg, #fff);
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    padding: 8px;
+    min-width: 200px;
+    z-index: 200;
+}
+
+.pdf-zoom-value-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 4px 8px 8px;
+}
+
+.pdf-zoom-value {
+    font-size: 16px;
+    font-weight: 500;
+    min-width: 30px;
+    text-align: center;
+    color: var(--bs-body-color, #212529);
+}
+
+.pdf-zoom-percent {
+    font-size: 14px;
+    color: var(--bs-secondary-color, #6c757d);
+    margin-left: -8px;
+}
+
+.pdf-zoom-decrease,
+.pdf-zoom-increase {
+    background: none;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--bs-body-color, #212529);
+    transition: background-color 0.15s;
+}
+
+.pdf-zoom-decrease:hover,
+.pdf-zoom-increase:hover {
+    background: var(--bs-tertiary-bg, #f0f0f0);
+}
+
+.pdf-zoom-dropdown-divider {
+    height: 1px;
+    background: var(--bs-border-color, #dee2e6);
+    margin: 4px 0;
+}
+
+.pdf-zoom-dropdown-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 12px;
+    background: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--bs-body-color, #212529);
+    transition: background-color 0.15s;
+}
+
+.pdf-zoom-dropdown-item:hover {
+    background: var(--bs-tertiary-bg, #f0f0f0);
+}
+
+.pdf-zoom-shortcut {
+    font-size: 12px;
+    color: var(--bs-secondary-color, #999);
+}
+
+/* PDF Page Input */
+.pdf-page-input {
+    width: 50px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 2px 4px;
+    border-radius: 4px;
+    -moz-appearance: textfield;
+}
+
+.pdf-page-input::-webkit-inner-spin-button,
+.pdf-page-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.pdf-page-total {
+    font-size: 14px;
+}
+
+/* Syncfusion viewer wrapper fills the book-content area */
+#book-content.pdf-viewer-mode .pdf-viewer-wrapper {
+    width: 100%;
+    height: 100%;
+}
+
+/* Dark theme adjustments */
+.theme-dark .pdf-zoom-dropdown {
+    background: var(--bs-body-bg, #1a1a2e);
+    border-color: var(--bs-border-color, #495057);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Dark theme: Syncfusion viewer background */
+.theme-dark .e-pv-viewer-container {
+    background: var(--bs-body-bg, #1a1a2e) !important;
+}
+
+/* Dark theme for PDF header controls */
+.theme-dark .pdf-header-controls .btn-light {
+    background-color: #334155;
+    color: #e2e8f0;
+    border-color: transparent;
+}
+
+.theme-dark .pdf-header-controls .btn-light:hover {
+    background-color: #475569;
+}
+
+/* ─── PDF Text View ─────────────────────────────────────────────── */
+.pdf-text-view {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--bs-body-color);
+}
+.pdf-text-view h1, .pdf-text-view h2, .pdf-text-view h3 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+.pdf-text-view p {
+    margin-bottom: 1rem;
+}
+.pdf-text-view-banner {
+    background: #fff3cd;
+    padding: 8px 16px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+.pdf-text-page {
+    margin-bottom: 0;
+}
+.pdf-text-page + .pdf-text-page {
+    border-top: 1px solid var(--bs-border-color);
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+.pdf-text-page-header {
+    font-size: 0.72rem;
+    color: var(--bs-secondary-color);
+    margin-bottom: 0.5rem;
+    user-select: none;
+}
+.pdf-text-page-content {
+    /* Ensure long unbroken content doesn't overflow */
+    overflow-wrap: break-word;
+}
+.pdf-text-page-content:empty::after {
+    content: '(blank page)';
+    color: var(--bs-secondary-color);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+/* Rich HTML content from mistune (tables, blockquotes, code, lists) */
+.pdf-text-view table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+.pdf-text-view th, .pdf-text-view td {
+    border: 1px solid var(--bs-border-color);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+}
+.pdf-text-view th {
+    background: var(--bs-tertiary-bg);
+    font-weight: 600;
+}
+.pdf-text-view blockquote {
+    border-left: 3px solid var(--bs-primary);
+    margin: 1rem 0;
+    padding: 0.5rem 1rem;
+    color: var(--bs-secondary-color);
+    background: var(--bs-tertiary-bg);
+}
+.pdf-text-view pre {
+    background: var(--bs-tertiary-bg);
+    padding: 1rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 1rem 0;
+}
+.pdf-text-view code {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.9em;
+}
+.pdf-text-view :not(pre) > code {
+    background: var(--bs-tertiary-bg);
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+}
+.pdf-text-view ul, .pdf-text-view ol {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+}
+.pdf-text-view li {
+    margin-bottom: 0.3rem;
+}
+.pdf-text-view hr {
+    border: none;
+    border-top: 1px solid var(--bs-border-color);
+    margin: 2rem 0;
+}
+
+/* Text View toggle button group */
+.pdf-view-toggle .btn.active {
+    background-color: var(--bs-primary);
+    color: white;
+    border-color: var(--bs-primary);
+}
+.pdf-view-toggle .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.pdf-view-toggle .btn.pulsing {
+    animation: pulse-text-view 1.5s ease-in-out infinite;
+}
+@keyframes pulse-text-view {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* Dark theme */
+.theme-dark .pdf-text-view {
+    color: #e2e8f0;
+}
+.theme-dark .pdf-view-toggle .btn-light {
+    background-color: #334155;
+    color: #e2e8f0;
+    border-color: transparent;
+}
+.theme-dark .pdf-view-toggle .btn-light:hover {
+    background-color: #475569;
+}
+.theme-dark .pdf-view-toggle .btn.active {
+    background-color: var(--bs-primary);
+    color: white;
+}

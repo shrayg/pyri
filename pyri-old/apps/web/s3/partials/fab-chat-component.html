@@ -1,0 +1,97 @@
+<!-- FAB (Floating Action Button) Chat Component -->
+<!-- Include this component on all pages except reading-interface and writing-workspace -->
+
+<!-- Floating Action Button -->
+<button
+    class="btn btn-primary btn-pyri p-0 btn-lg rounded-circle position-fixed btn-bottom-modal d-flex align-items-center justify-content-center"
+    id="fabChatToggle"
+    aria-label="Chat with Pyri"
+>
+    <img src="/assets/images/logos/pyri-symbol-white.png" width="24px" alt="Pyri">
+</button>
+
+<!-- FAB Chat Window (Messenger Style) -->
+<div class="fab-chat-window" id="fabChatWindow">
+    <!-- Chat Header -->
+    <div class="fab-chat-header">
+        <div class="d-flex align-items-center">
+            <img src="/assets/images/icons/chatbot-0.png" width="28px" alt="Chatbot">
+            <h6 class="mb-0 ms-2 fw-semibold text-white">Chat with Pyri</h6>
+        </div>
+        <button type="button" class="fab-chat-close" id="fabChatClose" aria-label="Close">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+
+    <!-- Chat Body -->
+    <div class="fab-chat-body">
+        <!-- Chat Messages -->
+        <div class="chat-modal-messages" id="chatModalMessages">
+            <!-- Welcome message -->
+            <div class="chat-message ai-message">
+                <div class="message-content">
+                    <div class="message-bubble">
+                        Hi! I'm Pyri, your AI reading companion. How can I help you today?
+                    </div>
+                    <div class="message-time">Just now</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Footer -->
+    <div class="fab-chat-footer">
+        <div class="pyri-input-container">
+            <input type="text" class="pyri-message-input" id="chatModalInput" placeholder="Ask me anything...">
+            <button class="pyri-input-btn" title="Voice input">
+                <i class="ti ti-microphone"></i>
+            </button>
+        </div>
+
+        <div class="chat-suggestions mt-2">
+            <button class="btn btn-sm btn-outline-secondary suggestion-btn font-12 d-flex align-items-center">
+                <i class="ti ti-bubble-text small me-1"></i> Save as thought
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- FAB Chat Styles -->
+<link rel="stylesheet" href="/assets/css/fab-chat.css">
+
+<!-- Pyri API Client Bundle (if not already loaded) -->
+<script>
+(function() {
+    // Wait for DOM elements to be ready before loading fab-chat.js
+    function loadFabChatScript() {
+        // Verify DOM elements exist
+        if (!document.getElementById('fabChatWindow') ||
+            !document.getElementById('fabChatToggle') ||
+            !document.getElementById('chatModalMessages')) {
+            console.log('FAB Chat: DOM elements not ready, waiting...');
+            setTimeout(loadFabChatScript, 50);
+            return;
+        }
+
+        if (typeof PyriAPIClient === 'undefined') {
+            const script = document.createElement('script');
+            script.src = '/assets/js/open-api/generated/pyri-api-client-bundle.js';
+            script.onload = function() {
+                // Load FAB chat after API client is loaded
+                const fabScript = document.createElement('script');
+                fabScript.src = '/assets/js/fab-chat.js';
+                document.body.appendChild(fabScript);
+            };
+            document.head.appendChild(script);
+        } else {
+            // API client already loaded, just load FAB chat
+            const fabScript = document.createElement('script');
+            fabScript.src = '/assets/js/fab-chat.js';
+            document.body.appendChild(fabScript);
+        }
+    }
+
+    // Start loading after a small delay to ensure DOM is ready
+    setTimeout(loadFabChatScript, 10);
+})();
+</script>

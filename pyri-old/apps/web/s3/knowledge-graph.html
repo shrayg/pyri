@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pyri - Knowledge Graph</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Work Sans (vibeeating-style UI) -->
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Working Page Specific CSS -->
+    <link href="assets/css/working-interface.css" rel="stylesheet">
+
+    <!-- Knowledge Graph Specific CSS -->
+    <link href="assets/css/knowledge-graph.css" rel="stylesheet">
+
+    <!-- Chat Enhancements CSS -->
+    <link href="assets/css/pyri-chat-enhancements.css" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/20250424-NH-Symbol.svg">
+    
+</head>
+<body class="working-page knowledge-graph" style="background-color: #faf8f5;">
+    <!-- Right pane opens/closes via node click and close button -->
+
+    <!-- Floating Graph Controls (vibeeating-style layout) -->
+    <div class="graph-top-controls" aria-label="Graph controls">
+        <button class="graph-control-btn" id="graph-rearrange-btn">
+            <i class="bi bi-shuffle"></i>
+            <span>Rearrange</span>
+        </button>
+        <button class="graph-control-btn icon-only" id="graph-group-btn" aria-label="Group">
+            <i class="bi bi-grid-3x3-gap"></i>
+        </button>
+        <button class="graph-control-btn icon-only" id="graph-lock-btn" aria-label="Lock Selection">
+            <i class="bi bi-unlock"></i>
+        </button>
+        <button class="graph-control-btn icon-only" id="graph-copy-link-btn" aria-label="Copy Link">
+            <i class="bi bi-link-45deg"></i>
+        </button>
+    </div>
+
+    <div class="graph-bottom-controls" aria-label="Graph search">
+        <button class="graph-control-btn icon-only glass" id="graph-random-btn" aria-label="Show Me Something Random">
+            <i class="bi bi-shuffle"></i>
+        </button>
+        <input class="graph-search-input" id="graph-search-input" type="text" placeholder="Search topics..." />
+    </div>
+
+    <div class="min-vh-100 d-flex">
+        <div class="flex-fill main-content-with-sidebar">
+            <div class="d-flex">
+                <div class="left-pane" id="left-pane">
+                    <div class="left-pane-nav pt-1 ps-3 d-flex align-items-center justify-content-between">
+                        <a href="/library" id="back-to-library-btn" class="toolbar-icon-btn me-2"
+                            aria-label="Back to Library" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                            data-bs-title="Back to Library">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                stroke-width="1.5" stroke="currentColor" aria-hidden="true" width="20" height="20">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                            </svg>
+                        </a>
+                        <button id="sidebar-toggle" class="toolbar-icon-btn" aria-label="Hide Left Panel"
+                            data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Hide Left Panel">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path opacity="0.2" d="M1 6C1 3.79086 2.79086 2 5 2H10V18H5C2.79086 18 1 16.2091 1 14V6Z"
+                                    fill="currentColor"></path>
+                                <path d="M8.51669 6.5C8.51669 6.77614 8.29283 7 8.01669 7H4.5C4.22386 7 4 6.77614 4 6.5C4 6.22386 4.22386 6 4.5 6H8.01669C8.29283 6 8.51669 6.22386 8.51669 6.5Z"
+                                    fill="currentColor"></path>
+                                <path d="M8.51669 8.5C8.51669 8.77614 8.29283 9 8.01669 9H4.5C4.22386 9 4 8.77614 4 8.5C4 8.22386 4.22386 8 4.5 8H8.01669C8.29283 8 8.51669 8.22386 8.51669 8.5Z"
+                                    fill="currentColor"></path>
+                                <path d="M8.01669 11C8.29283 11 8.51669 10.7761 8.51669 10.5C8.51669 10.2239 8.29283 10 8.01669 10H4.5C4.22386 10 4 10.2239 4 10.5C4 10.7761 4.22386 11 4.5 11H8.01669Z"
+                                    fill="currentColor"></path>
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M19 5C19 3.34315 17.6569 2 16 2H4C2.34315 2 1 3.34315 1 5V15C1 16.6569 2.34315 18 4 18H16C17.6569 18 19 16.6569 19 15V5ZM16 3.5H4C3.17157 3.5 2.5 4.17157 2.5 5V15C2.5 15.8284 3.17157 16.5 4 16.5H16C16.8284 16.5 17.5 15.8284 17.5 15V5C17.5 4.17157 16.8284 3.5 16 3.5Z"
+                                    fill="currentColor"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="pane-tabs pt-2 mx-2">
+                        <div class="pane-tab active" data-target="topics">Topics</div>
+                        <div class="pane-tab" data-target="options">Options</div>
+                    </div>
+
+                    <!-- Topics Tab Content -->
+                    <div class="tab-content active" id="topics">
+                        <div class="topics-sidebar">
+                            <div class="topics-header">
+                                <h3 class="topics-title fs-6 fw-semibold d-flex align-items-center">
+                                    <span class="me-2">Topics</span>
+                                </h3>
+                                <span class="topics-count" id="topics-count">0</span>
+                            </div>
+                            <div class="search-container">
+                                <input type="text" class="form-control" placeholder="Search topics..." id="topicSearch">
+                            </div>
+                            <div class="topics-list" id="topics-list">
+                                <div class="text-center py-4">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading topics...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Insights tab removed - not needed for current version -->
+
+                    <!-- Sources tab removed - not needed for current version -->
+
+                    <!-- Options Tab Content -->
+                    <div class="tab-content" id="options">
+                        <div class="options-sidebar p-3">
+                            <h6 class="fw-semibold mb-3" style="font-size: 13px; color: #666; text-transform: uppercase; letter-spacing: 0.5px;">Graph Type</h6>
+                            <div class="mb-4" id="graph-type-filters">
+                                <label class="graph-type-checkbox" style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; cursor: pointer; margin-bottom: 6px; transition: all 0.2s;">
+                                    <input type="checkbox" class="form-check-input graph-type-filter" value="lattice" checked style="margin: 0;">
+                                    <div style="width: 10px; height: 10px; border-radius: 50%; background: #E8956D; flex-shrink: 0;"></div>
+                                    <div>
+                                        <div style="font-size: 13px; font-weight: 600; color: #1a1a1a;">Lattice</div>
+                                        <div style="font-size: 11px; color: #888;">Your knowledge graph</div>
+                                    </div>
+                                </label>
+                                <label class="graph-type-checkbox" style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; cursor: pointer; margin-bottom: 6px; transition: all 0.2s;">
+                                    <input type="checkbox" class="form-check-input graph-type-filter" value="shadow" checked style="margin: 0;">
+                                    <div style="width: 10px; height: 10px; border-radius: 50%; background: #B0A3D4; flex-shrink: 0;"></div>
+                                    <div>
+                                        <div style="font-size: 13px; font-weight: 600; color: #1a1a1a;">Shadow Graph</div>
+                                        <div style="font-size: 11px; color: #888;">Predicted learning targets</div>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <h6 class="fw-semibold mb-3" style="font-size: 13px; color: #666; text-transform: uppercase; letter-spacing: 0.5px;">Node Types</h6>
+                            <div class="row g-2" id="topic-type-filters">
+                                <div class="text-center py-4">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading options...</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Data Management moved to settings -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Pane - Graph Visualization -->
+                <div class="center-pane w-100 ms-0 pt-0">
+                    <!-- Budget indicator (kept for data, hidden via CSS to match vibeeating) -->
+                    <div id="graph-budget-indicator" style="display: none;"></div>
+                    <div class="graph-content p-0 d-flex align-items-center justify-content-center h-100" style="position: relative;">
+                        <div id="graph-container" style="width: 100%; height: 100%;">
+                            <div class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading knowledge graph...</span>
+                                </div>
+                                <p class="mt-3 text-muted">Loading your personal knowledge graph...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Pane - Node Details and Ask Pyri -->
+                <div class="right-pane h-100 collapsed" id="right-pane">
+                    <!-- Hidden elements for fab-chat.js compatibility -->
+                    <button id="fabChatToggle" style="display: none;"></button>
+
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 8px;">
+                        <div class="d-flex pane-tabs">
+                            <div class="pane-tab active" data-target="node-details-tab">Concept Details</div>
+                            <div class="pane-tab" data-target="chat-tab">
+                                Ask Pyri
+                                <div class="pyri-breathing-orb"></div>
+                            </div>
+                            <button id="fabChatClose" style="display: none;"></button>
+                        </div>
+                        <button id="right-pane-close-btn" style="background: none; border: none; color: #9ca3af; font-size: 18px; padding: 0; line-height: 1; cursor: pointer;" aria-label="Close panel">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+
+                    <!-- Chat Tab Content (acts as fabChatWindow for fab-chat.js) -->
+                    <div class="tab-content" id="chat-tab">
+                        <div class="pyri-chat-panel" id="fabChatWindow">
+                            <!-- Chat Messages -->
+                            <div class="pyri-chat-messages" id="chatModalMessages">
+                                <!-- Welcome message -->
+                                <div class="chat-message ai-message">
+                                    <div class="message-content">
+                                        <div class="message-bubble">
+                                            Hi! I'm Pyri, your AI reading companion. How can I help you today?
+                                        </div>
+                                        <div class="message-time">Just now</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Chat Input -->
+                            <div class="pyri-chat-input">
+                                <div class="pyri-input-container">
+                                    <input type="text" class="pyri-message-input" id="chatModalInput" placeholder="Ask me anything...">
+                                    <button class="pyri-input-btn" title="Voice input">
+                                        <i class="ti ti-microphone"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Node Details Tab Content -->
+                    <div class="tab-content active" id="node-details-tab">
+                        <div class="node-detail-container" id="nodeDetailContent">
+                            <div class="text-center py-4 text-muted">
+                                <i class="bi bi-diagram-3 fs-1"></i>
+                                <p class="mt-3">Select a node to view details</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Simplebar -->
+    <script src="https://cdn.jsdelivr.net/npm/simplebar@latest/dist/simplebar.min.js"></script>
+    <!-- Solar icons -->
+    <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+
+    <!-- D3.js for graph visualization -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- Force Graph Canvas Library -->
+    <script src="assets/js/force-graph.min.js?v=1.44.0"></script>
+
+    <!-- Pyri API Client Bundle -->
+    <script src="assets/js/logger-bundle.js"></script>
+    <script src="assets/js/pyri-api-client-bundle.js?v=20251102"></script>
+
+    <!-- API Client Authentication Configuration -->
+    <script>
+        // Configure JWT authentication for API client
+        (function() {
+            if (typeof PyriAPIClient !== 'undefined' && PyriAPIClient.ApiClient) {
+                const apiClient = PyriAPIClient.ApiClient.instance;
+                apiClient.basePath = '/api';
+
+                // Set up Bearer token authentication
+                apiClient.authentications.bearerAuth.accessToken = function() {
+                    // Check both token names for compatibility
+                    let token = localStorage.getItem('pyri_auth_token') || localStorage.getItem('auth_token');
+
+                    // Fallback to sessionStorage if not in localStorage
+                    if (!token) {
+                        token = sessionStorage.getItem('pyri_auth_token') || sessionStorage.getItem('auth_token');
+                        // Migrate to localStorage for persistence
+                        if (token) {
+                            localStorage.setItem('pyri_auth_token', token);
+                        }
+                    }
+
+                    return token;
+                };
+
+                console.log('[KG] API client authentication configured');
+            }
+        })();
+    </script>
+
+    <!-- FAB Chat Script (reused for right pane chat) -->
+    <script src="assets/js/fab-chat.js"></script>
+
+    <!-- Initialize FAB Chat for Knowledge Graph (always-visible chat panel) -->
+    <script>
+        // Wait for FAB Chat to initialize, then load and render history
+        (function() {
+            function initKnowledgeGraphChat() {
+                if (typeof window.fabChat !== 'undefined' && window.fabChat.loadHistory) {
+                    // Load and render chat history since panel is always visible
+                    window.fabChat.loadHistory();
+                    console.log('[KG] Chat history loaded for always-visible panel');
+                } else {
+                    // Retry if fab-chat not ready yet
+                    setTimeout(initKnowledgeGraphChat, 100);
+                }
+            }
+
+            // Start initialization after a delay to ensure fab-chat setup is complete
+            setTimeout(initKnowledgeGraphChat, 500);
+        })();
+    </script>
+
+    <!-- Knowledge Graph ES6 Modules (Modularized System) -->
+    <script type="module" src="assets/js/knowledge-graph-modules/index.js?v=es6-modules-20251112"></script>
+
+    <!-- Back Button Return-to-Reading Navigation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            const returnTo = params.get('return_to');
+            const bookId = params.get('book_id');
+            const backBtn = document.getElementById('back-to-library-btn');
+
+            if (returnTo === 'reading-interface' && bookId && backBtn) {
+                backBtn.href = `/reading-interface?book_id=${bookId}`;
+                backBtn.setAttribute('data-bs-title', 'Back to Reading');
+                backBtn.setAttribute('aria-label', 'Back to Reading');
+            }
+        });
+    </script>
+
+    <!-- Reset PKG Confirmation Modal -->
+    <div class="modal fade" id="resetPkgModal" tabindex="-1" aria-labelledby="resetPkgModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title text-danger" id="resetPkgModalLabel">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        Reset Knowledge Graph
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-danger" role="alert">
+                        <h6 class="alert-heading fw-bold mb-2">
+                            <i class="bi bi-exclamation-octagon me-2"></i>
+                            WARNING: This action is permanent and cannot be undone!
+                        </h6>
+                        <p class="mb-0 small">
+                            This will permanently delete:
+                        </p>
+                        <ul class="small mb-0 mt-2">
+                            <li>All knowledge nodes and concepts</li>
+                            <li>All relationships between concepts</li>
+                            <li>All evidence and insights</li>
+                            <li>All topic categorizations</li>
+                        </ul>
+                    </div>
+
+                    <p class="mb-3">
+                        To confirm this action, please type <strong class="text-danger">DELETE MY KNOWLEDGE GRAPH</strong> in the field below:
+                    </p>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="reset-confirmation-input"
+                        placeholder="Type here to confirm"
+                        autocomplete="off"
+                    >
+                    <div class="form-text text-danger small" id="reset-confirmation-error" style="display: none;">
+                        Please type the exact phrase to confirm.
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle me-1"></i> Cancel
+                    </button>
+                    <button type="button" class="btn btn-danger" id="confirm-reset-button" disabled>
+                        <i class="bi bi-trash3 me-1"></i> Delete Everything
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

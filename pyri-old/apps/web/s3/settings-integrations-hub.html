@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pyri - Settings Integrations Hub (Coming Soon)</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@2.44.0/tabler-icons.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/custom-style.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--pyri-font-inter);
+        }
+        
+        .construction-container {
+            max-width: 600px;
+            padding: 2rem;
+        }
+        
+        .construction-card {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 1px solid var(--pyri-gray-light);
+        }
+        
+        .construction-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #10B981 0%, var(--pyri-green-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            animation: pulse 2s infinite;
+        }
+        
+        .construction-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .construction-title {
+            font-family: var(--pyri-font-jakarta);
+            font-weight: 600;
+            color: var(--pyri-text-primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .construction-subtitle {
+            color: var(--pyri-text-secondary);
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .construction-description {
+            color: var(--pyri-text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .btn-home {
+            background: linear-gradient(135deg, var(--pyri-primary) 0%, var(--pyri-primary-hover) 100%);
+            border: none;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+            color: white;
+        }
+        
+        .logo {
+            margin-bottom: 1rem;
+        }
+        
+        .logo img {
+            height: 40px;
+        }
+        
+        .features-preview {
+            background: var(--pyri-bg-light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .features-preview h6 {
+            color: var(--pyri-text-primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-item {
+            color: var(--pyri-text-secondary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-item i {
+            color: var(--pyri-green);
+            margin-right: 0.5rem;
+        }
+        
+        .integration-preview {
+            background: var(--pyri-bg-green-light);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            border-left: 4px solid var(--pyri-green);
+        }
+        
+        .integration-preview h6 {
+            color: var(--pyri-green-dark);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .integration-preview p {
+            color: var(--pyri-text-secondary);
+            margin: 0;
+            font-size: 0.875rem;
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SettingsPage",
+      "name": "Integrations Hub",
+      "description": "Connect third-party services to your Pyri account"
+    }
+    </script>
+  <script src="/assets/js/logger-bundle.js"></script>
+</head>
+
+<body>
+    <div class="construction-container">
+        <div class="construction-card">
+            <!-- Logo -->
+            <div class="logo">
+                <img src="./assets/images/logos/pyri-logo-dark.png" alt="Pyri" class="img-fluid">
+            </div>
+            
+            <!-- Construction Icon -->
+            <div class="construction-icon">
+                <i class="ti ti-plug-connected"></i>
+            </div>
+            
+            <!-- Title and Description -->
+            <h1 class="construction-title">Settings Integrations Hub</h1>
+            <p class="construction-subtitle">Coming Soon</p>
+            
+            <div class="construction-description">
+                <p>We're building a comprehensive integrations hub that will connect Pyri with your favorite tools and services, creating a seamless learning ecosystem.</p>
+            </div>
+            
+            <!-- Integration Preview -->
+            <div class="integration-preview">
+                <h6><i class="ti ti-apps me-2"></i>Connected Learning Experience</h6>
+                <p>Connect with note-taking apps, cloud storage, citation managers, and more to create your perfect learning workflow.</p>
+            </div>
+            
+            <!-- Features Preview -->
+            <div class="features-preview">
+                <h6>Planned Integrations:</h6>
+                <div class="feature-item">
+                    <i class="ti ti-check"></i>
+                    <span>Note-taking apps (Notion, Obsidian, Roam)</span>
+                </div>
+                <div class="feature-item">
+                    <i class="ti ti-check"></i>
+                    <span>Cloud storage (Google Drive, Dropbox)</span>
+                </div>
+                <div class="feature-item">
+                    <i class="ti ti-check"></i>
+                    <span>Reference managers (Zotero, Mendeley)</span>
+                </div>
+                <div class="feature-item">
+                    <i class="ti ti-check"></i>
+                    <span>Calendar and task management tools</span>
+                </div>
+            </div>
+            
+            <!-- Call to Action -->
+            <div class="mt-4">
+                <a href="./" class="btn-home">
+                    <i class="ti ti-arrow-left me-2"></i>
+                    Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/fab-chat-loader.js"></script>
+</body>
+</html>

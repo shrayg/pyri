@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authenticating - Pyri</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+     
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./assets/css/lp-style.css">
+    
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="./assets/images/20250424-NH-Symbol.svg">
+</head>
+
+<body class="bg-light">
+    <div class="container-fluid vh-100 d-flex align-items-center justify-content-center">
+        <div class="row justify-content-center w-100">
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5 text-center">
+                        <!-- Logo -->
+                        <div class="mb-4">
+                            <img src="./assets/images/logos/pyri-logo-dark.png" alt="Pyri" height="50">
+                        </div>
+                        
+                        <!-- Loading State -->
+                        <div id="loading-state">
+                            <div class="spinner-border text-primary mb-3" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <h4 class="mb-3">Authenticating...</h4>
+                            <p class="text-muted">
+                                Please wait while we complete your sign-in.
+                            </p>
+                        </div>
+                        
+                        <!-- Success State -->
+                        <div id="success-state" class="d-none">
+                            <div class="text-success mb-3">
+                                <i class="bi bi-check-circle-fill" style="font-size: 3rem;"></i>
+                            </div>
+                            <h4 class="mb-3 text-success">Welcome to Pyri!</h4>
+                            <p class="text-muted">
+                                Authentication successful. Redirecting you to the home page...
+                            </p>
+                        </div>
+                        
+                        <!-- Error State -->
+                        <div id="error-state" class="d-none">
+                            <div class="text-danger mb-3">
+                                <i class="bi bi-exclamation-triangle-fill" style="font-size: 3rem;"></i>
+                            </div>
+                            <h4 class="mb-3 text-danger">Authentication Failed</h4>
+                            <p class="text-muted mb-4" id="error-message">
+                                We couldn't complete your sign-in. Please try again.
+                            </p>
+                            <a href="#" class="btn btn-primary btn-pyri" onclick="clearSessionAndReturnHome(event)">Return to Home</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Help -->
+                <div class="text-center mt-4">
+                    <small class="text-muted">
+                        Having trouble? <a href="mailto:help@pyri.app" class="text-decoration-none">Contact Support</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- OpenAPI Generated Client with Interceptor -->
+    <script src="./assets/js/logger-bundle.js"></script>
+    <script src="./assets/js/pyri-api-client-bundle.js"></script>
+
+    <!-- JWT Authentication Interceptor -->
+    <script src="./assets/js/jwt-auth-interceptor.js"></script>
+    
+    <!-- Centralized Auth Configuration -->
+    <script src="./assets/js/auth-config.js"></script>
+    
+    <!-- Import oidc-client-ts via CDN -->
+    <script type="module">
+        import { UserManager, WebStorageStateStore } from 'https://cdn.skypack.dev/oidc-client-ts';
+        
+        class AuthCallback {
+            constructor() {
+                this.userManager = null;
+                this.initializeWithConfig();
+            }
+            
+            async initializeWithConfig() {
+                try {
+                    console.log('Initializing auth callback with centralized config...');
+                    
+                    // Wait for auth config to be initialized
+                    await window.authConfig.waitForInitialization();
+                    
+                    if (!window.authConfig) {
+                        throw new Error('Auth configuration not available');
+                    }
+                    
+                    console.log('Centralized auth config loaded for callback');
+                    
+                    await this.initializeUserManager();
+                    this.handleCallback();
+                    
+                } catch (error) {
+                    console.error('Failed to initialize callback handler:', error);
+                    this.showErrorState(error.message || 'Failed to load authentication configuration');
+                }
+            }
+            
+            async initializeUserManager() {
+                // Get centralized OIDC configuration
+                const cognitoAuthConfig = await window.authConfig.getOidcConfig();
+                
+                // Add callback-specific settings
+                cognitoAuthConfig.userStore = new WebStorageStateStore({ store: window.sessionStorage });
+                
+                this.userManager = new UserManager(cognitoAuthConfig);
+                console.log('UserManager initialized for callback with centralized config');
+            }
+            
+            async handleCallback() {
+                try {
+                    console.log('Processing authentication callback...');
+                    
+                    // Show loading state
+                    this.showLoadingState();
+                    
+                    // Process the callback using oidc-client-ts
+                    const user = await this.userManager.signinRedirectCallback();
+                    
+                    if (user && user.profile) {
+                        console.log('Authentication successful:', user.profile);
+                        
+                        // Clean up our manual state
+                        sessionStorage.removeItem('cognito_auth_state');
+                        
+                        // Show success state
+                        this.showSuccessState(user);
+                        
+                        // Wait a moment, then exchange tokens with backend
+                        setTimeout(async () => {
+                            await this.redirectToApp(user);
+                        }, 2000);
+                        
+                    } else {
+                        throw new Error('No user data received from authentication service');
+                    }
+                    
+                } catch (error) {
+                    console.error('Authentication callback failed:', error);
+                    this.showErrorState(error.message || 'Authentication failed');
+                    
+                    // Log the error details for debugging
+                    console.error('Full error details:', {
+                        message: error.message,
+                        stack: error.stack,
+                        url: window.location.href,
+                        timestamp: new Date().toISOString()
+                    });
+                }
+            }
+            
+            showLoadingState() {
+                document.getElementById('loading-state').classList.remove('d-none');
+                document.getElementById('success-state').classList.add('d-none');
+                document.getElementById('error-state').classList.add('d-none');
+            }
+            
+            showSuccessState(user) {
+                document.getElementById('loading-state').classList.add('d-none');
+                document.getElementById('success-state').classList.remove('d-none');
+                document.getElementById('error-state').classList.add('d-none');
+                
+                // Update success message with user's name or email
+                const welcomeMessage = document.querySelector('#success-state h4');
+                if (user.profile.given_name) {
+                    welcomeMessage.textContent = `Welcome to Pyri, ${user.profile.given_name}!`;
+                } else if (user.profile.email) {
+                    welcomeMessage.textContent = `Welcome to Pyri!`;
+                }
+            }
+            
+            showErrorState(errorMessage) {
+                document.getElementById('loading-state').classList.add('d-none');
+                document.getElementById('success-state').classList.add('d-none');
+                document.getElementById('error-state').classList.remove('d-none');
+                
+                // Update error message
+                const errorElement = document.getElementById('error-message');
+                const message = errorMessage || 'An unexpected error occurred during authentication.';
+                
+                if (message.includes && message.includes('State parameter mismatch')) {
+                    errorElement.textContent = 'Security validation failed. Please try signing in again.';
+                } else if (message.includes && message.includes('No user data')) {
+                    errorElement.textContent = 'Authentication service did not return user information. Please try again.';
+                } else {
+                    errorElement.textContent = message;
+                }
+            }
+            
+            async redirectToApp(user) {
+                try {
+                    console.log('Logging in user via backend API...');
+                    console.log('Processing authentication callback...');
+                    console.log('Authentication successful:', user.profile);
+                    
+                    // Extract authentication data from oidc-client-ts user object
+                    const accessToken = user.access_token || user.id_token;
+                    const email = user.profile?.email;
+                    const sub = user.profile?.sub;
+                    
+                    console.log('Extracted auth data:', { 
+                        hasAccessToken: !!accessToken,
+                        email, 
+                        sub
+                    });
+                    
+                    if (!accessToken || !email) {
+                        console.error('Missing required authentication data:', { 
+                            hasAccessToken: !!accessToken,
+                            email,
+                            sub
+                        });
+                        throw new Error('Missing access token or email from authentication');
+                    }
+                    
+                    // Use the OpenAPI client - create a fresh instance for login (no auth needed for login endpoint)
+                    const PyriApiClient = window.PyriAPIClient;
+                    const authApi = new PyriApiClient.AuthenticationApi();
+                    
+                    // Call login API to get JWT token
+                    console.log('Calling login API with data:', { access_token: accessToken, email: email, sub: sub });
+                    
+                    const loginResult = await authApi.userLogin({
+                        access_token: accessToken,
+                        email: email,
+                        sub: sub
+                    });
+                    
+                    console.log('Raw login API response:', loginResult);
+                    console.log('Response type:', typeof loginResult);
+                    console.log('Response properties:', Object.keys(loginResult));
+                    
+                    if (loginResult.success) {
+                        console.log('Backend login successful:', loginResult);
+                        // Store JWT token for future API calls
+                        if (loginResult.token) {
+                            // Store in sessionStorage only (more secure - cleared when tab closes)
+                            sessionStorage.setItem('pyri_auth_token', loginResult.token);
+                            sessionStorage.setItem('pyri_user_id', loginResult.user_id);
+                            sessionStorage.setItem('pyri_user_email', loginResult.email);
+                            
+                            console.log('JWT token stored in sessionStorage');
+                            console.log('Token preview:', loginResult.token.substring(0, 20) + '...');
+                        } else {
+                            alert('No JWT token received from login API!');
+                            console.error('No JWT token received from login API!');
+                        }
+                        
+                        // Check if we have a saved URL to redirect to (from session expiration)
+                        const savedUrl = sessionStorage.getItem('pyri_redirect_after_login');
+                        if (savedUrl) {
+                            sessionStorage.removeItem('pyri_redirect_after_login');
+                            console.log('Restoring saved URL after login:', savedUrl);
+                            
+                            // Parse the URL to get just the path
+                            try {
+                                const url = new URL(savedUrl);
+                                // Update success message
+                                const redirectMessage = document.querySelector('#success-state p');
+                                redirectMessage.textContent = 'Authentication successful. Returning to your previous page...';
+                                
+                                // Redirect to the saved path
+                                window.location.href = url.pathname + url.search + url.hash;
+                                return;
+                            } catch (e) {
+                                // If URL parsing fails, continue with normal redirect
+                                console.error('Failed to parse saved URL:', e);
+                            }
+                        }
+                        
+                        // Normal redirect flow (no saved URL)
+                        const redirectTo = loginResult.redirect_to;
+                        const isNewUser = loginResult.is_new_user;
+                        
+                        console.log('User login status:', {
+                            isNewUser: isNewUser,
+                            redirectTo: redirectTo,
+                            userId: loginResult.user_id
+                        });
+                        
+                        // Update the success message to reflect the redirect
+                        const redirectMessage = document.querySelector('#success-state p');
+                        if (redirectTo === 'onboarding') {
+                            redirectMessage.textContent = 'Welcome to Pyri! Let\'s set up your learning journey...';
+                        } else if (isNewUser) {
+                            redirectMessage.textContent = 'Welcome to Pyri! Let\'s get you started...';
+                        } else {
+                            redirectMessage.textContent = 'Welcome back! Taking you to your dashboard...';
+                        }
+                        
+                        // Redirect to the appropriate page
+                        console.log(`Redirecting to: /${redirectTo}`);
+                        window.location.href = `/${redirectTo}`;
+                    } else {
+                        throw new Error('Backend login failed: ' + (loginResult.error || 'Unknown error'));
+                    }
+                    
+                } catch (error) {
+                    console.error('Failed to complete login process:', error);
+                    console.log('Falling back to default redirect');
+                    
+                    // Fallback to app user page if API call fails
+                    window.location.href = '/home-app-user';
+                }
+            }
+        }
+        
+        // Function to clear all session data and return to home
+        window.clearSessionAndReturnHome = function(event) {
+            event.preventDefault();
+            
+            console.log('Clearing all session data after auth failure...');
+            
+            try {
+                // Clear all sessionStorage (includes Cognito tokens, auth state, etc.)
+                sessionStorage.clear();
+                console.log('SessionStorage cleared');
+                
+                // Clear all localStorage (includes reading positions, user preferences, etc.)
+                localStorage.clear();
+                console.log('LocalStorage cleared');
+                
+                // Also try to clear any Cognito-specific storage if available
+                if (window.cognitoAuth) {
+                    try {
+                        // Clear any internal Cognito state
+                        window.cognitoAuth.clearStorage?.();
+                    } catch (cognitoError) {
+                        console.log('Cognito cleanup error (non-critical):', cognitoError);
+                    }
+                }
+                
+                console.log('All session data cleared. Redirecting to homepage...');
+                
+            } catch (error) {
+                console.error('Error clearing session data:', error);
+            }
+            
+            // Force redirect to homepage to ensure clean state
+            window.location.href = '/';
+        };
+        
+        // Initialize callback handler when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            new AuthCallback();
+        });
+    </script>
+</body>
+</html>

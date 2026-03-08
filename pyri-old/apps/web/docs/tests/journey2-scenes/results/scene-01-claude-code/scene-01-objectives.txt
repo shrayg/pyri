@@ -1,0 +1,10 @@
+NO OBJECTIVES GENERATED
+
+The Objectives tab showed "No reading objectives yet" with a prompt to "Generate one to start your focused reading session."
+
+Clicking the "Generate" button resulted in:
+- API call to: http://localhost:8080/api/reading-interface---?action=generate_objective
+- HTTP Status: 400 Bad Request
+- Console error: "Failed to generate objective: Object"
+
+No objectives were auto-generated on session start as expected by the test specification.

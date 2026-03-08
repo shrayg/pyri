@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Detail - Pyri Reading Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #F9FAFB;
+            color: #1F2937;
+            line-height: 1.6;
+        }
+        
+        /* Layout */
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: #FFFFFF;
+            border-right: 1px solid #E5E7EB;
+            padding: 24px;
+            overflow-y: auto;
+        }
+        
+        .logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #3B82F6;
+            margin-bottom: 32px;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            color: #6B7280;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .nav-item:hover {
+            background: #F3F4F6;
+            color: #1F2937;
+        }
+        
+        .nav-item.active {
+            background: #DBEAFE;
+            color: #1D4ED8;
+        }
+        
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        /* Book Header */
+        .book-header {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .book-header-top {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 24px;
+        }
+        
+        .book-cover {
+            width: 160px;
+            height: 240px;
+            background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 300;
+            box-shadow: 0 8px 16px rgba(59, 130, 246, 0.2);
+        }
+        
+        .book-info {
+            flex: 1;
+        }
+        
+        .book-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 8px;
+        }
+        
+        .book-author {
+            font-size: 1.1rem;
+            color: #6B7280;
+            margin-bottom: 16px;
+        }
+        
+        .book-meta {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #6B7280;
+            font-size: 0.95rem;
+        }
+        
+        .meta-icon {
+            width: 18px;
+            height: 18px;
+            opacity: 0.6;
+        }
+        
+        .book-progress {
+            background: #F3F4F6;
+            border-radius: 8px;
+            height: 8px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6);
+            width: 73%;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-text {
+            font-size: 0.9rem;
+            color: #6B7280;
+        }
+        
+        .book-actions {
+            display: flex;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E7EB;
+        }
+        
+        .btn {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .btn-primary {
+            background: #3B82F6;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2563EB;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #F3F4F6;
+            color: #374151;
+            border: 1px solid #E5E7EB;
+        }
+        
+        .btn-secondary:hover {
+            background: #E5E7EB;
+        }
+        
+        /* Content Sections */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .content-section {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content-section.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #E5E7EB;
+        }
+        
+        .section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1F2937;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-badge {
+            background: #EEF2FF;
+            color: #6366F1;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .section-action {
+            color: #3B82F6;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .section-action:hover {
+            color: #2563EB;
+        }
+        
+        /* Highlights & Notes */
+        .highlight-item {
+            padding: 16px;
+            margin-bottom: 12px;
+            background: #F9FAFB;
+            border-left: 3px solid #3B82F6;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        
+        .highlight-item:hover {
+            background: #F3F4F6;
+            transform: translateX(4px);
+        }
+        
+        .highlight-text {
+            font-family: 'Crimson Text', serif;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #1F2937;
+            margin-bottom: 8px;
+        }
+        
+        .highlight-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #9CA3AF;
+        }
+        
+        .highlight-note {
+            background: #FFFFFF;
+            padding: 8px 12px;
+            margin-top: 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #374151;
+            font-style: italic;
+            border: 1px solid #E5E7EB;
+        }
+        
+        /* PKG Connections */
+        .connection-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: #F9FAFB;
+            border-radius: 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .connection-item:hover {
+            background: #EEF2FF;
+            transform: translateX(4px);
+        }
+        
+        .connection-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #8B5CF6, #6366F1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        
+        .connection-info {
+            flex: 1;
+        }
+        
+        .connection-title {
+            font-weight: 500;
+            color: #1F2937;
+            margin-bottom: 2px;
+        }
+        
+        .connection-count {
+            font-size: 0.85rem;
+            color: #6B7280;
+        }
+        
+        .connection-arrow {
+            color: #9CA3AF;
+        }
+        
+        /* Reflections */
+        .reflection-item {
+            padding: 16px;
+            margin-bottom: 12px;
+            background: #F9FAFB;
+            border-radius: 8px;
+            border: 1px solid #E5E7EB;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .reflection-item:hover {
+            background: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .reflection-date {
+            font-size: 0.85rem;
+            color: #6B7280;
+            margin-bottom: 8px;
+        }
+        
+        .reflection-summary {
+            color: #1F2937;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .reflection-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: #9CA3AF;
+        }
+        
+        .reflection-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        /* Insights Summary */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        
+        .insight-card {
+            background: #F9FAFB;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #E5E7EB;
+        }
+        
+        .insight-value {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3B82F6;
+            margin-bottom: 4px;
+        }
+        
+        .insight-label {
+            font-size: 0.9rem;
+            color: #6B7280;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-end;
+        }
+        
+        .fab {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #3B82F6;
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s;
+        }
+        
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+        
+        .fab-menu {
+            background: white;
+            border-radius: 8px;
+            padding: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+        }
+        
+        .fab-menu.show {
+            display: block;
+        }
+        
+        .fab-menu-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 4px;
+            color: #374151;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+        
+        .fab-menu-item:hover {
+            background: #F3F4F6;
+        }
+        
+        /* Tags */
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-right: 8px;
+        }
+        
+        .tag-blue {
+            background: #EEF2FF;
+            color: #6366F1;
+        }
+        
+        .tag-green {
+            background: #D1FAE5;
+            color: #059669;
+        }
+        
+        .tag-yellow {
+            background: #FEF3C7;
+            color: #D97706;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">Pyri</div>
+            <nav>
+                <a href="#" class="nav-item">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item active">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    My Library
+                </a>
+                <a href="#" class="nav-item">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                    Daily Reflection
+                </a>
+                <a href="#" class="nav-item">
+                    <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    Knowledge Graph
+                </a>
+            </nav>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Book Header -->
+            <div class="book-header">
+                <div class="book-header-top">
+                    <div class="book-cover">MF</div>
+                    <div class="book-info">
+                        <h1 class="book-title">Milton Friedman: The Last Conservative</h1>
+                        <p class="book-author">by Jennifer Burns</p>
+                        
+                        <div class="book-meta">
+                            <div class="meta-item">
+                                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span>Started Mar 25 • Finished Apr 2</span>
+                            </div>
+                            <div class="meta-item">
+                                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                <span>512 pages • 8 days</span>
+                            </div>
+                            <div class="meta-item">
+                                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                                </svg>
+                                <span>Economics, Biography</span>
+                            </div>
+                        </div>
+                        
+                        <div class="book-progress" style="background: #D1FAE5;">
+                            <div class="progress-fill" style="width: 100%; background: linear-gradient(90deg, #10B981, #059669);"></div>
+                        </div>
+                        <p class="progress-text" style="color: #059669;">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display: inline-block; vertical-align: middle; margin-right: 4px;">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            Completed • Finished Apr 2, 2025
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="book-actions">
+                    <button class="btn btn-primary">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                        Create Synthesis
+                    </button>
+                    <button class="btn btn-secondary">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                        Discuss with Pyri
+                    </button>
+                    <button class="btn btn-secondary">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Export Notes
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Insights Summary -->
+            <div class="content-section full-width" style="margin-bottom: 24px;">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        Completion Summary
+                        <span class="tag tag-green" style="margin-left: 8px;">Completed</span>
+                    </h2>
+                </div>
+                <div class="insights-grid" style="grid-template-columns: repeat(4, 1fr);">
+                    <div class="insight-card">
+                        <div class="insight-value">104</div>
+                        <div class="insight-label">Literature Notes</div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-value">24</div>
+                        <div class="insight-label">Permanent Notes</div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-value">12</div>
+                        <div class="insight-label">Discussions</div>
+                    </div>
+                    <div class="insight-card">
+                        <div class="insight-value">18.5h</div>
+                        <div class="insight-label">Total Reading Time</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Literature Notes -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            Literature Notes
+                            <span class="section-badge">104</span>
+                        </h2>
+                        <a href="#" class="section-action">View All →</a>
+                    </div>
+                    
+                    <div class="highlight-item">
+                        <div class="highlight-text">
+                            "Inflation is always and everywhere a monetary phenomenon."
+                        </div>
+                        <div class="highlight-meta">
+                            <span>Chapter 3 • Page 89</span>
+                            <span class="tag tag-blue">Monetarism</span>
+                        </div>
+                        <div class="highlight-note">
+                            This is the core of Friedman's belief - control money supply to control inflation
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-item">
+                        <div class="highlight-text">
+                            "The great advances of civilization, whether in architecture or painting, in science or literature, have never come from centralized government."
+                        </div>
+                        <div class="highlight-meta">
+                            <span>Chapter 5 • Page 156</span>
+                            <span class="tag tag-green">Free Markets</span>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight-item">
+                        <div class="highlight-text">
+                            "Utility was admittedly a slippery concept. It could not be directly observed or measured. The way to see it was through price."
+                        </div>
+                        <div class="highlight-meta">
+                            <span>Chapter 2 • Page 31</span>
+                            <span class="tag tag-yellow">Economic Theory</span>
+                        </div>
+                        <div class="highlight-note">
+                            Connection to behavioral economics - price reveals preference
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Permanent Notes -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            Permanent Notes
+                            <span class="section-badge">24</span>
+                        </h2>
+                        <a href="#" class="section-action">Explore →</a>
+                    </div>
+                    
+                    <div class="connection-item">
+                        <div class="connection-icon">📊</div>
+                        <div class="connection-info">
+                            <div class="connection-title">Economic Methodology</div>
+                            <div class="connection-count">8 related insights</div>
+                        </div>
+                        <span class="connection-arrow">→</span>
+                    </div>
+                    
+                    <div class="connection-item">
+                        <div class="connection-icon">🏛️</div>
+                        <div class="connection-info">
+                            <div class="connection-title">Political Philosophy</div>
+                            <div class="connection-count">5 related insights</div>
+                        </div>
+                        <span class="connection-arrow">→</span>
+                    </div>
+                    
+                    <div class="connection-item">
+                        <div class="connection-icon">💭</div>
+                        <div class="connection-info">
+                            <div class="connection-title">Rational Choice Theory</div>
+                            <div class="connection-count">Connected to "Thinking, Fast and Slow"</div>
+                        </div>
+                        <span class="connection-arrow">→</span>
+                    </div>
+                    
+                    <div class="connection-item">
+                        <div class="connection-icon">🌍</div>
+                        <div class="connection-info">
+                            <div class="connection-title">Free Trade & Globalization</div>
+                            <div class="connection-count">4 related insights</div>
+                        </div>
+                        <span class="connection-arrow">→</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Discussion History -->
+            <div class="content-section full-width" style="margin-bottom: 24px;">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                        Discussion History
+                        <span class="section-badge">12 sessions</span>
+                    </h2>
+                    <a href="#" class="section-action">View All →</a>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px;">
+                    <div class="reflection-item">
+                        <div class="reflection-date">Today • 7:30 AM</div>
+                        <div class="reflection-summary">
+                            Explored the tension between mathematical models and human behavior. Connected Friedman's rationality assumptions to current political discourse.
+                        </div>
+                        <div class="reflection-stats">
+                            <span class="reflection-stat">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                5 min
+                            </span>
+                            <span class="reflection-stat">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                </svg>
+                                L3 → L4
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="reflection-item">
+                        <div class="reflection-date">Yesterday • 7:45 AM</div>
+                        <div class="reflection-summary">
+                            Analyzed monetarism vs Keynesianism. Applied utility pricing concept to personal business travel decision.
+                        </div>
+                        <div class="reflection-stats">
+                            <span class="reflection-stat">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                6 min
+                            </span>
+                            <span class="reflection-stat">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                </svg>
+                                Applied
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="reflection-item">
+                        <div class="reflection-date">Mar 28 • 8:00 AM</div>
+                        <div class="reflection-summary">
+                            Connected Friedman's free trade arguments to current debates. Prepared arguments for discussion with Yanfeng.
+                        </div>
+                        <div class="reflection-stats">
+                            <span class="reflection-stat">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                8 min
+                            </span>
+                            <span class="reflection-stat">
+                                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                </svg>
+                                Synthesized
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Related Books & Cross-References -->
+            <div class="content-section full-width" style="margin-bottom: 24px;">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                        </svg>
+                        Related Books & Cross-References
+                    </h2>
+                    <a href="#" class="section-action">Link Another Book →</a>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px;">
+                    <div style="background: #F9FAFB; border-radius: 8px; padding: 16px; border: 1px solid #E5E7EB; cursor: pointer; transition: all 0.2s;">
+                        <div style="font-weight: 600; color: #1F2937; margin-bottom: 4px;">Thinking, Fast and Slow</div>
+                        <div style="font-size: 0.9rem; color: #6B7280; margin-bottom: 8px;">Daniel Kahneman</div>
+                        <div style="font-size: 0.85rem; color: #9CA3AF;">12 shared concepts • Rationality debate</div>
+                    </div>
+                    
+                    <div style="background: #F9FAFB; border-radius: 8px; padding: 16px; border: 1px solid #E5E7EB; cursor: pointer; transition: all 0.2s;">
+                        <div style="font-weight: 600; color: #1F2937; margin-bottom: 4px;">The Black Swan</div>
+                        <div style="font-size: 0.9rem; color: #6B7280; margin-bottom: 8px;">Nassim Taleb</div>
+                        <div style="font-size: 0.85rem; color: #9CA3AF;">8 shared concepts • Uncertainty vs Risk</div>
+                    </div>
+                    
+                    <div style="background: #F9FAFB; border-radius: 8px; padding: 16px; border: 1px solid #E5E7EB; cursor: pointer; transition: all 0.2s;">
+                        <div style="font-weight: 600; color: #1F2937; margin-bottom: 4px;">Why Nations Fail</div>
+                        <div style="font-size: 0.9rem; color: #6B7280; margin-bottom: 8px;">Acemoglu & Robinson</div>
+                        <div style="font-size: 0.85rem; color: #9CA3AF;">5 shared concepts • Institutional economics</div>
+                    </div>
+                    
+                    <div style="background: #F9FAFB; border-radius: 8px; padding: 16px; border: 1px solid #E5E7EB; cursor: pointer; transition: all 0.2s;">
+                        <div style="font-weight: 600; color: #1F2937; margin-bottom: 4px;">The Road to Serfdom</div>
+                        <div style="font-size: 0.9rem; color: #6B7280; margin-bottom: 8px;">F.A. Hayek</div>
+                        <div style="font-size: 0.85rem; color: #9CA3AF;">15 shared concepts • Austrian economics</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Key Themes & Concepts -->
+            <div class="content-section full-width" style="margin-bottom: 32px;">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                        </svg>
+                        Key Themes & Your Evolution
+                    </h2>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
+                    <div style="background: linear-gradient(135deg, #EEF2FF, #F9FAFB); border-radius: 8px; padding: 20px; border: 1px solid #E5E7EB;">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                            <div style="width: 32px; height: 32px; background: #6366F1; color: white; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: bold;">M</div>
+                            <div>
+                                <div style="font-weight: 600; color: #1F2937;">Monetarism</div>
+                                <div style="font-size: 0.85rem; color: #6B7280;">Mastery: L4 (Analyzing)</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
+                            You've moved from understanding basic definitions to critically analyzing monetarist assumptions and their modern applications.
+                        </div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #D1FAE5, #F9FAFB); border-radius: 8px; padding: 20px; border: 1px solid #E5E7EB;">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                            <div style="width: 32px; height: 32px; background: #10B981; color: white; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: bold;">R</div>
+                            <div>
+                                <div style="font-weight: 600; color: #1F2937;">Rationality Debate</div>
+                                <div style="font-size: 0.85rem; color: #6B7280;">Mastery: L3 (Applying)</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
+                            You're actively questioning the "rational actor" assumption and connecting it to behavioral economics insights.
+                        </div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #FEF3C7, #F9FAFB); border-radius: 8px; padding: 20px; border: 1px solid #E5E7EB;">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                            <div style="width: 32px; height: 32px; background: #F59E0B; color: white; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: bold;">F</div>
+                            <div>
+                                <div style="font-weight: 600; color: #1F2937;">Free Markets</div>
+                                <div style="font-size: 0.85rem; color: #6B7280;">Mastery: L3 (Applying)</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #374151; line-height: 1.5;">
+                            Ready to debate free trade with nuanced arguments about transition costs vs long-term benefits.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions FAB -->
+    <div class="quick-actions">
+        <div class="fab-menu" id="fabMenu">
+            <a href="#" class="fab-menu-item">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 12px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+                Write Book Review
+            </a>
+            <a href="#" class="fab-menu-item">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 12px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                </svg>
+                Link to Another Book
+            </a>
+            <a href="#" class="fab-menu-item">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 12px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                Generate Summary
+            </a>
+            <a href="#" class="fab-menu-item">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 12px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                Export All Notes
+            </a>
+            <a href="#" class="fab-menu-item">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right: 12px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m9.032 4.024A9.663 9.663 0 0112 21c-2.29 0-4.393-.794-6.068-2.118M18.732 6.732A9.683 9.683 0 0121 12c0 .823-.102 1.622-.294 2.383"></path>
+                </svg>
+                Share Completion
+            </a>
+        </div>
+        <button class="fab" onclick="toggleFabMenu()">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+        </button>
+    </div>
+    
+    <script>
+        function toggleFabMenu() {
+            const menu = document.getElementById('fabMenu');
+            menu.classList.toggle('show');
+        }
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const fab = document.querySelector('.fab');
+            const menu = document.getElementById('fabMenu');
+            if (!fab.contains(event.target) && !menu.contains(event.target)) {
+                menu.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

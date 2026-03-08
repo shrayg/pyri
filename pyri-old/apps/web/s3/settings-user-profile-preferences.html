@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile & Preferences - Pyri</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Cropper.js CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/cropperjs@1.5.12/dist/cropper.min.css" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="/assets/images/20250424-NH-Symbol.svg">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/assets/css/custom-style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "name": "User Profile & Preferences",
+      "description": "Manage your profile information and reading preferences",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "/" },
+          { "@type": "ListItem", "position": 2, "name": "Settings", "item": "/settings" },
+          { "@type": "ListItem", "position": 3, "name": "Profile" }
+        ]
+      }
+    }
+    </script>
+</head>
+
+<body class="bg-gray-light">
+    <header class="app-header bg-white sticky-top shadow-sm">
+        <div class="container-xxl px-4">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <!-- Logo on the left -->
+                <a href="./home-app-user" class="text-nowrap logo-img">
+                    <img src="/assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo" height="32">
+                </a>
+                <!-- Right side - User Profile Dropdown -->
+                <div class="d-flex align-items-center gap-4">
+                    <a href="home-app-user" class="icon-hover-bg d-flex align-items-center justify-content-center" title="Home">
+                        <i class="ti ti-home fs-5"></i>
+                    </a>
+                    <div id="profile-menu-container">
+                        <!-- Profile menu will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="container-xxl p-4">
+        <!-- Tabs Navigation -->
+        <div class="bg-white p-3 rounded-2 mb-4">
+            <ul class="nav nav-pills" id="settingsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link active" href="/settings-user-profile-preferences" role="tab">Profile</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-notification" role="tab">Notification</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-integrations-hub" role="tab">Integrations</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="settings-ai-companion" role="tab">AI Companion</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-billing-subscription" role="tab">Billing</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Profile Picture and Password Section -->
+        <div class="row g-4 mb-4">
+            <!-- Profile Picture Section -->
+            <div class="col-lg-6">
+                <div class="bg-white rounded-3 card p-4 h-100">
+                    <div class="card-header">
+                        <h4 class="card-title mb-3 fw-bold d-flex align-items-center">
+                            <div class="icon-frame me-3">
+                                <i class="ti ti-user"></i>
+                            </div>
+                            Profile Picture
+                        </h4>
+                        <p>Change your profile picture from here</p>
+                    </div>
+                   
+                    <div class="text-center">
+                        <div class="d-flex justify-content-center mb-3">
+                            <div class="spinner-border text-primary d-none" id="avatarLoader" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                        <img id="currentAvatar" src="/assets/images/profile/user-1.jpg" alt="Current Avatar" class="img-fluid rounded-circle mb-3" width="120" height="120">
+                        <div class="d-flex align-items-center justify-content-center my-4 gap-3">
+                            <button class="btn btn-link" id="resetAvatarBtn">Reset</button>
+                            <button class="btn btn-blue-light" id="uploadAvatarBtn">Upload</button>
+                        </div>
+                        <input type="file" id="avatarFileInput" accept="image/*" class="d-none">
+                        <p class="text-muted">Allowed JPG, GIF or PNG. Max size of 5MB</p>
+                        <div id="avatarError" class="alert alert-danger d-none"></div>
+                        <div id="avatarSuccess" class="alert alert-success d-none"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Password Section -->
+            <div class="col-lg-6">
+                <div class="bg-white rounded-3 card p-4 h-100">
+                    <div class="card-header">
+                        <h4 class="card-title mb-3 fw-bold d-flex align-items-center">
+                            <div class="icon-frame me-3">
+                                <i class="ti ti-key"></i>
+                            </div>
+                            Change Password
+                        </h4>
+                        <p class="mb-0">To change your password please confirm here</p>
+                    </div>
+
+                    <div id="passwordSection">
+                        <div class="d-flex justify-content-center mb-3">
+                            <div class="spinner-border text-primary d-none" id="passwordLoader" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                        <form id="passwordForm">
+                            <div class="mb-3">
+                                <label for="currentPassword" class="form-label">Current Password</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="currentPassword" name="currentPassword">
+                                    <button class="btn btn-outline-secondary" type="button" id="toggleCurrentPassword">
+                                        <i class="ti ti-eye" id="currentPasswordIcon"></i>
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="newPassword" class="form-label">New Password</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="newPassword" name="newPassword">
+                                    <button class="btn btn-outline-secondary" type="button" id="toggleNewPassword">
+                                        <i class="ti ti-eye" id="newPasswordIcon"></i>
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                                <div class="font-12 text-muted">Password must contain at least 8 characters with uppercase, lowercase, number, and special character.</div>
+                            </div>
+                            <div>
+                                <label for="confirmPassword" class="form-label">Confirm New Password</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="confirmPassword" name="confirmPassword">
+                                    <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword">
+                                        <i class="ti ti-eye" id="confirmPasswordIcon"></i>
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="mt-3">
+                                <button type="submit" class="btn btn-primary btn-pyri">Change Password</button>
+                            </div>
+                            <div id="passwordError" class="alert alert-danger d-none mt-3"></div>
+                            <div id="passwordSuccess" class="alert alert-success d-none mt-3"></div>
+                        </form>
+                    </div>
+                    <div id="ssoInfo" class="d-none">
+                        <div class="alert alert-info">
+                            <i class="ti ti-info-circle me-2"></i>
+                            You are signed in using <strong id="ssoProvider"></strong>. Password changes must be done through your SSO provider.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Personal Details Section -->
+        <div class="bg-white rounded-3 card p-4 mb-4">
+            <div class="card-header">
+                <h4 class="card-title mb-3 fw-bold d-flex align-items-center">
+                    <div class="icon-frame me-3">
+                        <i class="ti ti-id"></i>
+                    </div>
+                    Personal Details
+                </h4>
+            </div>
+            
+            <div class="d-flex justify-content-center mb-3">
+                <div class="spinner-border text-primary d-none" id="profileLoader" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <form id="personalDetailsForm">
+                <div class="row g-4">
+                    <div class="col-sm-6 col-md-3 col-xl-4">
+                        <label for="firstName" class="form-label">First Name</label>
+                        <input type="text" class="form-control" id="firstName" name="firstName" required>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-sm-6 col-md-3 col-xl-4">
+                        <label for="lastName" class="form-label">Last Name</label>
+                        <input type="text" class="form-control" id="lastName" name="lastName" required>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-md-6 col-xl-4">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Section 2: Cognitive Priorities -->
+        <div class="bg-white rounded-3 card p-4 mb-4">
+            <div class="card-header">
+                <h4 class="card-title mb-3 fw-bold d-flex align-items-center">
+                    <div class="icon-frame me-3">
+                        <i class="ti ti-bulb"></i>
+                    </div>
+                    Cognitive Priorities
+                </h4>
+                <p>Select which cognitive domains you want to prioritize in your learning experience</p>
+            </div>
+
+            <div class="d-flex justify-content-center mb-3">
+                <div class="spinner-border text-primary d-none" id="cognitiveLoader" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <div class="row g-4" id="cognitivePreferencesContainer">
+                <!-- Cognitive preferences will be loaded here -->
+            </div>
+            <div class="mt-4">
+                <p class="text-muted small mb-0">Your selected priorities will influence AI suggestions and learning pathways</p>
+            </div>
+        </div>
+
+        <!-- Section 3: Data Export -->
+        <div class="bg-white rounded-3 card p-4 mb-4">
+            <div class="card-header">
+                <h4 class="card-title mb-3 fw-bold d-flex align-items-center">
+                    <div class="icon-frame me-3">
+                        <i class="ti ti-download"></i>
+                    </div>
+                    Data Export
+                </h4>
+                <p>Export your reading highlights, notes, and insights</p>
+            </div>
+            
+            <form id="dataExportForm">
+                <div class="row g-4">
+                    <!-- Export Format and Data to Include Side by Side -->
+                    <div class="col-md-6">
+                        <label class="form-label">Export Format</label>
+                        <div class="form-check mb-2">
+                            <input id="format-json" name="export_format" type="radio" class="form-check-input" value="json" checked>
+                            <label for="format-json" class="form-check-label">
+                                JSON <span class="text-muted small">(Complete data, best for importing elsewhere)</span>
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input id="format-markdown" name="export_format" type="radio" class="form-check-input" value="markdown">
+                            <label for="format-markdown" class="form-check-label">
+                                Markdown <span class="text-muted small">(Readable text format for notes)</span>
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input id="format-csv" name="export_format" type="radio" class="form-check-input" value="csv">
+                            <label for="format-csv" class="form-check-label">
+                                CSV <span class="text-muted small">(Spreadsheet-compatible format)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Data to Include</label>
+                        <div class="form-check mb-2">
+                            <input id="scope-highlights" name="export_scope" type="checkbox" class="form-check-input" value="highlights" checked>
+                            <label for="scope-highlights" class="form-check-label">Highlights</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input id="scope-notes" name="export_scope" type="checkbox" class="form-check-input" value="notes" checked>
+                            <label for="scope-notes" class="form-check-label">Notes</label>
+                        </div>
+                        <div class="form-check">
+                            <input id="scope-insights" name="export_scope" type="checkbox" class="form-check-input" value="insights" checked>
+                            <label for="scope-insights" class="form-check-label">AI-generated insights</label>
+                        </div>
+                    </div>
+                    <!-- Export Button Area -->
+                    <div class="col-12 mt-4">
+                        <button id="export-button" type="submit" class="btn btn-blue-light d-flex align-items-center">
+                            <span class="spinner-border spinner-border-sm me-2 d-none" id="exportLoader"></span>
+                            Export Data
+                        </button>
+                        <p class="text-muted small text-center mt-4 mb-0">Your data belongs to you</p>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Save Changes Button -->
+        <div class="d-flex justify-content-end mb-4">
+            <button type="button" class="btn btn-outline-secondary btn-pyri py-2 me-4" id="cancelBtn">Cancel</button>
+            <button type="button" class="btn btn-primary btn-pyri py-2" id="saveChangesBtn">
+                <span class="spinner-border spinner-border-sm me-2 d-none" id="saveLoader"></span>
+                Save Changes
+            </button>
+        </div>
+
+        <!-- Success/Error Messages -->
+        <div id="globalSuccess" class="alert alert-success d-none"></div>
+        <div id="globalError" class="alert alert-danger d-none"></div>
+    </main>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    
+    <!-- Page JavaScript -->
+    <script>
+        // Global variables
+        let userData = {};
+        let cognitiveFlags = {};
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeProfileMenu('profile-menu-container');
+            loadUserData();
+            loadProfileCompletion();
+            setupEventListeners();
+        });
+
+        // Load profile completion data
+        async function loadProfileCompletion() {
+            try {
+                const response = await fetch('/api/_user-profile');
+                if (response.ok) {
+                    const userData = await response.json();
+                    
+                    // Update profile completion
+                    const completionElement = document.getElementById('profile-completion');
+                    if (completionElement) {
+                        completionElement.textContent = userData.profileCompletion || '30';
+                    }
+                    
+                    // Update user name and email in dropdown
+                    const nameElement = document.getElementById('dropdownUserName');
+                    const emailElement = document.getElementById('dropdownUserEmail');
+                    if (nameElement) nameElement.textContent = userData.name || 'Mathew Anderson';
+                    if (emailElement) emailElement.textContent = userData.email || 'info@modernize.com';
+                }
+            } catch (error) {
+                console.error('Error loading profile completion:', error);
+                // Keep fallback values
+            }
+        }
+        
+        function loadUserData() {
+            showLoader('profileLoader');
+            showLoader('cognitiveLoader');
+            showLoader('avatarLoader');
+            showLoader('passwordLoader');
+            
+            fetch('/api/settings-user-profile-preferences---')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        throw new Error(data.message || 'Failed to load user data');
+                    }
+                    
+                    userData = data;
+                    populateUserData(data);
+                })
+                .catch(error => {
+                    console.error('Error loading user data:', error);
+                    showGlobalError('Failed to load user data: ' + error.message);
+                })
+                .finally(() => {
+                    hideLoader('profileLoader');
+                    hideLoader('cognitiveLoader');
+                    hideLoader('avatarLoader');
+                    hideLoader('passwordLoader');
+                });
+        }
+        
+        function populateUserData(data) {
+            // Populate user profile
+            document.getElementById('firstName').value = data.user.firstName || '';
+            document.getElementById('lastName').value = data.user.lastName || '';
+            document.getElementById('email').value = data.user.email || '';
+            
+            // Update current avatar in profile picture section
+            if (data.user.avatar) {
+                document.getElementById('currentAvatar').src = data.user.avatar;
+            }
+            
+            // Handle SSO vs password section
+            if (data.user.hasSso) {
+                document.getElementById('passwordSection').classList.add('d-none');
+                document.getElementById('ssoInfo').classList.remove('d-none');
+                document.getElementById('ssoProvider').textContent = data.user.ssoProvider;
+            } else {
+                document.getElementById('passwordSection').classList.remove('d-none');
+                document.getElementById('ssoInfo').classList.add('d-none');
+            }
+            
+            // Populate cognitive preferences
+            populateCognitivePreferences(data.options.cognitiveFlags, data.cognitivePreferences.flags);
+        }
+        
+        function populateCognitivePreferences(flags, selectedFlags) {
+            const container = document.getElementById('cognitivePreferencesContainer');
+            container.innerHTML = '';
+            
+            flags.forEach(flag => {
+                const isSelected = (selectedFlags & flag.bit_value) !== 0;
+                
+                const col = document.createElement('div');
+                col.className = 'col-md-6 col-lg-4';
+                
+                col.innerHTML = `
+                    <div class="d-flex align-items-start">
+                        <div class="form-check me-3">
+                            <input id="${flag.flag_name}" name="cognitive_domains" type="checkbox" 
+                                   class="form-check-input" value="${flag.bit_value}" ${isSelected ? 'checked' : ''}>
+                        </div>
+                        <div>
+                            <label for="${flag.flag_name}" class="form-label mb-1">${flag.flag_name.charAt(0).toUpperCase() + flag.flag_name.slice(1)}</label>
+                            <p class="text-muted small">${flag.description}</p>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(col);
+            });
+        }
+        
+        function setupEventListeners() {
+            // Save changes button
+            document.getElementById('saveChangesBtn').addEventListener('click', saveProfile);
+            
+            // Cancel button
+            document.getElementById('cancelBtn').addEventListener('click', () => {
+                window.location.href = '/home-app-user';
+            });
+            
+            // Avatar upload
+            document.getElementById('uploadAvatarBtn').addEventListener('click', () => {
+                document.getElementById('avatarFileInput').click();
+            });
+            
+            document.getElementById('avatarFileInput').addEventListener('change', handleAvatarUpload);
+            
+            // Reset avatar
+            document.getElementById('resetAvatarBtn').addEventListener('click', resetAvatar);
+            
+            // Password form
+            document.getElementById('passwordForm').addEventListener('submit', changePassword);
+            
+            // Data export
+            document.getElementById('dataExportForm').addEventListener('submit', exportData);
+            
+            // Real-time password validation
+            document.getElementById('newPassword').addEventListener('input', validatePassword);
+            document.getElementById('confirmPassword').addEventListener('input', validatePasswordConfirmation);
+            
+            // Password visibility toggles
+            document.getElementById('toggleCurrentPassword').addEventListener('click', function() {
+                togglePasswordVisibility('currentPassword', 'currentPasswordIcon');
+            });
+            document.getElementById('toggleNewPassword').addEventListener('click', function() {
+                togglePasswordVisibility('newPassword', 'newPasswordIcon');
+            });
+            document.getElementById('toggleConfirmPassword').addEventListener('click', function() {
+                togglePasswordVisibility('confirmPassword', 'confirmPasswordIcon');
+            });
+            
+            // Real-time email validation
+            document.getElementById('email').addEventListener('input', validateEmail);
+            document.getElementById('email').addEventListener('blur', validateEmail);
+        }
+        
+        function saveProfile() {
+            const saveBtn = document.getElementById('saveChangesBtn');
+            const loader = document.getElementById('saveLoader');
+            
+            saveBtn.disabled = true;
+            loader.classList.remove('d-none');
+            
+            // Clear previous errors
+            clearValidationErrors();
+            hideGlobalMessages();
+            
+            // Validate form before submission
+            const isEmailValid = validateEmail();
+            
+            if (!isEmailValid) {
+                saveBtn.disabled = false;
+                loader.classList.add('d-none');
+                scrollToFirstError();
+                return;
+            }
+            
+            // Collect form data
+            const formData = {
+                firstName: document.getElementById('firstName').value.trim(),
+                lastName: document.getElementById('lastName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                cognitivePreferences: getCognitivePreferencesFlags()
+            };
+            
+            fetch('/api/settings-user-profile-preferences---', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    if (data.errors) {
+                        displayValidationErrors(data.errors);
+                        scrollToFirstError();
+                    } else {
+                        showGlobalError(data.message || 'Failed to save profile');
+                    }
+                } else {
+                    showGlobalSuccess('Profile updated successfully');
+                    // Update header with new name if element exists
+                    const nameElement = document.getElementById('dropdownUserName');
+                    if (nameElement) {
+                        nameElement.textContent = formData.firstName + ' ' + formData.lastName;
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error saving profile:', error);
+                showGlobalError('Failed to save profile: ' + error.message);
+            })
+            .finally(() => {
+                saveBtn.disabled = false;
+                loader.classList.add('d-none');
+            });
+        }
+        
+        function getCognitivePreferencesFlags() {
+            let flags = 0;
+            document.querySelectorAll('input[name="cognitive_domains"]:checked').forEach(checkbox => {
+                flags |= parseInt(checkbox.value);
+            });
+            return flags;
+        }
+        
+        let cropper = null;
+        let selectedFile = null;
+
+        function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Validate file
+            if (!file.type.startsWith('image/')) {
+                showAvatarError('Please select an image file');
+                return;
+            }
+            
+            if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                showAvatarError('File size must be less than 5MB');
+                return;
+            }
+            
+            selectedFile = file;
+            
+            // Create URL for the selected image
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const cropperImage = document.getElementById('cropperImage');
+                cropperImage.src = e.target.result;
+                
+                // Show the cropping modal
+                const modal = new bootstrap.Modal(document.getElementById('cropperModal'));
+                modal.show();
+                
+                // Initialize cropper when modal is shown
+                document.getElementById('cropperModal').addEventListener('shown.bs.modal', function() {
+                    if (cropper) {
+                        cropper.destroy();
+                    }
+                    
+                    cropper = new Cropper(cropperImage, {
+                        aspectRatio: 1, // Square crop
+                        viewMode: 1,
+                        dragMode: 'move',
+                        autoCropArea: 0.8,
+                        responsive: true,
+                        guides: false,
+                        center: false,
+                        highlight: false,
+                        cropBoxMovable: true,
+                        cropBoxResizable: true,
+                        toggleDragModeOnDblclick: false,
+                    });
+                }, { once: true });
+            };
+            
+            reader.readAsDataURL(file);
+            
+            // Reset file input
+            event.target.value = '';
+        }
+
+        // Handle crop and upload
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('cropAndUpload').addEventListener('click', function() {
+                if (!cropper || !selectedFile) return;
+                
+                // Get cropped canvas
+                const canvas = cropper.getCroppedCanvas({
+                    width: 200,
+                    height: 200,
+                    fillColor: '#fff',
+                    imageSmoothingEnabled: true,
+                    imageSmoothingQuality: 'high',
+                });
+                
+                canvas.toBlob(function(blob) {
+                    const formData = new FormData();
+                    formData.append('avatar', blob, selectedFile.name);
+                    
+                    // Close modal and show loader
+                    bootstrap.Modal.getInstance(document.getElementById('cropperModal')).hide();
+                    showLoader('avatarLoader');
+                    hideAvatarMessages();
+                    
+                    fetch('/api/settings-user-profile-preferences---?action=upload-avatar', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => {
+                        // Check if response is JSON
+                        const contentType = response.headers.get('content-type');
+                        if (contentType && contentType.includes('application/json')) {
+                            return response.json();
+                        } else {
+                            // If not JSON, return text and create error object
+                            return response.text().then(text => ({
+                                error: true,
+                                message: `Server returned non-JSON response: ${text}`,
+                                status: response.status
+                            }));
+                        }
+                    })
+                    .then(data => {
+                        if (data.error) {
+                            if (data.errors && data.errors.length > 0) {
+                                showAvatarError(data.errors[0].message);
+                            } else {
+                                showAvatarError(data.message || 'Failed to upload avatar');
+                            }
+                        } else {
+                            showAvatarSuccess('Avatar uploaded successfully');
+                            // Update all avatar images with timestamp to force reload
+                            const timestamp = '&t=' + new Date().getTime();
+                            const avatarUrl = data.avatar + timestamp;
+                            
+                            // Update the main avatar on this page
+                            const currentAvatar = document.getElementById('currentAvatar');
+                            if (currentAvatar) {
+                                currentAvatar.src = avatarUrl;
+                            }
+                            
+                            // Update header avatar if it exists
+                            const headerAvatar = document.getElementById('headerAvatar');
+                            if (headerAvatar) {
+                                headerAvatar.src = avatarUrl;
+                            }
+                            
+                            // Update dropdown avatar if it exists
+                            const dropdownAvatar = document.getElementById('dropdownAvatar');
+                            if (dropdownAvatar) {
+                                dropdownAvatar.src = avatarUrl;
+                            }
+                            
+                            // Force reload of the image by clearing src first, then setting it
+                            if (currentAvatar) {
+                                currentAvatar.onload = function() {
+                                    console.log('Avatar updated successfully');
+                                };
+                                currentAvatar.onerror = function() {
+                                    console.error('Failed to load new avatar');
+                                };
+                            }
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error uploading avatar:', error);
+                        showAvatarError('Failed to upload avatar: ' + error.message);
+                    })
+                    .finally(() => {
+                        hideLoader('avatarLoader');
+                        selectedFile = null;
+                        if (cropper) {
+                            cropper.destroy();
+                            cropper = null;
+                        }
+                    });
+                }, 'image/jpeg', 0.9);
+            });
+            
+            // Clean up cropper when modal is hidden
+            document.getElementById('cropperModal').addEventListener('hidden.bs.modal', function() {
+                if (cropper) {
+                    cropper.destroy();
+                    cropper = null;
+                }
+                selectedFile = null;
+            });
+        });
+        
+        function resetAvatar() {
+            showLoader('avatarLoader');
+            hideAvatarMessages();
+            
+            fetch('/api/settings-user-profile-preferences---?action=reset-avatar', {
+                method: 'DELETE'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    showAvatarError(data.message || 'Failed to reset avatar');
+                } else {
+                    showAvatarSuccess('Avatar reset successfully');
+                    // Update all avatar images
+                    const currentAvatar = document.getElementById('currentAvatar');
+                    if (currentAvatar) {
+                        currentAvatar.src = data.avatarPath;
+                    }
+                    
+                    const headerAvatar = document.getElementById('headerAvatar');
+                    if (headerAvatar) {
+                        headerAvatar.src = data.avatarPath;
+                    }
+                    
+                    const dropdownAvatar = document.getElementById('dropdownAvatar');
+                    if (dropdownAvatar) {
+                        dropdownAvatar.src = data.avatarPath;
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error resetting avatar:', error);
+                showAvatarError('Failed to reset avatar: ' + error.message);
+            })
+            .finally(() => {
+                hideLoader('avatarLoader');
+            });
+        }
+        
+        function changePassword(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            
+            submitBtn.disabled = true;
+            hidePasswordMessages();
+            clearPasswordValidationErrors();
+            
+            const formData = {
+                currentPassword: document.getElementById('currentPassword').value,
+                newPassword: document.getElementById('newPassword').value,
+                confirmPassword: document.getElementById('confirmPassword').value
+            };
+            
+            fetch('/api/settings-user-profile-preferences---?action=change-password', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    if (data.errors) {
+                        displayPasswordValidationErrors(data.errors);
+                    } else {
+                        showPasswordError(data.message || 'Failed to change password');
+                    }
+                } else {
+                    showPasswordSuccess('Password changed successfully');
+                    form.reset();
+                }
+            })
+            .catch(error => {
+                console.error('Error changing password:', error);
+                showPasswordError('Failed to change password: ' + error.message);
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+            });
+        }
+        
+        function exportData(event) {
+            event.preventDefault();
+            
+            const loader = document.getElementById('exportLoader');
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            
+            submitBtn.disabled = true;
+            loader.classList.remove('d-none');
+            
+            const format = document.querySelector('input[name="export_format"]:checked').value;
+            const scope = Array.from(document.querySelectorAll('input[name="export_scope"]:checked')).map(cb => cb.value);
+            
+            const formData = {
+                format: format,
+                scope: scope
+            };
+            
+            fetch('/api/settings-user-profile-preferences---?action=export-data', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Export failed');
+                }
+                
+                // Get filename from Content-Disposition header or create default
+                const disposition = response.headers.get('Content-Disposition');
+                let filename = `pyri_export_${new Date().toISOString().split('T')[0]}.${format}`;
+                if (disposition && disposition.includes('filename=')) {
+                    filename = disposition.split('filename=')[1].replace(/"/g, '');
+                }
+                
+                return response.blob().then(blob => ({ blob, filename }));
+            })
+            .then(({ blob, filename }) => {
+                // Create download link
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+                
+                showGlobalSuccess('Data exported successfully');
+            })
+            .catch(error => {
+                console.error('Error exporting data:', error);
+                showGlobalError('Failed to export data: ' + error.message);
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                loader.classList.add('d-none');
+            });
+        }
+        
+        function validatePassword() {
+            const password = document.getElementById('newPassword').value;
+            const field = document.getElementById('newPassword');
+            
+            // Clear previous states
+            field.classList.remove('is-valid', 'is-invalid');
+            
+            // If password is empty, don't show any validation state
+            if (password.length === 0) {
+                const feedback = field.parentElement.nextElementSibling;
+                if (feedback && feedback.classList.contains('invalid-feedback')) {
+                    feedback.textContent = '';
+                }
+                validatePasswordConfirmation();
+                return;
+            }
+            
+            let isValid = true;
+            let message = '';
+            
+            if (password.length < 8) {
+                isValid = false;
+                message = 'Password must be at least 8 characters long';
+            } else if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/.test(password)) {
+                isValid = false;
+                message = 'Password must contain uppercase, lowercase, number, and special character';
+            }
+            
+            if (isValid) {
+                field.classList.add('is-valid');
+            } else {
+                field.classList.add('is-invalid');
+                const feedback = field.parentElement.nextElementSibling;
+                if (feedback && feedback.classList.contains('invalid-feedback')) {
+                    feedback.textContent = message;
+                }
+            }
+            
+            validatePasswordConfirmation();
+        }
+        
+        function validatePasswordConfirmation() {
+            const password = document.getElementById('newPassword').value;
+            const confirmation = document.getElementById('confirmPassword').value;
+            const field = document.getElementById('confirmPassword');
+            
+            // Clear previous states
+            field.classList.remove('is-valid', 'is-invalid');
+            
+            // If confirmation is empty, don't show any validation state
+            if (confirmation.length === 0) {
+                const feedback = field.parentElement.nextElementSibling;
+                if (feedback && feedback.classList.contains('invalid-feedback')) {
+                    feedback.textContent = '';
+                }
+                return;
+            }
+            
+            if (password === confirmation && password.length > 0) {
+                field.classList.add('is-valid');
+            } else {
+                field.classList.add('is-invalid');
+                const feedback = field.parentElement.nextElementSibling;
+                if (feedback && feedback.classList.contains('invalid-feedback')) {
+                    feedback.textContent = 'Passwords do not match';
+                }
+            }
+        }
+        
+        function validateEmail() {
+            const email = document.getElementById('email').value;
+            const field = document.getElementById('email');
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            
+            if (email.length > 0) {
+                if (emailRegex.test(email)) {
+                    field.classList.remove('is-invalid');
+                    field.classList.add('is-valid');
+                    return true;
+                } else {
+                    field.classList.remove('is-valid');
+                    field.classList.add('is-invalid');
+                    field.nextElementSibling.textContent = 'Please enter a valid email address';
+                    return false;
+                }
+            } else {
+                field.classList.remove('is-valid', 'is-invalid');
+                field.nextElementSibling.textContent = 'Email is required';
+                return false;
+            }
+        }
+        
+        function togglePasswordVisibility(fieldId, iconId) {
+            const field = document.getElementById(fieldId);
+            const icon = document.getElementById(iconId);
+            
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.classList.remove('ti-eye');
+                icon.classList.add('ti-eye-off');
+            } else {
+                field.type = 'password';
+                icon.classList.remove('ti-eye-off');
+                icon.classList.add('ti-eye');
+            }
+        }
+        
+        
+        // Utility functions
+        function showLoader(loaderId) {
+            document.getElementById(loaderId).classList.remove('d-none');
+        }
+        
+        function hideLoader(loaderId) {
+            document.getElementById(loaderId).classList.add('d-none');
+        }
+        
+        function showGlobalSuccess(message) {
+            const element = document.getElementById('globalSuccess');
+            element.textContent = message;
+            element.classList.remove('d-none');
+            setTimeout(() => element.classList.add('d-none'), 5000);
+        }
+        
+        function showGlobalError(message) {
+            const element = document.getElementById('globalError');
+            element.textContent = message;
+            element.classList.remove('d-none');
+        }
+        
+        function hideGlobalMessages() {
+            document.getElementById('globalSuccess').classList.add('d-none');
+            document.getElementById('globalError').classList.add('d-none');
+        }
+        
+        function showAvatarSuccess(message) {
+            const element = document.getElementById('avatarSuccess');
+            element.textContent = message;
+            element.classList.remove('d-none');
+            setTimeout(() => element.classList.add('d-none'), 3000);
+        }
+        
+        function showAvatarError(message) {
+            const element = document.getElementById('avatarError');
+            element.textContent = message;
+            element.classList.remove('d-none');
+        }
+        
+        function hideAvatarMessages() {
+            document.getElementById('avatarSuccess').classList.add('d-none');
+            document.getElementById('avatarError').classList.add('d-none');
+        }
+        
+        function showPasswordSuccess(message) {
+            const element = document.getElementById('passwordSuccess');
+            element.textContent = message;
+            element.classList.remove('d-none');
+            setTimeout(() => element.classList.add('d-none'), 3000);
+        }
+        
+        function showPasswordError(message) {
+            const element = document.getElementById('passwordError');
+            element.textContent = message;
+            element.classList.remove('d-none');
+        }
+        
+        function hidePasswordMessages() {
+            document.getElementById('passwordSuccess').classList.add('d-none');
+            document.getElementById('passwordError').classList.add('d-none');
+        }
+        
+        function showPasswordError(message) {
+            const element = document.getElementById('passwordError');
+            element.textContent = message;
+            element.classList.remove('d-none');
+            setTimeout(() => element.classList.add('d-none'), 5000);
+        }
+        
+        function showPasswordSuccess(message) {
+            const element = document.getElementById('passwordSuccess');
+            element.textContent = message;
+            element.classList.remove('d-none');
+            setTimeout(() => element.classList.add('d-none'), 5000);
+        }
+        
+        function displayValidationErrors(errors) {
+            errors.forEach(error => {
+                const field = document.getElementById(error.field);
+                if (field) {
+                    field.classList.add('is-invalid');
+                    const feedback = field.nextElementSibling;
+                    if (feedback && feedback.classList.contains('invalid-feedback')) {
+                        feedback.textContent = error.message;
+                    }
+                }
+            });
+        }
+        
+        function displayPasswordValidationErrors(errors) {
+            errors.forEach(error => {
+                const field = document.getElementById(error.field);
+                if (field) {
+                    field.classList.add('is-invalid');
+                    const feedback = field.nextElementSibling;
+                    if (feedback && feedback.classList.contains('invalid-feedback')) {
+                        feedback.textContent = error.message;
+                    }
+                }
+            });
+        }
+        
+        function clearValidationErrors() {
+            document.querySelectorAll('.is-invalid').forEach(field => {
+                field.classList.remove('is-invalid');
+                const feedback = field.nextElementSibling;
+                if (feedback && feedback.classList.contains('invalid-feedback')) {
+                    feedback.textContent = '';
+                }
+            });
+        }
+        
+        function clearPasswordValidationErrors() {
+            document.querySelectorAll('#passwordForm .is-invalid').forEach(field => {
+                field.classList.remove('is-invalid');
+                const feedback = field.nextElementSibling;
+                if (feedback && feedback.classList.contains('invalid-feedback')) {
+                    feedback.textContent = '';
+                }
+            });
+        }
+        
+        function scrollToFirstError() {
+            const firstError = document.querySelector('.is-invalid');
+            if (firstError) {
+                firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstError.focus();
+            }
+        }
+    </script>
+
+    <!-- Avatar Cropping Modal -->
+    <div class="modal fade" id="cropperModal" tabindex="-1" aria-labelledby="cropperModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cropperModalLabel">Crop Avatar</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        <img id="cropperImage" style="max-width: 100%; height: auto;">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-pyri me-3" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary btn-pyri" id="cropAndUpload">Crop & Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cropper.js Script -->
+    <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.5.12/dist/cropper.min.js"></script>
+    
+    <!-- API Client -->
+    <script src="/assets/js/logger-bundle.js"></script>
+    <script src="/assets/js/pyri-api-client-bundle.js"></script>
+    
+    <!-- Custom Script -->
+    <script src="/assets/js/sidebar-navigation.js"></script>
+    <script src="/assets/js/profile-menu.js"></script>
+    <script src="/assets/js/top-toolbar.js"></script>
+  <script src="/assets/js/fab-chat-loader.js"></script>
+</body>
+</html>

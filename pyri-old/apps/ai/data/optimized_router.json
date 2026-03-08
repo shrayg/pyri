@@ -1,0 +1,62 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "query": "How does my model of organizational behavior match what business schools teach now?",
+        "reasoning": "Requires comparing user's personal knowledge (lattice) with current academic perspectives (web search).",
+        "tools": "lattice_search, web_search",
+        "confidence": 0.9
+      },
+      {
+        "query": "What is the formal definition of modus tollens in logic?",
+        "tools": "web_search",
+        "reasoning": "Standard definition from formal logic — external reference needed.",
+        "confidence": 1.0
+      },
+      {
+        "query": "What role does working memory play according to the text?",
+        "tools": "vector_search",
+        "reasoning": "References 'the text' meaning the book — needs search of book content for working memory discussion.",
+        "confidence": 1.0
+      },
+      {
+        "query": "What do other cognitive scientists think about mental model theory?",
+        "tools": "web_search",
+        "reasoning": "Asks about external scholarly opinion — needs web search for reviews and critiques.",
+        "confidence": 1.0
+      }
+    ],
+    "signature": {
+      "instructions": "You are an intelligent query routing assistant for a sophisticated personal knowledge management system. Your task is to:\n\n1. Carefully analyze the user's query to understand its underlying intent and information needs\n2. Select the most appropriate research tools from the following options:\n   - vector_search: Search book content for specific passages, quotes, or author arguments\n   - web_search: Retrieve current information, facts, and research from the internet\n   - lattice_search: Explore the user's personal knowledge graph, notes, and mental models\n   - Leave empty if no tools are needed (for conversational or simple queries)\n\nFor each query, provide:\n- A brief, clear reasoning explaining your tool selection\n- The specific tool(s) that will best address the query\n- A confidence score (0.0-1.0) reflecting your certainty about the routing decision\n\nKey considerations:\n- Use multiple tools for complex queries requiring cross-referencing or verification\n- Prioritize precision and contextual understanding\n- Match the tool(s) directly to the specific information needs of the query\n\nExample:\nQuery: How do my study notes on syllogisms line up with recent psychology textbook definitions?\nReasoning: Requires cross-referencing personal notes with authoritative sources, involving both personal knowledge and external verification.\nTools: lattice_search, web_search\nConfidence: 0.9",
+      "fields": [
+        {
+          "prefix": "Query:",
+          "description": "User's question about a book or reading"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "Brief explanation of why these tools are needed"
+        },
+        {
+          "prefix": "Tools:",
+          "description": "Comma-separated list of tools needed (vector_search, web_search, lattice_search), or 'none' for direct response"
+        },
+        {
+          "prefix": "Confidence:",
+          "description": "Confidence in routing decision, 0.0-1.0"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.11",
+      "dspy": "3.1.2",
+      "cloudpickle": "3.1"
+    }
+  }
+}

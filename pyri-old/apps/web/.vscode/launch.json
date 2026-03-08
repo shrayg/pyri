@@ -1,0 +1,71 @@
+{
+    "configurations": [
+        
+
+        {
+            "name": "Listen for Xdebug",
+            "type": "php",
+            "request": "launch",
+            "port": 9003,
+            "pathMappings": {
+                "/var/www/html": "${workspaceFolder}"
+            },
+            "xdebugSettings": {
+                "max_children": 128,
+                "max_data": 512,
+                "max_depth": 3
+            },
+            "ignore": [
+                "**/vendor/**/*.php"
+            ]
+        },
+        {
+            "type": "firefox",
+            "name": "Launch Firefox - Localhost",
+            "request": "launch",
+            "url": "http://localhost:8080",
+            "webRoot": "${workspaceFolder}",
+            "pathMappings": [
+                {
+                    "url": "http://localhost/",
+                    "path": "${workspaceFolder}/s3/"
+                },
+                {
+                    "url": "http://localhost:8080/assets/",
+                    "path": "${workspaceFolder}/s3/assets/"
+                },
+                {
+                    "url": "http://localhost:8080/partials/",
+                    "path": "${workspaceFolder}/s3/partials/"
+                },
+                {
+                    "url": "http://localhost:8080/api/",
+                    "path": "${workspaceFolder}/api/"
+                },
+            ]
+        },
+        {
+            "type": "msedge",
+            "name": "Launch Edge - Localhost",
+            "request": "launch",
+            "url": "http://localhost:8080",
+            "webRoot": "${workspaceFolder}/s3",
+            "sourceMapPathOverrides": {
+                "webpack:///./~/*": "${workspaceFolder}/node_modules/*",
+                "webpack:///./*": "${workspaceFolder}/*",
+                "webpack:///src/*": "${workspaceFolder}/s3/*",
+                "webpack:///assets/*": "${workspaceFolder}/s3/assets/*"
+            },
+            "pathMapping": {
+                "/": "${workspaceFolder}/s3/*.html",
+                "/assets/": "${workspaceFolder}/s3/assets/",
+                "/partials/": "${workspaceFolder}/s3/partials/"
+            },
+            "runtimeArgs": [
+                "--remote-debugging-port=9222",
+                "--disable-web-security",
+                "--disable-features=VizDisplayCompositor"
+            ]
+        }
+    ]
+}

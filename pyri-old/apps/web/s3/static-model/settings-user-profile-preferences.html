@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile & Preferences - Pyri</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../assets/css/custom-style.css">
+</head>
+
+<body class="bg-gray-light">
+    <header class="app-header bg-white sticky-top shadow-sm">
+        <div class="container-xxl px-4">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <!-- Logo on the left -->
+                <a href="./home-app-user.html" class="text-nowrap logo-img">
+                    <img src="../assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo" height="32">
+                </a>
+                <!-- Right side - User Profile Dropdown -->
+                <div class="d-flex align-items-center gap-4">
+                    <a href="home-app-user.html" class="icon-hover-bg d-flex align-items-center justify-content-center" title="Home">
+                        <i class="ti ti-home fs-5"></i>
+                    </a>
+                    <div class="dropdown">
+                        <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="profile-image-wrapper progress-25">
+                                <img src="../assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+                            </div>
+                        </div>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <!-- Profile Header -->
+                            <div class="p-3">
+                                <h6 class="mb-0 fw-semibold">User Profile</h6>
+                            </div>
+                            <!-- User Info Section -->
+                            <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                                <img src="../assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+                                <div class="ms-3">
+                                    <h6 class="mb-1 fw-semibold">Mathew Anderson</h6>
+                                    <small class="text-muted d-flex align-items-center gap-1">
+                                        <i class="ti ti-mail"></i> info@modernize.com
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                                <small class="text-muted">Profile 30% complete</small>
+                                <span>&#8212;</span>
+                                <a href="./personal-goal-setup.html" class="small text-link text-decoration-none">Complete now</a>
+                            </div>
+                            <!-- Menu Items -->
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                                <i class="ti ti-user"></i>
+                                <span>My Profile</span>
+                            </a>
+                            <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                                <i class="ti ti-settings"></i>
+                                <span>Settings</span>
+                            </a>
+                            <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                                <i class="ti ti-chart-line"></i>
+                                <span>Analytics</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="./index.html">
+                                <i class="ti ti-logout"></i>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="container-xxl p-4">
+        <!-- Tabs Navigation -->
+        <div class="bg-white p-3 rounded-2 mb-4">
+            <ul class="nav nav-pills" id="settingsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link active" href="./settings-user-profile-preferences.html" role="tab">Profile</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-notification.html" role="tab">Notification</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-integrations-hub.html" role="tab">Integrations</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-ai-companion.html" role="tab">AI Companion</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-billing-subscription.html" role="tab">Billing</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Profile Picture and Password Section -->
+        <div class="row g-4 mb-4">
+            <!-- Profile Picture Section -->
+            <div class="col-lg-6">
+                <div class="bg-white rounded-3 card p-4 h-100">
+                    <div class="card-header">
+                        <h4 class="card-title mb-3 fw-bold d-flex align-items-center">
+                            <div class="icon-frame me-3">
+                                <i class="ti ti-user"></i>
+                            </div>
+                            Profile Picture
+                        </h4>
+                        <p>Change your profile picture from here</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <img src="../assets/images/profile/user-1.jpg" alt="modernize-img" class="img-fluid rounded-circle mb-3" width="120" height="120">
+                        <div class="d-flex align-items-center justify-content-center my-4 gap-3">
+                            <button class="btn btn-link">Reset</button>
+                            <button class="btn btn-blue-light">Upload</button>
+                        </div>
+                        <p class="text-muted font-12 pt-3">Allowed JPG, GIF or PNG. Max size of 800K</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Password Section -->
+            <div class="col-lg-6">
+                <div class="bg-white rounded-3 card p-4 h-100">
+                    <div class="card-header">
+                        <h4 class="card-title mb-3 fw-bold d-flex align-items-center">
+                            <div class="icon-frame me-3">
+                                <i class="ti ti-key"></i>
+                            </div>
+                            Change Password
+                        </h4>
+                        <p>To change your password please confirm here</p>
+                    </div>
+                    
+                    <form>
+                        <div class="mb-3">
+                            <label for="exampleInputPassword1" class="form-label">Current Password</label>
+                            <input type="password" class="form-control" id="exampleInputPassword1" value="12345678910">
+                        </div>
+                        <div class="mb-3">
+                            <label for="exampleInputPassword2" class="form-label">New Password</label>
+                            <input type="password" class="form-control" id="exampleInputPassword2" value="12345678910">
+                            <div class="font-12 text-muted">Password must contain at least 8 characters with uppercase, lowercase, number, and special character.</div>
+                        </div>
+                        <div>
+                            <label for="exampleInputPassword3" class="form-label">Confirm New Password</label>
+                            <input type="password" class="form-control" id="exampleInputPassword3" value="12345678910">
+                        </div>
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-primary btn-pyri">Change Password</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Personal Details Section -->
+        <div class="bg-white rounded-3 card p-4 mb-4">
+            <div class="card-header">
+                <h4 class="card-title mb-3 fw-bold d-flex align-items-center">
+                    <div class="icon-frame me-3">
+                        <i class="ti ti-id"></i>
+                    </div>
+                    Personal Details
+                </h4>
+            </div>
+            
+            <form>
+                <div class="row g-4">
+                    <div class="col-sm-6 col-md-3 col-xl-4">
+                        <label for="firstName" class="form-label">First Name</label>
+                        <input type="text" class="form-control" id="firstName">
+                    </div>
+                    <div class="col-sm-6 col-md-3 col-xl-4">
+                        <label for="lastName" class="form-label">Last Name</label>
+                        <input type="text" class="form-control" id="lastName">
+                    </div>
+                    <div class="col-md-6 col-xl-4">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Section 2: Cognitive Priorities -->
+        <div class="bg-white rounded-3 card p-4 mb-4">
+            <div class="card-header">
+                <h4 class="card-title mb-3 fw-bold d-flex align-items-center">
+                    <div class="icon-frame me-3">
+                        <i class="ti ti-bulb"></i>
+                    </div>
+                    Cognitive Priorities
+                </h4>
+                <p>Select which cognitive domains you want to prioritize in your learning experience</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Remembering Domain -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="d-flex align-items-start">
+                        <div class="form-check me-3">
+                            <input id="remember" name="cognitive_domains" type="checkbox" class="form-check-input" checked>
+                        </div>
+                        <div>
+                            <label for="remember" class="form-label mb-1">Remembering</label>
+                            <p class="text-muted small">Recalling facts and basic concepts</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Understanding Domain -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="d-flex align-items-start">
+                        <div class="form-check me-3">
+                            <input id="understand" name="cognitive_domains" type="checkbox" class="form-check-input" checked>
+                        </div>
+                        <div>
+                            <label for="understand" class="form-label mb-1">Understanding</label>
+                            <p class="text-muted small">Explaining ideas or concepts</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Applying Domain -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="d-flex align-items-start">
+                        <div class="form-check me-3">
+                            <input id="apply" name="cognitive_domains" type="checkbox" class="form-check-input" checked>
+                        </div>
+                        <div>
+                            <label for="apply" class="form-label mb-1">Applying</label>
+                            <p class="text-muted small">Using information in new situations</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Analyzing Domain -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="d-flex align-items-start">
+                        <div class="form-check me-3">
+                            <input id="analyze" name="cognitive_domains" type="checkbox" class="form-check-input">
+                        </div>
+                        <div>
+                            <label for="analyze" class="form-label mb-1">Analyzing</label>
+                            <p class="text-muted small">Drawing connections among ideas</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Evaluating Domain -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="d-flex align-items-start">
+                        <div class="form-check me-3">
+                            <input id="evaluate" name="cognitive_domains" type="checkbox" class="form-check-input">
+                        </div>
+                        <div>
+                            <label for="evaluate" class="form-label mb-1">Evaluating</label>
+                            <p class="text-muted small">Justifying a position or decision</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Creating Domain -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="d-flex align-items-start">
+                        <div class="form-check me-3">
+                            <input id="create" name="cognitive_domains" type="checkbox" class="form-check-input">
+                        </div>
+                        <div>
+                            <label for="create" class="form-label mb-1">Creating</label>
+                            <p class="text-muted small">Producing new or original work</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <p class="text-muted small mb-0">Your selected priorities will influence AI suggestions and learning pathways</p>
+            </div>
+        </div>
+
+        <!-- Section 3: Data Export -->
+        <div class="bg-white rounded-3 card p-4 mb-4">
+            <div class="card-header">
+                <h4 class="card-title mb-3 fw-bold d-flex align-items-center">
+                    <div class="icon-frame me-3">
+                        <i class="ti ti-download"></i>
+                    </div>
+                    Data Export
+                </h4>
+                <p>Export your reading highlights, notes, and insights</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Export Format and Data to Include Side by Side -->
+                <div class="col-md-6">
+                    <label class="form-label">Export Format</label>
+                    <div class="form-check mb-2">
+                        <input id="format-json" name="export_format" type="radio" class="form-check-input" checked>
+                        <label for="format-json" class="form-check-label">
+                            JSON <span class="text-muted small">(Complete data, best for importing elsewhere)</span>
+                        </label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input id="format-markdown" name="export_format" type="radio" class="form-check-input">
+                        <label for="format-markdown" class="form-check-label">
+                            Markdown <span class="text-muted small">(Readable text format for notes)</span>
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input id="format-csv" name="export_format" type="radio" class="form-check-input">
+                        <label for="format-csv" class="form-check-label">
+                            CSV <span class="text-muted small">(Spreadsheet-compatible format)</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Data to Include</label>
+                    <div class="form-check mb-2">
+                        <input id="scope-highlights" name="export_scope" type="checkbox" class="form-check-input" checked>
+                        <label for="scope-highlights" class="form-check-label">Highlights</label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input id="scope-notes" name="export_scope" type="checkbox" class="form-check-input" checked>
+                        <label for="scope-notes" class="form-check-label">Notes</label>
+                    </div>
+                    <div class="form-check">
+                        <input id="scope-insights" name="export_scope" type="checkbox" class="form-check-input" checked>
+                        <label for="scope-insights" class="form-check-label">AI-generated insights</label>
+                    </div>
+                </div>
+                <!-- Export Button Area -->
+                <div class="col-12 mt-4">
+                        <button id="export-button" class="btn btn-blue-light d-flex align-items-center">
+                            <!--<i class="bi bi-download me-2"></i>-->
+                            Export Data
+                        </button>
+                    <p class="text-muted small text-center mt-4 mb-0">Your data belongs to you</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Save Changes Button -->
+        <div class="d-flex justify-content-end mb-4">
+            <button type="button" class="btn btn-outline-secondary btn-pyri py-2 me-4">Cancel</button>
+            <button type="button" class="btn btn-primary btn-pyri py-2">Save Changes</button>
+        </div>
+    </main>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+</body>
+</html> 

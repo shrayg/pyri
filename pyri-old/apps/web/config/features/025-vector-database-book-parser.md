@@ -1,0 +1,18 @@
+For this feature I want a migration which will create a book_vectors table which will be related to the book contents table by book_contents_id, and you could add book_id as well for a relation to the books table. Add another column for embeddings with a vector index. add a plain text column for the text representation of the embedding. Make the size and type of the column suitable to be readed by a text embedding AI Agent. We'll start by using the openAI text embedding agent. Make the column fit the size of the vector the agent uses. The purpose is for these chunks to be read in a chat with an AI agent, or to be used when compiling a knowledge graph. Choose the correct type.
+
+Then add a method in the BookParsingComponent to chunk the content of each parsed book chapter into parts with the relevant vector size. Follow the latest best practices. Make sure words or paragraphs in chunks overlap - so if we chunk a chapter into parts of 300 words, make sure 50 of them at the start at 50 at the end overlap with the previous chunk. Fine tune what I said for the best results. Store the vectors in the database along with the plain text representation of the vectors.
+
+In addition in a separate table add a vector representation of the user notes table this will be connected by id to the user_notes. Also add a note_id, book_id, book_content_id to this table as well as well as a plain text of the note.
+
+The idea is to create a knowledge graph for a user. For the purpose we need a connection between the books, their metadata, the books the user has read, and the notes he has taken about those books as well as the intellectual domains he wants to improve in. Think about whether additional vector tables and columns are necessary for this purpose, what other tools and database changes are necessary.
+
+We are going to use this package for the AI Agent and creating the text embeddings: https://github.com/inspector-apm/neuron-ai
+
+The book embeddings will be created by a cron job which will look at the parsed_books in time intervals and create embeddings for once which don't have any. Create a table similar to the book_parsing_status for book_embedding_status. Create a console script for filling the data. Do the same for the user notes - create a table, and a console script. Parameters for the scripts should be book-id, book-content-id, user-id, all and force so that it is easily testable and so that we can test for small chunks of text.
+
+Here is an example idea:
+The user reads a book about a character who is likeable. The character falls in love with a girl. The girl rejects him. You add notes about how you feel about the main character, but nothing about the girl. Then you ask the agent "I don't seem to like the girl in the book. Can you tell me why?". So the agent should be able to build a response based on the reading progress, the book content, and the notes.
+Another example - can you summarize what knowledge I have gained about Roman History from my readings? - the agent should look at the books the user has read, his notes and give a summary.
+
+Keep in mind that the structure of the created agent should allow for adding additional RAG, Agents, and other data. For example we will include vector embeddings featuring the user's papers he has written in our app. This would further enhance the answers to the above example questions.
+In addition we want a user to be able to write a paper with the help of the agent. So when you start to write, based on your notes and your knowledge graph, the agent should help you write a paper.

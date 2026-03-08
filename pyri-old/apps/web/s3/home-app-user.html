@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<!--
+  WRITING INTERFACE HIDDEN (2025-12-20)
+  To restore, see: /var/www/html/RESTORE_WRITING_INTERFACE.md
+  Search for "Writing interface hidden" comments in this file
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pyri - Home</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/svg" href="/assets/images/20250424-NH-Symbol.svg">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/assets/css/custom-style.css">
+
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "My Dashboard",
+      "description": "Your personalized learning dashboard with reading progress and recommendations"
+    }
+    </script>
+</head>
+<body class="bg-gray-light">
+
+  <div class="min-vh-100 d-flex">
+    <!-- Dark overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Navigation Partial -->
+    <div id="sidebar-navigation-container">
+      <!-- Sidebar will be loaded here -->
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-fill main-content-with-sidebar">
+      <!-- Header -->
+      <header class="app-header bg-white">
+        <div class="container-xxl px-4">
+          <div class="d-flex align-items-center justify-content-between py-1">
+            <!-- Left side - Sidebar toggle -->
+            <div class="d-flex align-items-center">
+              <button class="header-sidebar-toggle icon-hover-bg" id="headerSidebarToggle" aria-label="Toggle Sidebar">
+                <i class="ti ti-menu-2"></i>
+              </button>
+            </div>
+
+            <!-- Right side - User Profile -->
+            <div class="d-flex align-items-center gap-3">
+              <div id="profile-menu-container">
+                  <!-- Profile menu will be loaded here -->
+              </div>
+          </div>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Main Content Area -->
+      <main class="container-xxl p-4">
+
+        <!-- Page Title and Actions -->
+        <div class="mb-5">
+            <h1 class="fs-3 fw-bold">Read deeper, think clearer, flow effortlessly</h1>
+            <p class="fs-6 text-gray-dark">Welcome to Pyri — where reading transforms into action, and ideas become lifelong knowledge.</p>
+        </div>
+
+        <!-- Main Cards Section -->
+        <section class="mb-4" id="main-cards-section">
+          <div class="row main-cards-row g-4 justify-content-center">
+
+            <div class="col-12 col-md-6 col-lg-5">
+              <div class="card h-100 d-flex flex-column p-1 p-sm-3 p-md-1 p-lg-3">
+                <div class="card-body d-flex flex-column">
+                  <h4 class="mb-4 card-title">Reading</h4>
+                  <div id="readingCarousel" class="carousel slide mt-3 mb-4" data-bs-interval="false">
+                    <div class="carousel-inner" id="reading-carousel-content">
+                      <!-- Reading Content Loader -->
+                      <div class="carousel-item active" id="reading-loader">
+                        <div class="w-100 text-center py-5">
+                          <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                          </div>
+                          <div class="mt-3">
+                            <small class="text-muted">Loading reading progress...</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#readingCarousel" data-bs-slide="prev">
+                      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                      <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#readingCarousel" data-bs-slide="next">
+                      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                      <span class="visually-hidden">Next</span>
+                    </button>
+                  </div>
+                  
+                  <button id="continue-reading-btn" class="btn btn-primary btn-pyri mt-auto" disabled>
+                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    Loading books...
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-5">
+              <a href="./knowledge-graph" class="text-decoration-none">
+                <div class="card h-100 d-flex flex-column p-1 p-sm-3 p-md-1 p-lg-3">
+                  <div class="card-body d-flex flex-column">
+                    <h4 class="mb-4 card-title">Knowledge Graph</h4>
+                    <div id="graphCarousel" class="carousel slide mt-3 mb-4" data-bs-interval="false">
+                      <div class="carousel-inner" id="graph-carousel-content">
+                        <!-- Knowledge Graph Content Loader -->
+                        <div class="carousel-item active" id="graph-loader">
+                          <div class="w-100 text-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                              <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <div class="mt-3">
+                              <small class="text-muted">Loading knowledge graph...</small>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <button class="carousel-control-prev" type="button" data-bs-target="#graphCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                      </button>
+                      <button class="carousel-control-next" type="button" data-bs-target="#graphCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                      </button>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-pyri mt-auto">Explore</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Alternative Cards Section (for low content state) -->
+        <section class="mb-4 d-none" id="alternative-cards-section">
+
+          <div class="row main-cards-row g-4 justify-content-center">
+
+            <!-- Reading Card - Single Book -->
+            <div class="col-12 col-md-6 col-lg-5">
+              <a href="./library#adding" class="text-decoration-none">
+                <div class="card h-100 d-flex flex-column p-1 p-sm-3 p-md-1 p-lg-3">
+                  <div class="card-body d-flex flex-column">
+                    <h4 class="mb-4 card-title">Reading</h4>
+                    <div class="mt-3 mb-3">
+                      <img src="/assets/images/reading-illustration.png" class="d-block w-100 object-fit-cover" alt="Start reading" height="250">
+                      <div class="text-center mt-4">
+                        <h5>Ready to start reading?</h5>
+                        <div class="text-gray-dark">Import your first book or article to begin your reading journey.</div>
+                      </div>
+                    </div>
+                    <button class="btn btn-primary btn-pyri mt-auto">Import content</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- Knowledge Graph Card - Few Highlights -->
+            <div class="col-12 col-md-6 col-lg-5">
+              <a href="./knowledge-graph" class="text-decoration-none">
+                <div class="card h-100 d-flex flex-column p-1 p-sm-3 p-md-1 p-lg-3">
+                  <div class="card-body d-flex flex-column">
+                    <h4 class="mb-4 card-title">Knowledge Graph</h4>
+                    <div class="mt-3 mb-3">
+                      <img src="/assets/images/knowledge-graph-locked.png" class="d-block w-100 object-fit-cover" alt="Knowledge graph with few nodes" height="250">
+                      <div class="text-center mt-4">
+                        <h5>Your Knowledge Map is waiting</h5>
+                        <div class="text-gray-dark">Discover how your ideas are connected. Add highlights to start building your graph.</div>
+                      </div>
+                    </div>
+                    <button class="btn btn-primary btn-pyri mt-auto">Start exploring</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Pyri API Client Bundle -->
+  <script src="/assets/js/logger-bundle.js"></script>
+  <script src="/assets/js/pyri-api-client-bundle.js"></script>
+  
+  <!-- JWT Authentication Interceptor (production-ready) -->
+  <script src="/assets/js/jwt-auth-interceptor.js"></script>
+  
+  <!-- Centralized Auth Configuration -->
+  <script src="/assets/js/auth-config.js"></script>
+  
+  <script src="/assets/js/sidebar-navigation.js"></script>
+  <script src="/assets/js/profile-menu.js"></script>
+  <script src="/assets/js/top-toolbar.js"></script>
+  <script src="/assets/js/fab-chat-loader.js"></script>
+  <script src="/assets/js/app-core.js"></script>
+
+  <!-- Dynamic content loading script -->
+  <script>
+    // API configuration handled by PyriAuth and API client
+    
+    // Global variable to store reading data for button functionality
+    let readingBooksData = [];
+    // Writing interface hidden - variable commented out
+    // let writingProjectsData = [];
+
+    // Load cover image with authenticated fetch and return blob URL
+    async function loadCoverImage(bookId) {
+      try {
+        const token = localStorage.getItem('pyri_auth_token');
+        if (!token) {
+          console.log('No auth token, using default cover');
+          return '/assets/images/default-book-cover.png';
+        }
+        
+        const response = await fetch(`/api/_book-info?action=cover&id=${bookId}`, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+        
+        if (response.ok) {
+          const blob = await response.blob();
+          return URL.createObjectURL(blob);
+        } else {
+          console.log('Cover image not found for book', bookId);
+          return '/assets/images/default-book-cover.png';
+        }
+      } catch (error) {
+        console.error('Error loading cover image for book', bookId, error);
+        return '/assets/images/default-book-cover.png';
+      }
+    }
+
+    // Load reading content
+    async function loadReadingContent() {
+      try {
+        // Use the configured singleton with JWT authentication
+        const apiClient = PyriAPIClient.ApiClient.instance;
+        const homeDashboardApi = new PyriAPIClient.HomeDashboardApi(apiClient);
+        const apiResponse = await homeDashboardApi.getReadingProgress();
+        const readingData = apiResponse;
+          const carouselContent = document.getElementById('reading-carousel-content');
+          const continueBtn = document.getElementById('continue-reading-btn');
+          
+          if (readingData.success && readingData.data && readingData.data.length > 0) {
+            // Store reading data globally for button functionality
+            readingBooksData = readingData.data;
+            
+            // Replace loader with actual content - need to load covers asynchronously
+            carouselContent.innerHTML = readingData.data.map((book, index) => {
+              const progress = Math.round(parseFloat(book.progress_percentage || 0));
+              const progressColor = progress === 0 ? 'bg-secondary' : progress === 100 ? 'bg-success' : progress > 50 ? 'bg-primary' : 'bg-warning';
+              return `
+              <div class="carousel-item ${index === 0 ? 'active' : ''}" data-book-id="${book.id}">
+                <div class="book-cover-wrapper rounded-1">
+                  <img src="/assets/images/default-book-cover.png" class="d-block rounded-1" alt="${book.title}" height="250" data-book-id="${book.id}">
+                </div>
+                <div class="text-center mt-4">
+                    <h6 class="card-title">${book.title}</h6>
+                    <p class="text-muted small">${book.author}</p>
+                    <div class="progress mt-2 mx-auto" style="height: 6px; width: 60%;">
+                      <div class="progress-bar ${progressColor}" role="progressbar" style="width: ${progress}%;"></div>
+                    </div>
+                    <small class="text-muted mt-1 d-block">${progress}% complete</small>
+                </div>
+              </div>
+              `;
+            }).join('');
+            
+            // Load cover images asynchronously for books that have them
+            readingData.data.forEach(async (book) => {
+              if (book.cover_image) {
+                try {
+                  const coverUrl = await loadCoverImage(book.id);
+                  const imgElement = document.querySelector(`#reading-carousel-content img[data-book-id="${book.id}"]`);
+                  if (imgElement) {
+                    imgElement.src = coverUrl;
+                  }
+                } catch (error) {
+                  console.error('Failed to load cover for book', book.id, error);
+                }
+              }
+            });
+            
+            // Enable the Continue reading button and set appropriate text
+            continueBtn.disabled = false;
+            continueBtn.innerHTML = 'Continue reading';
+            
+            // Set initial button text based on currently active book
+            updateReadingButtonText();
+            
+          } else {
+            // Show alternative section for new users
+            document.getElementById('main-cards-section').classList.add('d-none');
+            document.getElementById('alternative-cards-section').classList.remove('d-none');
+          }
+      } catch (error) {
+        console.error('Error loading reading content:', error);
+        // Remove loader and show fallback message
+        const carouselContent = document.getElementById('reading-carousel-content');
+        const continueBtn = document.getElementById('continue-reading-btn');
+        carouselContent.innerHTML = `
+          <div class="carousel-item active">
+            <div class="w-100 text-center py-5">
+              <i class="ti ti-exclamation-triangle fs-1 text-muted mb-3"></i>
+              <h6 class="text-muted">Unable to load reading data</h6>
+              <small class="text-muted">Please try again later</small>
+            </div>
+          </div>
+        `;
+        // Keep button disabled on error
+        continueBtn.disabled = true;
+        continueBtn.innerHTML = 'Loading failed';
+      }
+    }
+    
+    // Load knowledge graph content
+    async function loadKnowledgeGraphContent() {
+      try {
+        // Use the configured singleton with JWT authentication
+        const apiClient = PyriAPIClient.ApiClient.instance;
+        const homeDashboardApi = new PyriAPIClient.HomeDashboardApi(apiClient);
+        const apiResponse = await homeDashboardApi.getKnowledgeGraphData();
+        const graphData = apiResponse;
+          const carouselContent = document.getElementById('graph-carousel-content');
+          
+          if (graphData.books && graphData.books.length > 0) {
+            // Replace loader with actual content
+            carouselContent.innerHTML = graphData.books.map((book, index) => `
+              <div class="carousel-item ${index === 0 ? 'active' : ''}">
+                <div class="w-100">
+                  <img src="${book.graphImage || '/assets/images/20250514-NH-Graph-photo.png'}" class="d-block w-100 object-fit-cover" alt="Network graph visualization" height="250">
+                  <div class="text-center mt-4">
+                    <h6 class="card-title">${book.title}</h6>
+                    <p class="text-muted small">${book.author}</p>
+                    <div class="progress mt-2 mx-auto" style="height: 6px; width: 60%;">
+                      <div class="progress-bar ${book.progress === 0 ? 'bg-secondary' : book.progress === 100 ? 'bg-success' : book.progress > 50 ? 'bg-primary' : 'bg-warning'}" role="progressbar" style="width: ${book.progress || 0}%; ${book.progress === 0 ? 'min-width: 0;' : ''}"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `).join('');
+          } else {
+            // Replace loader with empty state
+            carouselContent.innerHTML = `
+              <div class="carousel-item active">
+                <div class="w-100 text-center py-5">
+                  <i class="ti ti-hierarchy fs-1 text-muted mb-3"></i>
+                  <h6 class="text-muted">No knowledge graph data</h6>
+                  <small class="text-muted">Start reading to build your knowledge connections</small>
+                </div>
+              </div>
+            `;
+          }
+      } catch (error) {
+        console.error('Error loading knowledge graph content:', error);
+        // Replace loader with error state
+        const carouselContent = document.getElementById('graph-carousel-content');
+        carouselContent.innerHTML = `
+          <div class="carousel-item active">
+            <div class="w-100 text-center py-5">
+              <i class="ti ti-exclamation-triangle fs-1 text-muted mb-3"></i>
+              <h6 class="text-muted">Unable to load knowledge graph</h6>
+              <small class="text-muted">Please try again later</small>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Writing interface hidden - function commented out
+    /*
+    async function loadWritingContent() {
+      try {
+        // Use the configured singleton with JWT authentication
+        const apiClient = PyriAPIClient.ApiClient.instance;
+        const homeDashboardApi = new PyriAPIClient.HomeDashboardApi(apiClient);
+        const apiResponse = await homeDashboardApi.getWritingProgress();
+        const writingData = apiResponse;
+          const carouselContent = document.getElementById('write-carousel-content');
+          const writingButton = document.getElementById('continue-writing-btn');
+          
+          if (writingData.writings && writingData.writings.length > 0) {
+            // Store writing data globally for button functionality
+            writingProjectsData = writingData.writings;
+            
+            // Replace loader with actual content
+            carouselContent.innerHTML = writingData.writings.map((writing, index) => {
+              // Choose icon based on writing type/category
+              let iconClass = 'ti-pencil'; // default icon
+              let iconColor = 'text-primary'; // default color
+              
+              // Map writing types to appropriate icons and colors
+              const typeIcons = {
+                'Academic Paper': { icon: 'ti-school', color: 'text-purple' },
+                'Essay': { icon: 'ti-file-text', color: 'text-info' },
+                'Research Article': { icon: 'ti-microscope', color: 'text-success' },
+                'Blog Post': { icon: 'ti-news', color: 'text-warning' },
+                'Creative Writing': { icon: 'ti-feather', color: 'text-danger' },
+                'Report': { icon: 'ti-report', color: 'text-secondary' },
+                'Note': { icon: 'ti-note', color: 'text-muted' },
+                'article': { icon: 'ti-article', color: 'text-info' },
+                'draft': { icon: 'ti-edit', color: 'text-secondary' }
+              };
+              
+              const iconConfig = typeIcons[writing.type] || typeIcons[writing.category_name] || { icon: iconClass, color: iconColor };
+              
+              // Use generic icon display instead of image (even if image URL exists)
+              // This ensures consistent display and avoids broken image links
+              return `
+                <div class="carousel-item ${index === 0 ? 'active' : ''}" data-project-id="${writing.id}" style="cursor: pointer;">
+                    <div class="document-cover-wrapper rounded-1">
+                      <i class="ti ${iconConfig.icon} ${iconConfig.color}" style="font-size: 5rem;"></i>
+                    </div>
+                    <div class="text-center mt-4">
+                      <h6 class="card-title">${writing.title}</h6>
+                      <p class="text-muted small">${writing.type || writing.category_name || 'Draft'}</p>
+                    </div>
+                </div>
+              `;
+            }).join('');
+            
+            // Enable button and update text
+            writingButton.disabled = false;
+            writingButton.innerHTML = 'Continue writing';
+          } else {
+            // Replace loader with empty state
+            carouselContent.innerHTML = `
+              <div class="carousel-item active">
+                <div class="w-100 text-center py-5">
+                  <i class="ti ti-pencil fs-1 text-muted mb-3"></i>
+                  <h6 class="text-muted">No writing projects</h6>
+                  <small class="text-muted">Start writing to track your progress</small>
+                </div>
+              </div>
+            `;
+            
+            // Update button text for no projects
+            writingButton.textContent = 'Start writing';
+          }
+      } catch (error) {
+        console.error('Error loading writing content:', error);
+        // Replace loader with error state
+        const carouselContent = document.getElementById('write-carousel-content');
+        const writingButton = document.getElementById('continue-writing-btn');
+        carouselContent.innerHTML = `
+          <div class="carousel-item active">
+            <div class="w-100 text-center py-5">
+              <i class="ti ti-exclamation-triangle fs-1 text-muted mb-3"></i>
+              <h6 class="text-muted">Unable to load writing data</h6>
+              <small class="text-muted">Please try again later</small>
+            </div>
+          </div>
+        `;
+        
+        // Default to "Start writing" when there's an error
+        writingButton.textContent = 'Start writing';
+      }
+    }
+    */
+
+    // Function to get currently active book ID from carousel
+    function getCurrentlyActiveBookId() {
+      const activeCarouselItem = document.querySelector('#reading-carousel-content .carousel-item.active');
+      return activeCarouselItem ? activeCarouselItem.dataset.bookId : null;
+    }
+
+    // Function to update reading button text based on currently active book
+    function updateReadingButtonText() {
+      const currentBookId = getCurrentlyActiveBookId();
+      const continueBtn = document.getElementById('continue-reading-btn');
+      
+      // Only update if button is enabled and data is available
+      if (currentBookId && readingBooksData.length > 0 && !continueBtn.disabled) {
+        // Find the current book in our data
+        const currentBook = readingBooksData.find(book => book.id == currentBookId);
+        if (currentBook) {
+          const progress = parseFloat(currentBook.progress_percentage || 0);
+          continueBtn.innerHTML = progress > 0 ? 'Continue reading' : 'Start reading';
+        }
+      }
+    }
+
+    // Writing interface hidden - functions commented out
+    /*
+    function getCurrentlyActiveProjectId() {
+      const activeCarouselItem = document.querySelector('#write-carousel-content .carousel-item.active');
+      return activeCarouselItem ? activeCarouselItem.dataset.projectId : null;
+    }
+
+    function updateWritingButtonText() {
+      const currentProjectId = getCurrentlyActiveProjectId();
+      const continueBtn = document.getElementById('continue-writing-btn');
+
+      // Only update if button is enabled and data is available
+      if (currentProjectId && writingProjectsData.length > 0 && !continueBtn.disabled) {
+        // Find the current project in our data
+        const currentProject = writingProjectsData.find(project => project.id == currentProjectId);
+        if (currentProject) {
+          const progress = parseFloat(currentProject.progress || 0);
+          continueBtn.innerHTML = progress > 0 ? 'Continue writing' : 'Start writing';
+        }
+      }
+    }
+    */
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', async function() {
+      // Initialize profile menu
+      initializeProfileMenu('profile-menu-container');
+      
+      // Initialize reading carousel for Continue Reading button
+      if (typeof ReadingCarousel !== 'undefined') {
+        const readingCarousel = new ReadingCarousel();
+        await readingCarousel.init();
+      }
+      
+      // Add click handler for Continue reading button
+      document.getElementById('continue-reading-btn').addEventListener('click', function(event) {
+        console.log('Continue reading button clicked!');
+        event.preventDefault();
+        event.stopPropagation();
+        
+        // Prevent clicks when button is disabled or data not loaded
+        if (this.disabled || readingBooksData.length === 0) {
+          console.warn('Button clicked while disabled or no data available');
+          return;
+        }
+        
+        const currentBookId = getCurrentlyActiveBookId();
+        console.log('Current book ID:', currentBookId);
+        
+        if (currentBookId) {
+          const targetUrl = `/reading-interface?book_id=${currentBookId}`;
+          
+          console.log('Navigating to:', targetUrl);
+          // Navigate to reading interface for the current book
+          window.location.href = targetUrl;
+        } else {
+          console.error('No active book found in carousel');
+        }
+      });
+
+      // Writing interface hidden - button click handler commented out
+      /*
+      // Add click handler for Continue writing button
+      document.getElementById('continue-writing-btn').addEventListener('click', function(event) {
+        console.log('Continue writing button clicked!');
+        event.preventDefault();
+        event.stopPropagation();
+
+        // Prevent clicks when button is disabled or data not loaded
+        if (this.disabled || writingProjectsData.length === 0) {
+          console.warn('Writing button clicked while disabled or no data available');
+          return;
+        }
+
+        const currentProjectId = getCurrentlyActiveProjectId();
+        console.log('Current project ID:', currentProjectId);
+
+        if (currentProjectId) {
+          const targetUrl = `/writing-workspace?project_id=${currentProjectId}`;
+
+          console.log('Navigating to:', targetUrl);
+          // Navigate to writing workspace for the current project
+          window.location.href = targetUrl;
+        } else {
+          console.error('No active project found in carousel');
+        }
+      });
+      */
+
+      // Add carousel event listeners to update button text when sliding
+      const readingCarousel = document.getElementById('readingCarousel');
+      if (readingCarousel) {
+        readingCarousel.addEventListener('slid.bs.carousel', updateReadingButtonText);
+      }
+
+      // Writing interface hidden - carousel event listeners commented out
+      /*
+      const writingCarousel = document.getElementById('writeCarousel');
+      if (writingCarousel) {
+        writingCarousel.addEventListener('slid.bs.carousel', updateWritingButtonText);
+
+        // Add click handler to carousel items to navigate to writing workspace
+        writingCarousel.addEventListener('click', function(event) {
+          // Find the clicked carousel item
+          const carouselItem = event.target.closest('.carousel-item');
+          if (carouselItem && carouselItem.dataset.projectId) {
+            // Prevent the parent card link from triggering
+            event.preventDefault();
+            event.stopPropagation();
+
+            const projectId = carouselItem.dataset.projectId;
+            console.log('Writing carousel item clicked, project ID:', projectId);
+            window.location.href = `/writing-workspace?project_id=${projectId}`;
+          }
+        });
+      }
+      */
+
+      // Load all data concurrently - each function handles its own loading state
+      // Writing interface hidden - removed loadWritingContent() from Promise.all
+      try {
+        await Promise.all([
+          loadReadingContent(),
+          loadKnowledgeGraphContent()
+          // loadWritingContent() - commented out
+        ]);
+      } catch (error) {
+        console.error('Error initializing page:', error);
+      }
+      
+      // Handle carousel indicators for all carousels
+      // Writing interface hidden - removed 'writeCarousel' from array
+      const carousels = ['readingCarousel', 'graphCarousel'];
+      
+      carousels.forEach(carouselId => {
+        const carousel = document.getElementById(carouselId);
+        if (carousel) {
+          const indicators = carousel.querySelectorAll('.carousel-indicators button');
+          const prevBtn = carousel.querySelector('.carousel-control-prev');
+          const nextBtn = carousel.querySelector('.carousel-control-next');
+          
+          function updateIndicators(activeIndex) {
+            indicators.forEach((indicator, index) => {
+              if (index === activeIndex) {
+                indicator.classList.add('active');
+                indicator.setAttribute('aria-current', 'true');
+              } else {
+                indicator.classList.remove('active');
+                indicator.removeAttribute('aria-current');
+              }
+            });
+          }
+          
+          // For reading carousel, also update carousel items when navigating
+          function updateCarouselItems(activeIndex) {
+            if (carouselId === 'readingCarousel') {
+              const carouselItems = carousel.querySelectorAll('.carousel-item');
+              carouselItems.forEach((item, index) => {
+                if (index === activeIndex) {
+                  item.classList.add('active');
+                } else {
+                  item.classList.remove('active');
+                }
+              });
+              
+              // Update button text after changing active item - remove setTimeout race condition
+              updateReadingButtonText();
+            }
+          }
+          
+          // Handle direct clicks on indicators
+          indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', function() {
+              updateIndicators(index);
+              updateCarouselItems(index);
+            });
+          });
+          
+          // Handle prev/next buttons
+          let currentSlide = 0;
+          
+          if (prevBtn) {
+            prevBtn.addEventListener('click', function() {
+              const totalSlides = carousel.querySelectorAll('.carousel-item').length;
+              currentSlide = currentSlide === 0 ? totalSlides - 1 : currentSlide - 1;
+              updateIndicators(currentSlide);
+              updateCarouselItems(currentSlide);
+            });
+          }
+          
+          if (nextBtn) {
+            nextBtn.addEventListener('click', function() {
+              const totalSlides = carousel.querySelectorAll('.carousel-item').length;
+              currentSlide = currentSlide === totalSlides - 1 ? 0 : currentSlide + 1;
+              updateIndicators(currentSlide);
+              updateCarouselItems(currentSlide);
+            });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

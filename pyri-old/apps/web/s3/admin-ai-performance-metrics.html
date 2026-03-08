@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Performance Metrics - Pyri</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="/assets/css/custom-style.css">
+  <link rel="shortcut icon" type="image/svg" href="/assets/images/20250424-NH-Symbol.svg" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "DashboardPage",
+      "name": "AI Performance Metrics",
+      "description": "Real-time monitoring of AI system performance and training indicators",
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Pyri AI Assistant",
+        "applicationCategory": "EducationalApplication"
+      }
+    }
+    </script>
+</head>
+<body class="bg-gray-light">
+  <div class="min-h-screen flex">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Partial Container -->
+    <div id="sidebar-navigation-container"></div>
+
+    <!-- Main Content -->
+    <div class="flex-1 main-content-with-sidebar">
+      <header class="app-header bg-white">
+        <div class="container-xxl px-4">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+              <button class="header-sidebar-toggle" id="headerSidebarToggle" aria-label="Toggle Sidebar">
+                <i class="ti ti-menu-2"></i>
+              </button>
+            </div>
+            <div class="d-flex align-items-center gap-4">
+              <div id="profile-menu-container"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="container-xxl p-4 mb-4">
+        <!-- Page Title -->
+        <div class="mb-4">
+          <h1 class="fs-4">AI Performance Metrics</h1>
+          <p class="text-muted">Monitor accuracy, user feedback, and training opportunities</p>
+        </div>
+
+        <!-- Section 1: Accuracy Stats -->
+        <div class="bg-white rounded-3 card p-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fs-5 mb-0">Accuracy Statistics</h2>
+            <div class="d-flex gap-2">
+              <select id="periodSelect" class="form-select form-select-sm">
+                <option value="7d">Last 7 days</option>
+                <option value="30d">Last 30 days</option>
+                <option value="90d">Last 90 days</option>
+                <option value="ytd">Year to date</option>
+              </select>
+            </div>
+          </div>
+          <div class="row g-4">
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="bg-white p-3 rounded-3 border card-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="small fw-medium">User Satisfaction</p>
+                  <span id="deltaSatisfaction" class="badge badge-light"></span>
+                </div>
+                <div class="mt-3">
+                  <p id="satisfactionRate" class="display-6 fw-bold">--%</p>
+                  <p id="deltaSatisfactionText" class="small text-muted">&nbsp;</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="bg-white p-3 rounded-3 border card-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="small fw-medium">Response Accuracy</p>
+                  <span id="deltaAccuracy" class="badge badge-light"></span>
+                </div>
+                <div class="mt-3">
+                  <p id="responseAccuracy" class="display-6 fw-bold">--%</p>
+                  <p id="deltaAccuracyText" class="small text-muted">&nbsp;</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="bg-white p-3 rounded-3 border card-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="small fw-medium">Avg. Response Time</p>
+                  <span id="deltaResponseTime" class="badge badge-light"></span>
+                </div>
+                <div class="mt-3">
+                  <p id="avgResponseTime" class="display-6 fw-bold">--s</p>
+                  <p id="deltaResponseTimeText" class="small text-muted">&nbsp;</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="bg-white p-3 rounded-3 border card-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                  <p class="small fw-medium">User Corrections</p>
+                  <span id="deltaCorrections" class="badge badge-light"></span>
+                </div>
+                <div class="mt-3">
+                  <p id="userCorrectionsRate" class="display-6 fw-bold">--%</p>
+                  <p id="deltaCorrectionsText" class="small text-muted">&nbsp;</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts row -->
+          <div class="row g-4 mt-2">
+            <div class="col-12 col-md-6">
+              <div class="bg-light rounded-3 p-4 h-100">
+                <h3 class="fs-6 mb-3">Performance by Domain</h3>
+                <div id="domainPerformance" class="small text-muted">Loading…</div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="bg-light rounded-3 p-4 h-100">
+                <h3 class="fs-6 mb-3">Confidence Score Distribution</h3>
+                <div id="confidenceDistribution" class="small text-muted">Loading…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Feedback Highlights -->
+        <div class="bg-white rounded-3 card p-4 mb-4">
+          <h2 class="fs-5 mb-4">Feedback Highlights</h2>
+          <div class="row g-4">
+            <!-- Positive Feedback Column -->
+            <div class="col-12 col-md-6">
+              <h3 class="fs-6 text-green mb-3">
+                <i class="ti ti-thumb-up me-2"></i>Most Helpful Responses
+              </h3>
+              <div id="positiveFeedback"></div>
+            </div>
+            
+            <!-- Negative Feedback Column -->
+            <div class="col-12 col-md-6">
+              <h3 class="fs-6 text-red mb-3">
+                <i class="ti ti-thumb-down me-2"></i>
+                Areas for Improvement
+              </h3>
+              <div id="negativeFeedback"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/s3/assets/js/app-core.js"></script>
+  <script src="/s3/assets/js/sidebar-navigation.js"></script>
+  <script src="/s3/assets/js/logger-bundle.js"></script>
+  <!-- Optional API client -->
+  <script src="/s3/assets/js/open-api/pyri-api-client.js" onerror="console.warn('pyri api client missing, using fetch fallback')"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async function () {
+      // load partials
+      initializeProfileMenu('profile-menu-container');
+
+      const periodSelect = document.getElementById('periodSelect');
+      periodSelect.addEventListener('change', loadMetrics);
+      await loadMetrics();
+
+      function setBadge(el, delta, positiveIsUp = true, unit = '%', isTime = false) {
+        if (el) {
+          if (delta === null || delta === undefined || isNaN(delta)) {
+            el.className = 'badge badge-light';
+            el.innerHTML = '';
+            return;
+          }
+          const up = delta > 0;
+          const good = positiveIsUp ? up : !up;
+          const cls = good ? 'bg-green-light' : 'bg-red-light';
+          const icon = up ? 'ti ti-arrow-up' : 'ti ti-arrow-down';
+          const value = isTime ? Math.abs(delta).toFixed(1) + 's' : Math.abs(delta).toFixed(1) + unit;
+          el.className = 'badge badge-light ' + cls;
+          el.innerHTML = `<i class="${icon} me-1"></i>${value}`;
+        }
+      }
+
+      async function apiGet(path, params) {
+        // Prefer generated client if available
+        if (window.pyriAPI) {
+          return await window.pyriAPI.get(path.replace('/api', ''), params);
+        }
+        const usp = new URLSearchParams(params || {});
+        const res = await fetch(`/api${path}?${usp.toString()}`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      }
+
+      async function loadMetrics() {
+        const period = periodSelect.value || '7d';
+        try {
+          const json = await apiGet('/admin-ai-performance-metrics---', { period });
+          if (!json.success) throw new Error(json.message || 'Failed');
+          const data = json.data || {};
+          const s = data.accuracy_stats || {};
+
+          // Accuracy cards
+          document.getElementById('satisfactionRate').textContent = (s.satisfaction_rate ?? '--') + '%';
+          document.getElementById('responseAccuracy').textContent = (s.response_accuracy ?? '--') + '%';
+          document.getElementById('avgResponseTime').textContent = (s.avg_response_time_sec ?? '--') + 's';
+          document.getElementById('userCorrectionsRate').textContent = (s.user_corrections_rate ?? '--') + '%';
+
+          const d = (s.deltas || {});
+          setBadge(document.getElementById('deltaSatisfaction'), d.satisfaction, true, '%');
+          document.getElementById('deltaSatisfactionText').textContent = (d.satisfaction ? (d.satisfaction > 0 ? '+' : '') + d.satisfaction.toFixed(1) + '% from last period' : '\u00A0');
+          setBadge(document.getElementById('deltaAccuracy'), d.accuracy, true, '%');
+          document.getElementById('deltaAccuracyText').textContent = (d.accuracy ? (d.accuracy > 0 ? '+' : '') + d.accuracy.toFixed(1) + '% from last period' : '\u00A0');
+          setBadge(document.getElementById('deltaResponseTime'), d.response_time_sec, false, 's', true);
+          document.getElementById('deltaResponseTimeText').textContent = (d.response_time_sec ? (d.response_time_sec > 0 ? '+' : '') + Math.abs(d.response_time_sec).toFixed(1) + 's from last period' : '\u00A0');
+          setBadge(document.getElementById('deltaCorrections'), d.corrections, false, '%');
+          document.getElementById('deltaCorrectionsText').textContent = (d.corrections ? (d.corrections > 0 ? '+' : '') + d.corrections.toFixed(1) + '% from last period' : '\u00A0');
+
+          // Domain performance list
+          const dp = data.domain_performance || [];
+          const dpContainer = document.getElementById('domainPerformance');
+          if (dp.length === 0) {
+            dpContainer.textContent = 'No data';
+          } else {
+            dpContainer.innerHTML = '<ul class="list-unstyled mb-0">' + dp.map(r => `<li class="d-flex justify-content-between"><span class="me-2">${r.domain}</span><span>${Number(r.score).toFixed(1)}%</span></li>`).join('') + '</ul>';
+          }
+
+          // Confidence distribution list
+          const cd = data.confidence_distribution || [];
+          const cdContainer = document.getElementById('confidenceDistribution');
+          if (cd.length === 0) {
+            cdContainer.textContent = 'No data';
+          } else {
+            cdContainer.innerHTML = '<ul class="list-unstyled mb-0">' + cd.map(r => `<li class="d-flex justify-content-between"><span class="me-2">${r.bucket}</span><span>${r.count}</span></li>`).join('') + '</ul>';
+          }
+
+          // Feedback
+          const pos = (data.feedback_highlights && data.feedback_highlights.positive) || [];
+          const neg = (data.feedback_highlights && data.feedback_highlights.negative) || [];
+          renderFeedback('positiveFeedback', pos, true);
+          renderFeedback('negativeFeedback', neg, false);
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      function renderFeedback(containerId, items, positive) {
+        const container = document.getElementById(containerId);
+        if (!items || items.length === 0) {
+          container.innerHTML = '<p class="small text-muted mb-0">No feedback available</p>';
+          return;
+        }
+        container.innerHTML = items.map(item => {
+          const badgeCls = positive ? 'bg-green-light' : 'bg-red-light';
+          const percent = (positive ? item.score_percent : (item.issue_percent ?? item.score_percent)) ?? null;
+          const badge = percent !== null ? `<span class="badge badge-light ${badgeCls}">${Number(percent).toFixed(0)}%</span>` : '';
+          const date = item.date ? new Date(item.date).toLocaleDateString() : '';
+          const domain = item.domain || '';
+          return `
+            <div class="list-group-item py-3">
+              <div class="d-flex">
+                <div class="flex-shrink-0">${badge}</div>
+                <div class="ms-3 flex-grow-1">
+                  <p class="small mb-1">${(item.text || '').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p>
+                  <p class="small">${domain ? domain + ' domain • ' : ''}${date}</p>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+    });
+  </script>
+  <script src="/assets/js/fab-chat-loader.js"></script>
+</body>
+</html>

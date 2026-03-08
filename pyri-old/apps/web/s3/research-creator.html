@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pyri - Research Creator</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/svg" href="./assets/images/20250424-NH-Symbol.svg">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./assets/css/custom-style.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Research Projects",
+      "description": "Create and manage research papers and academic writings",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "/" },
+          { "@type": "ListItem", "position": 2, "name": "Writing" }
+        ]
+      },
+      "potentialAction": {
+        "@type": "CreateAction",
+        "name": "Create new research project"
+      }
+    }
+    </script>
+</head>
+<body class="bg-gray-light">
+
+  <div class="min-h-screen flex">
+    <!-- Dark overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Navigation Partial -->
+    <div id="sidebar-navigation-container">
+      <!-- Sidebar will be loaded here -->
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 main-content-with-sidebar">
+      <!-- Header -->
+      <header class="app-header bg-white">
+        <div class="container-xxl px-4">
+          <div class="d-flex align-items-center justify-content-between py-1">
+            <!-- Left side - Sidebar toggle -->
+            <div class="d-flex align-items-center">
+              <button class="header-sidebar-toggle icon-hover-bg" id="headerSidebarToggle" aria-label="Toggle Sidebar">
+                <i class="ti ti-menu-2"></i>
+              </button>
+            </div>
+
+            <!-- Right side - User Profile -->
+            <div class="d-flex align-items-center gap-3">
+              <div id="profile-menu-container">
+              </div>
+          </div>
+          </div>
+        </div>
+      </header>
+      
+        <!-- Main Content -->
+        <div class="container-xxl p-4">
+        
+            <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                <div>
+                    <h1 class="fs-3 fw-bold">Your Projects</h1>
+                    <p class="fs-6 text-gray-dark mb-0">Organize your thoughts and bring ideas to life</p>
+                </div>
+                <a href="writing-workspace" class="btn btn-primary btn-pyri ms-sm-3 mt-3 mt-sm-0 w-xs-100">
+                    <i class="ti ti-plus me-2"></i>
+                    Create New Project
+                </a>
+            </div>
+
+            <div class="bg-white rounded-3 p-3 shadow-sm mb-5">
+                <div class="row align-items-center library-filter">
+
+                    <div class="col-md-6 col-xl-5">
+                        <form class="d-none d-md-block" id="searchForm">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0 pe-1"><i class="ti ti-search text-muted"></i></span>
+                                <input type="search" class="form-control border-start-0" id="searchInput" placeholder="Search across your library and notes" aria-label="Search library" style="box-shadow:none;">
+                                <button class="btn btn-primary border-start-0 d-none" type="button" id="searchButton">
+                                    <i class="ti ti-arrow-right"></i>
+                                </button>
+                            </div>
+                            <div id="searchIndicator" class="small text-muted mt-1" style="display: none;">
+                                <i class="ti ti-info-circle"></i> Click the search button to find results
+                            </div>
+                        </form>
+                    </div>
+                
+                    <!-- View Toggle and Sort -->
+                    <div class="col-md-6 col-xl-3 offset-xl-4">
+                        <div class="d-flex justify-content-end align-items-center gap-2">
+
+                            <div class="btn-group list-grid" role="group">
+                                <button type="button" class="btn btn-outline-secondary btn-pyri btn-sm" id="list-view-btn">
+                                    <i class="ti ti-list fs-5"></i>
+                                </button>
+                                <button type="button" class="btn btn-primary btn-pyri btn-sm" id="grid-view-btn">
+                                    <i class="ti ti-layout-grid fs-5"></i>
+                                </button>
+                            </div>
+                        
+                            <div class="dropdown">
+                                <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown">
+                                    Recently Updated
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item sort-option" href="#" data-sort="updated_at" data-dir="DESC">Recently Updated</a></li>
+                                    <li><a class="dropdown-item sort-option" href="#" data-sort="created_at" data-dir="DESC">Recently Added</a></li>
+                                    <li><a class="dropdown-item sort-option" href="#" data-sort="title" data-dir="ASC">Title (A-Z)</a></li>
+                                    <li><a class="dropdown-item sort-option" href="#" data-sort="title" data-dir="DESC">Title (Z-A)</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+            <!-- End Filter Controls -->
+                
+            <!-- Grid View -->
+            <div id="grid-view"> 
+                <div class="d-flex align-items-center mb-3">
+                    <div class="icon-frame me-3">
+                        <i class="ti ti-pencil"></i>
+                    </div>
+                    <h4 class="card-title mb-0 fw-bold">Currently Writing</h4>
+                </div>
+                <p class="fs-6 text-gray-dark mb-4">Active projects waiting for your next creative session — keep the momentum going!</p>
+
+                <div class="row g-4 mb-5" id="currentlyWritingContainer">
+                    <!-- Currently writing cards will be loaded here dynamically -->
+                </div>
+                <!-- end row -->
+
+                <div id="finishedWorkSection" style="display: none;">
+                    <div class="d-flex align-items-center justify-content-between pt-5 mb-3">
+                        <div class="d-flex align-items-center border-0">
+                            <div class="icon-frame me-3">
+                                <i class="ti ti-check"></i>
+                            </div>
+                            <h4 class="card-title mb-0 fw-bold">Finished Work</h4>
+                        </div>
+                        <button class="btn btn-link text-primary small" id="showAllCompletedBtn">Show all completed</button>
+                    </div>
+                    <p class="fs-6 text-gray-dark mb-4">Completed pieces ready to share, revisit, or build upon — your thinking captured and refined.</p>
+
+                    <div class="row g-4 mb-5" id="finishedWorkContainer">
+                        <!-- Finished work cards will be loaded here dynamically -->
+                    </div>
+                </div>
+                <!-- end row -->
+            </div>
+            <!-- End Grid View -->
+        
+            <!-- List View (Hidden by default) -->
+            <div id="list-view" class="library-list-view d-none">
+                <div class="card book-card shadow-sm">
+                    <div class="card-body p-0" id="listViewContainer">
+                        <!-- List view items will be loaded here dynamically -->
+                    </div>
+                </div>
+            </div>
+            <!-- End List view -->
+            
+        </div>
+        <!-- End container-xxl -->
+    </div>
+</div>
+
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal fade" id="deleteProjectModal" tabindex="-1" aria-labelledby="deleteProjectLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="deleteProjectLabel">Delete Project?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure you want to delete "<strong id="deleteProjectTitle"></strong>"?</p>
+          <p class="text-muted small mb-0">This action cannot be undone. All content will be permanently deleted.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmDeleteProjectBtn">Delete Project</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- jQuery (required for Select2) -->
+  <script src="./assets/js/jquery-3.6.0.min.js"></script>
+  
+  <!-- Pyri API Client Bundle -->
+  <script src="./assets/js/logger-bundle.js"></script>
+  <script src="./assets/js/pyri-api-client-bundle.js"></script>
+
+  <!-- JWT Authentication Interceptor (production-ready) -->
+  <script src="./assets/js/jwt-auth-interceptor.js"></script>
+  
+  <!-- OIDC Client for Cognito -->
+  <script src="https://cdn.jsdelivr.net/npm/oidc-client-ts@2.4.0/dist/browser/oidc-client-ts.min.js"></script>
+  
+  <!-- Cognito Authentication (for token refresh) -->
+  <!-- Centralized Auth Configuration -->
+  <script src="./assets/js/auth-config.js"></script>
+  
+  <script src="./assets/js/sidebar-navigation.js"></script>
+  <script src="./assets/js/profile-menu.js"></script>
+  <script src="./assets/js/top-toolbar.js"></script>
+  
+  <!-- Load Partials -->
+  <script>
+    // Load sidebar navigation partial
+    fetch('./partials/sidebar-navigation.html')
+      .then(response => response.text())
+      .then(html => {
+        document.getElementById('sidebar-navigation-container').innerHTML = html;
+      })
+      .catch(error => console.error('Error loading sidebar navigation:', error));
+
+    // Load profile menu partial
+    fetch('./partials/profile-menu.html')
+      .then(response => response.text())
+      .then(html => {
+        document.getElementById('profile-menu-container').innerHTML = html;
+      })
+      .catch(error => console.error('Error loading profile menu:', error));
+  </script>
+  
+  <!-- Research Creator Application JS -->
+  <script>
+    // Research Creator Application
+    class ResearchCreatorApp {
+      constructor() {
+        this.currentSort = { field: 'updated_at', order: 'DESC' };
+        this.currentView = 'grid';
+        this.showAllCompleted = false;
+        this.searchQuery = '';
+        this.projects = [];
+        this.init();
+      }
+
+      async init() {
+        try {
+          await this.loadProjects();
+          this.setupEventListeners();
+          this.renderProjects();
+        } catch (error) {
+          console.error('Error initializing Research Creator:', error);
+          this.showError('Failed to load projects. Please refresh the page.');
+        }
+      }
+
+      async loadProjects() {
+        try {
+          const options = {
+            action: 'list',
+            sortBy: this.currentSort.field,
+            sortOrder: this.currentSort.order,
+            limit: 100
+          };
+
+          if (this.searchQuery) {
+            options.search = this.searchQuery;
+          }
+
+          // Use OpenAPI client with authentication
+          const researchCreatorApi = new PyriAPIClient.ResearchCreatorApi(PyriAPIClient.ApiClient.instance);
+          const result = await researchCreatorApi.getWritingProjects(options);
+          
+          if (result.success) {
+            this.projects = result.data;
+            this.renderProjects();
+          }
+        } catch (error) {
+          console.error('Error loading projects:', error);
+          this.showError('Failed to load projects.');
+        }
+      }
+
+      renderProjects() {
+        if (this.currentView === 'grid') {
+          this.renderGridView();
+        } else {
+          this.renderListView();
+        }
+      }
+
+      renderGridView() {
+        const currentlyWriting = this.projects.filter(p => p.status === 'draft' || p.status === 'in_progress');
+        const finished = this.projects.filter(p => p.status === 'completed');
+
+        this.renderCurrentlyWriting(currentlyWriting);
+        this.renderFinishedWork(finished);
+      }
+
+      renderCurrentlyWriting(projects) {
+        const container = document.getElementById('currentlyWritingContainer');
+        
+        if (projects.length === 0) {
+          container.innerHTML = `
+            <div class="d-flex align-items-center justify-content-center py-5">
+                <div class="me-5">
+                    <p class="fs-6 mb-4">Nothing in progress — yet.<br>  
+                        Start a project and let your thoughts take shape.
+                    </p>
+                    <a href="writing-workspace" class="btn btn-primary btn-pyri py-2 px-4">
+                        <i class="ti ti-plus me-1"></i>Create New Project
+                    </a>
+                </div>
+                <img src="./assets/images/write-illustration.png" class="w-mw-120" alt="Writing">
+            </div>
+          `;
+          return;
+        }
+
+        let html = '';
+        projects.forEach(project => {
+          html += this.createProjectCard(project, {
+            dateField: 'created_at',
+            buttonText: 'Continue Writing',
+            buttonClass: 'btn-outline-primary'
+          });
+        });
+        
+        container.innerHTML = html;
+      }
+
+      renderFinishedWork(projects) {
+        const container = document.getElementById('finishedWorkContainer');
+        const section = document.getElementById('finishedWorkSection');
+        
+        if (projects.length === 0) {
+          section.style.display = 'none';
+          return;
+        }
+
+        section.style.display = 'block';
+
+        let displayProjects = this.showAllCompleted ? projects : projects.slice(0, 4);
+        
+        let html = '';
+        displayProjects.forEach(project => {
+          html += this.createProjectCard(project, {
+            cardClass: 'bg-gray-light',
+            dateField: 'updated_at',
+            buttonText: 'Revisit',
+            buttonClass: 'btn-outline-secondary'
+          });
+        });
+        
+        container.innerHTML = html;
+      }
+
+      renderListView() {
+        const container = document.getElementById('listViewContainer');
+        
+        if (this.projects.length === 0) {
+          container.innerHTML = `
+            <div class="p-4 text-center">
+              <i class="ti ti-edit fs-1 text-muted mb-3"></i>
+              <p class="text-muted">No projects found.</p>
+            </div>
+          `;
+          return;
+        }
+
+        let html = '';
+        this.projects.forEach((project, index) => {
+          const categoryBadge = this.getCategoryBadge(project.category_name);
+          const isCompleted = project.status === 'completed';
+          const buttonText = isCompleted ? 'Revisit' : 'Continue Writing';
+          const buttonClass = isCompleted ? 'btn-outline-secondary' : 'btn-outline-primary';
+          
+          // Get content preview - reuse same logic as cards
+          let contentPreview = project.description;
+          if (!contentPreview && project.content) {
+            // Strip HTML tags and get first 150 characters
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = project.content;
+            const textContent = tempDiv.textContent || tempDiv.innerText || '';
+            contentPreview = textContent.substring(0, 150).trim();
+            if (textContent.length > 150) {
+              contentPreview += '...';
+            }
+          }
+          // Fallback if still no content
+          if (!contentPreview) {
+            contentPreview = 'No description yet';
+          }
+          
+          html += `
+            <div class="p-3 ${index < this.projects.length - 1 ? 'border-bottom' : ''}">
+              <div class="d-flex align-items-start">
+                <div class="flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                      <div class="d-flex mb-1">
+                        <h6 class="mb-0 me-3">${this.escapeHtml(project.title)}</h6>
+                        ${categoryBadge}
+                      </div>
+                      <small class="text-muted">${this.escapeHtml(contentPreview)}</small>
+                    </div>
+                    <a href="writing-workspace?project_id=${project.id}" class="btn btn-sm ${buttonClass}">${buttonText}</a>
+                  </div>
+                  <div class="d-flex align-items-center gap-4 text-muted small">
+                    <span class="d-flex align-items-center">
+                      <i class="ti ti-file-text me-1"></i>
+                      ${this.formatWordCount(project.word_count)} words
+                    </span>
+                    <span class="d-flex align-items-center">
+                      <i class="ti ti-clock me-1"></i>
+                      Updated ${this.formatRelativeTime(project.updated_at)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        
+        container.innerHTML = html;
+      }
+
+      createProjectCard(project, options = {}) {
+        const {
+          cardClass = '',
+          showDate = true,
+          dateField = 'updated_at',
+          buttonText = 'Continue Writing',
+          buttonClass = 'btn-outline-primary'
+        } = options;
+
+        const categoryBadge = this.getCategoryBadge(project.category_name);
+        const dateStr = showDate ? this.formatDate(project[dateField]) : '';
+
+        // Get content preview - either description or first 150 chars of content
+        let contentPreview = project.description;
+        if (!contentPreview && project.content) {
+          // Strip HTML tags and get first 150 characters
+          const tempDiv = document.createElement('div');
+          tempDiv.innerHTML = project.content;
+          const textContent = tempDiv.textContent || tempDiv.innerText || '';
+          contentPreview = textContent.substring(0, 150).trim();
+          if (textContent.length > 150) {
+            contentPreview += '...';
+          }
+        }
+        // Fallback if still no content
+        if (!contentPreview) {
+          contentPreview = 'No description yet';
+        }
+
+        return `
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div class="card writing-card h-100 shadow-sm ${cardClass}" data-project-id="${project.id}">
+              <div class="card-header p-3 ${cardClass ? 'pb-1 border-0' : ''}">
+                <h6>${this.escapeHtml(project.title)}</h6>
+                ${categoryBadge}
+                ${showDate && dateField === 'created_at' ? `<span class="text-muted font-12 ms-2">${dateStr}</span>` : ''}
+                <div class="card-header-actions">
+                  <i class="ti ti-trash trash-icon" data-project-id="${project.id}" data-project-title="${this.escapeHtml(project.title)}" title="Delete project"></i>
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <p class="card-text small">${this.escapeHtml(contentPreview)}</p>
+              </div>
+              <div class="d-flex align-items-center justify-content-between font-12 text-muted px-3">
+                <div class="word-count">
+                  <i class="ti ti-file-text"></i>
+                  ${this.formatWordCount(project.word_count)} words
+                </div>
+                <div class="last-edited">
+                  ${dateField === 'created_at' ? `Edited ${this.formatRelativeTime(project.updated_at)}` : dateStr}
+                </div>
+              </div>
+              <div class="mt-2 p-3">
+                <a href="writing-workspace?project_id=${project.id}" class="btn btn-sm ${buttonClass}">${buttonText}</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      getCategoryBadge(categoryName) {
+        const badgeClasses = {
+          'Academic Paper': 'bg-purple-light',
+          'Essay': 'bg-blue-light',
+          'Research Article': 'bg-green-light',
+          'Blog Post': 'bg-orange-light',
+          'Creative Writing': 'bg-secondary text-white'
+        };
+        
+        const badgeClass = badgeClasses[categoryName] || 'bg-secondary';
+        return `<span class="badge badge-light ${badgeClass}">${categoryName || 'Uncategorized'}</span>`;
+      }
+
+
+      setupEventListeners() {
+        // View toggle
+        document.getElementById('grid-view-btn').addEventListener('click', () => {
+          this.switchView('grid');
+        });
+
+        document.getElementById('list-view-btn').addEventListener('click', () => {
+          this.switchView('list');
+        });
+
+        // Sort dropdown
+        document.querySelectorAll('.sort-option').forEach(item => {
+          item.addEventListener('click', (e) => {
+            e.preventDefault();
+            const field = item.dataset.sort;
+            const order = item.dataset.dir;
+            this.changeSort(field, order);
+          });
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const searchIndicator = document.getElementById('searchIndicator');
+
+        // Show/hide search button based on input
+        searchInput.addEventListener('input', (e) => {
+          const hasValue = e.target.value.trim().length > 0;
+          if (hasValue) {
+            searchButton.classList.remove('d-none');
+            searchIndicator.style.display = 'block';
+          } else {
+            searchButton.classList.add('d-none');
+            searchIndicator.style.display = 'none';
+            // Clear search when input is empty
+            if (this.searchQuery) {
+              this.searchQuery = '';
+              this.loadProjects();
+            }
+          }
+        });
+
+        // Handle search button click
+        searchButton.addEventListener('click', () => {
+          this.searchQuery = searchInput.value.trim();
+          this.loadProjects();
+          searchIndicator.style.display = 'none';
+        });
+
+        // Handle form submission (Enter key)
+        document.getElementById('searchForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          this.searchQuery = searchInput.value.trim();
+          this.loadProjects();
+          searchIndicator.style.display = 'none';
+        });
+
+        // Show all completed
+        document.getElementById('showAllCompletedBtn').addEventListener('click', () => {
+          this.showAllCompleted = !this.showAllCompleted;
+          this.renderProjects();
+          document.getElementById('showAllCompletedBtn').textContent =
+            this.showAllCompleted ? 'Show less' : 'Show all completed';
+        });
+
+        // Delete project handlers
+        this.setupDeleteHandlers();
+      }
+
+      setupDeleteHandlers() {
+        const deleteModal = new bootstrap.Modal(document.getElementById('deleteProjectModal'));
+        let projectToDelete = null;
+
+        // Event delegation for trash icon clicks
+        document.addEventListener('click', (e) => {
+          if (e.target.classList.contains('trash-icon')) {
+            e.stopPropagation();
+            const projectId = e.target.dataset.projectId;
+            const projectTitle = e.target.dataset.projectTitle;
+
+            projectToDelete = projectId;
+            document.getElementById('deleteProjectTitle').textContent = projectTitle;
+            deleteModal.show();
+          }
+        });
+
+        // Confirm delete button
+        document.getElementById('confirmDeleteProjectBtn').addEventListener('click', async () => {
+          if (!projectToDelete) return;
+
+          try {
+            const researchCreatorApi = new PyriAPIClient.ResearchCreatorApi(PyriAPIClient.ApiClient.instance);
+            const result = await researchCreatorApi.deleteWritingProject('delete', projectToDelete);
+
+            if (result.success) {
+              deleteModal.hide();
+              this.showSuccess('Project deleted successfully');
+              await this.loadProjects();
+              projectToDelete = null;
+            }
+          } catch (error) {
+            console.error('Error deleting project:', error);
+            this.showError('Failed to delete project. Please try again.');
+          }
+        });
+
+        // Reset on modal close
+        document.getElementById('deleteProjectModal').addEventListener('hidden.bs.modal', () => {
+          projectToDelete = null;
+        });
+      }
+
+      switchView(view) {
+        this.currentView = view;
+        
+        if (view === 'grid') {
+          document.getElementById('grid-view').classList.remove('d-none');
+          document.getElementById('list-view').classList.add('d-none');
+          document.getElementById('grid-view-btn').classList.add('btn-primary');
+          document.getElementById('grid-view-btn').classList.remove('btn-outline-secondary');
+          document.getElementById('list-view-btn').classList.remove('btn-primary');
+          document.getElementById('list-view-btn').classList.add('btn-outline-secondary');
+        } else {
+          document.getElementById('grid-view').classList.add('d-none');
+          document.getElementById('list-view').classList.remove('d-none');
+          document.getElementById('list-view-btn').classList.add('btn-primary');
+          document.getElementById('list-view-btn').classList.remove('btn-outline-secondary');
+          document.getElementById('grid-view-btn').classList.remove('btn-primary');
+          document.getElementById('grid-view-btn').classList.add('btn-outline-secondary');
+        }
+        
+        this.renderProjects();
+      }
+
+      async changeSort(field, order) {
+        this.currentSort = { field, order };
+        await this.loadProjects();
+        
+        const sortText = {
+          'updated_at': 'Recently Updated',
+          'created_at': 'Recently Added',
+          'title': field === 'title' && order === 'ASC' ? 'Title (A-Z)' : 'Title (Z-A)'
+        };
+        
+        document.getElementById('sortDropdown').textContent = sortText[field] || 'Recently Updated';
+      }
+
+
+      formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      }
+
+      formatRelativeTime(dateString) {
+        const now = new Date();
+        const date = new Date(dateString);
+        const diff = now - date;
+        
+        const seconds = Math.floor(diff / 1000);
+        const minutes = Math.floor(seconds / 60);
+        const hours = Math.floor(minutes / 60);
+        const days = Math.floor(hours / 24);
+        const months = Math.floor(days / 30);
+        const years = Math.floor(days / 365);
+        
+        if (years > 0) return `${years} year${years > 1 ? 's' : ''} ago`;
+        if (months > 0) return `${months} month${months > 1 ? 's' : ''} ago`;
+        if (days > 0) return `${days} day${days > 1 ? 's' : ''} ago`;
+        if (hours > 0) return `${hours}h ago`;
+        if (minutes > 0) return `${minutes}m ago`;
+        return 'Just now';
+      }
+
+      formatWordCount(count) {
+        return parseInt(count) || 0;
+      }
+
+      showSuccess(message) {
+        const alert = document.createElement('div');
+        alert.className = 'alert alert-success alert-dismissible fade show position-fixed top-0 end-0 m-3';
+        alert.style.zIndex = '9999';
+        alert.innerHTML = `
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        document.body.appendChild(alert);
+        
+        setTimeout(() => {
+          if (alert.parentNode) {
+            alert.parentNode.removeChild(alert);
+          }
+        }, 5000);
+      }
+
+      showError(message) {
+        const alert = document.createElement('div');
+        alert.className = 'alert alert-danger alert-dismissible fade show position-fixed top-0 end-0 m-3';
+        alert.style.zIndex = '9999';
+        alert.innerHTML = `
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        document.body.appendChild(alert);
+        
+        setTimeout(() => {
+          if (alert.parentNode) {
+            alert.parentNode.removeChild(alert);
+          }
+        }, 5000);
+      }
+
+      escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+      }
+    }
+
+    // Initialize the application
+    let researchCreator;
+    
+    function initializeResearchCreator() {
+      researchCreator = new ResearchCreatorApp();
+    }
+
+    // Check if DOM is already loaded
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initializeResearchCreator);
+    } else {
+      initializeResearchCreator();
+    }
+  </script>
+  <script src="/assets/js/fab-chat-loader.js"></script>
+</body>
+</html>

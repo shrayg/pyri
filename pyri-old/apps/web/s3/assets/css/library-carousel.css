@@ -1,0 +1,232 @@
+/* Netflix-style carousel for library page */
+
+/* Carousel Container */
+.books-carousel-container {
+    position: relative;
+    margin: 0 -20px;
+    padding: 0 20px;
+}
+
+/* Carousel Wrapper */
+.books-carousel-wrapper {
+    position: relative;
+    overflow: hidden;
+    /*margin: 0 40px;*/ /* Space for navigation arrows */
+}
+
+/* Books Row */
+.books-carousel-row {
+    display: flex;
+    gap: 24px;
+    scroll-behavior: smooth;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px 0 10px 5px; /* Extra padding for shadows */
+    /*margin-left: 10px;*/
+    
+    /* Hide scrollbar */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.books-carousel-row::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+}
+
+/* Book Card in Carousel */
+.carousel-book-item {
+    flex: 0 0 auto;
+    width: 220px;
+    scroll-snap-align: start;
+    transition: transform 0.3s ease;
+}
+
+.carousel-book-item:hover {
+    transform: scale(1.02);
+    z-index: 10;
+}
+
+/* Navigation Arrows */
+.carousel-nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-75%);
+    /*background: rgba(0, 0, 0, 0.7);*/
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    border: 1px solid #dee2e6;
+    color: inherit;
+    border: none;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 20;
+    opacity: 1;
+    transition: opacity 0.3s ease, background-color 0.3s ease;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.carousel-nav-arrow:hover {
+    /*transform: scale(1.05);*/
+}
+
+.carousel-nav-arrow.carousel-prev {
+    left: 5px;
+    border-radius: 50%;
+}
+
+.carousel-nav-arrow.carousel-next {
+    right: 5px;
+    border-radius: 50%;
+}
+
+/* Show arrows on hover */
+.books-carousel-container:hover .carousel-nav-arrow {
+    opacity: 1;
+}
+
+/* Hide arrows when at the edge */
+.carousel-nav-arrow:disabled {
+    opacity: 0 !important;
+    cursor: default;
+}
+
+/* Book card adjustments for carousel */
+.carousel-book-item .book-card {
+    height: 100%;
+    margin-bottom: 0;
+    transition: box-shadow 0.3s ease;
+}
+
+.carousel-book-item:hover .book-card {
+    transform: none;
+}
+
+.carousel-book-item .book-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 180px;
+    background-color: rgba(13, 110, 253, 0.05);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.carousel-book-item .book-wrapper img {
+    max-height: 85%;
+    width: auto;
+    box-shadow: 
+        8px 8px 16px rgba(0, 0, 0, 0.3), 
+        4px 4px 8px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+/* Loading state for carousel */
+.carousel-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    color: #6c757d;
+}
+
+/* Empty state */
+.carousel-empty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* Section headers with show all button */
+.carousel-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.carousel-section-header h4 {
+    margin-bottom: 0;
+}
+
+/* Smooth fade edges (optional) */
+.books-carousel-wrapper::before,
+.books-carousel-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.books-carousel-wrapper::before {
+    left: 0;
+    /*background: linear-gradient(to right, rgba(248, 249, 250, 1), rgba(248, 249, 250, 0));*/
+}
+
+.books-carousel-wrapper::after {
+    right: 0;
+    /*background: linear-gradient(to left, rgba(248, 249, 250, 1), rgba(248, 249, 250, 0));*/
+}
+
+.books-carousel-wrapper.has-scroll-left::before,
+.books-carousel-wrapper.has-scroll-right::after {
+    opacity: 1;
+}
+
+/* Book cover aspect ratio preservation */
+.carousel-book-item .card-img-top {
+    /*height: 280px;*/
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+#completed-books .carousel-book-item .card-img-top {
+    opacity: 0.7;
+}
+
+/* Responsive adjustments */
+@media (min-width: 1400px) {
+    .carousel-book-item {
+        width: 295px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .carousel-book-item {
+        width: 180px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    
+    .books-carousel-row {
+        gap: 12px;
+    }
+    
+    /* Always show arrows on mobile */
+    .carousel-nav-arrow {
+        opacity: 0.8;
+    }
+
+    .carousel-section-header {
+        display: block;
+    }
+
+    .carousel-section-header .btn-link {
+        padding-left: 0;
+    }
+}

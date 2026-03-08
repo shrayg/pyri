@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Graph UI Comparison: Pyri vs Vibeeating</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #fafafa;
+            color: #333;
+        }
+        h1 {
+            border-bottom: 3px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 10px;
+        }
+        .meta { color: #666; margin-bottom: 30px; }
+        .toc {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .toc h2 { margin-top: 0; }
+        .toc ul { columns: 2; list-style: none; padding: 0; }
+        .toc li { margin: 8px 0; }
+        .toc a { color: #3498db; text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+
+        .section {
+            background: #fff;
+            margin-bottom: 40px;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .comparison {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .comparison > div { flex: 1; min-width: 0; }
+        .comparison h3 {
+            margin: 0 0 10px 0;
+            color: #666;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .screenshot-container {
+            position: relative;
+            display: block;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .screenshot-container img {
+            width: 100%;
+            display: block;
+        }
+        .focus-rect {
+            position: absolute;
+            border: 3px solid #e74c3c;
+            background: rgba(231, 76, 60, 0.08);
+            pointer-events: none;
+        }
+
+        .differences {
+            background: #fff5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #e74c3c;
+        }
+        .differences h4 {
+            margin: 0 0 15px 0;
+            color: #c0392b;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .differences ul { margin: 0; padding-left: 20px; }
+        .differences li { margin: 8px 0; line-height: 1.5; }
+        .differences strong { color: #c0392b; }
+
+        .impl-notes {
+            background: #f0f7ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #3498db;
+        }
+        .impl-notes h4 {
+            margin: 0 0 15px 0;
+            color: #2980b9;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .impl-notes ul { margin: 0; padding-left: 20px; }
+        .impl-notes li { margin: 8px 0; line-height: 1.5; }
+
+        .pyri-only {
+            display: inline-block;
+            background: #9b59b6;
+            color: white;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        .not-applicable {
+            background: #f5f5f5;
+            border: 2px dashed #ddd;
+            border-radius: 4px;
+            padding: 40px;
+            text-align: center;
+            color: #999;
+        }
+
+        @media (max-width: 1200px) {
+            .comparison { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Knowledge Graph UI Comparison</h1>
+    <div class="meta">
+        <p><strong>Pyri</strong> (localhost:8090/knowledge-graph) vs <strong>Vibeeating</strong> (graph.vibeeating.com)</p>
+        <p>Generated: January 29, 2026 | Viewport: 1440x900 | Total Sections: 22</p>
+    </div>
+
+    <div class="toc">
+        <h2>Table of Contents</h2>
+        <ul>
+            <li><a href="#section-01">1. Initial Load State</a></li>
+            <li><a href="#section-02">2. Left Panel - Topics Tab</a></li>
+            <li><a href="#section-03">3. Left Panel - Insights Tab</a></li>
+            <li><a href="#section-04">4. Left Panel - Sources Tab</a></li>
+            <li><a href="#section-05">5. Left Panel - Options Tab</a></li>
+            <li><a href="#section-06">6. Left Panel - Toggle</a></li>
+            <li><a href="#section-07">7. Top Controls Bar</a></li>
+            <li><a href="#section-08">8. Bottom Search Bar</a></li>
+            <li><a href="#section-09">9. Graph Canvas - Nodes Static</a></li>
+            <li><a href="#section-10">10. Graph Canvas - Node Hover</a></li>
+            <li><a href="#section-11">11. Graph Canvas - Node Selected</a></li>
+            <li><a href="#section-12">12. Right Panel - Trigger</a></li>
+            <li><a href="#section-13">13. Right Panel - Header</a></li>
+            <li><a href="#section-14">14. Right Panel - Sources</a></li>
+            <li><a href="#section-15">15. Right Panel - Connections</a></li>
+            <li><a href="#section-16">16. Right Panel - Highlights</a></li>
+            <li><a href="#section-17">17. Right Panel - Ask Pyri Tab</a> <span class="pyri-only">Pyri Only</span></li>
+            <li><a href="#section-18">18. Rearrange Animation</a></li>
+            <li><a href="#section-19">19. Zoom Interaction</a></li>
+            <li><a href="#section-20">20. Pan Interaction</a></li>
+            <li><a href="#section-21">21. Empty State</a></li>
+            <li><a href="#section-22">22. Reset PKG Modal</a> <span class="pyri-only">Pyri Only</span></li>
+        </ul>
+    </div>
+
+    <!-- Section 1: Initial Load State -->
+    <div class="section" id="section-01">
+        <h2>1. Initial Load State</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-01-initial.gif" alt="Pyri Initial Load">
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-01-initial.gif" alt="Vibeeating Initial Load">
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Node density:</strong> Vibeeating shows hundreds of colorful nodes; Pyri shows only 2 nodes (AI Gap Paradox, AI-Human Intelligence)</li>
+                <li><strong>Color palette:</strong> Vibeeating uses warm tones (orange, beige, green, blue, teal); Pyri uses minimal blue nodes</li>
+                <li><strong>Background:</strong> Both use white/light gray backgrounds</li>
+                <li><strong>Panel state:</strong> Both default to Topics tab visible on left</li>
+                <li><strong>Right panel:</strong> Both start with right panel collapsed (no node selected)</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Pyri needs more user data to populate the graph with meaningful nodes</li>
+                <li>Consider matching Vibeeating's color-coded node types for visual clarity</li>
+                <li>Graph physics and layout algorithm appears similar</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 2: Left Panel - Topics Tab -->
+    <div class="section" id="section-02">
+        <h2>2. Left Panel - Topics Tab</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-02-left-topics.gif" alt="Pyri Topics Tab">
+                    <div class="focus-rect" style="left:0; top:6%; width:18%; height:45%;"></div>
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-02-left-topics.gif" alt="Vibeeating Topics Tab">
+                    <div class="focus-rect" style="left:0; top:6%; width:18%; height:30%;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Category list:</strong> Pyri shows "No topics found"; Vibeeating shows populated list with counts (Concept 413, Health Condition 125, Food 141, etc.)</li>
+                <li><strong>Color dots:</strong> Vibeeating shows colored indicator dots next to each category matching node colors</li>
+                <li><strong>Counts:</strong> Vibeeating displays node counts per category</li>
+                <li><strong>Search input:</strong> Both have search input at top of list</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Implement category aggregation logic to group nodes by type</li>
+                <li>Add colored dots matching graph node colors</li>
+                <li>Show count badges with proper formatting</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 3: Left Panel - Insights Tab -->
+    <div class="section" id="section-03">
+        <h2>3. Left Panel - Insights Tab</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-03-left-insights.gif" alt="Pyri Insights Tab">
+                    <div class="focus-rect" style="left:0; top:6%; width:18%; height:80%;"></div>
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-03-left-insights.gif" alt="Vibeeating Insights Tab">
+                    <div class="focus-rect" style="left:0; top:6%; width:18%; height:80%;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Insight cards:</strong> Vibeeating shows rich insight cards with relationships (e.g., "fasting -> Is Good For -> health"); Pyri shows simple node list</li>
+                <li><strong>Relationship types:</strong> Vibeeating uses colored badges for relationship types (green "Is Good For", red "Is Bad For")</li>
+                <li><strong>Source citations:</strong> Vibeeating shows source attribution under each insight (e.g., "Dr. Satchin Panda: Intermittent Fasting...")</li>
+                <li><strong>Sort options:</strong> Vibeeating has "Sort by: Sources (Most first)" dropdown</li>
+                <li><strong>Count display:</strong> Pyri shows "50 nodes" count at top</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Create insight card component with subject -> relationship -> object layout</li>
+                <li>Add colored relationship type badges</li>
+                <li>Include source citations with expandable view</li>
+                <li>Add sorting options (by source count, date, relevance)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 4: Left Panel - Sources Tab -->
+    <div class="section" id="section-04">
+        <h2>4. Left Panel - Sources Tab</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-04-left-sources.gif" alt="Pyri Sources Tab">
+                    <div class="focus-rect" style="left:0; top:6%; width:18%; height:40%;"></div>
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-04-left-sources.gif" alt="Vibeeating Sources Tab">
+                    <div class="focus-rect" style="left:0; top:6%; width:18%; height:80%;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Source list:</strong> Pyri shows "No sources found"; Vibeeating shows 42 sources with podcasts/videos</li>
+                <li><strong>Source cards:</strong> Vibeeating displays title, channel, date, and connection count</li>
+                <li><strong>Search:</strong> Vibeeating has "Search from 42 sources..." placeholder</li>
+                <li><strong>Metadata:</strong> Vibeeating shows dates (e.g., "May 6, 2024") and connection counts (e.g., "486 connections")</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Aggregate sources from user's reading sessions and highlights</li>
+                <li>Display book/article titles, authors, dates</li>
+                <li>Show connection count per source</li>
+                <li>Link sources to the actual content in Pyri library</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 5: Left Panel - Options Tab -->
+    <div class="section" id="section-05">
+        <h2>5. Left Panel - Options Tab</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-05-left-options.gif" alt="Pyri Options Tab">
+                    <div class="focus-rect" style="left:0; top:6%; width:18%; height:90%;"></div>
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-05-left-options.gif" alt="Vibeeating Options Tab">
+                    <div class="focus-rect" style="left:0; top:6%; width:18%; height:20%;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Date range filters:</strong> Pyri has date range filter (From/To); Vibeeating does not</li>
+                <li><strong>Bloom's Taxonomy:</strong> Pyri has Bloom's Taxonomy Level filters (Remember, Understand, Apply, Analyze, Evaluate, Create); Vibeeating does not</li>
+                <li><strong>Topic types:</strong> Both have Topic Types checkboxes, but Pyri shows "Lattice_node" and "Pyri_target" while Vibeeating shows "Food", "Practice", "Concept", "Substance", "Biomarker", "Health Condition"</li>
+                <li><strong>Data management:</strong> Pyri has "Data Management" section with "Reset Knowledge Graph" button; Vibeeating does not</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Pyri has more advanced filtering capabilities - keep these</li>
+                <li>Consider renaming node types to be more user-friendly</li>
+                <li>The Reset button is a critical safety feature - keep it</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 6: Left Panel - Toggle -->
+    <div class="section" id="section-06">
+        <h2>6. Left Panel - Toggle</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-06-left-toggle.gif" alt="Pyri Left Panel Toggle">
+                    <div class="focus-rect" style="left:0; top:0; width:3%; height:5%;"></div>
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-06-left-toggle.gif" alt="Vibeeating Left Panel Toggle">
+                    <div class="focus-rect" style="left:0; top:0; width:3%; height:5%;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Toggle icon:</strong> Both use a sidebar icon in the top-left corner</li>
+                <li><strong>Collapsed state:</strong> Both collapse the left panel completely to maximize graph canvas</li>
+                <li><strong>Animation:</strong> Both use smooth slide animation</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>This feature is functionally identical - no changes needed</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 7: Top Controls Bar -->
+    <div class="section" id="section-07">
+        <h2>7. Top Controls Bar</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-07-top-controls.gif" alt="Pyri Top Controls">
+                    <div class="focus-rect" style="left:42%; top:0; width:16%; height:6%;"></div>
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-07-top-controls.gif" alt="Vibeeating Top Controls">
+                    <div class="focus-rect" style="left:42%; top:0; width:16%; height:6%;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Rearrange button:</strong> Both have Rearrange button with icon</li>
+                <li><strong>Grid view:</strong> Both have grid/view toggle button</li>
+                <li><strong>Share/Export:</strong> Vibeeating has share/export icon; Pyri has similar icon</li>
+                <li><strong>Back button:</strong> Vibeeating shows back arrow with "Go Back (1)" tooltip; Pyri has home icon instead</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Consider adding back navigation history like Vibeeating</li>
+                <li>Verify all control buttons function correctly</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 8: Bottom Search Bar -->
+    <div class="section" id="section-08">
+        <h2>8. Bottom Search Bar</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-08-bottom-search.gif" alt="Pyri Bottom Search">
+                    <div class="focus-rect" style="left:38%; top:88%; width:24%; height:8%;"></div>
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-08-bottom-search.gif" alt="Vibeeating Bottom Search">
+                    <div class="focus-rect" style="left:38%; top:85%; width:24%; height:8%;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Placeholder text:</strong> Both show "Search topics..." placeholder</li>
+                <li><strong>Shuffle icon:</strong> Both have a shuffle/random icon to the left of search</li>
+                <li><strong>Position:</strong> Both centered at bottom of canvas</li>
+                <li><strong>Styling:</strong> Similar rounded input field design</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Search functionality appears identical - verify it filters graph nodes</li>
+                <li>Shuffle button should randomize graph layout</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 9: Graph Canvas - Nodes Static -->
+    <div class="section" id="section-09">
+        <h2>9. Graph Canvas - Nodes Static</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-09-nodes-static.gif" alt="Pyri Nodes Static">
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-09-nodes-static.gif" alt="Vibeeating Nodes Static">
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Node count:</strong> Vibeeating shows ~1000+ nodes; Pyri shows 2 nodes</li>
+                <li><strong>Node sizing:</strong> Both use variable node sizes based on importance/connections</li>
+                <li><strong>Labels:</strong> Both show node names as text labels</li>
+                <li><strong>Connections:</strong> Vibeeating shows faint connection lines; Pyri shows connections but with fewer nodes</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Graph rendering engine appears similar (likely D3.js or similar)</li>
+                <li>Node sizing algorithm should scale with connections/importance</li>
+                <li>Pyri needs more data to match visual density</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 10: Graph Canvas - Node Hover -->
+    <div class="section" id="section-10">
+        <h2>10. Graph Canvas - Node Hover</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-10-node-hover.gif" alt="Pyri Node Hover">
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-10-node-hover.gif" alt="Vibeeating Node Hover">
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Hover tooltip:</strong> Pyri shows a tooltip on hover; Vibeeating does not show tooltips</li>
+                <li><strong>Hover highlighting:</strong> Pyri highlights the hovered node; Vibeeating has minimal hover effect</li>
+                <li><strong>Connected nodes:</strong> Pyri could dim unconnected nodes on hover (not observed)</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Pyri has better hover feedback - keep this feature</li>
+                <li>Consider adding connection highlighting on hover</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 11: Graph Canvas - Node Selected -->
+    <div class="section" id="section-11">
+        <h2>11. Graph Canvas - Node Selected</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-11-node-selected.gif" alt="Pyri Node Selected">
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-11-node-selected.gif" alt="Vibeeating Node Selected">
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Selection method:</strong> Both allow clicking on nodes or selecting from left panel list</li>
+                <li><strong>Right panel:</strong> Both open right panel on node selection</li>
+                <li><strong>Graph zoom:</strong> Vibeeating zooms into the selected node's neighborhood; Pyri behavior varies</li>
+                <li><strong>Labels:</strong> Both show labels for nearby nodes when zoomed</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Ensure node selection triggers right panel opening</li>
+                <li>Consider adding zoom-to-selection animation like Vibeeating</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 12: Right Panel - Trigger -->
+    <div class="section" id="section-12">
+        <h2>12. Right Panel - Trigger</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-12-right-panel.gif" alt="Pyri Right Panel Trigger">
+                    <div class="focus-rect" style="left:73%; top:0; width:27%; height:100%;"></div>
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-12-right-panel.gif" alt="Vibeeating Right Panel Trigger">
+                    <div class="focus-rect" style="left:76%; top:0; width:24%; height:100%;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Trigger:</strong> Both open right panel on node selection</li>
+                <li><strong>Animation:</strong> Both use slide-in animation from right</li>
+                <li><strong>Overlay:</strong> Neither dims the main canvas</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 13: Right Panel - Header -->
+    <div class="section" id="section-13">
+        <h2>13. Right Panel - Header</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-13-right-header.gif" alt="Pyri Right Panel Header">
+                    <div class="focus-rect" style="left:73%; top:3%; width:26%; height:10%;"></div>
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-13-right-header.gif" alt="Vibeeating Right Panel Header">
+                    <div class="focus-rect" style="left:76%; top:3%; width:23%; height:10%;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Node name:</strong> Both show selected node name prominently</li>
+                <li><strong>Type badge:</strong> Vibeeating shows type badge (e.g., "Substance"); Pyri shows tabs (Node Details, Ask Pyri)</li>
+                <li><strong>Close button:</strong> Both have X close button in top-right</li>
+                <li><strong>Icon:</strong> Vibeeating shows an icon for the node type; Pyri has simpler header</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Add type badge to Pyri header for quick identification</li>
+                <li>Consider adding node type icon</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 14: Right Panel - Sources -->
+    <div class="section" id="section-14">
+        <h2>14. Right Panel - Sources</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-14-right-sources.gif" alt="Pyri Right Panel Sources">
+                    <div class="focus-rect" style="left:73%; top:13%; width:26%; height:30%;"></div>
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-14-right-sources.gif" alt="Vibeeating Right Panel Sources">
+                    <div class="focus-rect" style="left:76%; top:8%; width:23%; height:35%;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Section header:</strong> Vibeeating shows "Sources (29)" count; Pyri shows "Sources" without count</li>
+                <li><strong>Source cards:</strong> Vibeeating shows quote excerpts with highlighted keywords; Pyri shows simpler source references</li>
+                <li><strong>Citations:</strong> Vibeeating shows source title, speaker, timestamp; Pyri may show different metadata</li>
+                <li><strong>Relationship context:</strong> Vibeeating shows "first meal -> Interacts With -> coffee" type relationship context</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Add source count to section header</li>
+                <li>Include quote excerpts with keyword highlighting</li>
+                <li>Show full source metadata (title, author, date, timestamp)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 15: Right Panel - Connections -->
+    <div class="section" id="section-15">
+        <h2>15. Right Panel - Connections</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-15-right-connections.gif" alt="Pyri Right Panel Connections">
+                    <div class="focus-rect" style="left:73%; top:50%; width:26%; height:40%;"></div>
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-15-right-connections.gif" alt="Vibeeating Right Panel Connections">
+                    <div class="focus-rect" style="left:76%; top:43%; width:23%; height:40%;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Section header:</strong> Vibeeating shows "Connections (26)" count; Pyri shows "Connections" without count</li>
+                <li><strong>Connection cards:</strong> Vibeeating shows "coffee -> Increases -> epinephrine" format with colored relationship badges</li>
+                <li><strong>Relationship types:</strong> Vibeeating uses color-coded badges (green "Increases", red "Is Bad For"); Pyri uses simpler format</li>
+                <li><strong>Counts:</strong> Vibeeating shows frequency count (1) next to each connection</li>
+                <li><strong>Search:</strong> Vibeeating has "Search connections..." input</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Add connection count to section header</li>
+                <li>Implement color-coded relationship badges</li>
+                <li>Add connection search/filter functionality</li>
+                <li>Show frequency counts for connections</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 16: Right Panel - Highlights -->
+    <div class="section" id="section-16">
+        <h2>16. Right Panel - Highlights</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-16-right-highlights.gif" alt="Pyri Right Panel Highlights">
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-16-right-highlights.gif" alt="Vibeeating Right Panel Highlights">
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Highlights section:</strong> Pyri may have a dedicated Highlights section; Vibeeating integrates highlights into Sources</li>
+                <li><strong>Quote display:</strong> Both show quote text with source attribution</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Pyri's separate Highlights section is valuable for user's own annotations</li>
+                <li>Keep this section distinct from Sources for user highlights vs. AI-extracted insights</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 17: Right Panel - Ask Pyri Tab (Pyri Only) -->
+    <div class="section" id="section-17">
+        <h2>17. Right Panel - Ask Pyri Tab <span class="pyri-only">Pyri Only</span></h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-17-ask-pyri.gif" alt="Pyri Ask Pyri Tab">
+                    <div class="focus-rect" style="left:73%; top:3%; width:26%; height:70%;"></div>
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="not-applicable">
+                    <p>N/A - Vibeeating does not have an AI chat feature</p>
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Feature presence:</strong> This is a Pyri-unique feature not present in Vibeeating</li>
+                <li><strong>Breathing orb:</strong> Tab includes animated breathing orb indicator showing Pyri is active</li>
+                <li><strong>Chat interface:</strong> Full chat UI with welcome message, input field, and microphone button</li>
+                <li><strong>Context awareness:</strong> Chat is contextual to the selected node</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>This is a key differentiator for Pyri - maintain and enhance</li>
+                <li>Ensure chat responses are contextual to selected node</li>
+                <li>Consider adding suggested questions based on node type</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 18: Rearrange Animation -->
+    <div class="section" id="section-18">
+        <h2>18. Rearrange Animation</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-18-rearrange.gif" alt="Pyri Rearrange">
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-17-rearrange.gif" alt="Vibeeating Rearrange">
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Animation:</strong> Both animate nodes to new positions when Rearrange is clicked</li>
+                <li><strong>Physics:</strong> Both use force-directed layout algorithm</li>
+                <li><strong>Duration:</strong> Animation duration appears similar</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Rearrange functionality appears identical - no changes needed</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 19: Zoom Interaction -->
+    <div class="section" id="section-19">
+        <h2>19. Zoom Interaction</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-19-zoom.gif" alt="Pyri Zoom">
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-18-zoom.gif" alt="Vibeeating Zoom">
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Zoom method:</strong> Both support scroll wheel zoom</li>
+                <li><strong>Zoom limits:</strong> Both have min/max zoom constraints</li>
+                <li><strong>Label visibility:</strong> More labels become visible when zoomed in</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Zoom functionality appears similar - verify smooth zooming</li>
+                <li>Ensure labels scale appropriately at different zoom levels</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 20: Pan Interaction -->
+    <div class="section" id="section-20">
+        <h2>20. Pan Interaction</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-20-pan.gif" alt="Pyri Pan">
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/vibe-19-pan.gif" alt="Vibeeating Pan">
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Pan method:</strong> Both support click-and-drag to pan</li>
+                <li><strong>Cursor:</strong> Both change cursor to grab/grabbing during pan</li>
+                <li><strong>Boundaries:</strong> Both allow panning beyond visible graph area</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Pan functionality appears identical - no changes needed</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 21: Empty State -->
+    <div class="section" id="section-21">
+        <h2>21. Empty State</h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-21-empty.gif" alt="Pyri Empty State">
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="not-applicable">
+                    <p>N/A - Vibeeating always has data populated</p>
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Empty state:</strong> Pyri shows "No topics found" and "No sources found" when user has no data</li>
+                <li><strong>Guidance:</strong> Pyri could benefit from onboarding guidance in empty state</li>
+                <li><strong>Demo data:</strong> Vibeeating appears to always have demo/sample data</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Add helpful onboarding message for new users</li>
+                <li>Consider adding "Get Started" prompts</li>
+                <li>Link to reading interface to start building knowledge graph</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section 22: Reset PKG Modal (Pyri Only) -->
+    <div class="section" id="section-22">
+        <h2>22. Reset PKG Modal <span class="pyri-only">Pyri Only</span></h2>
+        <div class="comparison">
+            <div>
+                <h3>Pyri</h3>
+                <div class="screenshot-container">
+                    <img src="screenshots/pyri-22-reset-modal.gif" alt="Pyri Reset PKG Modal">
+                    <div class="focus-rect" style="left:0; top:75%; width:18%; height:15%;"></div>
+                </div>
+            </div>
+            <div>
+                <h3>Vibeeating</h3>
+                <div class="not-applicable">
+                    <p>N/A - Vibeeating does not have a reset/delete feature</p>
+                </div>
+            </div>
+        </div>
+        <div class="differences">
+            <h4>Differences</h4>
+            <ul>
+                <li><strong>Feature presence:</strong> This is a Pyri-unique feature for data management</li>
+                <li><strong>Warning:</strong> Pyri shows clear warning "Resetting will permanently delete your entire Personal Knowledge Graph"</li>
+                <li><strong>Button styling:</strong> Red button indicates destructive action</li>
+                <li><strong>Confirmation:</strong> Browser native confirm dialog for safety</li>
+            </ul>
+        </div>
+        <div class="impl-notes">
+            <h4>Implementation Notes</h4>
+            <ul>
+                <li>Keep this safety feature - users need ability to reset their data</li>
+                <li>Consider adding a custom modal instead of browser native confirm</li>
+                <li>Add additional confirmation (e.g., type "DELETE" to confirm)</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 40px; color: #666; font-size: 14px;">
+        <p>Knowledge Graph UI Comparison Document</p>
+        <p>Generated for Pyri Development Team</p>
+    </footer>
+</body>
+</html>

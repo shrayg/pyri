@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pyri - Home</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="../assets/css/custom-style.css">
+
+</head>
+<body class="bg-gray-light">
+
+  <div class="min-vh-100 d-flex">
+    <!-- Dark overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="left-sidebar" id="left-sidebar">
+      <div class="d-flex flex-column min-vh-100">
+        <div class="brand-logo d-flex align-items-center justify-content-between px-3 py-3">
+          <a href="./home-app-user.html" class="text-nowrap logo-img">
+            <img src="../assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo">
+          </a>
+          <!-- Close button for mobile -->
+          <button class="sidebar-close-btn d-lg-none" id="sidebarCloseBtn" aria-label="Close Sidebar">
+            <i class="ti ti-x"></i>
+          </button>
+        </div>
+        <nav class="sidebar-nav p-3">
+          <ul id="sidebarnav" class="p-0">
+            <li class="sidebar-item">
+              <a class="sidebar-link active" href="./home-app-user.html">
+                <i class="ti ti-home"></i>
+                <span class="hide-menu">Home</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="#" data-submenu="reading-submenu">
+                <i class="ti ti-book"></i>
+                <span class="hide-menu">Reading</span>
+                <i class="ti ti-chevron-down ms-auto"></i>
+              </a>
+              <ul class="sidebar-submenu show" id="reading-submenu">
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./library.html">
+                    <i class="ti ti-book-2"></i>
+                    <span class="hide-menu">Library</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./global-search.html">
+                    <i class="ti ti-search"></i>
+                    <span class="hide-menu">Search</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./reading-queue.html">
+                    <i class="ti ti-list-check"></i>
+                    <span class="hide-menu">Reading Queue</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./knowledge-graph.html">
+                <i class="ti ti-hierarchy"></i>
+                <span class="hide-menu">Knowledge Graph</span>
+              </a>
+            </li>
+            <!-- Writing interface hidden for now -->
+            <!--
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="#" data-submenu="write-submenu">
+                <i class="ti ti-pencil"></i>
+                <span class="hide-menu">Write</span>
+                <i class="ti ti-chevron-down ms-auto"></i>
+              </a>
+              <ul class="sidebar-submenu" id="write-submenu">
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./research-creator.html">
+                    <i class="ti ti-pencil-plus"></i>
+                    <span class="hide-menu">Create</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./research-dashboard.html">
+                    <i class="ti ti-layout-dashboard"></i>
+                    <span class="hide-menu">Dashboard</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            -->
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-fill main-content-with-sidebar">
+      <!-- Header -->
+      <header class="app-header bg-white">
+        <div class="container-xxl px-4">
+          <div class="d-flex align-items-center justify-content-between py-1">
+            <!-- Left side - Sidebar toggle -->
+            <div class="d-flex align-items-center">
+                <button class="header-sidebar-toggle icon-hover-bg" id="headerSidebarToggle" aria-label="Toggle Sidebar">
+                    <i class="ti ti-menu-2"></i>
+                  </button>
+            </div>
+
+            <!-- Right side - User Profile -->
+            <div class="d-flex align-items-center gap-3">
+              <a href="home-app-user.html" class="icon-hover-bg d-flex align-items-center justify-content-center" title="Home">
+                  <i class="ti ti-home fs-5"></i>
+              </a>
+              <div class="dropdown">
+                  <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                      <div class="profile-image-wrapper progress-25">
+                          <img src="../assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+                      </div>
+                  </div>
+                  <div class="dropdown-menu dropdown-menu-end">
+                      <!-- Profile Header -->
+                      <div class="p-3">
+                          <h6 class="fw-semibold">User Profile</h6>
+                      </div>
+                      <!-- User Info Section -->
+                      <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                          <img src="../assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+                          <div class="ms-3">
+                              <h6 class="fw-semibold">Mathew Anderson</h6>
+                              <small class="text-muted d-flex align-items-center gap-1">
+                                  <i class="ti ti-mail"></i> info@modernize.com
+                              </small>
+                          </div>
+                      </div>
+                      <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                          <small class="text-muted">Profile 30% complete</small>
+                          <span>&#8212;</span>
+                          <a href="./personal-goal-setup.html" class="small text-link text-decoration-none text-pyri-blue">Complete now</a>
+                      </div>
+                      <!-- Menu Items -->
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                          <i class="ti ti-user"></i>
+                          <span>My Profile</span>
+                      </a>
+                      <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                          <i class="ti ti-settings"></i>
+                          <span>Settings</span>
+                      </a>
+                      <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                          <i class="ti ti-chart-line"></i>
+                          <span>Analytics</span>
+                      </a>
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="./index.html">
+                          <i class="ti ti-logout"></i>
+                          <span>Logout</span>
+                      </a>
+                  </div>
+              </div>
+          </div>
+          </div>
+        </div>
+      </header>
+      
+      <!-- Main Content Area -->
+      <main class="container-xxl p-4">
+        
+        <div class="mb-4">
+            <h1 class="fs-3 fw-bold">Read deeper, think clearer, flow effortlessly</h1>
+            <p class="fs-6 text-gray-dark">Welcome to Pyri — where reading transforms into action, and ideas become lifelong knowledge.</p>
+        </div>
+
+        <!-- Main Cards Section -->
+        <section class="mb-4">
+          <div class="row main-cards-row g-4">
+            
+            <div class="col-12 col-md-4">
+              <a href="./library.html" class="text-decoration-none">
+                <div class="card h-100 d-flex flex-column p-1 p-sm-3 p-md-1 p-lg-3">
+                  <div class="card-body d-flex flex-column">
+                    <h4 class="mb-4 card-title">Reading</h4>
+                    <div id="readingCarousel" class="carousel slide mt-3 mb-4" data-bs-interval="false">
+                      <div class="carousel-inner">
+                        <div class="carousel-item active">
+                          <div class="w-100">
+                            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="d-block w-100 object-fit-cover" alt="Book cover 1" height="250">
+                            <div class="text-center my-3">
+                              <h6 class="card-title">Thinking, Fast and Slow</h6>
+                              <p class="text-muted small">Daniel Kahneman</p>
+                              <div class="progress mt-2 mx-auto" style="height: 6px; width: 60%;">
+                                <div class="progress-bar bg-warning" role="progressbar" style="width: 75%"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="carousel-item">
+                          <div class="w-100">
+                            <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="d-block w-100 object-fit-cover" alt="Book cover 2" height="250">
+                            <div class="text-center mt-3">
+                              <h6 class="card-title">Atomic Habits</h6>
+                              <p class="text-muted small">James Clear</p>
+                              <div class="progress mt-2 mx-auto" style="height: 6px; width: 60%;">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 10%"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="carousel-item">
+                          <div class="w-100">
+                            <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="d-block w-100 object-fit-cover" alt="Book cover 3" height="250">
+                            <div class="text-center mt-3">
+                              <h6 class="card-title">Sapiens</h6>
+                              <p class="text-muted small">Yuval Noah Harari</p>
+                              <div class="progress mt-2 mx-auto" style="height: 6px; width: 60%;">
+                                <div class="progress-bar bg-secondary" role="progressbar" style="width: 0%"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <button class="carousel-control-prev" type="button" data-bs-target="#readingCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                      </button>
+                      <button class="carousel-control-next" type="button" data-bs-target="#readingCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                      </button>
+                    </div>
+                    <div class="carousel-indicators d-none">
+                      <button type="button" data-bs-target="#readingCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                      <button type="button" data-bs-target="#readingCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                      <button type="button" data-bs-target="#readingCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-pyri mt-auto">Continue reading</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <a href="./knowledge-graph.html" class="text-decoration-none">
+                <div class="card h-100 d-flex flex-column p-1 p-sm-3 p-md-1 p-lg-3">
+                  <div class="card-body d-flex flex-column">
+                    <h4 class="mb-4 card-title">Knowledge Graph</h4>
+                    <div id="graphCarousel" class="carousel slide mt-3 mb-4" data-bs-interval="false">
+                      <div class="carousel-inner">
+                        <div class="carousel-item active">
+                          <div class="w-100">
+                            <img src="../assets/images/20250514-NH-Graph-photo.png" class="d-block w-100 object-fit-cover" alt="Network graph visualization" height="250">
+                            <div class="text-center mt-3">
+                              <h6 class="card-title">Thinking, Fast and Slow</h6>
+                              <p class="text-muted small ">Daniel Kahneman</p>
+                              <div class="progress mt-2 mx-auto" style="height: 6px; width: 60%;">
+                                <div class="progress-bar bg-warning" role="progressbar" style="width: 75%"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="carousel-item">
+                          <div class="w-100">
+                            <img src="../assets/images/20250514-NH-Graph-photo.png" class="d-block w-100 object-fit-cover" alt="Network graph visualization" height="250">
+                            <div class="text-center mt-3">
+                              <h6 class="card-title">Atomic Habits</h6>
+                              <p class="text-muted small">James Clear</p>
+                              <div class="progress mt-2 mx-auto" style="height: 6px; width: 60%;">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 10%"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="carousel-item">
+                          <div class="w-100">
+                            <img src="../assets/images/20250514-NH-Graph-photo.png" class="d-block w-100 object-fit-cover" alt="Network graph visualization" height="250">
+                            <div class="text-center mt-3">
+                              <h6 class="card-title">Sapiens</h6>
+                              <p class="text-muted small">Yuval Noah Harari</p>
+                              <div class="progress mt-2 mx-auto" style="height: 6px; width: 60%;">
+                                <div class="progress-bar bg-secondary" role="progressbar" style="width: 0%"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <button class="carousel-control-prev" type="button" data-bs-target="#graphCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                      </button>
+                      <button class="carousel-control-next" type="button" data-bs-target="#graphCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                      </button>
+                    </div>
+                    <div class="carousel-indicators d-none">
+                      <button type="button" data-bs-target="#graphCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                      <button type="button" data-bs-target="#graphCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                      <button type="button" data-bs-target="#graphCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-pyri mt-auto">Explore</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- Writing interface hidden for now -->
+            <!--
+            <div class="col-12 col-md-4">
+              <a href="./research-dashboard.html" class="text-decoration-none">
+                <div class="card h-100 d-flex flex-column p-1 p-sm-3 p-md-1 p-lg-3">
+                  <div class="card-body d-flex flex-column">
+                    <h4 class="mb-4 card-title">Write</h4>
+                    <div id="writeCarousel" class="carousel slide mt-3 mb-4" data-bs-interval="false">
+                      <div class="carousel-inner">
+                        <div class="carousel-item active">
+                          <div class="w-100">
+                            <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80" class="d-block w-100 object-fit-cover" alt="Notebook and pen for writing" height="250">
+                            <div class="text-center mt-3">
+                              <h6 class="card-title">Morning Pages</h6>
+                              <p class="text-muted small">Daily Writing</p>
+                              <div class="progress mt-2 mx-auto" style="height: 6px; width: 60%;">
+                                <div class="progress-bar bg-warning" role="progressbar" style="width: 75%"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="carousel-item">
+                          <div class="w-100">
+                            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" class="d-block w-100 object-fit-cover" alt="Laptop and coffee for creative writing" height="250">
+                            <div class="text-center mt-3">
+                              <h6 class="card-title">Creative Flow</h6>
+                              <p class="text-muted small">Writing Session</p>
+                              <div class="progress mt-2 mx-auto" style="height: 6px; width: 60%;">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: 10%"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="carousel-item">
+                          <div class="w-100">
+                            <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=800&q=80" class="d-block w-100 object-fit-cover" alt="Handwriting on paper" height="250">
+                            <div class="text-center mt-3">
+                              <h6 class="card-title">Handwritten Ideas</h6>
+                              <p class="text-muted small">Journal Entry</p>
+                              <div class="progress mt-2 mx-auto" style="height: 6px; width: 60%;">
+                                <div class="progress-bar bg-secondary" role="progressbar" style="width: 0%"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <button class="carousel-control-prev" type="button" data-bs-target="#writeCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                      </button>
+                      <button class="carousel-control-next" type="button" data-bs-target="#writeCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                      </button>
+                    </div>
+                    <div class="carousel-indicators d-none">
+                      <button type="button" data-bs-target="#writeCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                      <button type="button" data-bs-target="#writeCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                      <button type="button" data-bs-target="#writeCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+
+                    <button class="btn btn-primary btn-pyri mt-auto">Continue writing</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+            -->
+          </div>
+        </section>
+
+        <!-- Low Content State Examples Section -->
+        <section class="mb-4">
+          <div class="row mb-3 mt-5">
+            <div class="col-12">
+              <h5 class="text-muted">Alternative view: Single item cards (when user has minimal content)</h5>
+            </div>
+          </div>
+          <div class="row main-cards-row g-4">
+            
+            <!-- Reading Card - Single Book -->
+            <div class="col-12 col-md-4">
+              <a href="./reading-interface.html" class="text-decoration-none">
+                <div class="card h-100 d-flex flex-column p-1 p-sm-3 p-md-1 p-lg-3">
+                  <div class="card-body d-flex flex-column">
+                    <h4 class="mb-4 card-title">Reading</h4>
+                    <div class="mt-3 mb-3">
+                      <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="d-block w-100 object-fit-cover" alt="Current book" height="250">
+                      <div class="text-center mt-3">
+                        <h6 class="card-title">Thinking, Fast and Slow</h6>
+                        <p class="text-muted small">Daniel Kahneman</p>
+                        <div class="progress mt-2 mx-auto" style="height: 6px; width: 60%;">
+                          <div class="progress-bar bg-warning" role="progressbar" style="width: 25%"></div>
+                        </div>
+                        <small class="text-muted">Chapter 3 of 12</small>
+                      </div>
+                    </div>
+                    <button class="btn btn-primary btn-pyri mt-auto">Continue reading</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- Knowledge Graph Card - Few Highlights -->
+            <div class="col-12 col-md-4">
+              <a href="./knowledge-graph.html" class="text-decoration-none">
+                <div class="card h-100 d-flex flex-column p-1 p-sm-3 p-md-1 p-lg-3">
+                  <div class="card-body d-flex flex-column">
+                    <h4 class="mb-4 card-title">Knowledge Graph</h4>
+                    <div class="mt-3 mb-3">
+                      <img src="../assets/images/knowledge-graph-locked.png" class="d-block w-100 object-fit-cover" alt="Knowledge graph with few nodes" height="250">
+                      <div class="text-center mt-3">
+                        <h6 class="card-title">Your Knowledge Map is waiting</h6>
+                        
+                        <small class="text-muted">Discover how your ideas are connected. Add highlights to start building your graph.</small>
+                      </div>
+                    </div>
+                    <button class="btn btn-primary btn-pyri mt-auto">Start exploring</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- Write Card - No Content Yet -->
+            <!-- Writing interface hidden for now -->
+            <!--
+            <div class="col-12 col-md-4">
+              <a href="./research-creator.html" class="text-decoration-none">
+                <div class="card h-100 d-flex flex-column p-1 p-sm-3 p-md-1 p-lg-3">
+                  <div class="card-body d-flex flex-column">
+                    <h4 class="mb-4 card-title">Write</h4>
+                    <div class="mt-3 mb-3">
+                        <img src="../assets/images/writing-locked.png" class="d-block w-100 object-fit-cover" alt="Knowledge graph with few nodes" height="250">
+                        <div class="text-center mt-3">
+                          <h6 class="card-title">Ready to start writing?</h6>
+
+                          <small class="text-muted">Transform your insights into content. Write to reflect, summarize, and grow.</small>
+                        </div>
+                      </div>
+                    <button class="btn btn-primary btn-pyri mt-auto">Start writing</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+            -->
+
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/custom.js"></script>
+
+  <!-- Carousel Indicators Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Handle carousel indicators for all carousels
+      const carousels = ['readingCarousel', 'graphCarousel', 'writeCarousel'];
+      
+      carousels.forEach(carouselId => {
+        const carousel = document.getElementById(carouselId);
+        if (carousel) {
+          const indicators = carousel.querySelectorAll('.carousel-indicators button');
+          const prevBtn = carousel.querySelector('.carousel-control-prev');
+          const nextBtn = carousel.querySelector('.carousel-control-next');
+          
+          function updateIndicators(activeIndex) {
+            indicators.forEach((indicator, index) => {
+              if (index === activeIndex) {
+                indicator.classList.add('active');
+                indicator.setAttribute('aria-current', 'true');
+              } else {
+                indicator.classList.remove('active');
+                indicator.removeAttribute('aria-current');
+              }
+            });
+          }
+          
+          // Handle direct clicks on indicators
+          indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', function() {
+              updateIndicators(index);
+            });
+          });
+          
+          // Handle prev/next buttons
+          let currentSlide = 0;
+          
+          if (prevBtn) {
+            prevBtn.addEventListener('click', function() {
+              currentSlide = currentSlide === 0 ? indicators.length - 1 : currentSlide - 1;
+              updateIndicators(currentSlide);
+            });
+          }
+          
+          if (nextBtn) {
+            nextBtn.addEventListener('click', function() {
+              currentSlide = currentSlide === indicators.length - 1 ? 0 : currentSlide + 1;
+              updateIndicators(currentSlide);
+            });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

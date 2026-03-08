@@ -1,0 +1,25 @@
+actor: AcceptanceTester
+modules:
+    enabled:
+        - WebDriver:
+            url: http://localhost
+            browser: chrome
+            host: localhost
+            port: 9515
+            path: /
+            window_size: 1920x1080
+            capabilities:
+                goog:chromeOptions:
+                    args:
+                        - "--headless"
+                        - "--no-sandbox"
+                        - "--disable-gpu"
+                        - "--disable-dev-shm-usage"
+        - Db:
+            dsn: 'mysql:host=mysql;dbname=pyri'
+            user: 'root'
+            password: 'pyri_root_pw'
+            populate: false
+            cleanup: false
+        - Asserts:
+        - \Helper\Acceptance

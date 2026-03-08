@@ -1,0 +1,2 @@
+- always put in features whether the endpoint created in the feature is for a single page or multiple so that claude knows how to name it
+- always put whether the endpoints which need to be created to be called from a page require a logged in user

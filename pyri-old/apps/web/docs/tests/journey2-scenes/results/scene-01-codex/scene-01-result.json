@@ -1,0 +1,82 @@
+{
+  "scene_id": "scene-01",
+  "executor": "codex",
+  "timestamp": "2026-01-27T16:46:25Z",
+  "git_commit": "6153f1d46ac9eef558415122003c801b77d9f235",
+  "steps": [
+    {
+      "step": 1,
+      "name": "Navigate to Library",
+      "status": "pass",
+      "screenshot": "scene-01-step-01-library.png",
+      "notes": "Library loaded and book list visible."
+    },
+    {
+      "step": 2,
+      "name": "Select Book",
+      "status": "pass",
+      "screenshot": "scene-01-step-02-book-selected.png",
+      "notes": "Reading interface loaded for book_id=25."
+    },
+    {
+      "step": 3,
+      "name": "Wait for Session Initialization",
+      "status": "pass",
+      "screenshot": "scene-01-step-03-session-ready.png",
+      "notes": "Content visible; no blocking spinner observed."
+    },
+    {
+      "step": 4,
+      "name": "Verify Objectives Tab",
+      "status": "fail",
+      "screenshot": "scene-01-step-04-objectives.png",
+      "notes": "Objectives missing: UI shows 'No reading objectives yet'."
+    },
+    {
+      "step": 5,
+      "name": "Verify Welcome Message",
+      "status": "pass",
+      "screenshot": "scene-01-step-05-chat.png",
+      "notes": "Welcome message present in Ask Pyri tab."
+    },
+    {
+      "step": 6,
+      "name": "Open Knowledge Graph",
+      "status": "fail",
+      "screenshot": "scene-01-step-06-knowledge-graph.png",
+      "notes": "No visible UI entry point; navigated directly to /knowledge-graph.html."
+    }
+  ],
+  "server_logs": {
+    "sketch_loaded": false,
+    "lattice_loaded": false,
+    "objectives_generated": false,
+    "session_active": false
+  },
+  "llm_outputs": {
+    "objectives": [],
+    "welcome_message": "Hello! I'm Pyri, your reading companion. Highlight text or ask a question and I'll help you unpack it."
+  },
+  "bugs": [
+    {
+      "id": "BUG-001",
+      "severity": "high",
+      "description": "Objectives missing on first session load (Objectives tab shows 'No reading objectives yet').",
+      "screenshot": "scene-01-step-04-objectives.png"
+    },
+    {
+      "id": "BUG-002",
+      "severity": "medium",
+      "description": "Knowledge Graph not accessible via reading interface UI; had to navigate directly.",
+      "screenshot": "scene-01-step-05-chat.png"
+    },
+    {
+      "id": "BUG-003",
+      "severity": "low",
+      "description": "Console errors: Refused to set unsafe header 'User-Agent' (repeated) and a 404 resource error.",
+      "screenshot": "scene-01-step-03-session-ready.png"
+    }
+  ],
+  "overall_status": "partial",
+  "notes": "Server log tail did not include expected SKETCH/LATTICE/OBJECTIVES/SESSION markers."
+}

@@ -1,0 +1,560 @@
+/**
+ * Pyri Chat Enhancements
+ * Additional styling for chat features not in the main reading-interface.css
+ */
+
+/* Typing indicator animation */
+.typing-indicator .pyri-message-bubble {
+    background: #f8f9fa !important;
+    padding: 12px 16px !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.typing-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+}
+
+.typing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #9ca3af;
+    animation: typing-bounce 1.4s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.typing-dots span:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+.typing-dots span:nth-child(3) {
+    animation-delay: 0s;
+}
+
+@keyframes typing-bounce {
+    0%, 80%, 100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Typing status message (time-based) */
+.typing-status {
+    font-size: 0.8rem;
+    color: #9ca3af;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+}
+
+.typing-status.visible {
+    opacity: 1;
+}
+
+/* Dark theme support */
+.theme-dark .typing-indicator .pyri-message-bubble {
+    background: #374151 !important;
+}
+
+.theme-dark .typing-status {
+    color: #9ca3af;
+}
+
+/* Embedding Status Infobox */
+.pyri-embedding-status {
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 12px;
+    border: 1px solid #e3e8ef;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.pyri-embedding-status::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4);
+    background-size: 200% 100%;
+    animation: embedding-gradient 2s ease-in-out infinite;
+}
+
+.pyri-embedding-status.processing::before {
+    animation: embedding-processing 1.5s linear infinite;
+}
+
+.pyri-embedding-status-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.pyri-embedding-status-icon {
+    font-size: 24px;
+    line-height: 1;
+    margin-top: 2px;
+    animation: embedding-pulse 2s ease-in-out infinite;
+}
+
+.pyri-embedding-status-text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #475569;
+}
+
+.pyri-embedding-status-progress {
+    margin-top: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+}
+
+.pyri-embedding-status-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+    position: relative;
+}
+
+.pyri-embedding-status-progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255,255,255,0.3) 50%,
+        transparent 100%
+    );
+    animation: embedding-shimmer 1.5s ease-in-out infinite;
+}
+
+.pyri-embedding-status.failed {
+    background: linear-gradient(135deg, #fef2f2 0%, #fde8e8 100%);
+    border-color: #fecaca;
+}
+
+.pyri-embedding-status.failed::before {
+    background: #ef4444;
+    animation: none;
+}
+
+@keyframes embedding-gradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes embedding-processing {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes embedding-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+@keyframes embedding-shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Enhanced input container states */
+.pyri-input-container.focused {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.pyri-input-container.disabled {
+    background-color: #f8f9fa !important;
+    border-color: #e9ecef !important;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.pyri-input-container.disabled .pyri-message-input {
+    background-color: transparent !important;
+    color: #6c757d !important;
+    cursor: not-allowed;
+}
+
+.pyri-input-container.disabled .pyri-input-btn {
+    color: #adb5bd !important;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.pyri-input-container.disabled .pyri-message-input::placeholder {
+    color: #adb5bd !important;
+}
+
+/* Citation links styling */
+.citation-link {
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 2px;
+    transition: color 0.2s;
+}
+
+.citation-link:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* System message styling */
+.pyri-message.system {
+    align-self: center;
+    margin: 10px 0;
+}
+
+.pyri-message.system .pyri-message-bubble {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fbbf24;
+    font-size: 13px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+/* Enhanced breathing orb states */
+.pyri-breathing-orb.active {
+    background: #10b981 !important;
+    animation-duration: 1.5s !important;
+}
+
+.pyri-breathing-orb.error {
+    background: #ef4444 !important;
+    animation: pulse-error 2s infinite;
+}
+
+@keyframes pulse-error {
+    0%, 100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* Loading state for input */
+.pyri-input-container.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.pyri-input-container.loading .pyri-message-input {
+    background-color: #f3f4f6;
+}
+
+/* Message timestamp styling */
+.message-timestamp {
+    font-size: 11px;
+    color: #9ca3af;
+    margin-top: 4px;
+    text-align: right;
+}
+
+.pyri-message.ai .message-timestamp {
+    text-align: left;
+}
+
+/* Enhanced message bubble shadows */
+.pyri-message.user .pyri-message-bubble {
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.1);
+}
+
+.pyri-message.ai .pyri-message-bubble {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Smooth message entrance animation */
+.pyri-message {
+    animation: message-entrance 0.3s ease-out;
+}
+
+@keyframes message-entrance {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Dark theme enhancements */
+.theme-dark .typing-dots span {
+    background-color: #64748b;
+}
+
+.theme-dark .pyri-message.system .pyri-message-bubble {
+    background: #451a03;
+    color: #fdba74;
+    border-color: #ea580c;
+}
+
+.theme-dark .citation-link {
+    color: #60a5fa;
+}
+
+.theme-dark .citation-link:hover {
+    color: #93c5fd;
+}
+
+.theme-dark .message-timestamp {
+    color: #64748b;
+}
+
+/* Accessibility improvements */
+.pyri-message:focus-within {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.pyri-input-container:focus-within {
+    outline: none; /* Remove default outline since we have custom focus styling */
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .pyri-message {
+        max-width: 95%;
+    }
+    
+    .pyri-message-bubble {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+    
+    .pyri-input-container {
+        padding: 10px 14px;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .pyri-message.ai .pyri-message-bubble {
+        border: 2px solid #000;
+    }
+    
+    .pyri-message.user .pyri-message-bubble {
+        border: 2px solid #fff;
+    }
+    
+    .citation-link {
+        text-decoration: underline;
+        font-weight: bold;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .pyri-breathing-orb,
+    .typing-dots span,
+    .pyri-message {
+        animation: none !important;
+    }
+    
+    .pyri-input-container.focused {
+        transition: none;
+    }
+}
+
+/* Voice input button states */
+.pyri-input-btn {
+    transition: all 0.3s ease;
+}
+
+.pyri-input-btn.recording {
+    background: #ef4444 !important;
+    color: white !important;
+    border-color: #ef4444 !important;
+    animation: recording-pulse 1.5s infinite;
+}
+
+.pyri-input-btn.recording:hover {
+    background: #dc2626 !important;
+    border-color: #dc2626 !important;
+}
+
+@keyframes recording-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+    }
+}
+
+/* Microphone icon states */
+.pyri-input-btn i.bi-mic-fill {
+    color: white;
+    animation: mic-pulse 1s infinite;
+}
+
+@keyframes mic-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Voice input error state */
+.pyri-input-btn.error {
+    background: #fee2e2 !important;
+    border-color: #ef4444 !important;
+    color: #ef4444 !important;
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-2px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(2px);
+    }
+}
+
+/* Dark theme voice button */
+.theme-dark .pyri-input-btn.recording {
+    background: #ef4444 !important;
+    color: white !important;
+}
+
+/* Input container alignment for textarea */
+.pyri-input-container:has(textarea) {
+    align-items: flex-end;
+}
+
+/* Textarea auto-expand styling */
+textarea.pyri-message-input {
+    resize: none;
+    overflow-y: hidden;
+    min-height: 24px;
+    max-height: 144px; /* ~6 lines */
+    line-height: 24px;
+    font-family: inherit;
+    scrollbar-width: thin;
+}
+
+textarea.pyri-message-input::-webkit-scrollbar {
+    width: 4px;
+}
+
+textarea.pyri-message-input::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 2px;
+}
+
+/* Quote context above chat input */
+.pyri-quote-context {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 14px;
+    margin: 0 0 8px 0;
+    background: #f0f4ff;
+    border-left: 3px solid #3b82f6;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #475569;
+    animation: message-entrance 0.2s ease-out;
+}
+
+.pyri-quote-context .quote-text {
+    flex: 1;
+    font-style: italic;
+    line-height: 1.4;
+    max-height: 60px;
+    overflow-y: auto;
+    word-break: break-word;
+}
+
+.pyri-quote-context .quote-dismiss {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    font-size: 18px;
+    line-height: 1;
+    padding: 0 2px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.pyri-quote-context .quote-dismiss:hover {
+    color: #ef4444;
+}
+
+/* Dark theme quote context */
+.theme-dark .pyri-quote-context {
+    background: #1e3a5f;
+    border-left-color: #60a5fa;
+    color: #d1d5db;
+}
+
+.theme-dark .pyri-quote-context .quote-dismiss {
+    color: #6b7280;
+}
+
+.theme-dark .pyri-quote-context .quote-dismiss:hover {
+    color: #f87171;
+}
+
+/* Sepia theme quote context */
+.theme-sepia .pyri-quote-context {
+    background: #f5edd6;
+    border-left-color: #b8860b;
+    color: #5c4b37;
+}
+
+/* Print styles */
+@media print {
+    .pyri-chat-input,
+    .pyri-breathing-orb {
+        display: none;
+    }
+
+    .pyri-message {
+        break-inside: avoid;
+        margin-bottom: 10px;
+    }
+
+    .pyri-message-bubble {
+        border: 1px solid #000 !important;
+        background: white !important;
+        color: black !important;
+    }
+}

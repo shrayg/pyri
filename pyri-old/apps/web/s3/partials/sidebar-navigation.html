@@ -1,0 +1,139 @@
+<!-- Sidebar Navigation Partial -->
+<!--
+  WRITING INTERFACE HIDDEN (2025-12-20)
+  To restore, see: /var/www/html/RESTORE_WRITING_INTERFACE.md
+  Search for "Writing interface hidden" comments in this file
+-->
+<aside class="left-sidebar" id="left-sidebar">
+  <div class="d-flex flex-column min-vh-100">
+    <div class="brand-logo d-flex align-items-center justify-content-between px-3 py-3">
+      <a href="/home-app-user" class="text-nowrap logo-img">
+        <img src="/assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo">
+      </a>
+      <!-- Close button for mobile -->
+      <button class="sidebar-close-btn d-lg-none" id="sidebarCloseBtn" aria-label="Close Sidebar">
+        <i class="ti ti-x"></i>
+      </button>
+    </div>
+    <nav class="sidebar-nav p-3">
+      <ul id="sidebarnav" class="p-0">
+        <li class="sidebar-item">
+          <a class="sidebar-link" href="/home-app-user" data-page="home-app-user">
+            <i class="ti ti-home"></i>
+            <span class="hide-menu">Home</span>
+          </a>
+        </li>
+        
+        <li class="sidebar-item">
+          <a class="sidebar-link" href="/library" data-page="library">
+            <i class="ti ti-book"></i>
+            <span class="hide-menu">Library</span>
+          </a>
+        </li>
+        
+        <!-- Writing interface hidden for now -->
+        <!--
+        <li class="sidebar-item">
+          <a class="sidebar-link" href="/research-creator" data-page="research-creator">
+            <i class="ti ti-pencil-plus"></i>
+            <span class="hide-menu">Writing</span>
+          </a>
+        </li>
+        -->
+
+        <li class="sidebar-item">
+          <a class="sidebar-link" href="/study-plan" data-page="study-plan">
+            <i class="ti ti-list-check"></i>
+            <span class="hide-menu">Study Plan</span>
+          </a>
+        </li>
+
+        <li class="sidebar-item">
+          <a class="sidebar-link" href="/knowledge-graph" data-page="knowledge-graph">
+            <i class="ti ti-hierarchy"></i>
+            <span class="hide-menu">Knowledge Graph</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</aside>
+
+<script>
+// Sidebar Navigation Management
+(function() {
+  // Get current page name from URL
+  function getCurrentPageName() {
+    const path = window.location.pathname;
+    // Remove leading slash and any trailing slash
+    const pageName = path.replace(/^\/+|\/+$/g, '');
+    // If empty (root), return index
+    return pageName || 'index';
+  }
+
+  // Set active states based on current page
+  function setActiveStates() {
+    const currentPage = getCurrentPageName();
+    
+    // Remove all active states first
+    document.querySelectorAll('.sidebar-link').forEach(link => {
+      link.classList.remove('active');
+    });
+    document.querySelectorAll('.sidebar-submenu').forEach(submenu => {
+      submenu.classList.remove('show');
+    });
+
+    // Find and activate current page
+    const currentPageLink = document.querySelector(`[data-page="${currentPage}"]`);
+    if (currentPageLink) {
+      currentPageLink.classList.add('active');
+      
+      // Check if it's in a submenu
+      const parentSubmenu = currentPageLink.closest('.sidebar-submenu');
+      if (parentSubmenu) {
+        parentSubmenu.classList.add('show');
+        // Also activate the parent group link
+        const parentGroupLink = document.querySelector(`[data-submenu="${parentSubmenu.id}"]`);
+        if (parentGroupLink) {
+          parentGroupLink.classList.add('active');
+        }
+      }
+    }
+
+  }
+
+  // Handle submenu toggles
+  function initializeSubmenuToggles() {
+    document.querySelectorAll('[data-submenu]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const submenuId = this.getAttribute('data-submenu');
+        const submenu = document.getElementById(submenuId);
+        
+        if (submenu) {
+          submenu.classList.toggle('show');
+          
+          // Update chevron rotation
+          const chevron = this.querySelector('.ti-chevron-down');
+          if (chevron) {
+            chevron.classList.toggle('rotated');
+          }
+        }
+      });
+    });
+  }
+
+  // Initialize on page load
+  document.addEventListener('DOMContentLoaded', function() {
+    setActiveStates();
+    initializeSubmenuToggles();
+  });
+
+  // Also call immediately in case DOMContentLoaded already fired
+  if (document.readyState !== 'loading') {
+    setActiveStates();
+    initializeSubmenuToggles();
+  }
+})();
+</script>

@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+/* CSS Variables */
+:root {
+  /* Colors */
+  --pyri-primary: #3B82F6;
+  --pyri-primary-hover: #2563EB;
+  --pyri-purple: #8B5CF6;
+  --pyri-green: #10B981;
+  --pyri-red: #EF4444;
+  --pyri-red-hover: #dc3545;
+  --pyri-orange: #F59E0B;
+  --pyri-information: #6366F1;
+  --pyri-gray-light: #E5E7EB;
+  --pyri-blue-light: #DBEAFE;
+  --pyri-red-light: #FEE2E2;
+  --pyri-secondary-gray: #6B7280;
+  --pyri-green-dark: #0b815a;
+  --pyri-blue-dark: #1D4ED8;
+  --pyri-gray-dark: #374151;
+  
+  /* Text Colors */
+  --pyri-text-primary: #1F2937;
+  --pyri-text-muted: #6d727a;
+  --pyri-text-secondary: #475569;
+  --pyri-text-gray: #6B7280;
+  --pyri-text-light-gray: #9CA3AF;
+  --pyri-text-green-dark: #0c9467;
+  --pyri-text-orange-dark: #D97706;
+  
+  /* Background Colors */
+  --pyri-bg-light: #F9FAFB;
+  --pyri-bg-white: #fff;
+  --pyri-bg-soft-blue: #F8FAFC;
+  --pyri-bg-green-light: #D1FAE5;
+  --pyri-bg-orange-light: #FEF3C7;
+  --pyri-bg-pink-light: #FEE2E2;
+  --pyri-bg-gray-light: #f3f4f6;
+  --pyri-bg-purple-light: #EDE9FE;
+  --pyri-bg-hover: #f8f9fa;
+  --pyri-bg-active: rgba(13, 110, 253, 0.05);
+  
+  /* Border Colors */
+  --pyri-border-gray: #dee2e6;
+  --pyri-border-drag: #cbd5e0;
+  
+  /* Fonts */
+  --pyri-font-inter: "Inter", sans-serif;
+  --pyri-font-crimson: "Crimson Text", serif;
+  --pyri-font-jakarta: "Plus Jakarta Sans", sans-serif;
+  
+  /* Shadows */
+  --pyri-shadow-card: 0 2px 6px rgba(0, 0, 0, 0.1);
+  --pyri-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --pyri-shadow-dropdown: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --pyri-shadow-external-toggle: 0 2px 5px rgba(0,0,0,0.2);
+  
+  /* Sizes */
+  --pyri-sidebar-width: 280px;
+  --pyri-book-card-height: 370px;
+  --pyri-book-cover-height: 180px;
+  --pyri-list-cover-width: 60px;
+  --pyri-list-cover-height: 72px;
+}

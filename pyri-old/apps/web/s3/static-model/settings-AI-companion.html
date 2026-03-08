@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Companion Settings - Pyri</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../assets/css/custom-style.css">
+   
+</head>
+
+<body class="bg-gray-light">
+    <header class="app-header bg-white sticky-top shadow-sm">
+        <div class="container-xxl px-4">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <!-- Logo on the left -->
+                <a href="./home-app-user.html" class="text-nowrap logo-img">
+                    <img src="../assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo" height="32">
+                </a>
+                <!-- Right side - User Profile Dropdown -->
+                <div class="d-flex align-items-center gap-4">
+                    <a href="home-app-user.html" class="icon-hover-bg d-flex align-items-center justify-content-center" title="Home">
+                        <i class="ti ti-home fs-5"></i>
+                    </a>
+                    <div class="dropdown">
+                        <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="profile-image-wrapper progress-25">
+                                <img src="../assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+                            </div>
+                        </div>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <!-- Profile Header -->
+                            <div class="p-3">
+                                <h6 class="mb-0 fw-semibold">User Profile</h6>
+                            </div>
+                            <!-- User Info Section -->
+                            <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                                <img src="../assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+                                <div class="ms-3">
+                                    <h6 class="mb-1 fw-semibold">Mathew Anderson</h6>
+                                    <small class="text-muted d-flex align-items-center gap-1">
+                                        <i class="ti ti-mail"></i> info@modernize.com
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                                <small class="text-muted">Profile 30% complete</small>
+                                <span>&#8212;</span>
+                                <a href="./personal-goal-setup.html" class="small text-link text-decoration-none">Complete now</a>
+                            </div>
+                            <!-- Menu Items -->
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                                <i class="ti ti-user"></i>
+                                <span>My Profile</span>
+                            </a>
+                            <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                                <i class="ti ti-settings"></i>
+                                <span>Settings</span>
+                            </a>
+                            <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                                <i class="ti ti-chart-line"></i>
+                                <span>Analytics</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="./index.html">
+                                <i class="ti ti-logout"></i>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-xxl p-4">
+        <!-- Tabs Navigation -->
+        <div class="bg-white p-3 rounded-3 mb-4">
+            <ul class="nav nav-pills" id="settingsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-user-profile-preferences.html" role="tab">Profile</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-notification.html" role="tab">Notification</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-integrations-hub.html" role="tab">Integrations</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link active" href="./settings-AI-companion.html" role="tab">AI Companion</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-billing-subscription.html" role="tab">Billing</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Section 1 & 2: Interaction Style and Proactivity Level Side by Side -->
+        <div class="row">
+          <!-- Section 1: Interaction Style -->
+          <div class="col-lg-6 mb-4">
+            <div class="bg-white card p-4 h-100">
+
+                <div class="card-header">
+                    <div class="d-flex align-items-center mb-3">
+                        <h4 class="card-title fw-bold d-flex align-items-center mb-0">
+                            <div class="icon-frame me-3">
+                                <i class="ti ti-message-dots"></i>
+                            </div>
+                            Interaction Style
+                        </h4>
+                        <button class="btn text-muted p-0 border-0 ms-2" data-bs-toggle="tooltip" data-bs-placement="left" title="The interaction style affects the tone, depth, and approach of your AI companion's responses and suggestions. Choose the style that best matches your learning preferences.">
+                            <i class="ti ti-info-circle-filled fs-5"></i>
+                        </button>
+                    </div>
+                    <p>Choose how your assistant communicates with you</p>
+                </div>
+
+              <div>
+                  <label for="interaction-style" class="form-label fw-medium mb-2">Select Interaction Style</label>
+                  <div class="position-relative">
+                      <select id="interaction-style" class="form-select">
+                          <option value="friendly">Friendly and Conversational</option>
+                          <option value="formal">Formal and Educational</option>
+                          <option value="analytical" selected>Analytical and Detailed</option>
+                          <option value="coaching">Coaching and Motivational</option>
+                      </select>
+                  </div>
+                  <!-- Style Preview -->
+                  <div class="mt-4 p-3 rounded info-card">
+                      <p class="small fw-medium text-pyri-blue mb-2">Example Interaction:</p>
+                      <p class="small fst-italic mb-0">"I've analyzed the key themes in this section. The author establishes three main arguments supported by empirical evidence. Would you like me to elaborate on the statistical significance of their findings?"</p>
+                  </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Proactivity Level -->
+          <div class="col-lg-6 mb-4">
+            <div class="bg-white card p-4 h-100">
+
+                <div class="card-header">
+                    <div class="d-flex align-items-center mb-3">
+                        <h4 class="card-title fw-bold d-flex align-items-center mb-0">
+                            <div class="icon-frame me-3">
+                                <i class="ti ti-bulb"></i>
+                            </div>
+                            Proactivity Level
+                        </h4>
+                    </div>
+                    <p>Choose how proactive your AI companion should be in providing insights and assistance</p>
+                </div>
+
+              <div class="d-flex flex-column gap-3 mw-48rem">
+                  <div class="position-relative d-flex align-items-start p-3 border rounded cursor-pointer">
+                      <div class="d-flex align-items-center">
+                          <input id="proactivity-low" name="proactivity-level" type="radio" class="form-check-input">
+                      </div>
+                      <div class="ms-3">
+                          <label for="proactivity-low" class="fw-medium cursor-pointer">Low - Minimal Interruption</label>
+                          <p class="text-muted mt-1 mb-0">AI will only respond when directly engaged and will provide concise answers to your questions without additional insights.</p>
+                      </div>
+                  </div>
+                  <div class="position-relative d-flex align-items-start p-3 border rounded">
+                      <div class="d-flex align-items-center">
+                          <input id="proactivity-medium" name="proactivity-level" type="radio" class="form-check-input" checked>
+                      </div>
+                      <div class="ms-3">
+                          <label for="proactivity-medium" class="fw-medium cursor-pointer">Medium - Balanced Engagement</label>
+                          <p class="text-muted mt-1 mb-0">AI will occasionally suggest insights or ask questions at natural pauses in your reading, while respecting your focus.</p>
+                      </div>
+                  </div>
+                  <div class="position-relative d-flex align-items-start p-3 border rounded cursor-pointer">
+                      <div class="d-flex align-items-center">
+                          <input id="proactivity-high" name="proactivity-level" type="radio" class="form-check-input">
+                      </div>
+                      <div class="ms-3">
+                          <label for="proactivity-high" class="fw-medium cursor-pointer">High - Active Collaboration</label>
+                          <p class="text-muted mt-1 mb-0">AI will regularly offer insights, identify patterns across your readings, and suggest connections to deepen your understanding.</p>
+                      </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Specialty Knowledge Areas -->
+        <div class="bg-white card p-4 mb-4">
+            
+            <div class="card-header">
+                <div class="d-flex align-items-center mb-3">
+                    <h4 class="card-title fw-bold d-flex align-items-center mb-0">
+                        <div class="icon-frame me-3">
+                            <i class="ti ti-book-2"></i>
+                        </div>
+                        Specialty Knowledge Areas
+                    </h4>
+                </div>
+                <p>Pick subjects where you want more in-depth guidance</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Philosophy Domain -->
+                <div class="col-sm-6 col-md-4">
+                    <div class="d-flex align-items-start">
+                        <div class="d-flex align-items-center" >
+                            <input id="domain-philosophy" name="knowledge_domains" type="checkbox" class="form-check-input" checked>
+                        </div>
+                        <div class="ms-3 small">
+                            <label for="domain-philosophy" class="fw-medium cursor-pointer">Philosophy</label>
+                            <p class="text-muted">Ethics, metaphysics, epistemology</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Literature Domain -->
+                <div class="col-sm-6 col-md-4">
+                    <div class="d-flex align-items-start">
+                        <div class="d-flex align-items-center" >
+                            <input id="domain-literature" name="knowledge_domains" type="checkbox" class="form-check-input" checked>
+                        </div>
+                        <div class="ms-3 small">
+                            <label for="domain-literature" class="fw-medium cursor-pointer">Literature</label>
+                            <p class="text-muted">Fiction, poetry, literary analysis</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Psychology Domain -->
+                <div class="col-sm-6 col-md-4">
+                    <div class="d-flex align-items-start">
+                        <div class="d-flex align-items-center" >
+                            <input id="domain-psychology" name="knowledge_domains" type="checkbox" class="form-check-input" checked>
+                        </div>
+                        <div class="ms-3 small">
+                            <label for="domain-psychology" class="fw-medium cursor-pointer">Psychology</label>
+                            <p class="text-muted">Cognitive science, behavior, development</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Technology Domain -->
+                <div class="col-sm-6 col-md-4">
+                    <div class="d-flex align-items-start">
+                        <div class="d-flex align-items-center" >
+                            <input id="domain-technology" name="knowledge_domains" type="checkbox" class="form-check-input">
+                        </div>
+                        <div class="ms-3 small">
+                            <label for="domain-technology" class="fw-medium cursor-pointer">Technology</label>
+                            <p class="text-muted">Computer science, programming, AI</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Science Domain -->
+                <div class="col-sm-6 col-md-4">
+                    <div class="d-flex align-items-start">
+                        <div class="d-flex align-items-center" >
+                            <input id="domain-science" name="knowledge_domains" type="checkbox" class="form-check-input">
+                        </div>
+                        <div class="ms-3 small">
+                            <label for="domain-science" class="fw-medium cursor-pointer">Science</label>
+                            <p class="text-muted">Physics, biology, chemistry, mathematics</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- History Domain -->
+                <div class="col-sm-6 col-md-4">
+                    <div class="d-flex align-items-start">
+                        <div class="d-flex align-items-center" >
+                            <input id="domain-history" name="knowledge_domains" type="checkbox" class="form-check-input">
+                        </div>
+                        <div class="ms-3 small">
+                            <label for="domain-history" class="fw-medium cursor-pointer">History</label>
+                            <p class="text-muted">World history, cultural developments</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Business Domain -->
+                <div class="col-sm-6 col-md-4">
+                    <div class="d-flex align-items-start">
+                        <div class="d-flex align-items-center" >
+                            <input id="domain-business" name="knowledge_domains" type="checkbox" class="form-check-input">
+                        </div>
+                        <div class="ms-3 small">
+                            <label for="domain-business" class="fw-medium cursor-pointer">Business & Economics</label>
+                            <p class="text-muted">Management, finance, marketing</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Self-improvement Domain -->
+                <div class="col-sm-6 col-md-4">
+                    <div class="d-flex align-items-start">
+                        <div class="d-flex align-items-center" >
+                            <input id="domain-self-improvement" name="knowledge_domains" type="checkbox" class="form-check-input" checked>
+                        </div>
+                        <div class="ms-3 small">
+                            <label for="domain-self-improvement" class="fw-medium cursor-pointer">Self-improvement</label>
+                            <p class="text-muted">Productivity, habits, personal growth</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Arts Domain -->
+                <div class="col-sm-6 col-md-4">
+                    <div class="d-flex align-items-start">
+                        <div class="d-flex align-items-center" >
+                            <input id="domain-arts" name="knowledge_domains" type="checkbox" class="form-check-input">
+                        </div>
+                        <div class="ms-3 small">
+                            <label for="domain-arts" class="fw-medium cursor-pointer">Arts</label>
+                            <p class="text-muted">Visual arts, music, film, design</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4 p-3 rounded info-card d-flex align-items-start">
+                <i class="ti ti-info-circle-filled text-pyri-blue me-2 fs-5"></i>
+                <p class="mb-0 small">Your AI companion will automatically adapt to all topics, but selecting specialties will enhance its insights in those areas.</p>
+            </div>
+        </div>
+
+        <!-- Save Changes Button -->
+        <div class="d-flex justify-content-end mb-4">
+            <button type="button" class="btn btn-outline-secondary btn-pyri py-2 me-4">Cancel</button>
+            <button type="button" class="btn btn-primary btn-pyri py-2">Save changes</button>
+        </div>
+    </main>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <script>
+        // Initialize Bootstrap tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+    </script>
+</body>
+</html> 

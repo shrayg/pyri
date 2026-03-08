@@ -1,0 +1,7 @@
+SPAC V3 Baseline - Captured 2026-02-12
+
+anthropic==0.18.0
+dspy-ai==2.6.27
+pydantic==2.5.0
+fastapi==0.109.0
+neo4j==5.23.1

@@ -1,0 +1,46 @@
+{
+    "name": "pyri/api",
+    "description": "Pyri API Backend",
+    "autoload": {
+        "psr-4": {
+            "Pyri\\OpenAPI\\": "openapi/"
+        }
+    },
+    "require": {
+        "php": ">=8.0.9,<8.1",
+        "giggsey/libphonenumber-for-php": "^8.13",
+        "smalot/pdfparser": "^2.12",
+        "grandt/phpepub": "^4.0",
+        "tecnickcom/tc-lib-pdf-parser": "^2.0",
+        "phpoffice/phpword": "^1.0",
+        "lywzx/php-epub": "dev-master",
+        "erusev/parsedown": "^1.7",
+        "aws/aws-sdk-php": "^3.337",
+        "firebase/php-jwt": "dev-main",
+        "n0nag0n/simple-job-queue": "dev-master",
+        "tigitz/php-spellchecker": "^0.6.0",
+        "robmorgan/phinx": "^0.14.0",
+        "codeception/module-webdriver": "3.x-dev",
+        "codeception/module-db": "dev-master",
+        "posthog/posthog-php": "^3.7",
+        "sentry/sentry": "dev-master"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "9.6.x-dev",
+        "cebe/php-openapi": "^1.8",
+        "doctrine/annotations": "^2.0",
+        "zircote/swagger-php": "^4.0",
+        "codeception/codeception": "^5.1",
+        "codeception/module-phpbrowser": "^3.0",
+        "codeception/module-asserts": "^3.0",
+        "phpstan/phpstan": "^1.12",
+        "phpstan/phpstan-strict-rules": "1.6.x-dev",
+        "phpmd/phpmd": "dev-master"
+    },
+    "minimum-stability": "dev",
+    "config": {
+        "allow-plugins": {
+            "*": true
+        }
+    }
+}

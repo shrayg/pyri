@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         failOnRisky="true"
+         failOnWarning="true"
+         stopOnFailure="false">
+    
+    <testsuites>
+        <testsuite name="Unit">
+            <directory suffix="Test.php">tests/Unit</directory>
+        </testsuite>
+        <testsuite name="PyriChatAgent">
+            <file>tests/Unit/PyriChatAgentTest.php</file>
+        </testsuite>
+        <testsuite name="DatabaseChatHistory">
+            <file>tests/Unit/DatabaseChatHistoryTest.php</file>
+        </testsuite>
+        <testsuite name="CognitoAuthentication">
+            <file>tests/Unit/CognitoTokenVerifierTest.php</file>
+            <file>tests/Unit/CognitoConfigAPITest.php</file>
+        </testsuite>
+        <testsuite name="LatticeIntegration">
+            <directory suffix="Test.php">tests/integration</directory>
+        </testsuite>
+    </testsuites>
+
+
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="DB_CONNECTION" value="testing"/>
+        <env name="TESTING" value="true"/>
+    </php>
+
+    <groups>
+        <include>
+            <group>core</group>
+            <group>conversation</group>
+            <group>context</group>
+            <group>spoilers</group>
+            <group>integration</group>
+            <group>cognito</group>
+            <group>auth</group>
+            <group>middleware</group>
+            <group>journey2</group>
+            <group>lattice</group>
+        </include>
+    </groups>
+
+    <logging>
+        <testdoxHtml outputFile="tests/reports/testdox.html"/>
+        <testdoxText outputFile="tests/reports/testdox.txt"/>
+        <junit outputFile="tests/reports/junit.xml"/>
+    </logging>
+
+</phpunit>

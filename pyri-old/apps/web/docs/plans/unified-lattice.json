@@ -1,0 +1,2881 @@
+{
+  "meta": {
+    "description": "Unified mental model lattice — all concepts the reader is aware of, with properties indicating development level",
+    "created": "2026-01-09",
+    "last_updated": "2026-01-30",
+    "origin": "Merged from lattice.json (24 internalized nodes) and pkg.json (47 encountered nodes)"
+  },
+  "nodes": [
+    {
+      "id": "lattice-002",
+      "name": "Mental Model Change Requires Practice, Not Theory",
+      "type": "belief",
+      "definition": "True understanding and behavior change cannot come from theory alone. Mental models update through practice and feedback, not through reasoned argument. The mechanism is Bayesian: each practice rep is a data point that incrementally shifts the posterior. You cannot directly change identity; you must work the system layer with repeated feedback until identity emerges.",
+      "my_understanding": "Theory is the starting point, but knowing isn't enough — doing is required. This is why DBT works: 5-6 years of daily practice, not reading about skills. James Clear's insight: you can't just tell yourself 'I'm a runner' — you run daily until the identity solidifies. Each rep updates your world model slightly. Not 0-to-1, but gradual Bayesian updating. This is a cornerstone for Pyri: reading isn't enough, Pyri must create conditions for practice.",
+      "source": "Mental Models (1983) Prologue p. xiii + DBT training + Atomic Habits + Bayesian epistemology",
+      "first_encountered": "2026-01-10",
+      "properties": {
+        "sensitivity": 0.8,
+        "bandwidth": 0.7,
+        "automaticity": 0.6,
+        "precision": 0.7,
+        "latency": 0.4
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately recognized J-L's sentence as connecting to DBT and James Clear",
+        "bandwidth": "Held 4 frameworks (J-L, DBT, Bayesian, Clear) simultaneously and synthesized",
+        "automaticity": "Applied from lived experience (5-6 years DBT), not just theoretical",
+        "precision": "Clear articulation of mechanism (Bayesian updating) and application (system layer)",
+        "latency": "Took some time to articulate the full synthesis"
+      },
+      "pyri_relevance": "Pyri must go beyond presenting information. It must create conditions for practice: spaced retrieval, application exercises, feedback loops. Reading alone won't update mental models — Pyri needs mechanisms that prompt repeated engagement.",
+      "component_sources": [
+        "pkg-016",
+        "pkg-017",
+        "pkg-018",
+        "pkg-019"
+      ],
+      "tags": [
+        "cornerstone",
+        "pyri-core",
+        "behavior-change",
+        "practice"
+      ]
+    },
+    {
+      "id": "lattice-003",
+      "name": "Cognition as Model Management",
+      "type": "belief",
+      "definition": "Human cognition is fundamentally the construction, use, updating, and predictive application of mental models — small-scale simulations of external reality. Human effectiveness is determined by the quality of this model management loop. Models need not be accurate, only useful.",
+      "my_understanding": "Almost all cognition reduces to: How well do I build mental models? How well do I use them? How well do I update them when evidence arrives? How good am I at predicting and acting based on them? This explains everything from athletic performance (moment-to-moment predictive modeling) to watching sports (modeling the athletes' models) to learning (updating models via Bayesian feedback). Facts matter because they update models, not as ends in themselves. The criterion is effectiveness — does the model work? — not accuracy.",
+      "source": "Mental Models (1983) Chapter 1 p. 17 (Craik quote) + tennis watching experience + DBT 'effectiveness' principle",
+      "first_encountered": "2026-01-10",
+      "properties": {
+        "sensitivity": 0.9,
+        "bandwidth": 0.7,
+        "automaticity": 0.8,
+        "precision": 0.6,
+        "latency": 0.7
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately recognized the Craik quote as profound; unpacked three principles spontaneously",
+        "bandwidth": "Held multiple frameworks (Craik, DBT, Bayesian, athletic cognition) simultaneously",
+        "automaticity": "Applied spontaneously to tennis watching this morning — no prompting required",
+        "precision": "Clear articulation but haven't yet tested against edge cases",
+        "latency": "Reasonably fast application to new domains (sports)"
+      },
+      "pyri_relevance": "Pyri's core mission is improving model management. This means: (1) helping users construct better models, (2) creating conditions for using models in practice, (3) facilitating updates when evidence conflicts with current models, (4) developing predictive capacity. The goal isn't information transfer — it's model quality.",
+      "component_sources": [
+        "pkg-034",
+        "pkg-033",
+        "pkg-022",
+        "pkg-006"
+      ],
+      "tags": [
+        "cornerstone",
+        "pyri-core",
+        "meta-cognition",
+        "effectiveness"
+      ]
+    },
+    {
+      "id": "lattice-004",
+      "name": "Nature of Mental Models: Incomplete, Inaccurate, Effective",
+      "type": "belief",
+      "definition": "Mental models are abstract representations that are inherently incomplete and inaccurate. This is not a flaw but their nature — they are simplified simulations of reality. The criterion for evaluating them is not accuracy but effectiveness: does the model work for the purpose at hand?",
+      "my_understanding": "Like numbers representing quantity — the abstraction loses information but gains usability. My French vocabulary is incomplete but still functional. Every mental model I have is 'crystallizing' — and that's permanent, not a temporary state before completion. The lattice captures what I've internalized, with properties indicating degree, not a binary complete/incomplete.",
+      "source": "Mental Models (1983) Chapter 1 p.24 (numbers example) + synthesis with pkg-033, pkg-034",
+      "first_encountered": "2026-01-10",
+      "properties": {
+        "sensitivity": 0.8,
+        "bandwidth": 0.7,
+        "automaticity": 0.7,
+        "precision": 0.6,
+        "latency": 0.6
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately recognized the numbers example as illustrating abstraction; connected to French example spontaneously",
+        "bandwidth": "Held multiple instances (numbers, French, mental models generally) simultaneously",
+        "automaticity": "Applied this insight to critique our own PKG/Lattice framework — used the model to refine the model",
+        "precision": "Clear on the principle; still refining specific criteria",
+        "latency": "Reasonably fast application"
+      },
+      "pyri_relevance": "This reframes PKG vs Lattice: promotion is about internalization, not completion. Lattice properties capture DEGREE of internalization. Nothing is ever 'complete' — that's the wrong criterion.",
+      "component_sources": [
+        "pkg-033",
+        "pkg-034",
+        "pkg-022"
+      ],
+      "tags": [
+        "cornerstone",
+        "pyri-core",
+        "meta-cognition",
+        "self-referential"
+      ]
+    },
+    {
+      "id": "lattice-005",
+      "name": "Bayesian Updating as Cognitive Foundation",
+      "type": "belief",
+      "definition": "Human cognition operates through Bayesian updating — each new piece of evidence shifts the posterior probability of beliefs. Learning is not a 0-to-1 switch but incremental updating. This applies to all mental model change: practice provides evidence, each rep shifts the posterior, identity emerges from accumulated updates.",
+      "my_understanding": "This is how I understand ALL learning and belief change. When I practice something, I'm not suddenly 'good' — each rep is a data point. When I read J-L, each insight updates my model of cognition. This explains why reading alone doesn't change behavior (not enough evidence), why practice works (many data points), and why identity can't be directly changed (it's a posterior that emerges from evidence). This is the engine underneath lattice-002 and lattice-003.",
+      "source": "Prior knowledge (cornerstone belief) + reinforced through Mental Models reading",
+      "first_encountered": "prior",
+      "properties": {
+        "sensitivity": 0.9,
+        "bandwidth": 0.8,
+        "automaticity": 0.9,
+        "precision": 0.7,
+        "latency": 0.8
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately recognize where Bayesian framing applies — did so repeatedly this session",
+        "bandwidth": "Can hold the framework while applying to multiple domains simultaneously",
+        "automaticity": "Apply without thinking — this is my default lens for understanding change",
+        "precision": "Clear on the principle; less precise on mathematical details",
+        "latency": "Fast application — it's my go-to explanatory framework"
+      },
+      "pyri_relevance": "This is the theoretical foundation for Assessment = Growth (Implication #9). Every Pyri interaction is evidence that updates the user's model. Pyri's Socratic questions are designed to provide high-quality evidence for updating.",
+      "component_sources": [
+        "pkg-018"
+      ],
+      "tags": [
+        "cornerstone",
+        "pyri-core",
+        "meta-cognition",
+        "foundational"
+      ]
+    },
+    {
+      "id": "lattice-006",
+      "name": "Functionalism Reframed: 'Same Function FOR WHAT PURPOSE?'",
+      "type": "belief",
+      "definition": "The functionalism debate ('does mechanism matter?') is wrongly framed. The right question is: 'Functions the same FOR WHAT PURPOSE?' Functionalism is valid as a principle — if function matches for the specified purpose, the systems are equivalent. But application requires clear definition of target function. For intelligence (behavioral outputs), functionalism applies. For consciousness (subjective experience), the target function is undefined, so functionalism can't yet be applied.",
+      "my_understanding": "Block isn't refuting functionalism universally — he's pointing out that mechanism matters for consciousness specifically because we haven't defined what function consciousness serves. J-L makes the same structural argument for psychology methodology: many procedures can compute the same function, but for psychology the PROCEDURE is the theory. This pattern recurs: philosophy of mind, psychology methodology, AI/consciousness debates. The resolution is always: specify the purpose, then functionalism holds.",
+      "source": "Mental Models (1983) pp.18, 21-22 + Ned Block podcast + synthesis",
+      "first_encountered": "2026-01-10",
+      "properties": {
+        "sensitivity": 0.7,
+        "bandwidth": 0.6,
+        "automaticity": 0.4,
+        "precision": 0.6,
+        "latency": 0.5
+      },
+      "properties_notes": {
+        "sensitivity": "Recognized the pattern across multiple domains (Block, J-L, AI debates)",
+        "bandwidth": "Can hold the framework but still working on holding all instances simultaneously",
+        "automaticity": "Still crystallizing — need to consciously apply, not yet automatic",
+        "precision": "Clear on the reframe; less clear on edge cases",
+        "latency": "Takes time to apply — need to think through the 'for what purpose?' question"
+      },
+      "pyri_relevance": "Applies to Pyri's own design: 'Does Pyri function the same as a human tutor FOR WHAT PURPOSE?' If purpose is 'detect shallow understanding', functionalism applies. If purpose is 'form genuine relationship', mechanism may matter.",
+      "component_sources": [
+        "pkg-035",
+        "pkg-025",
+        "pkg-023"
+      ],
+      "tags": [
+        "philosophy-of-mind",
+        "functionalism",
+        "crystallizing",
+        "meta-pattern"
+      ]
+    },
+    {
+      "id": "lattice-007",
+      "name": "Cognition-Computation Coupling",
+      "type": "belief",
+      "definition": "Mental models and computability are deeply coupled. J-L's extensive treatment of Turing machines in Chapter 1 isn't tangential — it stakes out a theoretical position that cognition IS computation, which determines what minds CAN and CANNOT do. The halting problem, primitive recursion, and computability limits apply to cognitive processes.",
+      "my_understanding": "I'm forming a view that J-L is making a strong claim: if mental model processes are effective procedures (computable), then Turing machine limits apply to minds. This isn't just philosophy — it has implications for what any mind (human or artificial) can achieve. The coupling matters: cognition being computational means cognitive science can use computational tools, but also inherits computational limits.",
+      "source": "Mental Models (1983) Chapter 1 pp.19-36 + synthesis",
+      "first_encountered": "2026-01-11",
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.3
+      },
+      "properties_notes": {
+        "sensitivity": "Detected that the Turing material wasn't tangential — it's foundational",
+        "bandwidth": "Still building connections; can't hold all implications at once",
+        "automaticity": "Very early — actively reasoning ABOUT this, not yet FROM it",
+        "precision": "View is forming, not yet precise",
+        "latency": "Slow — need to work through implications carefully"
+      },
+      "pyri_relevance": "If cognition is computation, then Pyri's computational approach to supporting cognition is well-founded. But also: computational limits apply — some cognitive assistance may be fundamentally impossible.",
+      "component_sources": [
+        "pkg-038",
+        "pkg-024",
+        "pkg-028",
+        "pkg-029",
+        "pkg-036"
+      ],
+      "tags": [
+        "forming",
+        "computation",
+        "philosophy-of-mind",
+        "chapter-1"
+      ]
+    },
+    {
+      "id": "lattice-001",
+      "name": "Hierarchy of Cognitive Depth",
+      "type": "insight",
+      "definition": "Cognitive frameworks form a hierarchy of explanatory depth: methods (Adler) → taxonomies (Bloom) → processes (Kintsch) → representations (Johnson-Laird). Each deeper layer explains the one above.",
+      "my_understanding": "Mental models are the cognitive substrate on which everything else runs. Kintsch's CI model is mental models applied to text. Bloom describes the outcomes of successful model-building. Adler operationalizes how to get there. Building Pyri on the deepest layer means the upper layers emerge naturally.",
+      "source": "Synthesis from reading Mental Models prologue (page xi)",
+      "first_encountered": "2026-01-10",
+      "properties": {
+        "sensitivity": 0.6,
+        "bandwidth": 0.5,
+        "automaticity": 0.3,
+        "precision": null,
+        "latency": 0.5
+      },
+      "properties_notes": {
+        "sensitivity": "Detected the J-L → Kintsch connection immediately on page xi",
+        "bandwidth": "Can hold 4 frameworks simultaneously in reasoning",
+        "automaticity": "Still reasoning ABOUT the hierarchy, not yet FROM it",
+        "precision": "Not yet tested - haven't applied to a Pyri design decision",
+        "latency": "Took some dialogue to articulate the scope argument"
+      },
+      "pyri_relevance": "Pyri's singular purpose should be helping users build better mental models. The upper layers (reading methods, taxonomies) are implementations of this core. Build on the foundation.",
+      "component_sources": [
+        "pkg-001",
+        "pkg-002",
+        "pkg-003",
+        "pkg-004"
+      ],
+      "tags": [
+        "foundational",
+        "pyri-core",
+        "meta-cognition"
+      ]
+    },
+    {
+      "id": "lattice-008",
+      "name": "Efficiency as Evolutionary Imperative",
+      "type": "belief",
+      "definition": "Evolution favors cognitive efficiency because energy is scarce. This single pressure explains why mental models are incomplete (don't model everything), why inference uses parsimony heuristics (don't derive everything valid), why we use semantic shortcuts instead of exhaustive truth tables (don't enumerate all possibilities), and why working memory is limited (metabolically expensive to expand). Cognitive architecture is shaped by the need to minimize energy expenditure while maintaining pragmatic effectiveness.",
+      "my_understanding": "The brain uses 20% of body energy at 2% of mass — it's expensive. Evolution found it cheaper to build clever heuristics than to expand capacity. This explains J-L's three principles (computability, finitism, constructivism), the parsimony heuristic, Algorithm 2 vs Algorithm 1, and why models are 'good enough' rather than accurate. Contrast with LLMs: 1000W doing dense matrix ops over entire parameter space — no evolutionary pressure shaped them. The efficiency lens unifies many observations into one principle.",
+      "source": "Mental Models (1983) Chapter 15 p.412-413 + Chapter 2 parsimony + Chapter 3 algorithms + LLM energy comparison + evolutionary biology synthesis",
+      "first_encountered": "2026-01-13",
+      "properties": {
+        "sensitivity": 0.8,
+        "bandwidth": 0.7,
+        "automaticity": 0.6,
+        "precision": 0.6,
+        "latency": 0.6
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately connected J-L's constraints to evolutionary pressure; saw the unifying pattern",
+        "bandwidth": "Held multiple domains (J-L, LLMs, evolution, working memory) simultaneously",
+        "automaticity": "Applied spontaneously to explain LLM vs brain differences",
+        "precision": "Clear on the principle; still refining specific implications",
+        "latency": "Reasonably fast — this frame came naturally during discussion"
+      },
+      "pyri_relevance": "Pyri should respect cognitive efficiency. Don't require exhaustive processing from users. Design for 'good enough' understanding, not complete mastery. The goal is pragmatic effectiveness, not theoretical completeness.",
+      "component_sources": [
+        "pkg-039",
+        "pkg-040"
+      ],
+      "tags": [
+        "cornerstone",
+        "evolution",
+        "meta-cognition",
+        "foundational"
+      ]
+    },
+    {
+      "id": "lattice-009",
+      "name": "Evolution as Meta-Framework for Cognitive Theory",
+      "type": "belief",
+      "definition": "Any cognitive theory can be stress-tested against evolutionary plausibility. For any claim about how minds work, we can ask: 'Is this consistent with evolutionary psychology? Would evolution produce this?' Theories that pass this test gain credibility; those that fail are suspect. Mental models theory passes (efficient, heuristic, good-enough). Formal logic as theory of competence fails (exhaustive, wasteful, implausible under energy constraints).",
+      "my_understanding": "This is a meta-criterion for evaluating theories. J-L doesn't explicitly state it, but it follows from his constraints. If brains evolved under energy scarcity, cognitive architecture should reflect this. When someone proposes a cognitive mechanism, I can ask: 'Would evolution build this?' If no, skepticism is warranted. This connects to Anil Seth's predictive coding — evolution would favor prediction + correction over passive reception because it's more efficient.",
+      "source": "Mental Models (1983) constraints + Anil Seth Controlled Hallucination + Bayesian brain theory + synthesis",
+      "first_encountered": "2026-01-13",
+      "properties": {
+        "sensitivity": 0.7,
+        "bandwidth": 0.6,
+        "automaticity": 0.5,
+        "precision": 0.5,
+        "latency": 0.5
+      },
+      "properties_notes": {
+        "sensitivity": "Starting to apply this lens to evaluate theories (e.g., formal logic vs mental models)",
+        "bandwidth": "Can hold the framework while evaluating specific theories",
+        "automaticity": "Still crystallizing — need to consciously invoke the 'would evolution build this?' question",
+        "precision": "Intuition is strong; details of what counts as 'evolutionary plausibility' still forming",
+        "latency": "Takes some thought to apply — not yet instant"
+      },
+      "pyri_relevance": "When designing Pyri features, ask: 'Is this how an evolved mind would want to learn?' Features that fight against cognitive efficiency will feel unnatural. Features that respect evolutionary constraints will feel intuitive.",
+      "component_sources": [
+        "pkg-040",
+        "pkg-041"
+      ],
+      "tags": [
+        "meta-framework",
+        "evolution",
+        "theory-evaluation",
+        "crystallizing"
+      ]
+    },
+    {
+      "id": "lattice-010",
+      "name": "Effectiveness Over Correctness (Non-Binary Worldview)",
+      "type": "belief",
+      "definition": "Mental models cannot be 'correct' in any absolute sense because they are inherently incomplete representations of an infinitely complex world. Every translation in the cognitive chain (perception → model → language → comprehension) is lossy. Therefore, perfection is not merely difficult to achieve — it is incoherent as a goal. The only meaningful evaluation criterion is effectiveness relative to purpose.",
+      "my_understanding": "Perfection is a misconception, not a difficult target. Once you accept that all mental models are incomplete BY DESIGN (finite minds, infinite world), and every translation step loses information, 'correct' becomes meaningless. The question isn't 'Is this right?' but 'Is this useful for my purpose?' This reframes everything — communication, learning, assessment. It's liberating: stop chasing an impossible standard, start optimizing for effectiveness. This connects to DBT's 'effectiveness over rightness' principle, J-L's parsimony heuristic, and evolution's 'good enough' criterion.",
+      "source": "Mental Models (1983) Chapter 15 p.397 (highlighted passage) + synthesis with DBT effectiveness principle + evolution framework",
+      "first_encountered": "2026-01-14",
+      "properties": {
+        "sensitivity": 0.8,
+        "bandwidth": 0.7,
+        "automaticity": 0.7,
+        "precision": 0.7,
+        "latency": 0.7
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately recognized the triple-lossy chain when reading the highlight",
+        "bandwidth": "Connected to DBT, evolution, J-L simultaneously",
+        "automaticity": "This aligns with prior beliefs — felt like articulating something already intuited",
+        "precision": "Clear on the principle; articulated the implication well",
+        "latency": "Quick recognition — this felt like crystallizing an existing belief"
+      },
+      "pyri_relevance": "This is foundational for Pyri's assessment philosophy. We're not checking if users 'got it right' — we're checking if their model serves their goals better than before. Reframes the entire assessment question from correctness to effectiveness.",
+      "component_sources": [
+        "pkg-033",
+        "pkg-034",
+        "pkg-040"
+      ],
+      "tags": [
+        "cornerstone",
+        "pyri-core",
+        "worldview",
+        "philosophy",
+        "effectiveness"
+      ]
+    },
+    {
+      "id": "lattice-011",
+      "name": "The Representation Trade-Off: Truth for Scope",
+      "type": "belief",
+      "definition": "Representation is an evolutionary trade-off: direct causal coupling (like ATP being energy, not representing it) is maximally 'true' but limited to the here-and-now. The moment an organism evolves symbols that STAND FOR things, it gains the ability to reason about absent, past, future, and hypothetical entities — but at the cost of inevitable distortion. All representation is abstraction, and all abstraction loses information. Evolution selected for this trade-off because the survival benefit of planning outweighs the cost of imperfect models.",
+      "my_understanding": "ATP doesn't represent energy — it IS energy. That's the 'most true' form of interaction with reality: no gap between symbol and referent. But the bacterium can only react to what's present NOW. The moment you create a symbol that stands for glucose (rather than directly coupling to glucose), you can remember where food was, predict where it will be, plan how to get there. But your symbol is NEVER the glucose — it's always an abstraction, always partial. This is why mental models are inherently incomplete and inaccurate (lattice-004) — it's not a flaw, it's the price of admission for being able to think about absent things. The entire evolutionary trajectory from bacterium to human is organisms trading truth for scope.",
+      "source": "Mental Models (1983) Chapter 15 pp.399-400/413-414 (ATP example, Cartesian automata) + synthesis with evolution framework",
+      "first_encountered": "2026-01-17",
+      "properties": {
+        "sensitivity": 0.8,
+        "bandwidth": 0.8,
+        "automaticity": 0.6,
+        "precision": 0.7,
+        "latency": 0.6
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately recognized the ATP example as profound when reading; saw the implication",
+        "bandwidth": "Connected to evolution, lattice-004, lattice-010, J-L's Cartesian automata simultaneously",
+        "automaticity": "Still crystallizing — the insight came through dialogue, not yet automatic",
+        "precision": "Clear on the principle; articulated well in own words",
+        "latency": "Took dialogue to fully articulate, but recognition was fast"
+      },
+      "pyri_relevance": "This is foundational for understanding what Pyri is doing: helping users build better abstractions. The abstractions will NEVER be 'true' in the direct-coupling sense — but they can be more effective for reasoning about absent things. Pyri should embrace this: the goal is useful abstraction, not accurate representation.",
+      "component_sources": [
+        "pkg-043",
+        "pkg-042",
+        "pkg-040"
+      ],
+      "tags": [
+        "cornerstone",
+        "foundational",
+        "evolution",
+        "philosophy",
+        "representation"
+      ]
+    },
+    {
+      "id": "lattice-012",
+      "name": "Predictive Coding: Perception as Controlled Hallucination",
+      "type": "belief",
+      "definition": "Perception is not passive reception of sensory input but active prediction. The brain continuously generates a model of what SHOULD be there (hallucination), and sensory input serves primarily as error signal to correct predictions. We perceive our predictions, corrected by sensory feedback. This is Bayesian updating in real-time: prior (prediction) + evidence (sensory error) = posterior (updated percept).",
+      "my_understanding": "We're not cameras passively recording reality. We're prediction machines constantly projecting what we expect to see, hear, feel. The senses don't DELIVER experience — they CORRECT it. This is why optical illusions work: the prediction machinery gets fooled. This is also incredibly efficient — instead of processing millions of bits of raw sensory data, we only process the errors (what we got wrong). Evolution would favor this architecture. Applied this today to interpret J-L's discussion of Position 2 (a priori knowledge) — Seth radicalizes it by saying we're ALWAYS projecting, senses just correct.",
+      "source": "Anil Seth (TED talk, Being You book) + applied to J-L Chapter 15 p.402/416",
+      "first_encountered": "prior",
+      "promoted": "2026-01-17",
+      "promotion_trigger": "Spontaneously applied to interpret J-L's epistemological positions without prompting",
+      "properties": {
+        "sensitivity": 0.8,
+        "bandwidth": 0.7,
+        "automaticity": 0.7,
+        "precision": 0.7,
+        "latency": 0.7
+      },
+      "properties_notes": {
+        "sensitivity": "Recognized connection to J-L's Position 2 immediately",
+        "bandwidth": "Connected to efficiency, Bayesian updating, evolution simultaneously",
+        "automaticity": "Applied without prompting — saw the connection spontaneously",
+        "precision": "Clear articulation of how Seth extends Position 2",
+        "latency": "Fast recognition and application"
+      },
+      "pyri_relevance": "If users are prediction machines, Pyri should work WITH prediction-correction cycles. Present information, let users predict, then provide feedback on errors. Don't just dump information — engage the prediction machinery. Also: Pyri's Socratic questions are error signals that help users correct their mental model predictions.",
+      "component_sources": [
+        "pkg-041"
+      ],
+      "tags": [
+        "cornerstone",
+        "perception",
+        "efficiency",
+        "bayesian",
+        "neuroscience"
+      ]
+    },
+    {
+      "id": "lattice-013",
+      "name": "Dual Dependence of Knowledge (Kant's Thesis)",
+      "type": "belief",
+      "definition": "All knowledge depends on BOTH the external world (things-in-themselves) AND our mental apparatus (the 'filters' shaped by evolution). We never perceive reality directly — we perceive reality as processed by our biological equipment. Our mental models are shaped by what's out there AND by the cognitive machinery we bring to the encounter.",
+      "my_understanding": "You can never see reality naked — you always see it through your mental filters. These filters aren't arbitrary; they were built by evolution. So what I know is always a product of two things: (1) what's actually there, and (2) how my brain is wired to process it. I use this every day — when I disagree with someone, I remember: they're seeing through different filters. When I'm confused, I ask: is this about reality or about my filters? When I learn something new, I'm updating my filters, not downloading reality directly.",
+      "source": "Mental Models (1983) Chapter 15 p.403/417 (Kant reference) + daily application",
+      "first_encountered": "prior (intuitive), named 2026-01-17",
+      "promoted": "2026-01-17",
+      "promotion_trigger": "User stated '100% agree, use it every single day in my life' — clear evidence of automaticity and daily application",
+      "properties": {
+        "sensitivity": 0.9,
+        "bandwidth": 0.8,
+        "automaticity": 0.9,
+        "precision": 0.8,
+        "latency": 0.9
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately recognize situations where this applies",
+        "bandwidth": "Can hold both sides (reality + filters) while reasoning",
+        "automaticity": "Use it every single day without thinking — fully automatic",
+        "precision": "Clear on the principle; can explain to others",
+        "latency": "Instant application — this is a default lens"
+      },
+      "pyri_relevance": "Pyri should help users become aware of their filters, not just update them. Metacognition about the filtering process itself. When users are confused or disagreeing with a text, help them ask: is this about the content or about my filters?",
+      "component_sources": [],
+      "tags": [
+        "cornerstone",
+        "philosophy",
+        "epistemology",
+        "daily-use",
+        "kant"
+      ]
+    },
+    {
+      "id": "lattice-014",
+      "name": "Three Levels of Discourse Comprehension",
+      "type": "framework",
+      "definition": "Comprehension of discourse operates on three levels: (1) Phonemic/Graphemic — decoding sounds or letters, (2) Propositional — understanding literal meaning of sentences (surface form), (3) Mental Model — constructing a representation of the situation being described. True comprehension is Level 3. Levels 1-2 are necessary but not sufficient. This maps directly to Kintsch's Construction-Integration model: textbase ≈ Level 2, situation model ≈ Level 3.",
+      "my_understanding": "When I read, I'm not just decoding words (Level 1) or parsing grammar (Level 2) — I'm building a mental simulation of what's being described (Level 3). Most 'reading comprehension' tests only check Levels 1-2. Pyri should assess and support Level 3. The connection to Kintsch clicked today: his 'situation model' IS J-L's Level 3. They're describing the same thing. This is the theoretical foundation for what Pyri should measure and develop.",
+      "source": "Mental Models (1983) Chapter 15 p.407/421 + Kintsch CI model (1988)",
+      "first_encountered": "prior (Kintsch), connected 2026-01-17",
+      "promoted": "2026-01-17",
+      "promotion_trigger": "Connected J-L's three levels to Kintsch's CI model; recognized as core to Pyri's mission",
+      "properties": {
+        "sensitivity": 0.8,
+        "bandwidth": 0.7,
+        "automaticity": 0.6,
+        "precision": 0.8,
+        "latency": 0.6
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately recognized J-L's three levels as mapping to Kintsch",
+        "bandwidth": "Can hold both frameworks (J-L + Kintsch) and see the correspondence",
+        "automaticity": "Still crystallizing — need to consciously apply when designing Pyri features",
+        "precision": "Clear on the framework; can explain to others",
+        "latency": "Takes some thought to apply to specific Pyri design decisions"
+      },
+      "pyri_relevance": "CORE. This is Pyri's theoretical foundation. Pyri should: (1) Assume users can do Levels 1-2 (decoding, literal comprehension), (2) Focus on assessing and supporting Level 3 (mental model construction), (3) Use Socratic dialogue to surface whether user has built accurate situation model, not just parsed words.",
+      "component_sources": [
+        "pkg-003",
+        "pkg-004"
+      ],
+      "tags": [
+        "cornerstone",
+        "pyri-core",
+        "comprehension",
+        "kintsch",
+        "discourse"
+      ]
+    },
+    {
+      "id": "lattice-015",
+      "name": "Automaticity as Operational Definition of Mental Models",
+      "type": "belief",
+      "definition": "A mental model is truly 'operational' when it runs automatically — without conscious truth-evaluation at that level. Most human behavior (~70%) is driven by automatic models. When automatic models are ineffective, they cause persistent life problems precisely BECAUSE they're invisible (no conscious checking). The goal of learning is to automatize EFFECTIVE models, replacing ineffective automatic ones.",
+      "my_understanding": "My French vs English experience reveals this: in English, I don't consciously verify pronunciation or word meaning — those models are automatic. In French, I'm constantly checking 'did I say that right?' — truth evaluation at Levels 1-2. The discomfort of learning IS the process of building models that will eventually run without checking. The scary part: most of my behavior runs on automatic models I never examine. If those models are wrong, I keep making the same mistakes without knowing why. Pyri's job: surface the automatic models, evaluate their effectiveness, upgrade them.",
+      "source": "Synthesis from J-L three levels + French language learning experience + DBT 'autopilot' concept",
+      "first_encountered": "2026-01-17",
+      "promoted": "2026-01-17",
+      "promotion_trigger": "Connected fluency experience to three levels framework; recognized as core to Pyri's mission and definition of mental models",
+      "properties": {
+        "sensitivity": 0.9,
+        "bandwidth": 0.8,
+        "automaticity": 0.8,
+        "precision": 0.8,
+        "latency": 0.8
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately recognized the French/English pattern as illustrating automaticity",
+        "bandwidth": "Connected to multiple frameworks (three levels, practice, DBT) simultaneously",
+        "automaticity": "Already use this lens in daily life — aware of when I'm 'checking' vs running automatic",
+        "precision": "Clear articulation; the 70% estimate comes from prior knowledge",
+        "latency": "Fast application — this is becoming a default lens"
+      },
+      "pyri_relevance": "CORE. This reframes Pyri's entire mission. The problem isn't 'users don't know things' — it's 'users have ineffective automatic models they can't see.' Pyri must: (1) Surface automatic models (make invisible visible), (2) Evaluate effectiveness (not correctness), (3) Create conditions for automatizing better models (practice, not just information).",
+      "component_sources": [
+        "pkg-003"
+      ],
+      "tags": [
+        "cornerstone",
+        "pyri-core",
+        "automaticity",
+        "behavior-change",
+        "learning"
+      ]
+    },
+    {
+      "id": "lattice-016",
+      "name": "Four Procedures for Mental Model Construction",
+      "type": "framework",
+      "definition": "Johnson-Laird identifies four core procedures for translating assertions into mental models: (1) Start new model — when an assertion refers to no entity in the current model, create a fresh model. (2) Add to model — when at least one entity is already represented, add new entities/properties/relations. (3) Integrate models — when an assertion links entities from separate models, merge them into one. (4) Verify against model — when all entities are already represented, check whether the asserted properties/relations hold (and revise if they don't).",
+      "my_understanding": "This clicked through the dinner party example: (1) 'Sarah bought a cabin in Vermont' — I have no Sarah, no cabin, so I build from scratch. (2) 'She painted it yellow' — Sarah exists in my model, so I add the property. (3) 'Oh, Sarah is my neighbor on Oak Street' — now Person B's model and the Sarah model merge into one connected structure. (4) 'Actually it's blue, not yellow' — all entities exist, I verify, find a contradiction, and revise. These procedures fire continuously, sentence by sentence, as discourse unfolds. They work for facts and fiction alike. Meta-insight: I couldn't remember the four procedures as a list from reading the text — but the moment I had a concrete example, they became vivid and retrievable. This IS the difference between Level 2 (propositional — 'I read and parsed the list') and Level 3 (mental model — 'I can simulate the process in action').",
+      "source": "Mental Models (1983) Chapter 11 pp.249-250, referenced again on p.421 (Chapter 15)",
+      "first_encountered": "2026-01-24",
+      "promoted": "2026-01-24",
+      "promotion_trigger": "Could not remember the four procedures from text alone; dinner party example made them vivid and retrievable. The contrast between list-reading (Level 2) and example-simulation (Level 3) was itself evidence of the theory.",
+      "properties": {
+        "sensitivity": 0.8,
+        "bandwidth": 0.7,
+        "automaticity": 0.5,
+        "precision": 0.8,
+        "latency": 0.6
+      },
+      "properties_notes": {
+        "sensitivity": "Can now recognize each procedure firing in real-time conversation",
+        "bandwidth": "Can hold all four procedures and their relationships simultaneously",
+        "automaticity": "Still needs conscious effort — not yet automatic when reading new text",
+        "precision": "Clear on each procedure and can generate examples; the dinner party scenario is retrievable",
+        "latency": "Takes a beat to identify which procedure is active in a given moment"
+      },
+      "pyri_relevance": "CRITICAL. These four procedures are Pyri's operational spec for comprehension monitoring. Pyri can detect which procedure a reader is (or should be) executing: Are they building a new model? Adding to an existing one? Integrating separate threads? Verifying consistency? Also: the meta-insight (examples > lists for Level 3 comprehension) is a design principle — Pyri should generate concrete examples when it detects a user is stuck at Level 2.",
+      "component_sources": [],
+      "tags": [
+        "pyri-core",
+        "comprehension",
+        "procedures",
+        "discourse",
+        "chapter-11"
+      ]
+    },
+    {
+      "id": "lattice-017",
+      "name": "Principle of Economy: One Model, Recursively Revised",
+      "type": "framework",
+      "definition": "Johnson-Laird's fourth constraint on mental models: A description of a single state of affairs is represented by a single mental model, even if the description is incomplete or indeterminate. The single model is constructed with default assumptions (plausible gap-filling), and recursively revised when subsequent information contradicts it. You don't hold multiple possible interpretations — you hold one best guess and update.",
+      "my_understanding": "When I hear 'Sarah bought a cabin in Vermont,' I don't hold all possible cabins in mind — I build ONE (probably small, wooden, maybe by a lake). If I'm later told 'it's a modern glass house,' I revise. This is a claim about cognitive architecture: the brain literally can't maintain multiple full models simultaneously (finitism), so it defaults to one and pays the cost of revision when needed. My extension (beyond J-L): this same constraint may apply at higher levels of abstraction — political beliefs, worldviews, life philosophies. You hold one model ('progressivism is better') and updating requires deliberate effort. This connects to DBT's dialectical stance: the humility to treat your current model as tentative. But I'm aware this extrapolation is mine, not J-L's. J-L's claim is about processing efficiency during comprehension; my extension is about epistemological disposition. The connection: J-L explains WHY open-mindedness is hard (single-model architecture makes revision costly), and DBT addresses the willingness to revise anyway.",
+      "source": "Mental Models (1983) Chapter 15 p.422 (Principle #4) + DBT dialectical stance + personal synthesis",
+      "first_encountered": "2026-01-24",
+      "promoted": "2026-01-24",
+      "promotion_trigger": "Immediately connected to DBT dialectics; could articulate the boundary between J-L's narrow claim and own broader extension; dinner party example made the mechanism vivid.",
+      "properties": {
+        "sensitivity": 0.8,
+        "bandwidth": 0.7,
+        "automaticity": 0.5,
+        "precision": 0.8,
+        "latency": 0.6
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately recognized the connection to DBT and open-mindedness",
+        "bandwidth": "Can hold J-L's narrow claim and own extension simultaneously while seeing the boundary",
+        "automaticity": "Still crystallizing — need more practice noticing 'I'm holding one model right now'",
+        "precision": "Clear on the mechanism (one model + defaults + revision) and can generate examples",
+        "latency": "Takes deliberate thought to apply in real-time"
+      },
+      "pyri_relevance": "Pyri should detect when a user is stuck on their default model and not revising despite contradictory information. Also: Pyri should help users notice they've filled in defaults that aren't in the text (gap-filling). Example intervention: 'You seem to be assuming X — is that from the text or your default?' The principle also explains why misconceptions persist: revision is costly, so users stick with initial models unless forced to confront contradictions.",
+      "component_sources": [],
+      "tags": [
+        "pyri-core",
+        "comprehension",
+        "constraints",
+        "revision",
+        "dbt",
+        "chapter-15"
+      ]
+    },
+    {
+      "id": "lattice-018",
+      "name": "Inference as Counterexample Search (Not Rule Application)",
+      "type": "framework",
+      "definition": "Human inference does NOT work by applying logical rules (modus ponens, etc.). It works by: (1) Build a model from premises. (2) Read off what seems true (tentative conclusion). (3) Try to revise the model so premises still hold but conclusion fails (counterexample search). (4) If you can't break it → valid. If you can → invalid. Systematic errors occur when counterexamples are hard to construct — people give up and accept invalid conclusions.",
+      "my_understanding": "This clicked through the doctors/wine-drinkers example: 'All doctors drink wine; Bob drinks wine; therefore Bob is a doctor' — most people accept this because constructing 'wine-drinking lawyer' requires extra effort. My math training made me fast at this particular counterexample, but that's TRAINED skill, not built-in logic. The key insight: difficulty of inference correlates with difficulty of model revision, NOT with number of logical steps. Two syllogisms with identical logical complexity can be differently hard, depending on how easy the counterexample is to construct. This also connects to Kahneman: System 1 = first model with defaults; System 2 = effortful counterexample search. Training doesn't install logic — it automatizes the revision procedure.",
+      "source": "Mental Models (1983) Chapter 15 p.422 + Chapters 2-6 (extended argument) + Kahneman System 1/2 connection",
+      "first_encountered": "2026-01-24",
+      "promoted": "2026-01-24",
+      "promotion_trigger": "Could generate multiple examples (doctors, Bob), articulate why math training helps (automatized revision), and connect to Kahneman framework. Felt the mechanism operating in real-time during discussion.",
+      "properties": {
+        "sensitivity": 0.8,
+        "bandwidth": 0.8,
+        "automaticity": 0.6,
+        "precision": 0.8,
+        "latency": 0.6
+      },
+      "properties_notes": {
+        "sensitivity": "Can now recognize when someone (including self) is accepting a conclusion without counterexample search",
+        "bandwidth": "Can hold the full procedure (build → read off → try to break → conclude) while reasoning",
+        "automaticity": "For math-trained logical forms, already automatic. For everyday reasoning, still requires deliberate effort",
+        "precision": "Clear on mechanism and can generate examples; understands why errors are systematic, not random",
+        "latency": "Takes a beat to apply deliberately, but improving"
+      },
+      "pyri_relevance": "CRITICAL. This is the mechanism Pyri should teach: when a user draws a conclusion from reading, prompt them to try to break it. 'Can you think of a case where the premises hold but this conclusion doesn't?' This teaches the PROCEDURE of good reasoning, not just the content.",
+      "component_sources": [],
+      "tags": [
+        "pyri-core",
+        "inference",
+        "reasoning",
+        "kahneman",
+        "counterexample",
+        "chapter-15"
+      ]
+    },
+    {
+      "id": "lattice-019",
+      "name": "Model-Construction Difficulty as Persuasion Asymmetry",
+      "type": "insight",
+      "definition": "If inference difficulty correlates with counterexample construction difficulty, then persuasive advantage goes to arguments that produce easy-to-build models with hard-to-construct counterexamples. Simple false arguments can beat complex true ones because: (1) the false argument builds an instant vivid model, (2) the counterexample requires multi-entity abstract reasoning that most people won't perform. This is architectural (single-model constraint), not about intelligence.",
+      "my_understanding": "This explains political demagogy at the cognitive architecture level. 'Immigrants take your jobs' builds instantly (one immigrant, one job, you don't have it). The counterexample (labor economics, complementary skills, net job creation) requires building a complex multi-actor model with abstract causal chains. Even educated people fall for this because the Principle of Economy means you START with one simple model, and revision is COSTLY. College education helps only insofar as it trains counterexample search for specific domains — it doesn't change the architecture. Society-level implication: rational discourse requires making the complex model EASIER to build, not just proving it's correct.",
+      "source": "Personal synthesis from J-L's inference mechanism (p.422) + Principle of Economy (p.422) + observation about political discourse",
+      "first_encountered": "2026-01-24",
+      "promoted": "2026-01-24",
+      "promotion_trigger": "Immediately generated the political persuasion example; connected architecture to real-world consequences; could articulate why education helps partially (trains specific counterexample domains) but doesn't change the fundamental constraint.",
+      "properties": {
+        "sensitivity": 0.9,
+        "bandwidth": 0.8,
+        "automaticity": 0.5,
+        "precision": 0.7,
+        "latency": 0.7
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately saw the political persuasion connection — high sensitivity to this pattern",
+        "bandwidth": "Can hold architecture (J-L) + persuasion dynamics + education's partial solution simultaneously",
+        "automaticity": "Not yet automatic — this is a fresh synthesis, needs more application",
+        "precision": "The mechanism is clear; the scope (how much does this explain vs. other factors like motivated reasoning, identity) needs refinement",
+        "latency": "Applied quickly in this discussion but untested in other contexts"
+      },
+      "pyri_relevance": "Implications for how Pyri presents information: when introducing a complex concept, Pyri should make the CORRECT model easy to build (vivid examples, concrete scenarios) rather than relying on logical correctness alone. Fight on the terrain of model-construction ease, not logical validity.",
+      "component_sources": [],
+      "tags": [
+        "synthesis",
+        "persuasion",
+        "politics",
+        "inference",
+        "society",
+        "chapter-15"
+      ]
+    },
+    {
+      "id": "lattice-020",
+      "name": "Emotions as Model-Revision Heuristics",
+      "type": "insight",
+      "definition": "Emotions might be fast heuristics for model-revision urgency — a signal that tells the cognitive system 'revise your model NOW' (fear), 'your model just failed' (surprise), or 'your model is working well' (satisfaction). This would explain why emotions evolved: they're the brain's priority-setting mechanism for model management.",
+      "my_understanding": "",
+      "source": "J-L Chapter 15 reading session, 2026-01-24 — triggered by discussion of inference mechanism. To explore: Lisa Barrett's 'How Emotions Are Made', Damasio's somatic marker hypothesis.",
+      "first_encountered": "2026-01-24",
+      "properties": {
+        "sensitivity": 0.2,
+        "bandwidth": 0.1,
+        "automaticity": 0.0,
+        "precision": 0.0,
+        "latency": 0.0
+      },
+      "properties_notes": {
+        "sensitivity": "Noticed the potential connection during reading session",
+        "bandwidth": "Can barely hold the idea — it's a hunch, not a framework",
+        "automaticity": "Not automatic at all — this is speculative",
+        "precision": "Zero precision — haven't tested this against any evidence",
+        "latency": "Cannot apply — this is a direction to explore, not a usable model"
+      },
+      "pyri_relevance": "If this connection holds, it has implications for how Pyri handles emotional responses during reading — emotions might signal model-revision moments that Pyri should attend to.",
+      "component_sources": [],
+      "tags": [
+        "hunch",
+        "forming",
+        "emotion",
+        "to-explore"
+      ]
+    },
+    {
+      "id": "lattice-023",
+      "name": "Pragmatic Primitives: Functional vs Metaphysical Decomposition",
+      "type": "belief",
+      "definition": "The level at which we stop decomposing (primitives) is a methodological choice, not a metaphysical claim about ultimate constituents. Walking decomposes to steps → muscle contractions → neural firings → chemistry → physics — but we draw a line at 'steps' for explaining locomotion. Similarly, cognition decomposes to procedures → neural activity → etc., but J-L draws a line at 'conceptual primitives' for explaining thought. This is the same move as 'effectiveness as ground': we stop asking 'how?' at the level where the system works. Deeper decomposition is always possible but not always useful.",
+      "my_understanding": "You can always go deeper. Neurons decompose to molecules, molecules to atoms, atoms to quarks. But at some point, you've left the explanatory domain you care about. J-L's walking analogy makes this vivid: explaining walking doesn't require explaining quantum mechanics, even though quantum mechanics underlies everything. The line isn't arbitrary — it's drawn at the level where you can make functional predictions. This is the same insight as effectiveness-as-ground (lattice-021): we stop decomposing when we can USE the model effectively. The 'primitives' are pragmatic, not metaphysical. This permeates J-L's entire framework: no mental logic (effectiveness over rule representation), no meaning postulates (effectiveness over semantic decomposition), conceptual primitives (effectiveness over neural-level reduction).",
+      "source": "Mental Models (1983) Chapter 15 p.426 (walking analogy) + synthesis with effectiveness principle",
+      "first_encountered": "2026-01-25",
+      "promoted": "2026-01-25",
+      "promotion_trigger": "Recognized the walking analogy as the same methodological move as 'otiose' and effectiveness-as-ground. Saw this as a unifying principle that pervades J-L's entire framework, not just a local argument.",
+      "properties": {
+        "sensitivity": 0.9,
+        "bandwidth": 0.8,
+        "automaticity": 0.6,
+        "precision": 0.8,
+        "latency": 0.7
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately recognized the walking analogy as profound; saw connection to effectiveness and otiose",
+        "bandwidth": "Can hold multiple instances (walking, cognition, LLMs, neurons) and the unifying pattern simultaneously",
+        "automaticity": "Starting to apply this spontaneously — the 'where to draw the line?' question is becoming a default frame",
+        "precision": "Clear on the principle; can articulate why it's methodological not metaphysical",
+        "latency": "Reasonably fast application to new domains"
+      },
+      "pyri_relevance": "Foundational for Pyri's approach: Pyri doesn't need to model users at the neural level. The right level of analysis is 'mental model' — the level where Pyri can make functional predictions about comprehension and learning. Going deeper (attention mechanisms, working memory neuroscience) is possible but may not add explanatory power for Pyri's purposes.",
+      "component_sources": [],
+      "tags": [
+        "cornerstone",
+        "methodology",
+        "epistemology",
+        "effectiveness",
+        "chapter-15"
+      ]
+    },
+    {
+      "id": "lattice-021",
+      "name": "Effectiveness as Epistemic Ground (Otiose Principle)",
+      "type": "belief",
+      "definition": "If a mental model works — produces effective behavior — then all the semantic, logical, and structural properties ARE there, implicit in the functioning. Explicit representations of those properties (meaning postulates, semantic networks, decomposition) are otiose (unnecessary/redundant). The 'truth' of the model IS its effective use, not a separate thing that causes it. You don't need to explain how you speak French to speak French correctly.",
+      "my_understanding": "When I use 'chat' correctly in French, that effective use IS the evidence that all necessary structure exists in my brain. Demanding 'show me the semantic network' is asking for something that may not exist as a separate representation — the structure IS the function. This parallels LLM explainability: the weights produce correct behavior; demanding a human-readable explanation of 'how it knows' may be asking for something that doesn't exist in that form. J-L's 'otiose' claim is radical: once you have procedures that work, storing explicit rules about what those procedures do is redundant. The engine doesn't need a diagram of itself.",
+      "source": "Mental Models (1983) Chapter 15 p.424 ('otiose' claim) + Chapter 11 (procedural semantics) + connection to LLM explainability debate",
+      "first_encountered": "2026-01-24",
+      "promoted": "2026-01-24",
+      "promotion_trigger": "Connected J-L's 1983 argument to LLM explainability debate; generated the French/chat example spontaneously; articulated the engine/diagram analogy; recognized this as the same argument applied to reasoning (no mental logic) and meaning (no meaning postulates).",
+      "properties": {
+        "sensitivity": 0.9,
+        "bandwidth": 0.8,
+        "automaticity": 0.6,
+        "precision": 0.8,
+        "latency": 0.7
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately recognized 'otiose' as the key claim; connected to multiple domains (French, LLM, reasoning)",
+        "bandwidth": "Can hold the parallel across reasoning/meaning/AI simultaneously",
+        "automaticity": "Increasingly automatic — applied spontaneously to LLM debate without prompting",
+        "precision": "Clear on the principle; can generate examples and articulate the logic",
+        "latency": "Reasonably fast application to new domains"
+      },
+      "pyri_relevance": "Critical tension: If effectiveness IS the ground, does Pyri need to understand HOW mental models work, or just probe WHETHER they work? See debate on this point.",
+      "component_sources": [],
+      "tags": [
+        "cornerstone",
+        "epistemology",
+        "effectiveness",
+        "explainability",
+        "chapter-15",
+        "chapter-11"
+      ]
+    },
+    {
+      "id": "lattice-022",
+      "name": "Constructed Concepts from Innate Primitives (Anti-Platonic Nativism)",
+      "type": "belief",
+      "definition": "Only conceptual PRIMITIVES are innate (basic spatial relations, causation, motion, etc.). All complex concepts are CONSTRUCTED from these primitives through learning and experience. This rejects both extreme empiricism (blank slate) and extreme nativism (all knowledge innate/Platonic recollection). Learning is real construction, not 'triggering' pre-existing knowledge.",
+      "my_understanding": "Plato's Meno has Socrates 'prove' the slave boy has innate geometry knowledge — learning is just recollection. Fodor modernizes this: even 'carburetor' is innate, waiting to be triggered. J-L finds this absurd: 'H-bombs, the Gorgons, and Mrs Thatcher' cannot be innate. His middle path: primitives (the building blocks) are innate; everything else is constructed, like computable functions are built from primitive functions. The Socratic dialogue with the slave boy isn't triggering innate geometry — it's guiding real-time CONSTRUCTION from innate primitives (spatial intuition, equality, logic). This reframes what Pyri does: not triggering latent knowledge, but helping users construct new concepts from existing primitives and prior concepts.",
+      "source": "Mental Models (1983) Chapter 15 p.426 (Principle #7: Innateness) + Plato's Meno + Fodor critique",
+      "first_encountered": "2026-01-24",
+      "promoted": "2026-01-24",
+      "promotion_trigger": "Connected J-L's position to Plato's Meno immediately; recognized this as representing millennia of philosophical debate; could articulate the three positions (Plato, Fodor, J-L) and why J-L's middle path is compelling.",
+      "properties": {
+        "sensitivity": 0.8,
+        "bandwidth": 0.8,
+        "automaticity": 0.5,
+        "precision": 0.8,
+        "latency": 0.6
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately recognized the connection to Plato's Meno",
+        "bandwidth": "Can hold three positions (Plato, Fodor, J-L) and compare them simultaneously",
+        "automaticity": "Not yet automatic — need more practice applying this distinction",
+        "precision": "Clear on the positions and can articulate J-L's argument against strong nativism",
+        "latency": "Takes some thought to apply to new cases"
+      },
+      "pyri_relevance": "Foundational for Pyri's theory of learning. Pyri helps users CONSTRUCT concepts from primitives, not 'trigger' innate knowledge. Socratic dialogue works because it guides construction, not because it unlocks pre-existing knowledge. This affects how Pyri frames its interventions.",
+      "component_sources": [],
+      "tags": [
+        "cornerstone",
+        "philosophy",
+        "learning",
+        "nativism",
+        "plato",
+        "chapter-15"
+      ]
+    },
+    {
+      "id": "lattice-024",
+      "name": "Parsimony as Architectural Constraint: Why LLMs Violate Evolutionary Efficiency",
+      "type": "insight",
+      "definition": "J-L's parsimony principle (don't derive everything valid, only what's useful in compact form) explains WHY human cognition uses a top-down compositional architecture (small set of primitives + construction rules) rather than a bottom-up exhaustive architecture (massive parameter space + dense activation). Evolution enforced parsimony because organisms that waste energy on exhaustive computation get outcompeted. LLMs exist only because we bypassed evolutionary selection — we built them with brute force (thousands of watts, no reproductive competition). The current AI convergence toward 'world models' (LeCun's JEPA, Hassabis's physical AI) is the field rediscovering what evolution discovered: sparse, compositional, primitive-based architectures are the only ones that scale under resource constraints.",
+      "my_understanding": "The human brain runs on ~20W. It can't afford to activate everything for every input — that's metabolically suicidal. So evolution found a different solution: compress experience into reusable primitives (time, space, causation, possibility, permissibility, intention), then construct specific models on-demand through composition. This is SPARSE: only relevant parts activate. LLMs do the opposite: given any input, the entire weight matrix participates (or large portions with MoE). This is DENSE: exhaustive parallel activation. It works, but only because we pay the energy bill externally. The primitives are like a basis set in linear algebra — a small, orthogonal, spanning set that can represent anything efficiently. LLMs have no explicit basis; everything is mixed with everything. Prediction: as AI faces real resource constraints (energy costs, edge deployment), the field will converge toward J-L-style architectures. Not because J-L was philosophically right, but because parsimony is physically mandatory.",
+      "source": "Mental Models (1983) Chapter 2 (parsimony heuristic) + Chapter 15 p.414/428 (semantic operators) + lattice-008 + LeCun JEPA/world models + Hassabis Davos 2026 statements + evolutionary biology",
+      "first_encountered": "2026-01-25",
+      "promoted": "2026-01-25",
+      "promotion_trigger": "Connected J-L's 1983 parsimony principle to the 2025-26 AI debate about LLM limitations and world models. Recognized that LeCun/Hassabis are groping toward what J-L already described — but J-L's account is richer (includes social/intentional primitives, not just physical). The efficiency argument unified multiple threads: evolutionary pressure, cognitive architecture, AI scaling laws.",
+      "properties": {
+        "sensitivity": 0.9,
+        "bandwidth": 0.9,
+        "automaticity": 0.6,
+        "precision": 0.8,
+        "latency": 0.7
+      },
+      "properties_notes": {
+        "sensitivity": "Immediately saw the connection when reading p.428 — the semantic operators ARE what LeCun/Hassabis are calling 'world models'",
+        "bandwidth": "Held J-L (1983), LeCun JEPA, Hassabis Davos 2026, evolutionary theory, linear algebra (basis sets), and energy efficiency simultaneously",
+        "automaticity": "Not yet fully automatic — this is a fresh synthesis — but the evolutionary efficiency lens (lattice-008) is becoming default",
+        "precision": "Clear on the architectural difference (sparse compositional vs dense exhaustive) and why evolution favors the former",
+        "latency": "Reasonably fast — the connection emerged naturally during discussion"
+      },
+      "pyri_relevance": "Pyri's architecture should follow the evolutionary pattern: sparse activation, compositional construction, primitive-based representation. Don't build Pyri like an LLM (exhaustive processing of everything). Build it like a brain (selective activation of relevant models). This also suggests Pyri's interventions should help users BUILD from primitives rather than RETRIEVE from exhaustive memory.",
+      "component_sources": [],
+      "tags": [
+        "cornerstone",
+        "evolution",
+        "efficiency",
+        "ai-architecture",
+        "llm-critique",
+        "world-models",
+        "parsimony",
+        "chapter-15",
+        "chapter-2"
+      ]
+    },
+    {
+      "id": "pkg-001",
+      "name": "Adler's Analytical Reading",
+      "type": "framework",
+      "source_type": "annotated",
+      "description": "A systematic method for reading comprehension from 'How to Read a Book' (1940). Four levels: elementary, inspectional, analytical, syntopical.",
+      "source": "How to Read a Book - Mortimer Adler",
+      "first_encountered": "prior",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [
+        "lattice-001"
+      ],
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-002",
+      "name": "Bloom's Taxonomy",
+      "type": "framework",
+      "source_type": "annotated",
+      "description": "Hierarchical classification of cognitive skills: Remember, Understand, Apply, Analyze, Evaluate, Create.",
+      "source": "Taxonomy of Educational Objectives (1956)",
+      "first_encountered": "prior",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [
+        "lattice-001"
+      ],
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-003",
+      "name": "Kintsch's Construction-Integration Model",
+      "type": "framework",
+      "source_type": "annotated",
+      "description": "Theory of text comprehension: Construction phase builds textbase from propositions; Integration phase settles into coherent situation model via constraint satisfaction. Maps directly to J-L's three levels: (1) Phonemic/graphemic = surface decoding, (2) Propositional = textbase, (3) Mental model = situation model.",
+      "source": "The Role of Knowledge in Discourse Comprehension (1988)",
+      "first_encountered": "prior",
+      "exposure_level": "integrated",
+      "linked_lattice_nodes": [
+        "lattice-001",
+        "lattice-014"
+      ],
+      "encounters": [
+        {
+          "date": "2026-01-17",
+          "context": "Reading J-L Chapter 15 p.407/421 — three levels of discourse representation",
+          "insight": "J-L's three levels map directly to Kintsch: (1) Phonemic/graphemic = decoding, (2) Propositional = textbase, (3) Mental model = situation model. This confirms Kintsch built directly on J-L. The key insight: true comprehension is Level 3, not just Levels 1-2."
+        }
+      ],
+      "promotion_trigger": "Connected J-L's three levels to Kintsch's CI model; recognized as core to Pyri's mission",
+      "properties": {
+        "sensitivity": 0.7,
+        "bandwidth": 0.6,
+        "automaticity": 0.4,
+        "precision": 0.6,
+        "latency": 0.6
+      },
+      "properties_notes": "Auto-assigned from exposure_level: integrated"
+    },
+    {
+      "id": "pkg-004",
+      "name": "Johnson-Laird's Mental Models",
+      "type": "framework",
+      "source_type": "annotated",
+      "description": "Theory that reasoning and comprehension operate on mental models - structural analogues of the world that enable simulation and inference.",
+      "source": "Mental Models (1983) - Philip Johnson-Laird",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "reading",
+      "current_page": "xiii (Prologue)",
+      "linked_lattice_nodes": [
+        "lattice-001"
+      ],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: reading"
+    },
+    {
+      "id": "pkg-005",
+      "name": "Nine Cognitive Puzzles",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "Opening questions that frame the book: Why can't we think everything at once? Why silences when thinking aloud? Why can't introspection reveal rules of thought? Why are concepts fuzzy in practice but we define them precisely? What happens when we understand a sentence? Why are frequent words ambiguous? Why don't we notice grammatical errors? What does 'possible' mean? How can we reason without learning logic?",
+      "source": "Mental Models (1983) - Prologue pp. ix-x",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-006",
+      "name": "Craik's Internal Representations",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "Kenneth Craik (1943) proposed that thinking is the manipulation of internal representations of the world. Johnson-Laird notes this 'deceptively simple notion has rarely been taken sufficiently seriously by psychologists.'",
+      "source": "Mental Models (1983) - Prologue p. x",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-007",
+      "name": "Mental Logic Paradox",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "The paradox: How could a mental logic be acquired by someone who was not already able to reason soundly? If reasoning requires logic, and logic must be learned, how did the first reasoner learn it? Johnson-Laird argues this paradox undermines the mental logic hypothesis.",
+      "source": "Mental Models (1983) - Prologue pp. x-xi",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-008",
+      "name": "Five Purposes of Mental Models",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "The book's five goals: (1) solve the puzzle of mental logic, (2) explain mental representations and their relation to the world, (3) trace how sentence meanings compose from word meanings via grammar, (4) discover how discourse interpretation builds from sentence meanings, (5) elucidate intentionality and self-awareness. Maps to: thought, meaning, grammar, discourse, consciousness.",
+      "source": "Mental Models (1983) - Prologue p. xi",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-009",
+      "name": "Recursive Mental Processes",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "The central concept unifying the book: recursive mental processes that enable humans to understand discourse, form mental models of real and imaginary worlds, and reason by manipulating such models. Recursion is borrowed from computational theory.",
+      "source": "Mental Models (1983) - Prologue p. xi",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-010",
+      "name": "Cognitive Science Methodology",
+      "type": "method",
+      "source_type": "extracted",
+      "description": "Johnson-Laird's methodological commitment: the mind is too complicated for any single discipline. Understanding cognition requires synthesis of experimental psychology, linguistics, and artificial intelligence.",
+      "source": "Mental Models (1983) - Prologue p. xi",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-011",
+      "name": "Correspondence vs Coherence",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "Two theories of truth applied to methodology: Experiments test correspondence with facts (danger: empirical pedantry, 'Gradgrind'). Programs test coherence of assumptions (danger: systematic delusion, 'Flat Earth Society'). Good cognitive science needs both.",
+      "source": "Mental Models (1983) - Prologue pp. xi-xii",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-012",
+      "name": "Programs as Theory Development",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "Computer programs should develop general theory, not simulate or achieve AI. 'What the program does is not as important as the effects of developing it on the programmer's thinking.' Like Jackson Pollock: the process matters, not the end product.",
+      "source": "Mental Models (1983) - Prologue pp. xii-xiii",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [],
+      "user_note": "User engaged with this concept via correspondence/coherence discussion. Programs test coherence — if you can't build it, theory may have hidden contradictions. See also modeltheory.org for J-L group's implementations.",
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-013",
+      "name": "Purpose #4 → Kintsch Connection",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "User observation: Purpose #4 ('discover how discourse interpretation is built up from sentence meanings') appears to be the intellectual parent of Kintsch's Construction-Integration model (1988). Johnson-Laird framed the question; Kintsch proposed a mechanism (construction then integration via constraint satisfaction).",
+      "source": "Mental Models (1983) - Prologue p. xi + user annotation",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-014",
+      "name": "Hard Problem vs Easy Problem of Consciousness",
+      "type": "framework",
+      "source_type": "annotated",
+      "description": "Chalmers' distinction: Easy problems are explaining cognitive functions (perception, learning, behavior) — these are 'easy' because they're about mechanisms. The Hard Problem is explaining why there is subjective experience at all — why does processing feel like something?",
+      "source": "David Chalmers (1995) + podcast",
+      "first_encountered": "prior",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-015",
+      "name": "J-L's Computational Theory of Consciousness",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "User highlight: Johnson-Laird promises 'a new theory of consciousness' in the final chapter, built on recursive mental processes and computational ideas. Exciting because it offers a mental models interpretation of consciousness — potentially addressing how self-awareness emerges from model-building.",
+      "source": "Mental Models (1983) - Prologue p. xi + user annotation",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [],
+      "open_question": "Does J-L address the hard problem or only easy problems? User doesn't know yet — will evaluate in Chapter 11. Reference: Sean Carroll podcast with Ned Block — Block's view: hard problem may be solvable by sustained focus on easy problems. Attention mechanism example: paying attention makes attended areas 'larger and clearer' — not solving hard problem directly, but 'one tiny step closer'.",
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-016",
+      "name": "Behavior Change Requires Practice, Not Just Theory",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "J-L: 'Reasoned argument alone is seldom responsible for a permanent change in behaviour.' User connection: This is the essence of DBT (Dialectical Behavior Therapy). Mental model change is measured by behavior change. Theory is only a starting point — you have to practice, like exercise for strength. Knowing isn't enough; doing is required.",
+      "source": "Mental Models (1983) - Prologue p. xiii + user annotation (DBT training, 5-6 years)",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-017",
+      "name": "Dialectical Behavior Therapy (DBT)",
+      "type": "framework",
+      "source_type": "annotated",
+      "description": "Therapy modality emphasizing that behavior change requires practice, not just cognitive understanding. User has 5-6 years of training. Key principle: theory is starting point, but daily practice is required for lasting change.",
+      "source": "User prior knowledge",
+      "first_encountered": "prior",
+      "exposure_level": "applied",
+      "linked_lattice_nodes": [
+        "lattice-002"
+      ],
+      "properties": {
+        "sensitivity": 0.7,
+        "bandwidth": 0.6,
+        "automaticity": 0.4,
+        "precision": 0.6,
+        "latency": 0.6
+      },
+      "properties_notes": "Auto-assigned from exposure_level: applied"
+    },
+    {
+      "id": "pkg-018",
+      "name": "Bayesian Updating Worldview",
+      "type": "framework",
+      "source_type": "annotated",
+      "description": "Human learning is not 0-to-1 switch but incremental Bayesian updating. Each practice/feedback updates the world model. This is why practice matters: each rep is a data point that shifts the posterior. Eventually, 'not good' → 'good' through accumulated updates.",
+      "source": "User prior knowledge — cornerstone belief for Pyri",
+      "first_encountered": "prior",
+      "exposure_level": "applied",
+      "linked_lattice_nodes": [
+        "lattice-002",
+        "lattice-005"
+      ],
+      "promoted_to_lattice": "2026-01-11 — Elevated to standalone lattice node (lattice-005) as it's a foundational belief that explains multiple other lattice nodes",
+      "properties": {
+        "sensitivity": 0.7,
+        "bandwidth": 0.6,
+        "automaticity": 0.4,
+        "precision": 0.6,
+        "latency": 0.6
+      },
+      "properties_notes": "Auto-assigned from exposure_level: applied"
+    },
+    {
+      "id": "pkg-019",
+      "name": "James Clear's Three-Tier Model",
+      "type": "framework",
+      "source_type": "annotated",
+      "description": "Identity (core) → System (middle) → Goals (outer). Goals don't matter. Identity can't be changed by telling yourself. Only the System layer is workable — continuous positive/negative feedback eventually strengthens identity. You work on the middle to change the core.",
+      "source": "Atomic Habits - James Clear + user prior knowledge",
+      "first_encountered": "prior",
+      "exposure_level": "applied",
+      "linked_lattice_nodes": [
+        "lattice-002"
+      ],
+      "properties": {
+        "sensitivity": 0.7,
+        "bandwidth": 0.6,
+        "automaticity": 0.4,
+        "precision": 0.6,
+        "latency": 0.6
+      },
+      "properties_notes": "Auto-assigned from exposure_level: applied"
+    },
+    {
+      "id": "pkg-020",
+      "name": "The Paradox of Psychology",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "Can the mind understand itself? The mind must be more complex than any theory proposed to explain it. Psychology is 'trying to bite off its own head.' Yet psychologists have been convinced for 100+ years they're not wasting their time — cognition appears to be comprehensible.",
+      "source": "Mental Models (1983) - Chapter 1 p. 15",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-021",
+      "name": "Introspection's Limits",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "Introspection yields data to be explained, not explanation itself. We cannot inspect fundamental cognitive operations. 'Silences betray the fact that introspections are at best glimpses of a process rather than detailed traces of its operations.'",
+      "source": "Mental Models (1983) - Chapter 1 pp. 15-16",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-022",
+      "name": "Understanding = Working Model",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "The psychological core of understanding consists in having a 'working model' of the phenomenon in your mind. If you understand something (inflation, a proof, DNA, divorce), you have a mental representation that serves as a model — like a clock models Earth's rotation.",
+      "source": "Mental Models (1983) - Chapter 1 p. 16",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-023",
+      "name": "Models vs Simulations",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "A model has a similar 'relation-structure' to the process it models and can be useful explanatorily. A simulation merely mimics the phenomenon without relying on similar underlying relation-structure. Many mental models are 'high-grade simulations' — pictures that work without modeling underlying principles.",
+      "source": "Mental Models (1983) - Chapter 1 p. 18",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-024",
+      "name": "Effective Procedures Criterion",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "Psychological theories should be describable as effective procedures (computable by Turing machine / recursive functions). If a theory requires intuition to derive predictions, the intuition may be doing the work, not the theory. 'The theory itself has no explanatory value. It is not a signpost, but a crutch.'",
+      "source": "Mental Models (1983) - Chapter 1 pp. 19-22",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-025",
+      "name": "Functionalism",
+      "type": "framework",
+      "source_type": "extracted",
+      "description": "The mind can be studied independently from the brain. Psychology (study of programs) can be pursued independently from neurophysiology (study of machine/machine code). Same program can run on different hardware — cogs, valves, tubes, silicon chips.",
+      "source": "Mental Models (1983) - Chapter 1 pp. 23-24",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [],
+      "key_quote": "'The computer is the last metaphor; it need never be supplanted.' (p.24) — Strong claim that computational metaphor is the final framework for understanding mind.",
+      "key_quote_2": "p.26 — J-L explicitly states functionalism is the theoretical foundation/assumption of the book. Not incidental but foundational. This raises the stakes for Chapter 11: if consciousness strains the framework, it's a test of functionalism itself.",
+      "user_engagement": "User confirmed J-L aligns with functionalism. Noted that J-L's functionalism applies to cognition; the test will be Chapter 11 where J-L extends to consciousness. Will Block's critique (mechanism matters for consciousness) apply there?",
+      "forward_reference": "Chapter 11 — J-L promises computational theory of consciousness. User has preview questions queued: Does J-L address hard problem or only easy problems?",
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-026",
+      "name": "Explanatory Adequacy",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "A psychological theory must lay down explicit constraints on the class of possible mental models — list the elements and operations from which models can be composed. This would provide an account of how children acquire mental models. Some models are natural (universal), others artificial (cultural training).",
+      "source": "Mental Models (1983) - Chapter 1 p. 25",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-027",
+      "name": "J-L's Playful Writing Style",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "User observation: Johnson-Laird's writing style is playful and engaging. Example: 'trying to bite off its own head' to describe psychology's self-referential challenge. Makes dense philosophical content accessible.",
+      "source": "Mental Models (1983) - Chapter 1 p. 15 + user annotation",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-028",
+      "name": "Universal Turing Machine",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "A machine which, if presented with a tape representing any arbitrary Turing machine, will imitate that machine by carrying out exactly the same computations. A digital computer and its program stand in much the same relation as a Universal Turing machine and a tape representing a specific machine.",
+      "source": "Mental Models (1983) - Chapter 1 pp. 30-31",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-029",
+      "name": "Non-computable Functions / Halting Problem",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "There are functions that neither Turing machines nor any other device can compute. You cannot construct a machine that predicts whether any arbitrary machine halts. The paradox: a machine that computes this function would have to halt to indicate it doesn't halt — self-contradiction.",
+      "source": "Mental Models (1983) - Chapter 1 pp. 31-32",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-030",
+      "name": "Primitive Recursion",
+      "type": "concept",
+      "source_type": "extracted",
+      "description": "A method of defining a function in terms of itself. The value for successor(n) is defined in terms of value for n. Not viciously circular because base case terminates the recursion. Programmers use 'recursion' to refer to functions that call themselves during execution.",
+      "source": "Mental Models (1983) - Chapter 1 pp. 33-35",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "read",
+      "linked_lattice_nodes": [],
+      "properties": {
+        "sensitivity": 0.3,
+        "bandwidth": 0.25,
+        "automaticity": 0.0,
+        "precision": 0.25,
+        "latency": 0.3
+      },
+      "properties_notes": "Auto-assigned from exposure_level: read"
+    },
+    {
+      "id": "pkg-031",
+      "name": "Introspection's Limits → LLM Explainability",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "User observation: J-L's point that 'introspections are at best glimpses of a process rather than detailed traces' parallels LLM explainability challenges. Both human cognition and LLMs can produce outputs but cannot fully retrace how answers are generated. Both are 'black boxes' where input-output mapping works but intermediate processing is opaque.",
+      "source": "Mental Models (1983) - Chapter 1 p. 16 + user annotation",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [],
+      "open_question": "Is the opacity structurally the same in both cases, or a surface analogy? For humans, J-L argues introspection is fundamentally limited. For LLMs, is explainability fundamentally impossible or technically unsolved?",
+      "user_position": "Surface analogy for now — need to read more to understand J-L's stronger claim that introspection is fundamentally inaccessible, not just incomplete.",
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-032",
+      "name": "Understanding Has No Essence",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "J-L: 'It is easier to give criteria for what counts as understanding than to capture its essence — perhaps because it has no essence.' User connects to Adler's 'reading is for understanding' — initially loved the line, but developed questions about what understanding actually IS. J-L suggests there may be no consensus definition, and that's okay.",
+      "source": "Mental Models (1983) - Chapter 1 p. 16 + user annotation",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [],
+      "user_insight": "Maybe understanding and mental models are recursively defined — not viciously circular but grounded at a lower level of logical processes. You can define it holistically once you reach computational/structural foundations.",
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-033",
+      "name": "Model as Simulation of External World",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "Craik's definition: a model is a simulation of the external world. User's insight: This implies mental models are intrinsically imperfect mappings of reality — the map is not the territory. Cognition then becomes continuous updating of this simulation to be closer to reality. User grounds this in professional experience running network simulators at Nokia — simulators approximate behavior but aren't the real network.",
+      "source": "Mental Models (1983) - Chapter 1 p. 17 + user annotation",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [
+        "lattice-001"
+      ],
+      "user_insight": "The Bayesian worldview is the optimal update mechanism for mental models. Different update methods exist but Bayesian updating — treating each new data point as evidence that shifts the posterior — is probably the best.",
+      "open_question": "What makes Bayesian updating 'the best' compared to other update methods? What's the comparison class?",
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-034",
+      "name": "Usefulness Over Accuracy",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "Craik: 'Like clocks, small-scale models of reality need neither be wholly accurate nor correspond completely with what they model in order to be useful.' User unpacks three principles: (1) Usefulness is the criterion — models are judged by effectiveness, not truth. Connects to DBT's core emphasis on 'effectiveness'. (2) Incompleteness is intrinsic, not a defect — simplification enables usability. (3) Cognition = Model Management — human effectiveness reduces to how well we construct, use, update, and predict with mental models.",
+      "source": "Mental Models (1983) - Chapter 1 p. 17 + user annotation",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [
+        "lattice-003"
+      ],
+      "user_insight": "This principle can explain almost all human cognition. How accurate we construct, use, update models, and how good we are at using them to predict external events — this essentially determines how effective we are as humans.",
+      "promoted_to_lattice": "2026-01-10 — User demonstrated automatic application (tennis watching) without prompting. Passed lattice test.",
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-035",
+      "name": "Functionalism Reframed: 'Same Function for What Purpose?'",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "J-L: 'A simulation merely mimics the phenomenon without relying on a similar underlying relation-structure.' User connects to philosophy of mind debate: computational functionalism (if it functions the same, it IS the same) vs. Block's critique (mechanism matters) vs. Seth (substrate matters). User's insight: The question 'does mechanism matter?' is wrong-framed. Better question: 'Functions the same FOR WHAT PURPOSE?' The functionalism debate is confused because participants ask different questions. Block isn't refuting functionalism universally — he's saying mechanism matters for consciousness specifically.",
+      "source": "Mental Models (1983) - Chapter 1 p. 18 + Ned Block podcast + user synthesis",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [
+        "lattice-006"
+      ],
+      "user_insight": "Applying the Craik 'usefulness' criterion meta-level resolves the debate: useful for WHAT? If asking 'can it produce identical outputs?' functionalism suffices. If asking 'does it have subjective experience?' mechanism/substrate becomes relevant. Different questions require different models.",
+      "refinement": "Functionalism as principle is valid — if function matches, it's the same. But application requires clear definition of target function. For intelligence: behavioral outputs are defined, so functionalism applies. For consciousness: no consensus definition, so functionalism can't be applied YET. Block/Carroll aren't refuting functionalism — they're pointing out the definitional gap. IF consciousness were defined as clearly as intelligence, functionalism would hold. Connects to pkg-032 (Understanding Has No Essence) — same 'no essence' problem.",
+      "refinement_2": "J-L CONNECTION (p.21-22): J-L makes the SAME structural argument in 1983 psychology methodology. Many procedures can compute the same function, but for psychology the PROCEDURE is the theory — mechanism matters, not just input-output. This is Block's critique of functionalism applied to psychological methodology. Pattern: 'mechanism vs. function' recurs across domains. J-L would likely be sympathetic to Block.",
+      "pattern_instances": [
+        "Philosophy of mind: Block vs. computational functionalism",
+        "Psychology methodology: J-L — procedure IS the theory, not just prediction tool",
+        "AI/consciousness: does silicon simulation = consciousness?"
+      ],
+      "user_note": "Not seeking conclusion — the thinking process is more valuable than the end result. This dialogue IS the practice (lattice-002, lattice-003).",
+      "crystallizing": "User recognizes this as a recurring pattern but says 'still crystallizing' — not yet automatic. Accumulating instances across contexts. May become lattice-worthy when pattern recognition is automatic.",
+      "promoted_to_lattice": "2026-01-11 — Promoted based on refined criteria: having a POSITION = Lattice-worthy. Automaticity is captured in properties, not promotion threshold.",
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-038",
+      "name": "Why Half of Chapter 1 on Turing Machines?",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "User question: Why did J-L spend half of Chapter 1 on Turing machines? Answer: (1) Makes 'computable' precise — without this, 'effective procedure' is hand-waving. (2) Enables functionalism — if cognition=computation and computation is hardware-independent, mind can be studied independently of brain. (3) Defines cognitive primitives — composition, recursion, minimization become candidates for mental building blocks. (4) Sets limits — halting problem shows what CANNOT be computed. (5) Stakes claim for Chapter 11 — 'computational consciousness' requires knowing what computation IS.",
+      "source": "Mental Models (1983) - Chapter 1 synthesis + user question",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [
+        "lattice-007"
+      ],
+      "promoted_to_lattice": "2026-01-11 — User forming view on cognition-computation coupling. The structural explanation triggered a belief about J-L's theoretical commitments.",
+      "user_insight": "The three building blocks (composition, primitive recursion, minimization) map to structured programming: sequencing, loops, search. All computable functions from just three operations is remarkable.",
+      "structural_role": "This is foundational scaffolding — everything else in the book depends on understanding what 'computable' means.",
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-037",
+      "name": "Different Sizes of Infinity — Cantor Connection",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "J-L: 'It sometimes comes as a shock to non-mathematicians to learn that infinity has different sizes.' User connects to Lex Friedman podcast with mathematician Joel David Hamkins discussing Cantor's theorem — the proof that some infinities are larger than others (e.g., real numbers vs. natural numbers).",
+      "source": "Mental Models (1983) - Chapter 1 pp. 30-31 + Lex Friedman podcast (Joel David Hamkins)",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [],
+      "user_connection": "Prior knowledge from podcast made this passage resonate. Cantor's diagonal argument shows uncountable infinity (reals) > countable infinity (naturals). Fascinating mathematical result.",
+      "pyri_relevance": "None directly — interesting mathematical aside in J-L's discussion of computability.",
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-036",
+      "name": "Mental Models as Effective Procedures — Open Question",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "J-L's methodological commitment: psychological theories should be describable as effective procedures (p.19-22). Question: Does this mean mental model processes ARE effective procedures? If so, they must halt, be mechanically executable, produce definite results. But some cognition (rumination, creativity, consciousness) may not fit this mold. J-L may be claiming theories OF mind should be computable, not that ALL mental processes are.",
+      "source": "Mental Models (1983) - Chapter 1 p. 21 + user question",
+      "first_encountered": "2026-01-10",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [],
+      "open_question": "Does J-L assume mental model processes are effective procedures? If so, what does this exclude?",
+      "user_insight_1": "Human vs. Turing machine difference: Humans can DECIDE to stop a non-halting process (meta-level control). A Turing machine just executes — no 'interrupt' capability. Whether this meta-cognition is itself computable is another question, but practically humans have this ability.",
+      "user_insight_2": "This is interesting philosophy but likely has ~zero implications for Pyri implementation. Successful apps like Duolingo don't need to resolve Church-Turing debates. Keep as interesting philosophical note, not actionable for Pyri.",
+      "pyri_relevance": "None directly. Interesting theoretical debate, but Pyri design comes from practical insights (Socratic dialogue, PKG/Lattice, Assessment=Growth) not from resolving computability questions.",
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-039",
+      "name": "Theory of Competence vs Theory of Performance",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "Chomskyan distinction borrowed by J-L: Competence = abstract specification of WHAT needs to be computed (the 'answer key' — what counts as correct). Performance = the actual psychological ALGORITHM that computes it in real-time. Examples: Chess rules (competence) vs how a player thinks (performance). Arithmetic facts (competence) vs how brain computes (performance). Grammar rules (competence) vs parsing algorithm (performance).",
+      "source": "Mental Models (1983) - Chapter 15 p. 410",
+      "first_encountered": "2026-01-13",
+      "exposure_level": "encountered",
+      "linked_lattice_nodes": [],
+      "user_insight": "First encounter with this nomenclature. Have a hunch it will be useful. Starting to have a sense of the difference — need more exposure to expand properties.",
+      "open_question": "How does this distinction apply beyond J-L's specific use case (reasoning)? Could be useful for Pyri's model of what users 'should' know vs how they actually process.",
+      "pyri_relevance": "Potentially high. Could inform how Pyri thinks about 'correct' understanding vs the user's actual cognitive process. Need to develop further.",
+      "properties": {
+        "sensitivity": 0.15,
+        "bandwidth": 0.1,
+        "automaticity": 0.0,
+        "precision": 0.1,
+        "latency": 0.15
+      },
+      "properties_notes": "Auto-assigned from exposure_level: encountered"
+    },
+    {
+      "id": "pkg-040",
+      "name": "Efficiency as Evolutionary Driver of Cognitive Architecture",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "Synthesis: Evolution favors cognitive efficiency because energy is scarce. Brain uses 20% of body energy at 2% of mass. This pressure explains: (1) incomplete mental models, (2) parsimony heuristics in inference, (3) semantic shortcuts over exhaustive truth tables, (4) working memory limits. J-L's three principles (computability, finitism, constructivism) are consequences of evolutionary energy optimization. Contrast with LLMs: 1000W doing dense matrix ops — no evolutionary pressure shaped them.",
+      "source": "Mental Models (1983) Chapter 15 p.412-413 + Chapter 2-3 + evolutionary biology + LLM comparison (user synthesis)",
+      "first_encountered": "2026-01-13",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [
+        "lattice-008"
+      ],
+      "promoted_to_lattice": "2026-01-13 — Core insight elevated to lattice-008 (Efficiency as Evolutionary Imperative)",
+      "user_insight": "Connected J-L's constraints to a single evolutionary principle. The unifying insight: evolution found it cheaper to build heuristics than expand capacity. This explains why brains (20W) outperform LLMs (1000W) on many tasks — efficiency was the design constraint.",
+      "pyri_relevance": "High. Pyri should design for cognitive efficiency — don't require exhaustive processing. Good-enough understanding is the goal, not completeness.",
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-041",
+      "name": "Predictive Coding / Controlled Hallucination (Anil Seth)",
+      "type": "framework",
+      "source_type": "annotated",
+      "description": "Anil Seth's theory: The brain is fundamentally a prediction machine. We don't passively receive sensory input — we actively predict, then use external input as error signal to correct predictions. Perception is 'controlled hallucination' — we perceive our predictions, corrected by sensory feedback. This is Bayesian: prior (prediction) + evidence (sensory error) → posterior (updated perception).",
+      "source": "Anil Seth (TED talk, Being You book) + user prior knowledge",
+      "first_encountered": "prior",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [
+        "lattice-005",
+        "lattice-009"
+      ],
+      "user_insight": "Connected this to J-L's mental models: prediction-correction is efficient (process only errors, not all input). Evolution would favor this. Also connects to Bayesian updating — the prediction-correction loop IS Bayesian updating in action. This makes Bayesian worldview more fundamental: it's describing the brain's actual mechanism, not just a philosophical stance.",
+      "pyri_relevance": "High. If users are prediction machines, Pyri should work WITH prediction-correction cycles. Present information, let users predict, then provide feedback. Don't just dump information — engage the prediction machinery.",
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-042",
+      "name": "Four Fundamental Questions of Mental Model Theory",
+      "type": "framework",
+      "source_type": "annotated",
+      "description": "J-L's research agenda for mental model theory, derived from the principle of constructivism (mental models must be built from finite basic constituents to represent infinite possible states of affairs). The four questions: (1) How do mental models REPRESENT the external world? — how tokens function as symbols, how properties of tokens symbolize properties of entities, how relations between tokens symbolize relations between entities. (2) What PROCESSES construct and interpret mental models? (3) What CONCEPTS are embodied in mental models? — the ontological question of entities, properties, relations (concrete or abstract), conceptual primitives, and how primitives combine. (4) What are the basic STRUCTURES of mental models, and how do they differ from other mental representations (schemata, prototypes)?",
+      "source": "Mental Models (1983) - Chapter 15, p.398/412",
+      "first_encountered": "2026-01-14",
+      "exposure_level": "encountered",
+      "linked_lattice_nodes": [],
+      "user_insight": "This is J-L's answer to how finite brains represent infinite reality. Not by storing everything, but by having: (1) a representation format (tokens → entities), (2) construction processes, (3) a finite set of conceptual primitives that combine, (4) basic structures. This is directly relevant to Pyri — we need to answer the same questions for how Pyri represents user mental models.",
+      "pyri_relevance": "Critical. Pyri must answer these same four questions for its own architecture: (1) How does Pyri's PKG/Lattice represent user mental models? (2) What processes construct and update them? (3) What conceptual primitives do we use? (4) What structures (graph, properties, edges)? J-L's framework is our blueprint.",
+      "properties": {
+        "sensitivity": 0.15,
+        "bandwidth": 0.1,
+        "automaticity": 0.0,
+        "precision": 0.1,
+        "latency": 0.15
+      },
+      "properties_notes": "Auto-assigned from exposure_level: encountered"
+    },
+    {
+      "id": "pkg-043",
+      "name": "Cartesian Automata vs True Representations",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "J-L's distinction between organisms that respond to the world via direct causal coupling (Cartesian automata) versus those that use internal representations. Cartesian automata have: (1) receptors that detect stimuli (e.g., proteins that bind glucose by shape), (2) a regulator that shifts state based on input, (3) effectors that produce action (e.g., flagella rotation). They are 'open loop' systems — stimulus-response with no internal model. Key example: bacteria 'comparing' chemical concentration over 20-100 body lengths isn't representation — it's direct physical coupling. The profound question J-L is building toward: at what point does sensing-acting become sophisticated enough to REQUIRE representation? When does direct causal coupling become insufficient?",
+      "source": "Mental Models (1983) - Chapter 15, pp.399-400/413-414",
+      "first_encountered": "2026-01-17",
+      "exposure_level": "engaged",
+      "linked_lattice_nodes": [],
+      "user_insight": "This connects directly to how neurons work at the biology level. The basic pattern SENSE → REGULATE → ACT is the minimal architecture for adaptive behavior. J-L is answering 'what are the primitives?' — one of the four fundamental questions. Even the simplest organisms need detection, comparison, and action. The question is: when does this loop become complex enough to need MODELS rather than just direct coupling?",
+      "pyri_relevance": "High. This is the evolutionary/biological foundation for mental models. Understanding where representation becomes necessary helps Pyri understand what makes human cognition special — and what Pyri should support. Also raises design question: is Pyri helping users build representations, or just creating better causal couplings (habits)?",
+      "properties": {
+        "sensitivity": 0.5,
+        "bandwidth": 0.4,
+        "automaticity": 0.2,
+        "precision": 0.4,
+        "latency": 0.4
+      },
+      "properties_notes": "Auto-assigned from exposure_level: engaged"
+    },
+    {
+      "id": "pkg-044",
+      "name": "Symbols as Arbitrary Notation",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "J-L: A model is a 'high-level representation in what is, from a functional point of view, an arbitrary symbolic notation.' The key insight: there is NO direct physical correspondence between a symbol (A') and what it represents (A). The neural pattern underlying A' is 'quite different from the aggregate of molecules comprising A.' Symbols work not because they resemble what they represent, but because the interpretive system TREATS them as corresponding to entities in the world. This is what makes symbols powerful — and what makes them inherently abstract/lossy.",
+      "source": "Mental Models (1983) - Chapter 15, p.403/417",
+      "first_encountered": "2026-01-17",
+      "exposure_level": "encountered",
+      "linked_lattice_nodes": [
+        "lattice-011"
+      ],
+      "encounters": [
+        {
+          "date": "2026-01-17",
+          "context": "Reading Chapter 15, highlighted 'arbitrary symbolic notation'",
+          "insight": "This reinforces why representation trades truth for scope (lattice-011). Symbols don't LOOK like what they represent — they're arbitrary tokens that the system interprets. This arbitrariness is what enables combination, abstraction, reasoning about absent things."
+        }
+      ],
+      "user_insight": "This connects to the earlier discussion about why symbols evolve — they enable temporal decoupling, combination, planning. The 'arbitrariness' is the feature, not a bug. Because symbols don't physically resemble their referents, they can be manipulated, combined, and used to reason about things that aren't present.",
+      "pyri_relevance": "Medium-high. Understanding that symbols are arbitrary notation helps explain why mental models are inherently abstract. Pyri's PKG/Lattice nodes are themselves arbitrary symbols — they don't 'look like' the concepts they represent. Their power comes from the interpretive system (user + Pyri) treating them as meaningful.",
+      "open_question": "How does this connect to language? Words are also arbitrary symbols. Is language the ultimate symbolic system that enables human-level cognition?",
+      "properties": {
+        "sensitivity": 0.15,
+        "bandwidth": 0.1,
+        "automaticity": 0.0,
+        "precision": 0.1,
+        "latency": 0.15
+      },
+      "properties_notes": "Auto-assigned from exposure_level: encountered"
+    },
+    {
+      "id": "pkg-045",
+      "name": "Craikian Automaton",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "J-L's term for an organism that uses internal representations to guide behavior. Named after Kenneth Craik (1943), who proposed that brains build 'small-scale models' of reality. A Craikian automaton is constructed from a Cartesian automaton by adding: (1) a sensorium that encodes impinging stimuli, and (2) machinery to construct a representation of the world that guides behavior. This is the key evolutionary step from direct coupling to true mental models.",
+      "source": "Mental Models (1983) - Chapter 15, p.403/417",
+      "first_encountered": "2026-01-17",
+      "exposure_level": "encountered",
+      "linked_nodes": [
+        "pkg-034",
+        "pkg-043"
+      ],
+      "user_insight": "This completes the evolutionary picture: Cartesian automaton (no model, direct coupling) → Craikian automaton (has internal representations). The naming honors Craik, whose quote in Chapter 1 launched the whole book. Now seeing the full architecture built on that foundation.",
+      "pyri_relevance": "High. This is the formal definition of what Pyri is trying to support — Craikian cognition. Users are Craikian automata; Pyri helps them build better internal representations.",
+      "properties": {
+        "sensitivity": 0.15,
+        "bandwidth": 0.1,
+        "automaticity": 0.0,
+        "precision": 0.1,
+        "latency": 0.15
+      },
+      "properties_notes": "Auto-assigned from exposure_level: encountered"
+    },
+    {
+      "id": "pkg-046",
+      "name": "Origin of Models: Given vs Constructed",
+      "type": "concept",
+      "source_type": "annotated",
+      "description": "J-L distinguishes between organisms with 'God-given' (externally programmed, fixed) models versus those that construct and revise their own models. A robot with a fixed table-edge detector has a model, but it's given by the designer — if wrong, the robot falls. A full Craikian automaton can LEARN and UPDATE its models based on experience. The origin of the model matters: given models are brittle; constructed models are adaptive.",
+      "source": "Mental Models (1983) - Chapter 15, p.404/418",
+      "first_encountered": "2026-01-17",
+      "exposure_level": "encountered",
+      "linked_nodes": [
+        "pkg-045",
+        "pkg-043"
+      ],
+      "user_insight": "This raises fascinating questions about agency and autonomy. If we construct our own models (rather than running pre-programmed ones), that's what epistemic agency IS. Also: LLMs occupy an interesting middle space — their models are 'given' (training data, weights set by designers), but they can do in-context learning. Not fully fixed like the robot, not fully autonomous like humans. Where on the spectrum are they?",
+      "pyri_relevance": "High. Pyri should help users construct and revise their OWN models, not just download pre-made ones. The goal is epistemic autonomy — users who can build, test, and update their mental models, not users who passively receive 'correct' information.",
+      "open_questions": [
+        "Where do LLMs sit on the given-vs-constructed spectrum?",
+        "Can in-context learning count as 'constructing' models, or is it just flexible retrieval?",
+        "What would it mean for an AI to truly construct its own models?"
+      ],
+      "properties": {
+        "sensitivity": 0.15,
+        "bandwidth": 0.1,
+        "automaticity": 0.0,
+        "precision": 0.1,
+        "latency": 0.15
+      },
+      "properties_notes": "Auto-assigned from exposure_level: encountered"
+    },
+    {
+      "id": "pkg-047",
+      "name": "Jagged Continuum: Discrete Thresholds in Mental Representation",
+      "type": "framework",
+      "source_type": "synthesized",
+      "description": "Mental representation is not a smooth continuum but a 'jagged' one — continuous within stages but with discrete thresholds that unlock qualitatively new capabilities. Stage 0 (Cartesian): No representation, direct coupling (E. coli). Stage 1 (Proto-Craikian): Internal model but no external communication (fruit fly). Stage 2 (Craikian): Model communicated externally, but signal = direct readout, cannot deceive (bee). Stage 3 (Full Intentional): Model can be decoupled from output — lying, fiction, hypotheticals become possible (human). Each threshold requires new architecture, not just 'more' of the previous stage.",
+      "source": "Mental Models (1983) - Chapter 15, p.406/420 (intentionality discussion) + synthesis",
+      "first_encountered": "2026-01-17",
+      "exposure_level": "encountered",
+      "linked_nodes": [
+        "pkg-043",
+        "pkg-045",
+        "pkg-046"
+      ],
+      "user_insight": "This refines the earlier 'continuous spectrum' view. The bee example is key: a bee cannot lie because its communication is a direct readout of its model. Humans can lie because we can DECOUPLE output from model. This decoupling is a discrete threshold, not a gradual increase. Evolution shows this pattern: gradual change within stages, punctuated jumps between stages.",
+      "thresholds": [
+        {
+          "name": "Internal Model",
+          "from": "Stage 0 (Cartesian)",
+          "to": "Stage 1 (Proto-Craikian)",
+          "unlocks": "Memory, prediction, learning"
+        },
+        {
+          "name": "Communication",
+          "from": "Stage 1",
+          "to": "Stage 2 (Craikian)",
+          "unlocks": "Social coordination, warning signals"
+        },
+        {
+          "name": "Decoupling",
+          "from": "Stage 2",
+          "to": "Stage 3 (Full Intentional)",
+          "unlocks": "Deception, fiction, hypotheticals, persuasion, teaching"
+        }
+      ],
+      "pyri_relevance": "High. Pyri operates at Stage 3 — helping humans who can construct, revise, AND strategically deploy models. Understanding the thresholds helps clarify what makes human cognition special and what Pyri should support. Also relevant for thinking about AI: which threshold have LLMs crossed?",
+      "open_question": "Are there intermediate stages between bee and human? What about primates, corvids, cetaceans? Where does 'theory of mind' fit as a threshold?",
+      "properties": {
+        "sensitivity": 0.15,
+        "bandwidth": 0.1,
+        "automaticity": 0.0,
+        "precision": 0.1,
+        "latency": 0.15
+      },
+      "properties_notes": "Auto-assigned from exposure_level: encountered"
+    }
+  ],
+  "edges": [
+    {
+      "id": "lattice-edge-001",
+      "source": "lattice-002",
+      "target": "lattice-001",
+      "relationship": "supports",
+      "description": "Practice-based model change supports cognitive depth — you can't reach deeper layers of the hierarchy through theory alone. Practice is the mechanism by which knowledge descends from 'encountered' to 'internalized'.",
+      "discovered": "2026-01-10"
+    },
+    {
+      "id": "lattice-edge-002",
+      "source": "lattice-003",
+      "target": "lattice-001",
+      "relationship": "refines",
+      "description": "Cognition as Model Management refines the Hierarchy of Cognitive Depth — it provides the unifying theory of WHY mental models are at the deepest layer. Cognition IS model management, so the deepest cognitive layer must be about models.",
+      "discovered": "2026-01-10"
+    },
+    {
+      "id": "lattice-edge-003",
+      "source": "lattice-002",
+      "target": "lattice-003",
+      "relationship": "supports",
+      "description": "Practice-based change supports Model Management — practice is the mechanism for the 'update' step in the model management loop. Each practice rep is evidence that updates the model.",
+      "discovered": "2026-01-10"
+    },
+    {
+      "id": "lattice-edge-004",
+      "source": "lattice-004",
+      "target": "lattice-003",
+      "relationship": "supports",
+      "description": "Nature of Mental Models supports Cognition as Model Management — if models are inherently incomplete/inaccurate and judged by effectiveness, then model management is about improving effectiveness, not achieving accuracy.",
+      "discovered": "2026-01-10"
+    },
+    {
+      "id": "lattice-edge-005",
+      "source": "lattice-004",
+      "target": "lattice-002",
+      "relationship": "connects_to",
+      "description": "Nature of Mental Models connects to Practice over Theory — if models are always incomplete, improvement is continuous; practice is how we incrementally update toward greater effectiveness.",
+      "discovered": "2026-01-10"
+    },
+    {
+      "id": "lattice-edge-006",
+      "source": "lattice-005",
+      "target": "lattice-002",
+      "relationship": "explains",
+      "description": "Bayesian Updating explains WHY practice works for model change — each practice rep is evidence that updates the posterior. This is the mechanism underlying lattice-002.",
+      "discovered": "2026-01-11"
+    },
+    {
+      "id": "lattice-edge-007",
+      "source": "lattice-005",
+      "target": "lattice-003",
+      "relationship": "explains",
+      "description": "Bayesian Updating explains the 'update' step in Cognition as Model Management — models update via evidence accumulation, not sudden insight.",
+      "discovered": "2026-01-11"
+    },
+    {
+      "id": "lattice-edge-008",
+      "source": "lattice-006",
+      "target": "lattice-007",
+      "relationship": "connects_to",
+      "description": "Functionalism Reframed connects to Cognition-Computation Coupling — both address the question of what computational equivalence means for minds. If cognition IS computation, functionalism applies; but 'for what purpose?' still matters.",
+      "discovered": "2026-01-11"
+    },
+    {
+      "id": "lattice-edge-009",
+      "source": "lattice-007",
+      "target": "lattice-001",
+      "relationship": "supports",
+      "description": "Cognition-Computation Coupling supports the Hierarchy of Cognitive Depth — if cognition is computation, then the deepest layer (mental models as computational structures) is the right foundation.",
+      "discovered": "2026-01-11"
+    },
+    {
+      "id": "lattice-edge-010",
+      "source": "lattice-006",
+      "target": "lattice-004",
+      "relationship": "connects_to",
+      "description": "Functionalism Reframed connects to Nature of Mental Models — models being 'useful not accurate' aligns with functionalism: what matters is whether the model functions for its purpose.",
+      "discovered": "2026-01-11"
+    },
+    {
+      "id": "lattice-edge-011",
+      "source": "lattice-008",
+      "target": "lattice-004",
+      "relationship": "explains",
+      "description": "Efficiency as Evolutionary Imperative explains WHY mental models are incomplete/inaccurate/effective — evolution optimized for energy efficiency, not accuracy. Good-enough models survive; exhaustive models waste energy.",
+      "discovered": "2026-01-13"
+    },
+    {
+      "id": "lattice-edge-012",
+      "source": "lattice-008",
+      "target": "lattice-005",
+      "relationship": "connects_to",
+      "description": "Efficiency connects to Bayesian Updating — Bayesian updating is itself efficient: incremental updates require less energy than rebuilding models from scratch. Evolution would favor this mechanism.",
+      "discovered": "2026-01-13"
+    },
+    {
+      "id": "lattice-edge-013",
+      "source": "lattice-009",
+      "target": "lattice-008",
+      "relationship": "depends-on",
+      "description": "Evolution as Meta-Framework depends on Efficiency as Evolutionary Imperative — the meta-framework uses efficiency as the criterion for evaluating theories. Without the efficiency principle, the meta-framework has no grounding.",
+      "discovered": "2026-01-13"
+    },
+    {
+      "id": "lattice-edge-014",
+      "source": "lattice-009",
+      "target": "lattice-003",
+      "relationship": "supports",
+      "description": "Evolution as Meta-Framework supports Cognition as Model Management — model management is evolutionarily plausible (efficient, adaptive, good-enough) whereas exhaustive formal logic is not.",
+      "discovered": "2026-01-13"
+    },
+    {
+      "id": "lattice-edge-015",
+      "source": "lattice-008",
+      "target": "lattice-007",
+      "relationship": "connects_to",
+      "description": "Efficiency connects to Cognition-Computation Coupling — if cognition is computation, then computational efficiency matters. Evolution selected for efficient computation, not just any computation.",
+      "discovered": "2026-01-13"
+    },
+    {
+      "id": "lattice-edge-016",
+      "source": "lattice-010",
+      "target": "lattice-004",
+      "relationship": "extends",
+      "description": "Effectiveness Over Correctness extends Nature of Mental Models — lattice-004 says models are incomplete/inaccurate/effective; lattice-010 takes this further to argue that correctness itself is incoherent as a goal.",
+      "discovered": "2026-01-14"
+    },
+    {
+      "id": "lattice-edge-017",
+      "source": "lattice-010",
+      "target": "lattice-008",
+      "relationship": "supports",
+      "description": "Effectiveness Over Correctness supports Efficiency as Evolutionary Imperative — both argue against exhaustive/perfect approaches in favor of 'good enough' solutions. Evolution didn't optimize for correctness, it optimized for effectiveness under constraints.",
+      "discovered": "2026-01-14"
+    },
+    {
+      "id": "lattice-edge-018",
+      "source": "lattice-010",
+      "target": "lattice-003",
+      "relationship": "refines",
+      "description": "Effectiveness Over Correctness refines Cognition as Model Management — the goal of model management is effectiveness, not accuracy. This makes the evaluation criterion explicit.",
+      "discovered": "2026-01-14"
+    },
+    {
+      "id": "lattice-edge-019",
+      "source": "lattice-011",
+      "target": "lattice-004",
+      "relationship": "explains",
+      "description": "The Representation Trade-Off explains WHY mental models are inherently incomplete/inaccurate — it's not a flaw but the price of admission for being able to reason about absent things. Representation requires abstraction, abstraction loses information.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-020",
+      "source": "lattice-011",
+      "target": "lattice-010",
+      "relationship": "supports",
+      "description": "The Representation Trade-Off supports Effectiveness Over Correctness — if representation inherently trades truth for scope, then 'correctness' is not just difficult but incoherent. Effectiveness is the only meaningful criterion.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-021",
+      "source": "lattice-011",
+      "target": "lattice-008",
+      "relationship": "connects_to",
+      "description": "The Representation Trade-Off connects to Efficiency as Evolutionary Imperative — both explain why evolution selected for 'good enough' over 'perfect'. The trade-off (truth for scope) is evolutionarily efficient when the survival benefit of planning outweighs the cost of imperfect models.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-022",
+      "source": "lattice-011",
+      "target": "lattice-009",
+      "relationship": "supports",
+      "description": "The Representation Trade-Off supports Evolution as Meta-Framework — this is a specific instance of applying evolutionary reasoning to explain cognitive architecture. The trade-off passes the 'would evolution build this?' test.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-023",
+      "source": "lattice-012",
+      "target": "lattice-011",
+      "relationship": "extends",
+      "description": "Predictive Coding extends the Representation Trade-Off — humans are so far on the 'full representation' end that we hallucinate reality entirely, using senses only for error correction. Maximum scope, managed by prediction-correction cycle.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-024",
+      "source": "lattice-012",
+      "target": "lattice-008",
+      "relationship": "supports",
+      "description": "Predictive Coding supports Efficiency as Evolutionary Imperative — processing only errors (not all sensory input) is metabolically cheaper. Evolution would favor prediction-correction over full sensory processing.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-025",
+      "source": "lattice-012",
+      "target": "lattice-005",
+      "relationship": "instantiates",
+      "description": "Predictive Coding instantiates Bayesian Updating in real-time perception — prior (prediction) + evidence (sensory error) = posterior (updated percept). This is Bayesian inference implemented in neural architecture.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-026",
+      "source": "lattice-012",
+      "target": "lattice-009",
+      "relationship": "supports",
+      "description": "Predictive Coding supports Evolution as Meta-Framework — it passes the 'would evolution build this?' test. Efficient, adaptive, explains optical illusions, supported by neuroscience evidence.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-027",
+      "source": "lattice-013",
+      "target": "lattice-011",
+      "relationship": "supports",
+      "description": "Kant's Thesis supports the Representation Trade-Off — if we never see reality directly (always through filters), then all our knowledge is representation, and representation inherently trades truth for scope.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-028",
+      "source": "lattice-013",
+      "target": "lattice-012",
+      "relationship": "connects_to",
+      "description": "Kant's Thesis connects to Predictive Coding — both say perception is filtered/constructed, not passively received. Seth's 'controlled hallucination' is a modern neuroscience version of Kant's 'things-in-themselves vs phenomena'.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-029",
+      "source": "lattice-013",
+      "target": "lattice-004",
+      "relationship": "supports",
+      "description": "Kant's Thesis supports Nature of Mental Models (incomplete/inaccurate/effective) — if we always see through filters, our models can never be 'complete' or 'accurate' in an absolute sense. Only effectiveness matters.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-030",
+      "source": "lattice-013",
+      "target": "lattice-009",
+      "relationship": "connects_to",
+      "description": "Kant's Thesis connects to Evolution as Meta-Framework — J-L's addition to Kant: the filters are not arbitrary, they were shaped by natural selection. Evolution explains WHY we have the filters we have.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-031",
+      "source": "lattice-014",
+      "target": "lattice-003",
+      "relationship": "refines",
+      "description": "Three Levels of Comprehension refines Cognition as Model Management — comprehension IS model management applied to discourse. Level 3 (mental model) is the goal; Levels 1-2 are just inputs to the model-building process.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-032",
+      "source": "lattice-014",
+      "target": "lattice-001",
+      "relationship": "supports",
+      "description": "Three Levels supports Hierarchy of Cognitive Depth — mental models (Level 3) are deeper than propositions (Level 2), which are deeper than phonemic decoding (Level 1). The hierarchy IS the three levels.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-033",
+      "source": "lattice-014",
+      "target": "lattice-011",
+      "relationship": "connects_to",
+      "description": "Three Levels connects to Representation Trade-Off — each level involves more abstraction. Level 3 (mental model) is furthest from the raw text, most abstracted, but most useful for reasoning.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-034",
+      "source": "lattice-015",
+      "target": "lattice-002",
+      "relationship": "extends",
+      "description": "Automaticity extends Practice over Theory — practice is HOW you automatize models. The endpoint of practice is a model that runs without conscious checking.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-035",
+      "source": "lattice-015",
+      "target": "lattice-003",
+      "relationship": "refines",
+      "description": "Automaticity refines Cognition as Model Management — most cognition is automatic model execution, not conscious model manipulation. The 70% that runs automatically is the critical target.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-036",
+      "source": "lattice-015",
+      "target": "lattice-014",
+      "relationship": "connects_to",
+      "description": "Automaticity connects to Three Levels — fluency means Levels 1-2 are automatized (no truth checking), leaving conscious attention for Level 3. Non-fluency means truth-checking at all levels.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-037",
+      "source": "lattice-015",
+      "target": "lattice-004",
+      "relationship": "supports",
+      "description": "Automaticity supports Incomplete/Inaccurate/Effective — automatic models CAN be ineffective. The danger: ineffective automatic models cause repeated problems while remaining invisible.",
+      "discovered": "2026-01-17"
+    },
+    {
+      "id": "lattice-edge-038",
+      "source": "lattice-016",
+      "target": "lattice-003",
+      "relationship": "operationalizes",
+      "description": "Four Procedures operationalizes Cognition as Model Management — these are the specific operations that constitute model management during discourse comprehension. Construction, addition, integration, and verification ARE model management in action.",
+      "discovered": "2026-01-24"
+    },
+    {
+      "id": "lattice-edge-039",
+      "source": "lattice-016",
+      "target": "lattice-014",
+      "relationship": "refines",
+      "description": "Four Procedures refines Three Levels of Comprehension — the procedures describe HOW Level 3 (mental model construction) actually works. Level 2 (propositional) is the input; Level 3 is these four procedures executing on that input.",
+      "discovered": "2026-01-24"
+    },
+    {
+      "id": "lattice-edge-040",
+      "source": "lattice-016",
+      "target": "lattice-002",
+      "relationship": "supports",
+      "description": "Four Procedures supports Practice > Theory — the meta-insight from learning this node: reading the list of procedures (theory) left no trace; generating a concrete example (practice) made them vivid. The node's own acquisition is evidence for lattice-002.",
+      "discovered": "2026-01-24"
+    },
+    {
+      "id": "lattice-edge-041",
+      "source": "lattice-017",
+      "target": "lattice-016",
+      "relationship": "constrains",
+      "description": "Economy constrains the Four Procedures — because you hold only one model, the four procedures (start, add, integrate, verify) operate on a SINGLE evolving model, not on parallel alternatives. Revision (procedure #4) is the mechanism that simulates non-determinism within the single-model constraint.",
+      "discovered": "2026-01-24"
+    },
+    {
+      "id": "lattice-edge-042",
+      "source": "lattice-017",
+      "target": "lattice-004",
+      "relationship": "explains",
+      "description": "Economy explains why models are Incomplete/Inaccurate/Effective — models are incomplete BECAUSE of economy (you fill defaults rather than maintaining all possibilities). They're inaccurate because defaults are guesses. They're effective because one-model-plus-revision is computationally tractable.",
+      "discovered": "2026-01-24"
+    },
+    {
+      "id": "lattice-edge-043",
+      "source": "lattice-017",
+      "target": "lattice-005",
+      "relationship": "connects",
+      "description": "Economy connects to Bayesian Updating — the single model with recursive revision IS Bayesian updating applied to comprehension. Prior = current model with defaults. Evidence = new discourse. Posterior = revised model. The architecture is Bayesian.",
+      "discovered": "2026-01-24"
+    },
+    {
+      "id": "lattice-edge-044",
+      "source": "lattice-018",
+      "target": "lattice-017",
+      "relationship": "depends_on",
+      "description": "Inference-as-counterexample depends on Principle of Economy — because you hold ONE model, testing validity means trying to revise that single model. If you could hold multiple models simultaneously, you wouldn't need the sequential search procedure.",
+      "discovered": "2026-01-24"
+    },
+    {
+      "id": "lattice-edge-045",
+      "source": "lattice-018",
+      "target": "lattice-016",
+      "relationship": "extends",
+      "description": "Inference-as-counterexample extends Four Procedures — the verification procedure (#4) IS the counterexample search. When all entities are in the model, you check if the conclusion holds, and if it does, you try to revise to make it fail.",
+      "discovered": "2026-01-24"
+    },
+    {
+      "id": "lattice-edge-046",
+      "source": "lattice-018",
+      "target": "lattice-002",
+      "relationship": "supports",
+      "description": "Inference-as-counterexample supports Practice > Theory — math training doesn't install logical rules, it automatizes the counterexample search procedure through practice. You get fast at breaking models, not at applying rules.",
+      "discovered": "2026-01-24"
+    },
+    {
+      "id": "lattice-edge-047",
+      "source": "lattice-019",
+      "target": "lattice-018",
+      "relationship": "applies",
+      "description": "Persuasion Asymmetry applies Inference-as-counterexample to political/social discourse. The mechanism (hard counterexamples → accepted invalid conclusions) explains demagogic advantage at the architectural level.",
+      "discovered": "2026-01-24"
+    },
+    {
+      "id": "lattice-edge-048",
+      "source": "lattice-019",
+      "target": "lattice-017",
+      "relationship": "applies",
+      "description": "Persuasion Asymmetry applies Principle of Economy — the single-model constraint means audiences START with the simple vivid model. Revision to the complex correct model is costly. Demagogues exploit this architectural fact.",
+      "discovered": "2026-01-24"
+    },
+    {
+      "id": "lattice-edge-049",
+      "source": "lattice-021",
+      "target": "lattice-004",
+      "relationship": "extends",
+      "description": "Otiose Principle extends Incomplete/Inaccurate/Effective — not only are models evaluated by effectiveness (not accuracy), but the very STRUCTURE of the model is defined by its effective use. There's no separate 'true structure' to compare against.",
+      "discovered": "2026-01-24"
+    },
+    {
+      "id": "lattice-edge-050",
+      "source": "lattice-021",
+      "target": "lattice-018",
+      "relationship": "unifies",
+      "description": "Otiose Principle unifies the no-mental-logic argument (inference) with the no-meaning-postulates argument (semantics). Both are the same move: procedures that produce effective behavior don't need explicit rule representations.",
+      "discovered": "2026-01-24"
+    },
+    {
+      "id": "lattice-edge-051",
+      "source": "lattice-022",
+      "target": "lattice-002",
+      "relationship": "supports",
+      "description": "Constructed Concepts supports Practice > Theory — if concepts are constructed (not triggered), then learning requires active building through practice, not passive exposure that 'unlocks' pre-existing knowledge.",
+      "discovered": "2026-01-24"
+    },
+    {
+      "id": "lattice-edge-052",
+      "source": "lattice-022",
+      "target": "lattice-016",
+      "relationship": "grounds",
+      "description": "Constructed Concepts grounds the Four Procedures — the procedures ARE the construction mechanism. Start model, add, integrate, verify = how new concepts get built from primitives.",
+      "discovered": "2026-01-24"
+    },
+    {
+      "id": "lattice-edge-053",
+      "source": "lattice-023",
+      "target": "lattice-021",
+      "relationship": "unifies",
+      "description": "Pragmatic Primitives unifies with Effectiveness-as-Ground — both are the same methodological move: stop decomposing where the system WORKS. Effectiveness = don't ask 'how?' beyond the functional level. Pragmatic primitives = don't decompose beyond the functional level. Two faces of the same anti-reductionist commitment.",
+      "discovered": "2026-01-25"
+    },
+    {
+      "id": "lattice-edge-054",
+      "source": "lattice-023",
+      "target": "lattice-022",
+      "relationship": "grounds",
+      "description": "Pragmatic Primitives grounds Constructed Concepts — concepts are constructed FROM primitives. The primitives are 'where we stop' methodologically. Complex concepts decompose to simple concepts decompose to primitives. The hierarchy has a floor, but the floor is functional, not metaphysical.",
+      "discovered": "2026-01-25"
+    },
+    {
+      "id": "lattice-edge-055",
+      "source": "lattice-023",
+      "target": "lattice-008",
+      "relationship": "supports",
+      "description": "Pragmatic Primitives supports Efficiency as Evolutionary Imperative — evolution would favor organisms that stop decomposing at the level useful for action, not organisms that seek metaphysical foundations. Pragmatic primitives are evolutionarily efficient.",
+      "discovered": "2026-01-25"
+    },
+    {
+      "id": "lattice-edge-056",
+      "source": "lattice-023",
+      "target": "lattice-018",
+      "relationship": "connects_to",
+      "description": "Pragmatic Primitives connects to Inference-as-Counterexample — both reject the need for deeper decomposition. Inference doesn't require logical rules (deeper representation); primitives don't require neural-level explanation (deeper mechanism). Same methodological stance applied to different questions.",
+      "discovered": "2026-01-25"
+    },
+    {
+      "id": "lattice-edge-057",
+      "source": "lattice-024",
+      "target": "lattice-008",
+      "relationship": "applies",
+      "description": "Parsimony-as-Architectural-Constraint applies Efficiency as Evolutionary Imperative to AI architecture. The efficiency principle predicts that any cognitive system under resource constraints will converge toward sparse, compositional, primitive-based designs. LLMs violate this because they bypassed evolutionary selection.",
+      "discovered": "2026-01-25"
+    },
+    {
+      "id": "lattice-edge-058",
+      "source": "lattice-024",
+      "target": "lattice-009",
+      "relationship": "applies",
+      "description": "Parsimony-as-Architectural-Constraint applies Evolution as Meta-Framework — using 'would evolution build this?' as a test, LLMs fail (too expensive, no reproductive competition), while J-L-style mental models pass (efficient, heuristic, compositional).",
+      "discovered": "2026-01-25"
+    },
+    {
+      "id": "lattice-edge-059",
+      "source": "lattice-024",
+      "target": "lattice-022",
+      "relationship": "supports",
+      "description": "Parsimony-as-Architectural-Constraint supports Constructed Concepts from Innate Primitives — the reason concepts are constructed from primitives (rather than stored exhaustively) is evolutionary efficiency. Primitives + composition rules = compact representation. Exhaustive storage = metabolic suicide.",
+      "discovered": "2026-01-25"
+    },
+    {
+      "id": "lattice-edge-060",
+      "source": "lattice-024",
+      "target": "lattice-023",
+      "relationship": "supports",
+      "description": "Parsimony-as-Architectural-Constraint supports Pragmatic Primitives — the primitives are pragmatic precisely because they're efficient. They're the minimal basis set that spans the space of possible models. This is why J-L's semantic operators (time, space, causation, possibility, permissibility, intention) are so powerful — they're maximally compressed.",
+      "discovered": "2026-01-25"
+    },
+    {
+      "id": "pkg-edge-001",
+      "source": "pkg-013",
+      "target": "pkg-003",
+      "relationship": "connects_to",
+      "description": "User observation links J-L's Purpose #4 to Kintsch's CI model as intellectual descendant"
+    },
+    {
+      "id": "pkg-edge-002",
+      "source": "pkg-013",
+      "target": "pkg-008",
+      "relationship": "elaborates",
+      "description": "User annotation elaborates on one of the Five Purposes"
+    },
+    {
+      "id": "pkg-edge-003",
+      "source": "pkg-006",
+      "target": "pkg-004",
+      "relationship": "precedes",
+      "description": "Craik (1943) is intellectual predecessor to Johnson-Laird (1983)"
+    },
+    {
+      "id": "pkg-edge-004",
+      "source": "pkg-007",
+      "target": "pkg-008",
+      "relationship": "motivates",
+      "description": "Mental Logic Paradox motivates Purpose #1 (solve the puzzle of mental logic)"
+    },
+    {
+      "id": "pkg-edge-005",
+      "source": "pkg-009",
+      "target": "pkg-004",
+      "relationship": "core_concept_of",
+      "description": "Recursive Mental Processes is the central mechanism of Mental Models theory"
+    },
+    {
+      "id": "pkg-edge-006",
+      "source": "pkg-011",
+      "target": "pkg-010",
+      "relationship": "elaborates",
+      "description": "Correspondence vs Coherence elaborates on Cognitive Science Methodology"
+    },
+    {
+      "id": "pkg-edge-007",
+      "source": "pkg-012",
+      "target": "pkg-010",
+      "relationship": "elaborates",
+      "description": "Programs as Theory Development elaborates on Cognitive Science Methodology"
+    },
+    {
+      "id": "pkg-edge-008",
+      "source": "pkg-005",
+      "target": "pkg-008",
+      "relationship": "motivates",
+      "description": "Nine Cognitive Puzzles motivate the Five Purposes — the puzzles are what the book aims to solve"
+    },
+    {
+      "id": "pkg-edge-009",
+      "source": "pkg-003",
+      "target": "pkg-004",
+      "relationship": "builds_on",
+      "description": "Kintsch's CI model builds on Johnson-Laird's mental models (situation model ≈ mental model)"
+    },
+    {
+      "id": "pkg-edge-010",
+      "source": "pkg-015",
+      "target": "pkg-009",
+      "relationship": "builds_on",
+      "description": "J-L's theory of consciousness is built on recursive mental processes"
+    },
+    {
+      "id": "pkg-edge-011",
+      "source": "pkg-015",
+      "target": "pkg-008",
+      "relationship": "elaborates",
+      "description": "Consciousness theory elaborates Purpose #5 (elucidate intentionality and self-awareness)"
+    },
+    {
+      "id": "pkg-edge-012",
+      "source": "pkg-014",
+      "target": "pkg-015",
+      "relationship": "contextualizes",
+      "description": "Chalmers' Hard/Easy distinction provides context for evaluating J-L's consciousness theory — does it address the hard problem or only easy problems?"
+    },
+    {
+      "id": "pkg-edge-013",
+      "source": "pkg-016",
+      "target": "pkg-012",
+      "relationship": "elaborates",
+      "description": "Behavior change insight elaborates on Programs as Theory Development — both emphasize process/practice over product/theory"
+    },
+    {
+      "id": "pkg-edge-014",
+      "source": "pkg-017",
+      "target": "pkg-016",
+      "relationship": "supports",
+      "description": "DBT training supports the behavior change principle — 5-6 years of applied experience validates 'practice over theory'"
+    },
+    {
+      "id": "pkg-edge-015",
+      "source": "pkg-018",
+      "target": "pkg-016",
+      "relationship": "explains",
+      "description": "Bayesian Updating explains WHY behavior change requires practice — each rep is a data point that shifts the posterior. Not 0-to-1 switch, but gradual updating."
+    },
+    {
+      "id": "pkg-edge-016",
+      "source": "pkg-019",
+      "target": "pkg-016",
+      "relationship": "supports",
+      "description": "James Clear's Three-Tier Model supports behavior change principle — you can't directly change identity, you must work the system layer with repeated feedback"
+    },
+    {
+      "id": "pkg-edge-017",
+      "source": "pkg-018",
+      "target": "pkg-019",
+      "relationship": "explains",
+      "description": "Bayesian Updating explains WHY James Clear's system layer works — repeated behavior updates the internal world model until identity (posterior belief about self) shifts"
+    },
+    {
+      "id": "pkg-edge-018",
+      "source": "pkg-020",
+      "target": "pkg-005",
+      "relationship": "elaborates",
+      "description": "The Paradox of Psychology elaborates on the Nine Cognitive Puzzles — it's the meta-puzzle framing Chapter 1"
+    },
+    {
+      "id": "pkg-edge-019",
+      "source": "pkg-021",
+      "target": "pkg-020",
+      "relationship": "supports",
+      "description": "Introspection's Limits supports the Paradox — we can't even directly observe our own cognitive operations"
+    },
+    {
+      "id": "pkg-edge-020",
+      "source": "pkg-022",
+      "target": "pkg-006",
+      "relationship": "builds_on",
+      "description": "Understanding = Working Model builds directly on Craik's Internal Representations (1943)"
+    },
+    {
+      "id": "pkg-edge-021",
+      "source": "pkg-022",
+      "target": "pkg-004",
+      "relationship": "core_concept_of",
+      "description": "Understanding = Working Model is the core thesis of J-L's Mental Models framework"
+    },
+    {
+      "id": "pkg-edge-022",
+      "source": "pkg-023",
+      "target": "pkg-022",
+      "relationship": "elaborates",
+      "description": "Models vs Simulations elaborates on what makes a working model explanatory vs merely mimicking"
+    },
+    {
+      "id": "pkg-edge-023",
+      "source": "pkg-024",
+      "target": "pkg-010",
+      "relationship": "elaborates",
+      "description": "Effective Procedures Criterion elaborates on Cognitive Science Methodology — specifies what counts as explanation"
+    },
+    {
+      "id": "pkg-edge-024",
+      "source": "pkg-024",
+      "target": "pkg-012",
+      "relationship": "connects_to",
+      "description": "Effective Procedures connects to Programs as Theory Development — both emphasize computability as test of coherence"
+    },
+    {
+      "id": "pkg-edge-025",
+      "source": "pkg-025",
+      "target": "pkg-024",
+      "relationship": "builds_on",
+      "description": "Functionalism builds on Effective Procedures — if mind is computational, it can be studied independently of hardware"
+    },
+    {
+      "id": "pkg-edge-026",
+      "source": "pkg-026",
+      "target": "pkg-024",
+      "relationship": "builds_on",
+      "description": "Explanatory Adequacy builds on Effective Procedures — goes beyond computability to constrain possible models"
+    },
+    {
+      "id": "pkg-edge-027",
+      "source": "pkg-027",
+      "target": "pkg-020",
+      "relationship": "contextualizes",
+      "description": "User's stylistic annotation contextualizes the Paradox — 'bite off its own head' is the playful framing"
+    },
+    {
+      "id": "pkg-edge-028",
+      "source": "pkg-028",
+      "target": "pkg-024",
+      "relationship": "elaborates",
+      "description": "Universal Turing Machine elaborates Effective Procedures — shows that one machine can compute anything any machine can compute"
+    },
+    {
+      "id": "pkg-edge-029",
+      "source": "pkg-029",
+      "target": "pkg-024",
+      "relationship": "elaborates",
+      "description": "Halting Problem elaborates Effective Procedures — shows the limits of computability, some functions cannot be computed"
+    },
+    {
+      "id": "pkg-edge-030",
+      "source": "pkg-029",
+      "target": "pkg-020",
+      "relationship": "connects_to",
+      "description": "Halting Problem connects to Paradox of Psychology — both involve self-reference paradoxes (machine predicting itself, mind understanding itself)"
+    },
+    {
+      "id": "pkg-edge-031",
+      "source": "pkg-030",
+      "target": "pkg-009",
+      "relationship": "connects_to",
+      "description": "Primitive Recursion connects to Recursive Mental Processes — the computational mechanism underlying J-L's central concept"
+    },
+    {
+      "id": "pkg-edge-032",
+      "source": "pkg-031",
+      "target": "pkg-021",
+      "relationship": "builds_on",
+      "description": "User's LLM explainability observation builds on Introspection's Limits — extends J-L's point about human cognition to artificial neural networks"
+    },
+    {
+      "id": "pkg-edge-033",
+      "source": "pkg-032",
+      "target": "pkg-001",
+      "relationship": "connects_to",
+      "description": "Understanding Has No Essence connects to Adler — user questions what 'understanding' means in Adler's 'reading is for understanding'"
+    },
+    {
+      "id": "pkg-edge-034",
+      "source": "pkg-032",
+      "target": "pkg-022",
+      "relationship": "elaborates",
+      "description": "Understanding Has No Essence elaborates on Understanding = Working Model — J-L defines understanding functionally (criteria) not essentially"
+    },
+    {
+      "id": "pkg-edge-035",
+      "source": "pkg-032",
+      "target": "pkg-030",
+      "relationship": "connects_to",
+      "description": "User's recursive definition insight connects to Primitive Recursion — understanding/model circularity is not vicious, grounds out at computational level"
+    },
+    {
+      "id": "pkg-edge-036",
+      "source": "pkg-033",
+      "target": "pkg-006",
+      "relationship": "builds_on",
+      "description": "Model as Simulation builds directly on Craik's Internal Representations — Craik's definition of 'model' as simulation of external world"
+    },
+    {
+      "id": "pkg-edge-037",
+      "source": "pkg-033",
+      "target": "pkg-018",
+      "relationship": "connects_to",
+      "description": "User connects simulation view to Bayesian Updating — if models are imperfect mappings, updating them toward reality is the goal; Bayesian updating is the mechanism"
+    },
+    {
+      "id": "pkg-edge-038",
+      "source": "pkg-033",
+      "target": "pkg-022",
+      "relationship": "elaborates",
+      "description": "Simulation view elaborates Understanding = Working Model — specifies that the working model is a simulation, hence inherently approximate"
+    },
+    {
+      "id": "pkg-edge-039",
+      "source": "pkg-033",
+      "target": "pkg-023",
+      "relationship": "connects_to",
+      "description": "Connects to Models vs Simulations distinction — Craik uses 'simulation' positively here as approximation of reality, whereas J-L distinguishes models (structural analogy) from mere simulations (mimicry)"
+    },
+    {
+      "id": "pkg-edge-040",
+      "source": "pkg-034",
+      "target": "pkg-033",
+      "relationship": "builds_on",
+      "description": "Usefulness Over Accuracy builds on Model as Simulation — if models are simulations, their value is pragmatic (usefulness) not epistemic (accuracy)"
+    },
+    {
+      "id": "pkg-edge-041",
+      "source": "pkg-034",
+      "target": "pkg-017",
+      "relationship": "connects_to",
+      "description": "User connects to DBT's 'effectiveness' as core criterion — both prioritize what works over what's theoretically correct"
+    },
+    {
+      "id": "pkg-edge-042",
+      "source": "pkg-034",
+      "target": "pkg-018",
+      "relationship": "connects_to",
+      "description": "Connects to Bayesian Updating — updating models is part of the 'model management' loop that determines human effectiveness"
+    },
+    {
+      "id": "pkg-edge-043",
+      "source": "pkg-034",
+      "target": "pkg-022",
+      "relationship": "elaborates",
+      "description": "Elaborates Understanding = Working Model — adds that the model need not be accurate, only useful"
+    },
+    {
+      "id": "pkg-edge-044",
+      "source": "pkg-035",
+      "target": "pkg-023",
+      "relationship": "builds_on",
+      "description": "User's functionalism reframe builds on J-L's model vs simulation distinction — simulation mimics without structural similarity, which matters for some purposes but not others"
+    },
+    {
+      "id": "pkg-edge-045",
+      "source": "pkg-035",
+      "target": "pkg-025",
+      "relationship": "elaborates",
+      "description": "Reframes functionalism debate — not 'does mechanism matter?' but 'for what purpose?' Different questions require different models"
+    },
+    {
+      "id": "pkg-edge-046",
+      "source": "pkg-035",
+      "target": "pkg-014",
+      "relationship": "connects_to",
+      "description": "Connects to Hard/Easy Problem — for easy problems functionalism may suffice; for hard problem (subjective experience) mechanism/substrate may matter"
+    },
+    {
+      "id": "pkg-edge-047",
+      "source": "pkg-035",
+      "target": "pkg-034",
+      "relationship": "builds_on",
+      "description": "Applies 'usefulness for what purpose?' criterion meta-level to resolve philosophy of mind debate"
+    },
+    {
+      "id": "pkg-edge-048",
+      "source": "pkg-035",
+      "target": "pkg-032",
+      "relationship": "connects_to",
+      "description": "Same 'no essence' problem — functionalism can't apply to consciousness because consciousness has no consensus definition, just as understanding 'has no essence'"
+    },
+    {
+      "id": "pkg-edge-049",
+      "source": "pkg-036",
+      "target": "pkg-024",
+      "relationship": "elaborates",
+      "description": "Questions whether J-L's effective procedures criterion implies mental model processes ARE effective procedures"
+    },
+    {
+      "id": "pkg-edge-050",
+      "source": "pkg-036",
+      "target": "pkg-029",
+      "relationship": "connects_to",
+      "description": "Connects to halting problem — if mental processes must be effective procedures, they must halt; but humans seem to have meta-level 'interrupt' capability that Turing machines lack"
+    },
+    {
+      "id": "pkg-edge-051",
+      "source": "pkg-036",
+      "target": "pkg-025",
+      "relationship": "connects_to",
+      "description": "Connects to functionalism — the computability assumption underlies the functionalist position"
+    },
+    {
+      "id": "pkg-edge-052",
+      "source": "pkg-036",
+      "target": "pkg-035",
+      "relationship": "connects_to",
+      "description": "J-L's 'procedure matters' argument is structurally identical to Block's functionalism critique — both say mechanism matters, not just input-output. Same pattern, different domain."
+    },
+    {
+      "id": "pkg-edge-053",
+      "source": "pkg-043",
+      "target": "pkg-042",
+      "relationship": "elaborates",
+      "description": "Cartesian automata concept elaborates the 'primitives' question from the Four Fundamental Questions — J-L is showing what the MINIMUM architecture for adaptive behavior looks like before asking what MORE is needed for true representation."
+    },
+    {
+      "id": "pkg-edge-054",
+      "source": "pkg-045",
+      "target": "pkg-034",
+      "relationship": "builds_on",
+      "description": "Craikian Automaton builds on Craik's Three Properties — J-L names the category after Craik, honoring the insight that organisms build 'small-scale models' of reality. pkg-034 is the foundational quote; pkg-045 is the formal architecture."
+    },
+    {
+      "id": "pkg-edge-055",
+      "source": "pkg-045",
+      "target": "pkg-043",
+      "relationship": "contrasts_with",
+      "description": "Craikian Automaton contrasts with Cartesian Automaton — the key distinction is internal representation. Cartesian = direct coupling, no model. Craikian = sensorium + model-building machinery."
+    }
+  ],
+  "clusters": [],
+  "documents": [
+    {
+      "id": "doc-001",
+      "title": "Mental Models",
+      "author": "Philip Johnson-Laird",
+      "year": 1983,
+      "status": "reading",
+      "started": "2026-01-10",
+      "current_position": "Chapter 1 (page 36 - complete)",
+      "concepts_extracted": [
+        "pkg-004",
+        "pkg-005",
+        "pkg-006",
+        "pkg-007",
+        "pkg-008",
+        "pkg-009",
+        "pkg-010",
+        "pkg-011",
+        "pkg-012",
+        "pkg-013",
+        "pkg-014",
+        "pkg-015",
+        "pkg-016",
+        "pkg-020",
+        "pkg-021",
+        "pkg-022",
+        "pkg-023",
+        "pkg-024",
+        "pkg-025",
+        "pkg-026",
+        "pkg-027",
+        "pkg-028",
+        "pkg-029",
+        "pkg-030",
+        "pkg-031",
+        "pkg-032",
+        "pkg-033",
+        "pkg-034",
+        "pkg-035",
+        "pkg-036"
+      ]
+    },
+    {
+      "id": "doc-002",
+      "title": "The Nature of Explanation",
+      "author": "Kenneth Craik",
+      "year": 1943,
+      "status": "queued",
+      "discovered_in": "Mental Models - Chapter 1, p.16",
+      "reason": "J-L sings highly of this book — calls it 'remarkably prescient'. Craik proposed that humans are processors of information and use internal representations. Intellectual predecessor to J-L's mental models theory.",
+      "related_pkg_nodes": [
+        "pkg-006"
+      ]
+    },
+    {
+      "id": "doc-003",
+      "title": "Gödel, Escher, Bach: An Eternal Golden Braid",
+      "author": "Douglas Hofstadter",
+      "year": 1979,
+      "status": "queued",
+      "discovered_in": "Mental Models - Chapter 1, pp. 30-32 (Turing Machine section) + Lex Friedman podcast (Joel David Hamkins)",
+      "reason": "J-L's discussion of Turing Machines, computability, and different sizes of infinity connects directly to Gödel's incompleteness theorem. Cantor started the quest of modern mathematics; Gödel showed its limits. GEB explores these connections through art, music, and mathematics. Long-standing interest.",
+      "related_pkg_nodes": [
+        "pkg-028",
+        "pkg-029",
+        "pkg-037"
+      ]
+    }
+  ],
+  "schema": {
+    "node_lattice": {
+      "id": "string (unique identifier, lattice-NNN)",
+      "name": "string (mental model name)",
+      "type": "string (insight | belief | framework | skill)",
+      "definition": "string (what this mental model IS)",
+      "my_understanding": "string (in reader's own words — lattice-origin nodes only)",
+      "source": "string (where this came from)",
+      "first_encountered": "string (ISO date or 'prior')",
+      "properties": {
+        "sensitivity": "number 0-1 or null (can you detect subtle signals?)",
+        "bandwidth": "number 0-1 or null (how much can you process at once?)",
+        "automaticity": "number 0-1 or null (how effortless is application?)",
+        "precision": "number 0-1 or null (how accurate are your judgments?)",
+        "latency": "number 0-1 or null (how fast can you respond?)"
+      },
+      "properties_notes": "object or string (evidence for each property rating; string if auto-assigned)",
+      "pyri_relevance": "string (design implication for Pyri)",
+      "component_sources": "array of pkg node ids that contributed (lattice-origin nodes only)",
+      "tags": "array of tags"
+    },
+    "node_pkg": {
+      "id": "string (unique identifier, pkg-NNN)",
+      "name": "string (concept/framework name)",
+      "type": "string (framework | concept | fact | method)",
+      "source_type": "string (extracted | annotated | synthesized)",
+      "description": "string (what it is)",
+      "source": "string (where encountered)",
+      "first_encountered": "string (ISO date or 'prior')",
+      "exposure_level": "string (skimmed | read | engaged | integrated | applied | encountered | reading)",
+      "properties": {
+        "sensitivity": "number 0-1 (auto-assigned from exposure_level)",
+        "bandwidth": "number 0-1",
+        "automaticity": "number 0-1",
+        "precision": "number 0-1",
+        "latency": "number 0-1"
+      },
+      "properties_notes": "string (auto-assignment note)",
+      "linked_lattice_nodes": "array of lattice node ids this contributed to",
+      "encounters": "array of encounter objects (optional)",
+      "user_insight": "string (optional)",
+      "open_question": "string (optional)",
+      "pyri_relevance": "string (optional)"
+    },
+    "edge": {
+      "id": "string (unique identifier)",
+      "source": "string (node id)",
+      "target": "string (node id)",
+      "relationship": "string (supports | contradicts | refines | depends-on | overlaps-with | connects_to | elaborates | precedes | motivates | core_concept_of | builds_on | contextualizes | explains | extends | instantiates | operationalizes | constrains | applies | unifies | grounds)",
+      "description": "string (explanation of relationship)",
+      "discovered": "string (ISO date, optional)"
+    },
+    "document": {
+      "id": "string",
+      "title": "string",
+      "author": "string",
+      "year": "number",
+      "status": "string (queued | reading | completed)",
+      "concepts_extracted": "array of node ids"
+    }
+  }
+}

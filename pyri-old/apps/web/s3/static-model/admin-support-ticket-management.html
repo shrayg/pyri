@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Ticket Management - Pyri</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../assets/css/custom-style.css">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+</head>
+<body class="bg-gray-light">
+    <div class="min-h-screen flex">
+        <!-- Dark overlay for mobile sidebar -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar" id="left-sidebar">
+            <div class="d-flex flex-column min-vh-100">
+                <div class="brand-logo d-flex align-items-center justify-content-between px-3 py-3">
+                    <a href="./index.html" class="text-nowrap logo-img">
+                        <img src="../assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo">
+                    </a>
+                    <!-- Close button for mobile -->
+                    <button class="sidebar-close-btn d-lg-none" id="sidebarCloseBtn" aria-label="Close Sidebar">
+                        <i class="ti ti-x"></i>
+                    </button>
+                </div>
+                <nav class="sidebar-nav p-3">
+                    <ul id="sidebarnav" class="p-0">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-dashboard.html">
+                                <i class="ti ti-layout-dashboard"></i>
+                                <span class="hide-menu">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-user-management.html">
+                                <i class="ti ti-users"></i>
+                                <span class="hide-menu">Users</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-content-management.html">
+                                <i class="ti ti-file-text"></i>
+                                <span class="hide-menu">Content</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-knowledge-graph-management.html">
+                                <i class="ti ti-hierarchy"></i>
+                                <span class="hide-menu">Knowledge Graph</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-AI-performance-metrics.html">
+                                <i class="ti ti-brain"></i>
+                                <span class="hide-menu">AI Metrics</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-usage-analytics.html">
+                                <i class="ti ti-chart-line"></i>
+                                <span class="hide-menu">Usage Analytics</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-feature-flags.html">
+                                <i class="ti ti-flag"></i>
+                                <span class="hide-menu">Feature Flags</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-system-logs-monitoring.html">
+                                <i class="ti ti-clipboard-list"></i>
+                                <span class="hide-menu">System Logs</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link active" href="./admin-support-ticket-management.html">
+                                <i class="ti ti-headset"></i>
+                                <span class="hide-menu">Support</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 main-content-with-sidebar">
+            <!-- Header -->
+            <header class="app-header bg-white">
+                <div class="container-xxl px-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <!-- Left side - Sidebar toggle -->
+                        <div class="d-flex align-items-center">
+                            <button class="header-sidebar-toggle" id="headerSidebarToggle" aria-label="Toggle Sidebar">
+                                <i class="ti ti-menu-2"></i>
+                            </button>
+                        </div>
+
+                        <!-- Right side - User Profile -->
+                        <div class="d-flex align-items-center gap-4">
+                            <div class="dropdown">
+                                <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="profile-image-wrapper progress-25">
+                                        <img src="../assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+                                    </div>
+                                </div>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <!-- Profile Header -->
+                                    <div class="p-3">
+                                        <h6 class="mb-0 ">Admin Profile</h6>
+                                    </div>
+                                    <!-- User Info Section -->
+                                    <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                                        <img src="../assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+                                        <div class="ms-3">
+                                            <h6 class="mb-1 fw-semibold">Admin User</h6>
+                                            <small class="text-muted d-flex align-items-center gap-1">
+                                                <i class="ti ti-mail"></i> admin@pyri.com
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                                        <small class="text-muted">Profile 100% complete</small>
+                                    </div>
+                                    <!-- Menu Items -->
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                                        <i class="ti ti-user"></i>
+                                        <span>My Profile</span>
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                                        <i class="ti ti-settings"></i>
+                                        <span>Settings</span>
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                                        <i class="ti ti-chart-line"></i>
+                                        <span>Analytics</span>
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="./index.html">
+                                        <i class="ti ti-logout"></i>
+                                        <span>Logout</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <div class="container-xxl p-4 mb-4">
+                <!-- Page Title -->
+                <div class="mb-4">
+                    <h1 class="fs-4">Support Ticket Management</h1>
+                    <p class="text-muted">Handle user support requests and track issue resolution</p>
+                </div>
+
+                <!-- Section 1: Ticket Inbox -->
+                <div class="bg-white rounded-3 card p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fs-5 mb-0">Ticket Inbox</h2>
+                        <div class="d-flex gap-2">
+                            <input type="text" class="form-control w-auto" placeholder="Search tickets...">
+                            <button class="btn btn-primary btn-pyri">New Ticket</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Ticket ID</th>
+                                    <th scope="col">User</th>
+                                    <th scope="col">Issue Summary</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Priority</th>
+                                    <th scope="col">Created</th>
+                                    <th scope="col" class="text-end w-mw-120">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-blue-light">
+                                    <td class="fw-medium text-primary">TKT-2587</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="p-3 rounded-circle badge badge-light bg-blue-light round-32 d-flex align-items-center justify-content-center me-3">JD</div>
+                                            <div>
+                                                <div class="fw-medium">Jane Doe</div>
+                                                <div class="small text-muted">jane.doe@example.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Unable to generate citations for research papers</td>
+                                    <td><span class="badge badge-light bg-orange-light">Pending</span></td>
+                                    <td><span class="badge badge-light bg-red-light">High</span></td>
+                                    <td class="text-muted">2025-05-12 09:45</td>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri me-2" title="View">
+                                            <i class="ti ti-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri" title="Assign">
+                                            <i class="ti ti-user-plus"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">TKT-2586</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="p-3 rounded-circle badge badge-light bg-green-light round-32 d-flex align-items-center justify-content-center me-3">JS</div>
+                                            <div>
+                                                <div class="fw-medium">John Smith</div>
+                                                <div class="small text-muted">john.smith@example.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Billing issues with subscription renewal</td>
+                                    <td><span class="badge badge-light bg-green-light">Open</span></td>
+                                    <td><span class="badge badge-light bg-orange-light">Medium</span></td>
+                                    <td class="text-muted">2025-05-12 08:32</td>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri me-2" title="View">
+                                            <i class="ti ti-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri" title="Assign">
+                                            <i class="ti ti-user-plus"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">TKT-2585</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="p-3 rounded-circle badge badge-light bg-purple-light round-32 d-flex align-items-center justify-content-center me-3">AL</div>
+                                            <div>
+                                                <div class="fw-medium">Alice Lee</div>
+                                                <div class="small text-muted">alice.lee@example.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Feature request: Allow custom annotation colors</td>
+                                    <td><span class="badge badge-light bg-green-light">Open</span></td>
+                                    <td><span class="badge badge-light bg-green-light">Low</span></td>
+                                    <td class="text-muted">2025-05-11 17:21</td>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri me-2" title="View">
+                                            <i class="ti ti-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri" title="Assign">
+                                            <i class="ti ti-user-plus"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">TKT-2584</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="p-3 rounded-circle badge badge-light bg-blue-light round-32 d-flex align-items-center justify-content-center me-3">RJ</div>
+                                            <div>
+                                                <div class="fw-medium">Robert Johnson</div>
+                                                <div class="small text-muted">robert.j@example.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Account locked after multiple failed login attempts</td>
+                                    <td><span class="badge badge-light bg-orange-light">Pending</span></td>
+                                    <td><span class="badge badge-light bg-red-light">High</span></td>
+                                    <td class="text-muted">2025-05-11 15:08</td>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri me-2" title="View">
+                                            <i class="ti ti-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri" title="Assign">
+                                            <i class="ti ti-user-plus"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Pagination Controls -->
+                    <div class="d-flex justify-content-between align-items-center pt-3 mt-3">
+                        <div class="small text-muted">
+                            <p class="small mb-0">Showing <span class="fw-semibold">1</span> to <span class="fw-semibold">4</span> of <span class="fw-semibold">20</span> tickets</p>
+                        </div>
+                        <nav>
+                            <ul class="pagination pagination-sm mb-0">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#">
+                                        <i class="ti ti-chevron-left"></i>
+                                    </a></li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item"><a class="page-link" href="#">6</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">
+                                        <i class="ti ti-chevron-right"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+                <!-- Section 2: Ticket Detail Preview -->
+                <div class="bg-white rounded-3 card p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h2 class="fs-5 mb-0">Ticket Detail: TKT-2587</h2>
+                            <p class="small text-muted mb-0">Opened 2 hours ago by Jane Doe</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <select class="form-select w-auto">
+                                <option selected>Pending</option>
+                                <option>Open</option>
+                                <option>Resolved</option>
+                                <option>Closed</option>
+                            </select>
+                            <button class="btn btn-primary btn-pyri">Save Changes</button>
+                        </div>
+                    </div>
+                    <div class="row g-4">
+                        <!-- Left Column - Issue Details -->
+                        <div class="col-12">
+                            <div class="bg-blue-light rounded-3 p-4 mb-4">
+                                <div class="d-flex align-items-start mb-2">
+                                    <div class="p-3 rounded-circle badge badge-light bg-blue-light round-32 d-flex align-items-center justify-content-center me-3">JD</div>
+                                    <div>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <h3 class="fs-6 mb-0">Jane Doe</h3>
+                                            <span class="ms-2 small text-muted">May 12, 2025 at 09:45</span>
+                                        </div>
+                                        <div class="mt-1">
+                                            <h4 class="fs-6 mb-0">Unable to generate citations for research papers</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-muted small ms-5">
+                                    <p>Hello Support Team,</p>
+                                    <p class="mt-2">I'm trying to use the citation generation feature for my research paper, but it's not working correctly. When I click on "Generate Citation" for any PDF research paper in my library, the system shows a loading indicator but then nothing happens.</p>
+                                    <p class="mt-2">I've tried with multiple papers from different journals (Science, Nature, IEEE) but the result is the same. This is urgent as I need to submit my paper with proper citations by tomorrow.</p>
+                                    <p class="mt-2">Could you please help me resolve this issue as soon as possible?</p>
+                                    <p class="mt-2">Thank you,<br>Jane</p>
+                                </div>
+                            </div>
+                            <div class="bg-orange-light rounded-3 p-4 mb-4">
+                                <div class="d-flex align-items-start mb-2">
+                                    <div class="p-3 rounded-circle badge badge-light bg-orange-light round-32 d-flex align-items-center justify-content-center me-3">TS</div>
+                                    <div>
+                                        <div class="d-flex align-items-center">
+                                            <h3 class="fs-6 mb-0">Tom Smith (Support)</h3>
+                                            <span class="ms-2 small text-muted">May 12, 2025 at 10:15</span>
+                                            <span class="ms-2 badge badge-light bg-orange-light">Internal Note</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-muted small ms-5">
+                                    <p>I checked the citation service logs and found an API timeout issue. Engineering has been notified (Incident #INC-4872). This appears to be affecting ~15% of users based on initial reports.</p>
+                                    <p class="mt-2">The user is on Premium plan and has a paper submission deadline. Consider offering temporary workaround using the manual citation tool while we resolve the backend issue.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white border rounded-3 p-4 mb-4">
+                                <h3 class="fs-6 mb-2">Reply to Customer</h3>
+                                <textarea rows="4" class="form-control mb-2" placeholder="Type your response here..."></textarea>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <button class="btn text-link p-0 me-2 text-decoration-none">
+                                            <i class="ti ti-paperclip"></i> Attach File
+                                        </button>
+                                        <button class="btn text-link p-0 text-decoration-none">
+                                            <i class="ti ti-template"></i> Template
+                                        </button>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-outline-secondary btn-pyri me-3">Add Internal Note</button>
+                                        <button class="btn btn-primary btn-pyri">Send Response</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Right Column - Customer & Ticket Info -->
+                        <div class="col-12">
+                            <div class="bg-white border rounded-3 p-4 mb-4">
+                                <h3 class="fs-6 mb-2">Customer Information</h3>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <div class="small text-muted">Name</div>
+                                        <div class="fw-medium">Jane Doe</div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="small text-muted">Email</div>
+                                        <div class="fw-medium">jane.doe@example.com</div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="small text-muted">Account Type</div>
+                                        <div class="fw-medium">Premium (Annual)</div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="small text-muted">Member Since</div>
+                                        <div class="fw-medium ">March 15, 2024</div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="small text-muted">Previous Tickets</div>
+                                        <div class="fw-medium text-primary">2 tickets</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white border rounded-3 p-4 mb-4">
+                                <h3 class="fs-6 mb-2">Ticket Information</h3>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <div class="small text-muted">Ticket ID</div>
+                                        <div class="fw-medium">TKT-2587</div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="small text-muted">Created</div>
+                                        <div class="fw-medium">May 12, 2025 at 09:45</div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="small text-muted">Status</div>
+                                        <span class="badge badge-light bg-orange-light">Pending</span>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="small text-muted">Priority</div>
+                                        <span class="badge badge-light bg-red-light">High</span>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="small text-muted">Category</div>
+                                        <div class="fw-medium">Technical Issue</div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="small text-muted">Assigned To</div>
+                                        <select class="form-select w-auto">
+                                            <option value="">Unassigned</option>
+                                            <option value="tom.smith">Tom Smith</option>
+                                            <option value="sarah.johnson">Sarah Johnson</option>
+                                            <option value="mike.wilson">Mike Wilson</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white border rounded-3 p-4">
+                                <h3 class="fs-6 mb-2">Related Resources</h3>
+                                <ul class="list-unstyled mb-0">
+                                    <li>
+                                        <a href="#" class="text-link text-decoration-none">Citation Engine Documentation
+                                            <i class="ti ti-external-link ms-1"></i>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#" class="text-link text-decoration-none">
+                                            Known Issues (May 2025)
+                                            <i class="ti ti-external-link ms-1"></i>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#" class="text-link text-decoration-none">Citation API Status
+                                            <i class="ti ti-external-link ms-1"></i>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#" class="text-link text-decoration-none">Manual Citation Guide
+                                            <i class="ti ti-external-link ms-1"></i>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/custom.js"></script>
+</body>
+</html> 

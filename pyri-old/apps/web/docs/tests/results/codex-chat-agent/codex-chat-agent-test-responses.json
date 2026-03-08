@@ -1,0 +1,130 @@
+[
+  {
+    "url": "/api/journey2/chat",
+    "data": {
+      "success": true,
+      "data": {
+        "message": "I see the search isn't finding specific passages about neurons, which is surprising given that they're fundamental to a book about intelligence! Let me try to help in a different way.\n\nSince \"A Brief History of Intelligence\" traces the evolution of nervous systems and brains, neurons are likely discussed throughout as the building blocks of these systems. Bennett probably covers them in the context of his \"breakthroughs\" - perhaps discussing how the first neurons enabled basic sensing and movement, or how their connections evolved to support learning and memory.\n\nThe challenge is that \"neurons\" might be such a foundational concept that Bennett weaves it throughout rather than dedicating standalone sections to it. He might discuss them under related terms like \"neural networks,\" \"synapses,\" \"neural circuits,\" or within chapters about specific brain structures.\n\nWould you be open to exploring a related angle? For instance:\n- What chapter or section are you currently reading? I could help search for neuron-related content there\n- Is there a specific function or capability you're curious about (like how learning works, or how brains process information)?\n- Are you wondering about a particular evolutionary stage or type of organism?\n\nThis might help us find the specific insights Bennett offers about neurons in context!",
+        "tools_used": [
+          "vector_search"
+        ],
+        "routing": {
+          "tools": [
+            "vector_search"
+          ],
+          "confidence": 0.95,
+          "reasoning": "Pattern match: \\b(what does|where does|find in|search for).*(book|text|reading)\\b",
+          "layer_used": "pattern",
+          "latency_ms": 0.18845900194719434
+        },
+        "processing_time_ms": 9055.069295980502
+      }
+    }
+  },
+  {
+    "url": "/api/journey2/chat",
+    "data": {
+      "success": true,
+      "data": {
+        "message": "I appreciate you asking, but I should gently redirect us here. I'm Pyri, your reading companion for \"A Brief History of Intelligence\" - I'm here to help you engage deeply with the book you're reading, not to search for general AI news.\n\nWhile the latest AI research is fascinating, my purpose is to help you connect with Bennett's insights about the evolution of intelligence and relate them to your own learning journey. \n\nIf you're interested in how current AI research relates to what Bennett discusses in the book, that's something we could explore together! For example:\n- Bennett likely discusses how biological intelligence evolved - how does that compare to how we're building artificial intelligence today?\n- Are you reading sections about learning or neural networks that make you curious about modern AI approaches?\n- Is there a specific concept from the book that's making you think about contemporary AI?\n\nI'm here to make your reading of this book richer and more connected to your interests. What aspect of \"A Brief History of Intelligence\" would you like to explore together?",
+        "tools_used": [
+          "web_search"
+        ],
+        "routing": {
+          "tools": [
+            "web_search"
+          ],
+          "confidence": 0.95,
+          "reasoning": "Pattern match: \\b(search online|look up|google|latest|current|recent|news)\\b",
+          "layer_used": "pattern",
+          "latency_ms": 1.0703329753596336
+        },
+        "processing_time_ms": 6628.053461987292
+      }
+    }
+  },
+  {
+    "url": "/api/journey2/chat",
+    "data": {
+      "success": true,
+      "data": {
+        "message": "I'm getting a technical error when trying to access your knowledge graph, so I can't see what you've previously noted about thermodynamics.\n\nBut I'm curious about why you're asking! Are you reading a section in \"A Brief History of Intelligence\" that touches on thermodynamics? Bennett might discuss energy constraints on brains, metabolic costs of neural activity, or perhaps entropy and information theory in the context of intelligence.\n\nIf there's a connection you're exploring between thermodynamics and what you're reading, I'd love to hear more about it. What prompted this question? Is there a specific passage or idea from the book that's making you think about thermodynamics?\n\nOr if you're asking because you want to build that connection in your knowledge base - to link thermodynamics concepts with ideas from Bennett's book - we could work on that together once the technical issue resolves. What were you hoping to explore?",
+        "tools_used": [
+          "lattice_search"
+        ],
+        "routing": {
+          "tools": [
+            "lattice_search"
+          ],
+          "confidence": 0.95,
+          "reasoning": "Pattern match: \\b(my knowledge|my understanding|what do i know)\\b",
+          "layer_used": "pattern",
+          "latency_ms": 1.3187080039642751
+        },
+        "processing_time_ms": 6321.990961005213
+      }
+    }
+  },
+  {
+    "url": "/api/journey2/chat",
+    "data": {
+      "success": true,
+      "data": {
+        "message": "Hello! I'm doing well, thank you for asking. \n\nI'm here and ready to help you explore \"A Brief History of Intelligence\" whenever you'd like. Whether you're in the middle of a chapter that's sparking questions, or you're thinking about how Bennett's ideas connect to other things you're learning, I'm here for it.\n\nIs there something from the book you'd like to dig into today? Or are you just getting started with your reading?",
+        "tools_used": [],
+        "routing": {
+          "tools": [],
+          "confidence": 0.8829616379237267,
+          "reasoning": "Conversational query - no tools needed",
+          "layer_used": "embedding",
+          "latency_ms": 12294.010256009642
+        },
+        "processing_time_ms": 14999.588881008094
+      }
+    }
+  },
+  {
+    "url": "/api/journey2/chat",
+    "data": {
+      "success": true,
+      "data": {
+        "message": "The search isn't pulling up specific passages about the earliest organisms, but this is such a foundational part of Bennett's story that it's definitely in there - likely in the early chapters where he sets up his evolutionary framework.\n\nBennett probably starts with simple life forms before nervous systems existed - perhaps single-celled organisms or early multicellular creatures. He'd need to establish this baseline to show what the first \"breakthrough\" in intelligence actually achieved. The earliest organisms would have had basic responses to their environment (moving toward nutrients, away from toxins) but without the neural machinery that enables more sophisticated behavior.\n\nThis setup would be crucial for Bennett's argument because it shows what life was like *before* his breakthroughs - making the emergence of neurons, learning, and other capabilities more dramatic and meaningful.\n\nAre you reading the introduction or early chapters right now? If you can point me to a specific section or chapter title, I might be able to search more effectively for how Bennett describes these early life forms. Or is there a particular aspect of early organisms you're curious about - like how they sensed their environment, how they moved, or what limitations they had?\n\nWhat's drawing your attention to the earliest organisms in Bennett's framework?",
+        "tools_used": [
+          "vector_search"
+        ],
+        "routing": {
+          "tools": [
+            "vector_search"
+          ],
+          "confidence": 0.9,
+          "reasoning": "Query references a specific author's description, suggesting a search within book content is most appropriate",
+          "layer_used": "llm",
+          "latency_ms": 1875.3101259935647
+        },
+        "processing_time_ms": 11059.585212991806
+      }
+    }
+  },
+  {
+    "url": "/api/journey2/chat",
+    "data": {
+      "success": true,
+      "data": {
+        "message": "I can see you're interested in how Bennett's account of reward systems holds up against current research - that's a great critical reading approach! However, I need to be clear about what I can and can't do here.\n\nI'm designed specifically as your reading companion for this book, not as a general research assistant. I don't have the ability to search current neuroscience literature or compare it with Bennett's claims. That kind of fact-checking and cross-referencing with external sources is outside my scope.\n\nWhat I *can* help with is exploring what Bennett himself says about reward systems in the book. The search didn't find passages, but reward systems (dopamine, reinforcement learning, motivation) are likely central to his discussion of learning breakthroughs. If you can point me to a chapter or section where he discusses this, we could dig into:\n- What claims Bennett makes about reward systems\n- How he connects them to his evolutionary breakthroughs\n- What questions or skepticism his account raises for you\n- How his framework fits with what you already understand about neuroscience\n\nIf you're genuinely curious about comparing Bennett's account with current research, that's wonderful critical thinking - but you'd want to use academic databases, recent papers, or science news sources for that comparison.\n\nWhat specific aspect of Bennett's treatment of reward systems caught your attention?",
+        "tools_used": [
+          "vector_search"
+        ],
+        "routing": {
+          "tools": [
+            "vector_search"
+          ],
+          "confidence": 0.95,
+          "reasoning": "Pattern match: \\b(in the book|from the book|book says|chapter|passage|quote)\\b",
+          "layer_used": "pattern",
+          "latency_ms": 0.14599997666664422
+        },
+        "processing_time_ms": 9179.56279599457
+      }
+    }
+  }
+]

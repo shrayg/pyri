@@ -1,0 +1,79 @@
+{
+  "scene": "Scene 2: Shadow Graph Spawns",
+  "test_date": "2026-01-28",
+  "test_agent": "Claude Code (Opus 4.5)",
+  "status": "PASSED",
+  "session_id": "j2-20260128-5057118ec9b522de",
+  "book": {
+    "id": 25,
+    "title": "A Brief History of Intelligence"
+  },
+  "pass_criteria": {
+    "P1_session_start_200": {
+      "status": "PASSED",
+      "details": "POST /api/journey2/session?action=start returned 200"
+    },
+    "P2_session_prepare_200": {
+      "status": "PASSED",
+      "details": "POST /api/journey2/session?action=prepare returned 200 (after bug fix)"
+    },
+    "P3_status_ready": {
+      "status": "PASSED",
+      "actual": "ready",
+      "expected": "ready"
+    },
+    "P4_preread_phase_complete": {
+      "status": "PASSED",
+      "actual": "complete",
+      "expected": "complete"
+    },
+    "P5_sections_completed": {
+      "status": "PASSED",
+      "actual": "7/7",
+      "expected": "sections_completed = sections_total"
+    },
+    "P6_target_concepts_exists": {
+      "status": "PASSED",
+      "actual": 10,
+      "expected": ">=1"
+    },
+    "P7_target_concept_structure": {
+      "status": "PASSED",
+      "details": "Each concept has: name, importance, expected_property_deltas",
+      "sample_concept": {
+        "name": "Moravec's Paradox / Inverted Difficulty Hierarchy",
+        "importance": "critical",
+        "expected_property_deltas": {
+          "bandwidth": 0.2,
+          "precision": 0.3,
+          "sensitivity": 0.25
+        }
+      }
+    },
+    "P8_no_blocking_js_errors": {
+      "status": "PASSED",
+      "details": "No blocking errors. Minor socket auth errors for optional features only."
+    }
+  },
+  "bugs_fixed": [
+    {
+      "file": "apps/ai/app/modules/analytical_read_module.py",
+      "issue": "LatticeEvolutionStep validation error - new_nodes_created expected List[str] but LLM returned List[dict]",
+      "fix": "Added normalization to extract string names from dict objects if LLM returns wrong format",
+      "lines": "456-472"
+    }
+  ],
+  "minor_issues": [
+    {
+      "type": "console_error",
+      "message": "No JWT token available for socket authentication",
+      "impact": "Non-blocking - socket used for optional real-time features",
+      "file": "assets/js/socket-client.js"
+    }
+  ],
+  "timing": {
+    "session_created": "2026-01-28 18:06:54",
+    "session_ready": "2026-01-28 18:13:48",
+    "duration_seconds": 414
+  }
+}

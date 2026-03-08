@@ -1,0 +1,109 @@
+{
+  "scene_id": "scene-01",
+  "executor": "claude-code",
+  "timestamp": "2026-01-27T11:36:00Z",
+  "git_commit": "d1d84fb",
+  "steps": [
+    {
+      "step": 1,
+      "name": "Navigate to Library",
+      "status": "pass",
+      "screenshot": "scene-01-session-test.gif",
+      "notes": "Library page loaded successfully, book list visible with 'A Brief History of Intelligence' at 5% complete"
+    },
+    {
+      "step": 2,
+      "name": "Select Book",
+      "status": "pass",
+      "screenshot": "scene-01-session-test.gif",
+      "notes": "Clicked on book card, navigated to reading-interface?book_id=25"
+    },
+    {
+      "step": 3,
+      "name": "Wait for Session Initialization",
+      "status": "pass",
+      "screenshot": "scene-01-session-test.gif",
+      "notes": "Reading interface loaded with book content. Right panel initially hidden."
+    },
+    {
+      "step": 4,
+      "name": "Verify Objectives Tab",
+      "status": "fail",
+      "screenshot": "scene-01-session-test.gif",
+      "notes": "BUG: No objectives auto-generated. Tab shows 'No reading objectives yet'. Generate button returns 400 error."
+    },
+    {
+      "step": 5,
+      "name": "Verify Welcome Message",
+      "status": "partial",
+      "screenshot": "scene-01-session-test.gif",
+      "notes": "Welcome message present but generic. Does not acknowledge user background or generated objectives."
+    },
+    {
+      "step": 6,
+      "name": "Verify Knowledge Graph",
+      "status": "pass",
+      "screenshot": "scene-01-knowledge-graph.png",
+      "notes": "Knowledge Graph loads successfully. Shows 26 Lattice Concept nodes and 4 Shadow Target nodes."
+    }
+  ],
+  "server_logs": {
+    "sketch_loaded": "not_verified",
+    "lattice_loaded": "not_verified",
+    "objectives_generated": false,
+    "session_active": "not_verified"
+  },
+  "llm_outputs": {
+    "objectives": [],
+    "welcome_message": "Hello! I'm Pyri, your reading companion. Highlight text or ask a question and I'll help you unpack it."
+  },
+  "console_errors": [
+    "Failed to connect socket: Error: No JWT token available for socket authentication",
+    "ThoughtCaptureManager: Failed to initialize socket: Error: No JWT token available for socket authentication",
+    "Failed to generate objective: Object (x2)"
+  ],
+  "network_errors": [
+    {
+      "url": "http://localhost:8080/api/reading-interface---?action=generate_objective",
+      "method": "POST",
+      "status": 400
+    }
+  ],
+  "bugs": [
+    {
+      "id": "BUG-001",
+      "severity": "high",
+      "description": "Objectives not auto-generated on session start",
+      "screenshot": "scene-01-session-test.gif"
+    },
+    {
+      "id": "BUG-002",
+      "severity": "high",
+      "description": "Objective generation API returns 400 Bad Request",
+      "screenshot": null
+    },
+    {
+      "id": "BUG-003",
+      "severity": "medium",
+      "description": "Welcome message is generic, not personalized to user sketch",
+      "screenshot": "scene-01-session-test.gif"
+    },
+    {
+      "id": "BUG-004",
+      "severity": "low",
+      "description": "Socket authentication fails on page load",
+      "screenshot": null
+    }
+  ],
+  "overall_status": "fail",
+  "pass_criteria_met": {
+    "reading_interface_loads": true,
+    "session_reaches_active": "unknown",
+    "objectives_appear": false,
+    "welcome_message_appears": true,
+    "objective_mentions_ai": false,
+    "server_logs_show_signals": "not_verified",
+    "llm_outputs_score_above_threshold": false
+  },
+  "notes": "Scene 1 failed due to objective generation being broken. The reading interface and knowledge graph work, but the core Session Start functionality (auto-generating personalized objectives and welcome message) is not implemented or broken. This is a blocking issue for subsequent scenes that depend on objectives."
+}

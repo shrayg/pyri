@@ -1,0 +1,45 @@
+# Pyri Monorepo - Docker Compose (Base Configuration)
+#
+# IMPORTANT: Do not use this file directly!
+# Use the agent-specific compose files:
+#   Claude: docker compose -f docker-compose.yml -f docker-compose.claude.yml up -d
+#   Codex:  docker compose -f docker-compose.yml -f docker-compose.codex.yml up -d
+#
+# ============================================
+# COMPLETE PORT SCHEME (pyri_2026)
+# ============================================
+#
+# Service        | Claude | Codex
+# ---------------|--------|-------
+# Web            | 8090   | 8091
+# MySQL          | 3309   | 3310
+# AI/DSPy        | 8003   | 8004
+# Redis          | 6381   | 6382
+# MLflow         | 5003   | 5004
+# Chat           | 3007   | 3008
+# Xdebug         | 9006   | 9004
+# ChromeDriver   | 9517   | 9518
+#
+# ============================================
+# LEGACY PORTS (pyri_2025) - DO NOT REUSE
+# ============================================
+#
+# Service        | Claude | Codex
+# ---------------|--------|-------
+# Web            | 8080   | 8081
+# MySQL          | 3307   | 3308
+# AI/DSPy        | 8001   | 8002
+# Redis          | 6379   | 6380
+# MLflow         | 5001   | 5002
+# Chat           | 3005   | 3006
+# Xdebug         | 9005   | 9003
+# ChromeDriver   | 9516   | 9515
+#
+# ============================================
+
+# This base file contains NO services.
+# All services are defined in agent-specific files.
+
+networks:
+  pyri_network:
+    external: true

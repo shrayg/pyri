@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Companion Settings - Pyri</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="assets/images/20250424-NH-Symbol.svg">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!-- Select2 CSS -->
+    <link rel="stylesheet" href="/assets/js/select2/dist/css/select2.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/custom-style.css">
+   
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SettingsPage",
+      "name": "AI Companion Settings",
+      "description": "Customize your AI reading companion personality and expertise",
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Pyri AI Assistant",
+        "applicationCategory": "EducationalApplication"
+      }
+    }
+    </script>
+</head>
+
+<body class="bg-gray-light">
+    <header class="app-header bg-white sticky-top shadow-sm">
+        <div class="container-xxl px-4">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <!-- Logo on the left -->
+                <a href="home-app-user" class="text-nowrap logo-img">
+                    <img src="assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo" height="32">
+                </a>
+                <!-- Right side - User Profile Dropdown -->
+                <div class="d-flex align-items-center gap-4">
+                    <a href="home-app-user" class="icon-hover-bg d-flex align-items-center justify-content-center" title="Home">
+                        <i class="ti ti-home fs-5"></i>
+                    </a>
+                    <div id="profile-menu-container"><!-- Profile menu will be loaded here --></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-xxl p-4">
+        <!-- Tabs Navigation -->
+        <div class="bg-white p-3 rounded-3 mb-4">
+            <ul class="nav nav-pills" id="settingsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="settings-user-profile-preferences" role="tab">Profile</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="settings-notification" role="tab">Notification</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="settings-integrations-hub" role="tab">Integrations</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link active" href="settings-ai-companion" role="tab">AI Companion</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="settings-billing-subscription" role="tab">Billing</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Section 1 & 2: Interaction Style and Proactivity Level Side by Side -->
+        <div class="row g-4">
+          <!-- Section 1: Interaction Style -->
+          <div class="col-lg-6 mb-4">
+            <div class="bg-white card p-4 h-100">
+                <div class="card-header">
+                    <div class="d-flex align-items-center mb-3">
+                        <h4 class="card-title fw-bold d-flex align-items-center mb-0">
+                            <div class="icon-frame me-3">
+                                <i class="ti ti-message-dots"></i>
+                            </div>
+                            Interaction Style
+                        </h4>
+                        <button class="btn text-muted p-0 border-0 ms-2" data-bs-toggle="tooltip" data-bs-placement="left" title="The interaction style affects the tone, depth, and approach of your AI companion's responses and suggestions. Choose the style that best matches your learning preferences.">
+                            <i class="ti ti-info-circle-filled fs-5"></i>
+                        </button>
+                    </div>
+                    <p class="mb-0">Choose how your assistant communicates with you</p>
+                </div>
+
+              <div class="mt-4">
+                  <label for="interaction-style" class="form-label fw-medium mb-2">Select Interaction Style</label>
+                  <div class="position-relative">
+                      <select id="interaction-style" class="form-select">
+                          <option value="">Loading...</option>
+                      </select>
+                  </div>
+                  <!-- Style Preview -->
+                  <div id="style-preview" class="mt-4 p-3 rounded info-card" style="display: none;">
+                      <p class="small fw-medium mb-2">Example Interaction:</p>
+                      <p id="style-example" class="small fst-italic mb-0"></p>
+                  </div>
+              </div>
+            </div>
+          </div>
+          <!-- Section 2: Proactivity Level -->
+          <div class="col-lg-6 mb-4">
+            <div class="bg-white card p-4 h-100">
+                <div class="card-header">
+                    <div class="d-flex align-items-center mb-3">
+                        <h4 class="card-title fw-bold d-flex align-items-center mb-0">
+                            <div class="icon-frame me-3">
+                                <i class="ti ti-bulb"></i>
+                            </div>
+                            Proactivity Level
+                        </h4>
+                    </div>
+                    <p>Choose how proactive your AI companion should be in providing insights and assistance</p>
+                </div>
+
+              <div id="proactivity-levels" class="d-flex flex-column gap-3 mw-48rem">
+                  <div class="text-center">Loading...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Specialty Knowledge Areas -->
+        <div class="bg-white card p-4 mb-4">
+            <div class="card-header">
+                <div class="d-flex align-items-center mb-3">
+                    <h4 class="card-title fw-bold d-flex align-items-center mb-0">
+                        <div class="icon-frame me-3">
+                            <i class="ti ti-book-2"></i>
+                        </div>
+                        Specialty Knowledge Areas
+                    </h4>
+                </div>
+                <p>Choose areas where you want your AI companion to provide more focused insights and expertise</p>
+            </div>
+            
+            <div class="topics-grid pt-3 mb-4" id="commonDomainsGrid">
+                <!-- Common domains will be populated here as tags -->
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                <select class="form-control" id="otherDomainsSelect" multiple="multiple" data-placeholder="Select or add other areas of expertise" style="width: 100%;">
+                    <!-- Other domains will be populated here -->
+                </select>
+            </div>
+            
+            <div class="mt-4 p-3 rounded info-card d-flex align-items-start">
+                <i class="ti ti-info-circle-filled text-pyri-blue me-2 fs-5"></i>
+                <p class="mb-0 small">Your AI companion will automatically adapt to all topics, but selecting specialties will enhance its insights in those areas.</p>
+            </div>
+        </div>
+
+        <!-- Save Changes Button -->
+        <div class="d-flex justify-content-end mb-4">
+            <button type="button" id="cancel-btn" class="btn btn-outline-secondary btn-pyri py-2 me-4">Cancel</button>
+            <button type="button" id="save-btn" class="btn btn-primary btn-pyri py-2">
+                <span class="spinner-border spinner-border-sm me-2 d-none" id="saveLoader"></span>
+                Save changes
+            </button>
+        </div>
+
+        <!-- Success/Error Messages -->
+        <div id="globalSuccess" class="alert alert-success d-none"></div>
+        <div id="globalError" class="alert alert-danger d-none"></div>
+    </main>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    
+    <!-- API Client -->
+    <script src="/assets/js/logger-bundle.js"></script>
+    <script src="/assets/js/pyri-api-client-bundle.js"></script>
+    
+    <!-- Select2 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="/assets/js/select2/dist/js/select2.full.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="/assets/js/sidebar-navigation.js"></script>
+    <script src="/assets/js/profile-menu.js"></script>
+    <script src="/assets/js/top-toolbar.js"></script>
+  <script src="/assets/js/fab-chat-loader.js"></script>
+    <script src="/assets/js/settings-ai-companion.js"></script>
+</body>
+</html>

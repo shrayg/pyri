@@ -1,0 +1,42 @@
+{
+  "name": "pyri-tests",
+  "version": "1.0.0",
+  "description": "Test suite for Pyri web application",
+  "main": "test-home-app-user.js",
+  "scripts": {
+    "test": "node test/test-home-app-user-local.js",
+    "test:home": "node test/test-home-app-user.js",
+    "test:local": "node test/test-home-app-user-local.js",
+    "generate-openapi-spec": "php api/openapi-spec.php > api/openapi-spec.yaml",
+    "generate-client": "npx @openapitools/openapi-generator-cli generate -i api/openapi-spec.yaml -g javascript -o s3/assets/js/open-api/generated/pyri.api --additional-properties=usePromises=true",
+    "build-bundle": "rollup -c",
+    "build-client": "npm run generate-openapi-spec && npm run generate-client && npm run build-bundle",
+    "calculate-positions": "node scripts/calculate-text-positions.js",
+    "generate-client-prod": "openapi-generator-cli generate -i https://pyri.app/api/openapi-spec -g javascript -o s3/assets/js/open-api/generated/pyri.api --additional-properties=useES6=true,moduleName=PyriApi,projectName=pyri-api-client,projectVersion=1.0.0"
+  },
+  "dependencies": {
+    "@openapitools/openapi-generator-cli": "^2.21.4",
+    "dotenv": "^17.2.1",
+    "jsdom": "^26.1.0",
+    "loglevel": "^1.9.2",
+    "oidc-client-ts": "^3.3.0",
+    "superagent": "^10.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.54.2",
+    "@rollup/plugin-commonjs": "^28.0.1",
+    "@rollup/plugin-node-resolve": "^15.3.0",
+    "@rollup/plugin-replace": "^6.0.2",
+    "eslint": "^10.0.0",
+    "puppeteer": "^24.19.0",
+    "rollup": "^4.29.2"
+  },
+  "keywords": [
+    "testing",
+    "playwright",
+    "pyri"
+  ],
+  "author": "Pyri Development Team",
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build artifacts
+*.bundle.js
+*.min.js
+*.min.css
+*.map
+
+# User uploads and books
+apps/web/uploads/
+apps/web/books/
+
+# Logs
+apps/web/log/
+*.log
+
+# IDE and OS
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+apps/web/tests/_output/
+apps/web/tests/_support/_generated/
+coverage/
+
+# Large binaries
+*.epub
+*.pdf
+*.zip
+*.tar.gz

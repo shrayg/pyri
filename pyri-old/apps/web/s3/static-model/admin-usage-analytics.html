@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usage Analytics - Pyri</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../assets/css/custom-style.css">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+</head>
+<body class="bg-gray-light">
+    <div class="min-h-screen flex">
+        <!-- Dark overlay for mobile sidebar -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar" id="left-sidebar">
+            <div class="d-flex flex-column min-vh-100">
+                <div class="brand-logo d-flex align-items-center justify-content-between px-3 py-3">
+                    <a href="./index.html" class="text-nowrap logo-img">
+                        <img src="../assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo">
+                    </a>
+                    <!-- Close button for mobile -->
+                    <button class="sidebar-close-btn d-lg-none" id="sidebarCloseBtn" aria-label="Close Sidebar">
+                        <i class="ti ti-x"></i>
+                    </button>
+                </div>
+                <nav class="sidebar-nav p-3">
+                    <ul id="sidebarnav" class="p-0">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-dashboard.html">
+                                <i class="ti ti-layout-dashboard"></i>
+                                <span class="hide-menu">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-user-management.html">
+                                <i class="ti ti-users"></i>
+                                <span class="hide-menu">Users</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-content-management.html">
+                                <i class="ti ti-file-text"></i>
+                                <span class="hide-menu">Content</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-knowledge-graph-management.html">
+                                <i class="ti ti-hierarchy"></i>
+                                <span class="hide-menu">Knowledge Graph</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-AI-performance-metrics.html">
+                                <i class="ti ti-brain"></i>
+                                <span class="hide-menu">AI Metrics</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link active" href="./admin-usage-analytics.html">
+                                <i class="ti ti-chart-line"></i>
+                                <span class="hide-menu">Usage Analytics</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-feature-flags.html">
+                                <i class="ti ti-flag"></i>
+                                <span class="hide-menu">Feature Flags</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-system-logs-monitoring.html">
+                                <i class="ti ti-clipboard-list"></i>
+                                <span class="hide-menu">System Logs</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-support-ticket-management.html">
+                                <i class="ti ti-headset"></i>
+                                <span class="hide-menu">Support</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 main-content-with-sidebar">
+            <!-- Header -->
+            <header class="app-header bg-white">
+                <div class="container-xxl px-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <!-- Left side - Sidebar toggle -->
+                        <div class="d-flex align-items-center">
+                            <button class="header-sidebar-toggle" id="headerSidebarToggle" aria-label="Toggle Sidebar">
+                                <i class="ti ti-menu-2"></i>
+                            </button>
+                        </div>
+
+                        <!-- Right side - User Profile -->
+                        <div class="d-flex align-items-center gap-4">
+                            <div class="dropdown">
+                                <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="profile-image-wrapper progress-25">
+                                        <img src="../assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+                                    </div>
+                                </div>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <!-- Profile Header -->
+                                    <div class="p-3">
+                                        <h6 class="mb-0 ">Admin Profile</h6>
+                                    </div>
+                                    <!-- User Info Section -->
+                                    <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                                        <img src="../assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+                                        <div class="ms-3">
+                                            <h6 class="mb-1 fw-semibold">Admin User</h6>
+                                            <small class="text-muted d-flex align-items-center gap-1">
+                                                <i class="ti ti-mail"></i> admin@pyri.com
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                                        <small class="text-muted">Profile 100% complete</small>
+                                    </div>
+                                    <!-- Menu Items -->
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                                        <i class="ti ti-user"></i>
+                                        <span>My Profile</span>
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                                        <i class="ti ti-settings"></i>
+                                        <span>Settings</span>
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                                        <i class="ti ti-chart-line"></i>
+                                        <span>Analytics</span>
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="./index.html">
+                                        <i class="ti ti-logout"></i>
+                                        <span>Logout</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <div class="container-xxl p-4 mb-4">
+                <!-- Page Title -->
+                <div class="mb-4">
+                    <h1 class="fs-4">Usage Analytics</h1>
+                    <p class="text-muted">Monitor user engagement, feature adoption, and completion rates</p>
+                </div>
+                
+                <!-- Section 1: Cohort Retention -->
+                <div class="bg-white rounded-3 card p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="d-flex align-items-center justify-content-center">
+                            <h2 class="fs-5">Cohort Retention</h2>
+                            <button type="button" class="ms-2 p-0 border-0 lead text-muted btn-popover" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top" data-bs-content="Group of users who signed up in the same month." aria-describedby="popover235463">
+                                <i class="ti ti-info-circle"></i>
+                            </button>
+                        </div>
+                        <select class="form-select form-select-sm w-auto">
+                            <option>Last 6 months</option>
+                            <option>Last 12 months</option>
+                            <option>Year to date</option>
+                        </select>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Cohort</th>
+                                    <th scope="col">Users</th>
+                                    <th scope="col">Week 1</th>
+                                    <th scope="col">Week 2</th>
+                                    <th scope="col">Week 3</th>
+                                    <th scope="col">Week 4</th>
+                                    <th scope="col">Week 8</th>
+                                    <th scope="col">Week 12</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-medium">May 2025</td>
+                                    <td class="text-muted">1,245</td>
+                                    <td><div class="progress" title="100%"><div class="progress-bar bg-green" style="width: 100%;"></div></div></td>
+                                    <td><div class="progress" title="87%"><div class="progress-bar bg-green" style="width: 87%;"></div></div></td>
+                                    <td><div class="progress" title="76%"><div class="progress-bar bg-green" style="width: 76%;"></div></div></td>
+                                    <td><div class="progress" title="68%"><div class="progress-bar " style="width: 68%;"></div></div></td>
+                                    <td><div class="progress" title="51%"><div class="progress-bar " style="width: 51%;"></div></div></td>
+                                    <td><div class="progress" title="In progress"><div class="progress-bar" style="width: 0%;"></div></div></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">April 2025</td>
+                                    <td class="text-muted">1,782</td>
+                                    <td><div class="progress" title="100%"><div class="progress-bar bg-green" style="width: 100%;"></div></div></td>
+                                    <td><div class="progress" title="85%"><div class="progress-bar bg-green" style="width: 85%;"></div></div></td>
+                                    <td><div class="progress" title="72%"><div class="progress-bar bg-green" style="width: 72%;"></div></div></td>
+                                    <td><div class="progress" title="63%"><div class="progress-bar " style="width: 63%;"></div></div></td>
+                                    <td><div class="progress" title="42%"><div class="progress-bar" style="width: 42%;"></div></div></td>
+                                    <td><div class="progress" title="In progress"><div class="progress-bar" style="width: 0%;"></div></div></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">March 2025</td>
+                                    <td class="text-muted">1,521</td>
+                                    <td><div class="progress" title="100%"><div class="progress-bar bg-green" style="width: 100%;"></div></div></td>
+                                    <td><div class="progress" title="86%"><div class="progress-bar bg-green" style="width: 86%;"></div></div></td>
+                                    <td><div class="progress" title="74%"><div class="progress-bar bg-green" style="width: 74%;"></div></div></td>
+                                    <td><div class="progress" title="65%"><div class="progress-bar " style="width: 65%;"></div></div></td>
+                                    <td><div class="progress" title="44%"><div class="progress-bar" style="width: 44%;"></div></div></td>
+                                    <td><div class="progress" title="32%"><div class="progress-bar" style="width: 32%;"></div></div></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">February 2025</td>
+                                    <td class="text-muted">1,372</td>
+                                    <td><div class="progress" title="100%"><div class="progress-bar bg-green" style="width: 100%;"></div></div></td>
+                                    <td><div class="progress" title="82%"><div class="progress-bar bg-green" style="width: 82%;"></div></div></td>
+                                    <td><div class="progress" title="70%"><div class="progress-bar bg-green" style="width: 70%;"></div></div></td>
+                                    <td><div class="progress" title="62%"><div class="progress-bar" style="width: 62%;"></div></div></td>
+                                    <td><div class="progress" title="43%"><div class="progress-bar" style="width: 43%;"></div></div></td>
+                                    <td><div class="progress" title="30%"><div class="progress-bar" style="width: 30%;"></div></div></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">January 2025</td>
+                                    <td class="text-muted">1,094</td>
+                                    <td><div class="progress" title="100%"><div class="progress-bar bg-green" style="width: 100%;"></div></div></td>
+                                    <td><div class="progress" title="80%"><div class="progress-bar bg-green" style="width: 80%;"></div></div></td>
+                                    <td><div class="progress" title="68%"><div class="progress-bar" style="width: 68%;"></div></div></td>
+                                    <td><div class="progress" title="58%"><div class="progress-bar" style="width: 58%;"></div></div></td>
+                                    <td><div class="progress" title="40%"><div class="progress-bar" style="width: 40%;"></div></div></td>
+                                    <td><div class="progress" title="28%"><div class="progress-bar" style="width: 28%;"></div></div></td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">December 2024</td>
+                                    <td class="text-muted">876</td>
+                                    <td><div class="progress" title="100%"><div class="progress-bar bg-green" style="width: 100%;"></div></div></td>
+                                    <td><div class="progress" title="75%"><div class="progress-bar bg-green" style="width: 75%;"></div></div></td>
+                                    <td><div class="progress" title="63%"><div class="progress-bar" style="width: 63%;"></div></div></td>
+                                    <td><div class="progress" title="52%"><div class="progress-bar" style="width: 52%;"></div></div></td>
+                                    <td><div class="progress" title="37%"><div class="progress-bar" style="width: 37%;"></div></div></td>
+                                    <td><div class="progress" title="25%"><div class="progress-bar" style="width: 25%;"></div></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="small text-muted mt-2">* Bar width represents percentage of active users from the original cohort</p>
+                </div>
+                
+                <!-- Section 2: Feature Adoption -->
+                <div class="bg-white rounded-3 card p-4 mb-4">
+                    <h2 class="fs-5 mb-4">Feature Adoption</h2>
+                    
+                    <div class="row g-4">
+                        <!-- Read Feature Card -->
+                        <div class="col-xxl-4 col-md-6">
+                            <div class="p-4 rounded-3 bg-blue-light h-100">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <h3 class="fs-6">Read</h3>
+                                    <span class="badge badge-light bg-blue-light">Core</span>
+                                </div>
+                                <div class="mt-4 row g-4">
+                                    <div class="col-6">
+                                        <p class="small mb-0">Used</p>
+                                        <p class="display-6 fw-bold">24,872</p>
+                                        <p class="small mb-0">times this month</p>
+                                    </div>
+                                    <div class="col-6">
+                                        <p class="small mb-0">Adoption</p>
+                                        <p class="display-6 fw-bold">98.3%</p>
+                                        <p class="small mb-0">of active users</p>
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <div class="d-flex align-items-center justify-content-between mb-1">
+                                        <span class="small">Trend (Last 30 days)</span>
+                                        <span class="small fw-medium">+4.2%</span>
+                                    </div>
+                                    <div class="progress" >
+                                        <div class="progress-bar " style="width: 82%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Reflect Feature Card -->
+                        <div class="col-xxl-4 col-md-6">
+                            <div class="p-4 rounded-3 bg-purple-light h-100">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <h3 class="fs-6">Reflect</h3>
+                                    <span class="badge badge-light bg-purple-light">Premium</span>
+                                </div>
+                                <div class="mt-4 row g-4">
+                                    <div class="col-6">
+                                        <p class="small mb-0">Used</p>
+                                        <p class="display-6 fw-bold">15,348</p>
+                                        <p class="small mb-0">times this month</p>
+                                    </div>
+                                    <div class="col-6">
+                                        <p class="small mb-0">Adoption</p>
+                                        <p class="display-6 fw-bold">67.5%</p>
+                                        <p class="small mb-0">of active users</p>
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <div class="d-flex align-items-center justify-content-between mb-1">
+                                        <span class="small">Trend (Last 30 days)</span>
+                                        <span class="small fw-medium">+12.8%</span>
+                                    </div>
+                                    <div class="progress" >
+                                        <div class="progress-bar bg-purple" style="width: 67%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Write Feature Card -->
+                        <div class="col-xxl-4 col-md-6">
+                            <div class="p-4 rounded-3 bg-green-light h-100">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <h3 class="fs-6">Write</h3>
+                                    <span class="badge badge-light bg-green-light">Premium</span>
+                                </div>
+                                <div class="mt-4 row g-4">
+                                    <div class="col-6">
+                                        <p class="small mb-0">Used</p>
+                                        <p class="display-6 fw-bold">8,924</p>
+                                        <p class="small mb-0">times this month</p>
+                                    </div>
+                                    <div class="col-6">
+                                        <p class="small mb-0">Adoption</p>
+                                        <p class="display-6 fw-bold">42.1%</p>
+                                        <p class="small mb-0">of active users</p>
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <div class="d-flex align-items-center justify-content-between mb-1">
+                                        <span class="small">Trend (Last 30 days)</span>
+                                        <span class="small fw-medium">+18.5%</span>
+                                    </div>
+                                    <div class="progress" >
+                                        <div class="progress-bar bg-green" style="width: 42%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 3: Journey Completion -->
+                <div class="bg-white rounded-3 card p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fs-5">Journey Completion</h2>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-primary btn-pyri">New Users</button>
+                            <button class="btn btn-primary btn-pyri">Returning Users</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Funnel Diagram -->
+                    <div class="d-flex flex-column gap-2">
+                        <!-- Stage 1: Onboarding -->
+                        <div class="col-11 mx-auto">
+                            <div class="bg-primary bg-opacity-10 p-3 d-flex align-items-center rounded-3">
+                                <div class="w-50"><span class="small fw-medium text-primary-emphasis">Onboarding</span></div>
+                                <div class="w-50 text-end">
+                                    <span class="fs-5 fw-bold text-primary-emphasis">100%</span>
+                                    <span class="small text-primary ms-1">(5,432 users)</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Stage 2: First Content Loaded -->
+                        <div class="col-10 mx-auto">
+                            <div class="bg-primary bg-opacity-25 p-3 d-flex align-items-center rounded-3">
+                                <div class="w-50"><span class="small fw-medium text-primary-emphasis">First Content Loaded</span></div>
+                                <div class="w-50 text-end">
+                                    <span class="fs-5 fw-bold text-primary-emphasis">86%</span>
+                                    <span class="small text-primary ms-1">(4,672 users)</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Stage 3: AI Interaction -->
+                        <div class="col-9 mx-auto">
+                            <div class="bg-primary bg-opacity-50 p-3 d-flex align-items-center rounded-3">
+                                <div class="w-50"><span class="small fw-medium text-primary-emphasis">AI Interaction</span></div>
+                                <div class="w-50 text-end">
+                                    <span class="fs-5 fw-bold text-primary-emphasis">74%</span>
+                                    <span class="small text-primary ms-1">(4,020 users)</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Stage 4: Notes Creation -->
+                        <div class="col-7 mx-auto">
+                            <div class="bg-primary bg-opacity-75 p-3 d-flex align-items-center rounded-3">
+                                <div class="w-50"><span class="small fw-medium text-white">Notes Creation</span></div>
+                                <div class="w-50 text-end">
+                                    <span class="fs-5 fw-bold text-white">48%</span>
+                                    <span class="small text-white opacity-75 ms-1">(2,607 users)</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Stage 5: Return Visit -->
+                        <div class="col-5 mx-auto">
+                            <div class="bg-primary p-3 d-flex align-items-center rounded-3">
+                                <div class="w-50"><span class="small fw-medium text-white">Return Visit</span></div>
+                                <div class="w-50 text-end">
+                                    <span class="fs-5 fw-bold text-white">32%</span>
+                                    <span class="small text-white opacity-75 ms-1">(1,738 users)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Comments -->
+                    <div class="mt-4 row g-4">
+                        <div class="col-md-6">
+                            <div class="bg-light p-3 rounded-3 border">
+                                <i class="fw-medium">Visualization Notes</i>
+                                <p class="small text-muted mb-0">
+                                    Consider visualizing completion rates across different user segments (academic, professional, casual readers) to identify which groups complete more journeys. Segmented analysis could reveal targeted improvement opportunities.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="bg-light p-3 rounded-3 border">
+                                <i class="fw-medium">New vs Returning Users</i>
+                                <p class="small text-muted mb-0">
+                                    Returning users show a 42% higher likelihood of completing all journey stages compared to new users. However, new users engage more with AI assistance features, suggesting an opportunity to encourage continuing users to leverage these tools more.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/custom.js"></script>
+</body>
+</html> 

@@ -1,0 +1,47 @@
+rules:
+  - id: pyri-empty-catch
+    pattern: |
+      try { ... }
+      catch (Exception $e) { }
+    message: "Empty catch block silently swallows errors"
+    severity: ERROR
+    languages: [php]
+
+  - id: pyri-catch-log-only
+    pattern: |
+      catch (Exception $e) {
+        flog(...);
+      }
+    message: "Catch block only logs — consider re-throwing or returning error"
+    severity: WARNING
+    languages: [php]
+
+  - id: pyri-unchecked-json-decode
+    patterns:
+      - pattern: json_decode($INPUT, ...)
+      - pattern-not: json_decode($INPUT, ..., JSON_THROW_ON_ERROR)
+    message: "json_decode without JSON_THROW_ON_ERROR silently returns null on failure"
+    severity: WARNING
+    languages: [php]
+
+  - id: pyri-fire-and-forget-fetch
+    pattern: fetch($URL)
+    message: "Fetch call without .then()/.catch() or await — errors will be lost"
+    severity: ERROR
+    languages: [javascript]
+
+  - id: pyri-curl-no-http-check
+    patterns:
+      - pattern: |
+          $RESULT = curl_exec($CH);
+          ...
+          curl_close($CH);
+      - pattern-not: |
+          $RESULT = curl_exec($CH);
+          ...
+          curl_getinfo($CH, CURLINFO_HTTP_CODE);
+          ...
+          curl_close($CH);
+    message: "curl_exec without checking HTTP status code — server errors will be treated as success"
+    severity: WARNING
+    languages: [php]

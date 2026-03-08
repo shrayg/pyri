@@ -1,0 +1,46 @@
+<!-- Profile Menu Partial -->
+<div class="dropdown">
+    <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+        <div class="profile-image-wrapper progress-25" id="profileImageWrapper">
+            <img id="userAvatar" src="/assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+        </div>
+    </div>
+    <div class="dropdown-menu dropdown-menu-end">
+        <!-- Profile Header -->
+        <div class="p-3">
+            <h6 class="fw-semibold">User Profile</h6>
+        </div>
+        <!-- User Info Section -->
+        <div class="d-flex align-items-center pb-3 px-3 profile-section">
+            <img id="dropdownAvatar" src="/assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+            <div class="ms-3">
+                <h6 class="fw-semibold" id="userFullName">Loading...</h6>
+                <small class="text-muted d-flex align-items-center gap-1">
+                    <i class="ti ti-mail"></i> <span id="userEmail">Loading...</span>
+                </small>
+            </div>
+        </div>
+        <div class="px-3" id="profile-completion-section">
+            <a href="/settings-ai-companion" class="small text-link text-decoration-none">Update preferences</a>
+        </div>
+        <!-- Menu Items -->
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item d-flex align-items-center py-2" href="/settings-user-profile-preferences">
+            <i class="ti ti-user"></i>
+            <span>My Profile</span>
+        </a>
+        <a class="dropdown-item d-flex align-items-center py-2" href="/settings-notification">
+            <i class="ti ti-settings"></i>
+            <span>Settings</span>
+        </a>
+        <!-- <a class="dropdown-item d-flex align-items-center py-2" href="/analytics-reading">
+            <i class="ti ti-chart-line"></i>
+            <span>Analytics</span>
+        </a> -->
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="#" id="logout-btn">
+            <i class="ti ti-logout"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build / dist
+dist/
+dist-ssr/
+**/dist/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Python
+**/__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.log
+
+# IDE / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.sw?
+
+# Test / reports
+test-results/
+playwright-report/
+.coverage
+htmlcov/
+
+# Misc
+**/env
+pyri-old/env

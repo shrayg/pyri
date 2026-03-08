@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Pyri - Reading Interface</title>
+
+		<!-- Bootstrap CSS -->
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+		/>
+		<!-- Bootstrap Icons -->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+		<!-- Working Page Specific CSS -->
+		<link href="../assets/css/working-interface.css" rel="stylesheet">
+		
+		<!-- Favicon -->
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href="../assets/images/20250424-NH-Symbol.svg"
+		/>
+	</head>
+	<body class="bg-light working-page reading-page">
+		<div class="external-sidebar-toggle right" id="external-right-sidebar-toggle">
+			<button
+				id="external-right-toggle-btn"
+				class="btn border-0 p-1 text-secondary"
+				aria-label="Open Right Sidebar"
+			>
+				<i class="bi bi-layout-sidebar-inset"></i>
+			</button>
+		</div>
+
+		<div class="min-vh-100 d-flex">
+			<div class="flex-fill main-content-with-sidebar">
+				
+				<div class="d-flex">
+                    <button
+                        id="sidebar-toggle"
+                        class="btn btn-sm btn-outline-secondary"
+                        aria-label="Toggle Sidebar"
+                    >
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+					
+					<!-- Left Pane - TOC and Outlines -->
+					<div class="left-pane" id="left-pane">
+						<div class="left-pane-nav pt-1 ps-3">
+							<a href="home-app-user.html" class="text-nowrap logo-img">
+								<i class="bi bi-house-door"></i>
+							</a>
+						</div>
+						<div class="pane-tabs pt-2 mx-md-auto">
+							<div class="pane-tab active" data-target="toc-tab">
+								Table of Contents
+							</div>
+							<div class="pane-tab" data-target="outline-tab">
+								Book Outlines
+							</div>
+						</div>
+
+						<!-- TOC Tab Content -->
+						<div class="tab-content active" id="toc-tab">
+							<div class="position-relative search-wrapper">
+								<input type="text" class="form-control form-control-sm m-3" placeholder="Search chapters" />
+								<div class="position-absolute top-50 end-0 translate-middle-y">
+									<i class="bi bi-search text-muted fs-6"></i>
+								</div>
+							</div>
+							<div class="toc-item">
+								Chapter 1: Introduction to Systems Thinking
+							</div>
+							<div class="toc-sub-item completed d-flex align-items-center">
+                                1.1 Core Concepts
+                            </div>
+							<div class="toc-sub-item completed d-flex align-items-center">
+								1.2 History and Development
+							</div>
+							<div class="toc-sub-item completed d-flex align-items-center">
+								1.3 Key Figures
+							</div>
+
+							<div class="toc-item">Chapter 2: Mental Models</div>
+							<div class="toc-sub-item active">
+								2.1 What are Mental Models
+							</div>
+							<div class="toc-sub-item">
+								2.2 Common Mental Models
+							</div>
+							<div class="toc-sub-item">
+								2.3 Building Your Library
+							</div>
+
+							<div class="toc-item">Chapter 3: Feedback Loops</div>
+							<div class="toc-sub-item">3.1 Reinforcing Feedback</div>
+							<div class="toc-sub-item">3.2 Balancing Feedback</div>
+							<div class="toc-sub-item">3.3 Identifying Loops</div>
+
+							<div class="toc-item">Chapter 4: System Archetypes</div>
+							<div class="toc-sub-item">4.1 Limits to Growth</div>
+							<div class="toc-sub-item">4.2 Shifting the Burden</div>
+							<div class="toc-sub-item">4.3 Tragedy of the Commons</div>
+
+							<div class="toc-item">Chapter 5: Practical Applications</div>
+							<div class="toc-sub-item">5.1 Business</div>
+							<div class="toc-sub-item">5.2 Public Policy</div>
+							<div class="toc-sub-item">5.3 Personal Growth</div>
+						</div>
+
+						<!-- Outline Tab Content -->
+						<div class="tab-content" id="outline-tab">
+							<div class="book-outlines-container">
+								<!-- Chapter Summary -->
+								<div class="outline-section">
+									<div class="outline-section-header">
+										<div class="section-icon summary-icon">
+											<i class="bi bi-file-text"></i>
+										</div>
+										<div class="section-title">Chapter Summary</div>
+									</div>
+									<div class="outline-section-content">
+										<div class="summary-text">
+											Chapter 1 introduces the foundational concepts of systems thinking, tracing its origins from general systems theory and cybernetics. It explains how systems thinking differs from traditional reductionist approaches by focusing on relationships, patterns, and context.
+										</div>
+									</div>
+								</div>
+
+								<!-- Key Concepts -->
+								<div class="outline-section collapsible">
+									<div class="outline-section-header" onclick="toggleOutlineSection(this)">
+										<div class="section-icon concepts-icon">
+											<i class="bi bi-key"></i>
+										</div>
+										<div class="section-title">Key Concepts</div>
+										<div class="expand-indicator">
+											<i class="bi bi-chevron-down"></i>
+										</div>
+									</div>
+									<div class="outline-section-content">
+										<ul class="concepts-list">
+											<li class="concept-item">
+												<div class="concept-bullet"></div>
+												<div class="concept-text">Emergent properties</div>
+											</li>
+											<li class="concept-item">
+												<div class="concept-bullet"></div>
+												<div class="concept-text">Boundaries and interfaces</div>
+											</li>
+											<li class="concept-item">
+												<div class="concept-bullet"></div>
+												<div class="concept-text">Feedback and circular causality</div>
+											</li>
+											<li class="concept-item">
+												<div class="concept-bullet"></div>
+												<div class="concept-text">Stocks and flows</div>
+											</li>
+											<li class="concept-item">
+												<div class="concept-bullet"></div>
+												<div class="concept-text">Non-linearity and complexity</div>
+											</li>
+										</ul>
+									</div>
+								</div>
+
+                                <!-- Important Quotes -->
+								<div class="outline-section collapsible">
+									<div class="outline-section-header" onclick="toggleOutlineSection(this)">
+										<div class="section-icon quotes-icon">
+											<i class="bi bi-chat-quote"></i>
+										</div>
+										<div class="section-title">Important Quotes</div>
+										<div class="expand-indicator">
+											<i class="bi bi-chevron-down"></i>
+										</div>
+									</div>
+									<div class="outline-section-content">
+										<div class="quote-container">
+											<div class="quote-text">
+												"A system is more than the sum of its parts; it is the product of their interaction."
+											</div>
+											<div class="quote-author">- Russell Ackoff</div>
+										</div>
+									</div>
+								</div>
+
+                                <!-- AI-Generated Summary -->
+								<div class="outline-section collapsible">
+									<div class="outline-section-header" onclick="toggleOutlineSection(this)">
+										<div class="section-icon ai-icon">
+											<i class="bi bi-robot"></i>
+										</div>
+										<div class="section-title">AI-Generated Summary</div>
+										<div class="expand-indicator">
+											<i class="bi bi-chevron-down"></i>
+										</div>
+									</div>
+									<div class="outline-section-content">
+										<div class="ai-summary">
+											<div class="ai-badge">AI</div>
+											<div class="ai-text">
+												This chapter establishes the historical context and theoretical foundations of systems thinking, emphasizing its value in addressing complex, interconnected problems across disciplines. It contrasts systems thinking with linear thinking and introduces key terminology and frameworks that will be explored in greater depth throughout the book.
+											</div>
+										</div>
+									</div>
+                                </div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Center Pane - Book Content -->
+					<div class="center-pane">
+						<div class="d-flex justify-content-start bg-light app-header">
+							<!-- Processing bar will be added here by JavaScript -->
+							<div class="header-controls d-flex align-items-center" id="progressBar">
+								<button
+									class="btn btn-light dropdown-toggle mx-2"
+									type="button"
+									id="dropdownMenuButton"
+									data-bs-toggle="dropdown"
+									aria-expanded="false"
+								>
+									Aa
+								</button>
+								<ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+									<li class="small mb-2">System theme</li>
+									<li class="d-flex align-items-center theme-selection w-100 ps-0 mb-3">
+										<div class="d-flex flex-column align-items-center mx-1" style="flex: 1;">
+											<button class="theme-button w-100 active-theme">
+												<i class="bi bi-sun-fill fs-5"></i>
+											</button>
+											<span class="text-muted font-12">Light</span>
+										</div>
+										<div class="d-flex flex-column align-items-center mx-1" style="flex: 1;">
+											<button class="bg-dark theme-button w-100">
+												<i class="bi bi-moon-fill text-white fs-5"></i>
+											</button>
+											<span class="text-muted font-12">Dark</span>
+										</div>
+										<div class="d-flex flex-column align-items-center mx-1" style="flex: 1;">
+											<button
+												class="theme-button w-100"
+												style="background: linear-gradient(to right, #ffcc70, #4158d0);"
+											>
+												<i class="bi bi-sun-fill text-white me-1 fs-5"></i>
+												<i class="bi bi-moon-fill text-white fs-5"></i>
+											</button>
+											<span class="text-muted font-12">Auto</span>
+										</div>
+									</li>
+									<li>
+										<div class="small mb-2">Text styles</div>
+										<div class="text-style-card mb-0 bg-gray-light border">
+											<div class="text-style-row">
+												<span class="text-style-icon">Aa</span>
+												<span class="text-style-label small">Typeface</span>
+												<button class="text-style-dropdown text-muted">
+													Source Serif
+													<i class="bi bi-chevron-down ms-1"></i>
+												</button>
+											</div>
+											<div class="text-style-row">
+												<span class="text-style-icon">
+                                                    <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+                                                        viewBox="0 0 512 512" xml:space="preserve">
+                                                    <g>
+                                                        <path d="M409.6,230.4v204.8h-51.2V230.4H256v-51.2h256v51.2H409.6z M204.8,128v307.2h-51.2V128H0V76.8h384V128H204.8z"/>
+                                                    </g>
+                                                    </svg>
+												</span>
+												<span class="text-style-label small">Font size</span>
+												<div class="text-style-btn-group">
+                                                    <span class="small text-muted">20px</span>
+													<button class="text-style-btn">-</button>
+													<button class="text-style-btn">+</button>
+												</div>
+											</div>
+											<div class="text-style-row">
+												<span class="text-style-icon">
+                                                    <svg viewBox="0 0 24 24" fill="none">
+                                                        <line x1="6" y1="6" x2="18" y2="6" stroke="currentColor" stroke-width="2"></line>
+                                                        <line x1="6" y1="12" x2="18" y2="12" stroke="currentColor" stroke-width="2"></line>
+                                                        <line x1="6" y1="18" x2="18" y2="18" stroke="currentColor" stroke-width="2"></line>
+                                                        
+                                                        <polygon points="3,4 4.5,6 1.5,6" fill="currentColor"></polygon>
+                                                        <polygon points="3,20 4.5,18 1.5,18" fill="currentColor"></polygon>
+                                                        
+                                                        <line x1="3" y1="6" x2="3" y2="18" stroke="currentColor" stroke-width="1.5"></line>
+                                                    </svg>
+												</span>
+												<span class="text-style-label small">Line spacing</span>
+												<div class="text-style-btn-group">
+													<span class="small text-muted">1.6</span>
+													<button class="text-style-btn">-</button>
+													<button class="text-style-btn">+</button>
+												</div>
+											</div>
+											<div class="text-style-row">
+												<span class="text-style-icon">
+													<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                                        <line x1="3" y1="5" x2="17" y2="5"/>
+                                                        <line x1="3" y1="9" x2="17" y2="9"/>
+                                                        <line x1="3" y1="13" x2="17" y2="13"/>
+                                                        <line x1="3" y1="17" x2="17" y2="17"/>
+                                                        <polyline points="6,15 3,17 6,19"/>
+                                                        <polyline points="14,15 17,17 14,19"/>
+                                                    </svg>
+                                                    
+												</span>
+												<span class="text-style-label small">Line width</span>
+												<div class="text-style-btn-group">
+													<span class="small text-muted">Medium</span>
+													<button class="text-style-btn">-</button>
+													<button class="text-style-btn">+</button>
+												</div>
+											</div>
+										</div>
+									</li>
+								</ul>
+								
+								<!--<div class="progress-circle d-flex align-items-center me-4">
+									<svg width="22" height="22" viewBox="0 0 40 40">
+										<circle
+											cx="20"
+											cy="20"
+											r="18"
+											stroke="#e5e7eb"
+											stroke-width="2"
+											fill="none"
+										/>
+										<circle
+											cx="20"
+											cy="20"
+											r="18"
+											stroke="#3b82f6"
+											stroke-width="2"
+											fill="none"
+											stroke-dasharray="113"
+											stroke-dashoffset="34"
+											stroke-linecap="round"
+											transform="rotate(-90 20 20)"
+										/>
+									</svg>
+									
+									<div class="inner-spiral">
+										<svg width="20" height="20" viewBox="0 0 20 20">
+											<circle
+												cx="10"
+												cy="10"
+												r="8"
+												stroke="#8b5cf6"
+												stroke-width="1"
+												fill="none"
+												stroke-dasharray="25"
+												stroke-dashoffset="25"
+												transform="rotate(-90 10 10)"
+											/>
+										</svg>
+									</div>
+									<span class="ms-2">72%</span>
+								</div>-->
+                                <!-- Zameni postojeći progress-circle div sa ovim -->
+                                <div class="apple-rings-container d-flex align-items-center me-4" id="appleRings">
+                                    <svg width="32" height="32" viewBox="0 0 32 32">
+                                        <!-- Outer ring - Reading Progress -->
+                                        <circle cx="16" cy="16" r="14" stroke="#e5e7eb" stroke-width="2" fill="none"/>
+                                        <circle cx="16" cy="16" r="14" 
+                                                stroke="#F59E0B" 
+                                                stroke-width="2" 
+                                                fill="none" 
+                                                stroke-dasharray="88" 
+                                                stroke-dashoffset="26"
+                                                stroke-linecap="round" 
+                                                transform="rotate(-90 16 16)"
+                                                class="ring-outer"
+                                                data-bs-toggle="tooltip" 
+                                                data-bs-placement="bottom" 
+                                                data-bs-title="Reading Progress: 72%"/>
+                                        
+                                        <!-- Middle ring - Comprehension -->
+                                        <circle cx="16" cy="16" r="11" stroke="#e5e7eb" stroke-width="2" fill="none"/>
+                                        <circle cx="16" cy="16" r="11" 
+                                                stroke="#10B981" 
+                                                stroke-width="2" 
+                                                fill="none" 
+                                                stroke-dasharray="69" 
+                                                stroke-dashoffset="28"
+                                                stroke-linecap="round" 
+                                                transform="rotate(-90 16 16)"
+                                                class="ring-middle"
+                                                data-bs-toggle="tooltip" 
+                                                data-bs-placement="bottom" 
+                                                data-bs-title="Comprehension: 59%"/>
+                                        
+                                        <!-- Inner ring - Engagement -->
+                                        <circle cx="16" cy="16" r="8" stroke="#e5e7eb" stroke-width="2" fill="none"/>
+                                        <circle cx="16" cy="16" r="8" 
+                                                stroke="#3B82F6" 
+                                                stroke-width="2" 
+                                                fill="none" 
+                                                stroke-dasharray="50" 
+                                                stroke-dashoffset="35"
+                                                stroke-linecap="round" 
+                                                transform="rotate(-90 16 16)"
+                                                class="ring-inner"
+                                                data-bs-toggle="tooltip" 
+                                                data-bs-placement="bottom" 
+                                                data-bs-title="Engagement: 30%"/>
+                                    </svg>
+                                    <!--<span class="ms-2 rings-text">72%</span>-->
+                                </div>
+								
+								<button id="reading-mode-toggle" class="btn btn-sm btn-outline-secondary" title="Toggle Reading Mode">
+									<i class="bi bi-book"></i>
+								</button>
+							</div>
+						</div>
+
+						<div class="main-content-row d-flex align-items-start">
+							<div class="book-content flex-grow-1">
+								<h2>Chapter 2: Mental Models</h2>
+
+								<p data-insight="conceptual">
+									The world is not a collection of isolated objects, but a network
+									of interconnected relationships. This simple but profound
+									observation lies at the heart of systems thinking, a discipline
+									that provides a framework for seeing wholes rather than parts,
+									patterns of change rather than static snapshots.
+								</p>
+
+								<p data-insight="factual">
+									Systems thinking emerged in the early 20th century as a response
+									to the limitations of reductionist approaches that dominated
+									scientific inquiry. While breaking problems down into smaller
+									parts had yielded tremendous advances in understanding the
+									physical world, this approach often failed when applied to
+									complex biological, social, and ecological phenomena.
+									<span class="highlight-yellow"
+										>In contexts where relationships and interactions determine
+										behavior, a different approach was needed.
+                                        <span class="floating-note-mobile d-inline d-xl-none" style="position:relative;">
+                                            <button class="btn p-0 m-0 align-baseline floating-note-toggle font-12 text-muted" aria-label="Show note">
+                                                <i class="bi bi-chat-left-fill"></i>
+                                            </button>
+                                            <span class="floating-note-tooltip bg-white">
+                                                <span class="floating-note-text font-12 p-2 rounded-1">Relationships, not elements, determine system behavior.</span>
+                                                <span class="float-end">
+                                                    <button class="btn btn-sm btn-link p-0 me-1 floating-note-edit-btn" title="Edit" aria-label="Edit note"><i class="bi bi-pencil-square"></i></button>
+                                                    <button class="btn btn-sm btn-link p-0 floating-note-delete-btn" title="Delete" aria-label="Delete note"><i class="bi bi-trash"></i></button>
+                                                </span>
+                                                <form class="floating-note-edit-form mt-2" style="display:none;">
+                                                    <textarea class="form-control form-control-sm floating-note-edit-input" rows="2"></textarea>
+                                                    <div class="mt-1 d-flex justify-content-end gap-2">
+                                                        <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                                                        <button type="button" class="btn btn-sm btn-secondary floating-note-cancel-btn">Cancel</button>
+                                                    </div>
+                                                </form>
+                                            </span>
+                                        </span>
+                                    </span>
+								</p>
+
+								<p data-insight="practical">
+									At its core, systems thinking is about understanding how things
+									influence one another within a whole. It's about looking at
+									relationships and how parts work together rather than focusing
+									on the parts in isolation. This perspective shift allows us to
+									address problems that conventional thinking cannot solve,
+									especially in areas characterized by:
+								</p>
+
+								<p>
+									<span class="highlight-blue"
+										>• High complexity, with numerous interrelated factors<br />
+										• Dynamic behavior that changes over time<br />
+										• Non-linear relationships where cause and effect are not
+										proportional<br />
+										• Feedback loops where effects circle back to influence their
+										causes<br />
+										• Delayed effects where consequences emerge long after actions
+										are taken</span
+									>
+								</p>
+
+								<p data-insight="cross-reference">
+									Consider climate change as an example. Viewing it through a
+									reductionist lens might focus on isolated factors like carbon
+									emissions from particular sources. A systems approach, however,
+									examines the interconnections between industrial activity,
+									consumer behavior, policy decisions, economic incentives,
+									technological innovation, and natural processes—revealing
+									leverage points for intervention that might otherwise remain
+									hidden.
+								</p>
+
+								<p>
+									<span class="highlight-green"
+										>The value of systems thinking lies not just in its ability to
+										help us understand complex problems, but in how it transforms
+										our approach to solving them. By revealing the structures that
+										shape system behavior, it allows us to identify high-leverage
+										interventions—places where small changes can produce
+										significant improvements.</span
+									>
+								</p>
+
+								<p>
+									This book explores the core concepts, tools, and applications of
+									systems thinking. We'll examine how mental models shape our
+									perception of reality, how feedback loops drive system behavior,
+									and how understanding system archetypes can help us anticipate
+									problems before they arise. Throughout, we'll focus on practical
+									applications across domains—from business and policy to personal
+									development and environmental sustainability.
+								</p>
+
+								<p>
+									By the end of this journey, you'll have developed not just
+									knowledge about systems thinking, but the skills to apply its
+									principles to the complex challenges you face in your
+									professional and personal life.
+								</p>
+							</div>
+							<div class="floating-note font-12 p-2 rounded-1 d-none d-xl-block">
+								Relationships, not elements, determine system behavior.
+							</div>
+						</div>
+					</div>
+
+					<!-- Right Pane - Ask Pyri and Notes -->
+					<div class="right-pane h-100 collapsed" id="right-pane">
+						<div class="px-3">
+							<div class="d-flex pane-tabs">
+								<div class="pane-tab active" data-target="chat-tab">
+									Ask Pyri
+									<div class="pyri-breathing-orb"></div>
+								</div>
+								<div class="pane-tab" data-target="notes-tab">Notes</div>
+							</div>
+						</div>
+
+						<!-- Chat Tab Content -->
+						<div class="tab-content active" id="chat-tab">
+							<div class="pyri-chat-panel">
+								<!-- Chat Messages -->
+                                <div class="pyri-chat-messages">
+                                    <div class="pyri-message user">
+                                        <div class="pyri-message-bubble">
+                                            What's the difference between reinforcing and balancing feedback loops?
+                                        </div>
+                                    </div>
+                    
+                                    <div class="pyri-message ai">
+                                        <div class="pyri-message-bubble">
+                                            Great question! Reinforcing feedback loops amplify or accelerate change - they create exponential growth or decline. For example, population growth where more people lead to even more births.
+                                            <br><br>
+                                            Balancing loops, on the other hand, seek equilibrium and stability. They counteract change to maintain a desired state, like a thermostat maintaining room temperature.
+                                        </div>
+                                    </div>
+                    
+                                    <div class="pyri-message user">
+                                        <div class="pyri-message-bubble">
+                                            Can you give me a business example of each?
+                                        </div>
+                                    </div>
+                    
+                                    <div class="pyri-message ai">
+                                        <div class="pyri-message-bubble">
+                                            <strong>Reinforcing loop example:</strong> Customer satisfaction → positive reviews → more customers → more revenue → better service investment → even higher customer satisfaction.
+                                            <br><br>
+                                            <strong>Balancing loop example:</strong> Budget management where overspending triggers cost controls to bring expenses back to target levels.
+                                        </div>
+                                    </div>
+                    
+                                    <div class="pyri-message user">
+                                        <div class="pyri-message-bubble">
+                                            Can you search for more recent business examples?
+                                        </div>
+                                    </div>
+                    
+                                    <div class="pyri-message ai">
+                                        <div class="pyri-message-bubble">
+                                            Looking for current examples would require searching recent business cases. Would you like me to suggest some potential areas where these feedback loops are particularly relevant in today's business environment instead?
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Chat Input -->
+                                <div class="pyri-chat-input">
+                                    <div class="pyri-input-container">
+                                        <input type="text" class="pyri-message-input" placeholder="Type a message...">
+                                        <button class="pyri-input-btn" title="Voice input">
+                                            <i class="bi bi-mic"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+						</div>
+
+						<!-- Notes Tab Content -->
+						<div class="tab-content" id="notes-tab">
+							<div class="notes-container-minimal">
+								<div class="notes-header-minimal">
+									<h3 class="notes-title-minimal">Highlights & Notes</h3>
+									<div class="color-filters-minimal">
+										<button class="color-dot" data-color="yellow"></button>
+										<button class="color-dot" data-color="green"></button>
+										<button class="color-dot" data-color="blue"></button>
+										<button class="color-dot" data-color="purple"></button>
+									</div>
+								</div>
+
+								<div class="notes-list-minimal">
+									<div class="note-item-minimal">
+										<div class="note-meta-minimal">
+											<span class="note-type-minimal">HIGHLIGHT</span>
+											<span class="note-page-minimal">Page 24</span>
+										</div>
+										<div class="note-content-minimal">
+											<div class="note-quote-minimal yellow-accent">
+												In contexts where relationships and interactions determine behavior, a different approach was needed.
+											</div>
+											<div class="note-text-minimal">
+												This explains the fundamental reason systems thinking developed - traditional methods don't work for highly interconnected problems.
+											</div>
+										</div>
+									</div>
+
+									<div class="note-item-minimal">
+										<div class="note-meta-minimal">
+											<span class="note-type-minimal">HIGHLIGHT</span>
+											<span class="note-page-minimal">Page 24</span>
+										</div>
+										<div class="note-content-minimal">
+											<div class="note-quote-minimal blue-accent">
+												• High complexity, with numerous interrelated factors<br />
+												• Dynamic behavior that changes over time<br />
+												• Non-linear relationships where cause and effect are not proportional<br />
+												• Feedback loops where effects circle back to influence their causes<br />
+												• Delayed effects where consequences emerge long after actions are taken
+											</div>
+											<div class="note-text-minimal">
+												Key characteristics of problems that benefit from systems thinking.
+											</div>
+										</div>
+									</div>
+
+									<div class="note-item-minimal">
+										<div class="note-meta-minimal">
+											<span class="note-type-minimal">HIGHLIGHT</span>
+											<span class="note-page-minimal">Page 25</span>
+										</div>
+										<div class="note-content-minimal">
+											<div class="note-quote-minimal green-accent">
+												The value of systems thinking lies not just in its ability to help us understand complex problems, but in how it transforms our approach to solving them. By revealing the structures that shape system behavior, it allows us to identify high-leverage interventions—places where small changes can produce significant improvements.
+											</div>
+											<div class="note-text-minimal">
+												This explains why systems thinking is practical, not just theoretical - it helps find efficient solutions.
+											</div>
+										</div>
+									</div>
+
+									<div class="note-item-minimal">
+										<div class="note-meta-minimal">
+											<span class="note-type-minimal">NOTE</span>
+											<span class="note-page-minimal">Page 25</span>
+										</div>
+										<div class="note-content-minimal">
+											<div class="note-text-minimal">
+												Need to research how this applies to organizational change management. Could be relevant for the Q3 strategy presentation.
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Bootstrap JS Bundle -->
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+		<!-- Simplebar -->
+		<script src="https://cdn.jsdelivr.net/npm/simplebar@latest/dist/simplebar.min.js"></script>
+		<!-- Solar icons -->
+		<script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+
+        <!-- Custom js -->
+        <script src="../assets/js/working-interface.js"></script>
+
+        <script>
+            function initializeAppleRings() {
+                // Initialize Bootstrap tooltips
+                const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+                const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                    return new bootstrap.Tooltip(tooltipTriggerEl);
+                });
+
+                // Simulate dynamic ring updates
+                function updateRings() {
+                    const outerRing = document.querySelector('.ring-outer');
+                    const middleRing = document.querySelector('.ring-middle');
+                    const innerRing = document.querySelector('.ring-inner');
+                    
+                    // Example: update based on reading progress
+                    // You can replace these with real calculations
+                    const readingProgress = 72; // 0-100
+                    const comprehension = 59;   // 0-100
+                    const engagement = 30;      // 0-100
+                    
+                    // Update stroke-dashoffset based on progress
+                    if (outerRing) {
+                        const circumference = 2 * Math.PI * 14;
+                        outerRing.style.strokeDashoffset = circumference - (readingProgress / 100) * circumference;
+                    }
+                    
+                    if (middleRing) {
+                        const circumference = 2 * Math.PI * 11;
+                        middleRing.style.strokeDashoffset = circumference - (comprehension / 100) * circumference;
+                    }
+                    
+                    if (innerRing) {
+                        const circumference = 2 * Math.PI * 8;
+                        innerRing.style.strokeDashoffset = circumference - (engagement / 100) * circumference;
+                    }
+                }
+                
+                // Update rings on page load
+                setTimeout(updateRings, 500);
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                initializeAppleRings();
+                document.querySelectorAll('.floating-note-toggle').forEach(function(btn) {
+                    btn.addEventListener('click', function(e) {
+                        var tooltip = btn.parentElement.querySelector('.floating-note-tooltip');
+                        if (tooltip) {
+                            tooltip.style.display = (tooltip.style.display === 'none' || tooltip.style.display === '') ? 'block' : 'none';
+                        }
+                    });
+                });
+                // Optional: Hide tooltip when clicking outside
+                document.addEventListener('click', function(e) {
+                    document.querySelectorAll('.floating-note-tooltip').forEach(function(tooltip) {
+                        if (!tooltip.contains(e.target) && !tooltip.previousElementSibling.contains(e.target)) {
+                            tooltip.style.display = 'none';
+                            // Also cancel edit mode if open
+                            var form = tooltip.querySelector('.floating-note-edit-form');
+                            if (form) form.style.display = 'none';
+                        }
+                    });
+                });
+                // Edit button logic
+                document.querySelectorAll('.floating-note-edit-btn').forEach(function(editBtn) {
+                    editBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        var tooltip = editBtn.closest('.floating-note-tooltip');
+                        var textSpan = tooltip.querySelector('.floating-note-text');
+                        var form = tooltip.querySelector('.floating-note-edit-form');
+                        var textarea = form.querySelector('.floating-note-edit-input');
+                        textarea.value = textSpan.textContent.trim();
+                        textSpan.style.display = 'none';
+                        form.style.display = 'block';
+                        textarea.focus();
+                    });
+                });
+                // Cancel button logic
+                document.querySelectorAll('.floating-note-cancel-btn').forEach(function(cancelBtn) {
+                    cancelBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        var form = cancelBtn.closest('.floating-note-edit-form');
+                        var tooltip = form.closest('.floating-note-tooltip');
+                        var textSpan = tooltip.querySelector('.floating-note-text');
+                        form.style.display = 'none';
+                        textSpan.style.display = 'inline';
+                    });
+                });
+                // Save button logic
+                document.querySelectorAll('.floating-note-edit-form').forEach(function(form) {
+                    form.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        var textarea = form.querySelector('.floating-note-edit-input');
+                        var tooltip = form.closest('.floating-note-tooltip');
+                        var textSpan = tooltip.querySelector('.floating-note-text');
+                        textSpan.textContent = textarea.value;
+                        form.style.display = 'none';
+                        textSpan.style.display = 'inline';
+                    });
+                });
+                // Delete button logic
+                document.querySelectorAll('.floating-note-delete-btn').forEach(function(delBtn) {
+                    delBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        if (confirm('Delete this note?')) {
+                            var tooltip = delBtn.closest('.floating-note-tooltip');
+                            var textSpan = tooltip.querySelector('.floating-note-text');
+                            textSpan.textContent = '';
+                        }
+                    });
+                });
+            });
+        </script>
+		
+		<div id="pyri-selection-toolbar" class="rounded-3 shadow-lg bg-white px-2 py-1 d-flex align-items-center gap-2 animate-fade-in">
+			<button class="selection-btn px-2 py-1" title="Dismiss">
+				<i class="bi bi-x-lg fs-6"></i>
+			</button>
+			<button class="selection-btn px-2 py-1" title="Add Note">
+				<i class="bi bi-plus-lg fs-6"></i>
+			</button>
+			<button class="selection-btn px-2 py-1" title="Copy to Notes">
+				<i class="bi bi-clipboard fs-6"></i>
+			</button>
+			<div class="pyri-breathing-orb ms-0"></div>
+		</div>
+    </body>
+</html>

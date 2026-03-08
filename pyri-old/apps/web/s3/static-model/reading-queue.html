@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pyri - Reading Queue</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="../assets/css/custom-style.css">
+</head>
+
+<body class="bg-gray-light">
+
+  <div class="min-h-screen flex">
+    <!-- Dark overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="left-sidebar" id="left-sidebar">
+      <div class="d-flex flex-column min-vh-100">
+        <div class="brand-logo d-flex align-items-center justify-content-between px-3 py-3">
+          <a href="./home-app-user.html" class="text-nowrap logo-img">
+            <img src="../assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo">
+          </a>
+          <!-- Close button for mobile -->
+          <button class="sidebar-close-btn d-lg-none" id="sidebarCloseBtn" aria-label="Close Sidebar">
+            <i class="ti ti-x"></i>
+          </button>
+        </div>
+        <nav class="sidebar-nav p-3">
+          <ul id="sidebarnav" class="p-0">
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./home-app-user.html">
+                <i class="ti ti-home"></i>
+                <span class="hide-menu">Home</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link active" href="#" data-submenu="reading-submenu">
+                <i class="ti ti-book"></i>
+                <span class="hide-menu">Reading</span>
+                <i class="ti ti-chevron-down ms-auto"></i>
+              </a>
+              <ul class="sidebar-submenu show" id="reading-submenu">
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./library.html">
+                    <i class="ti ti-book-2"></i>
+                    <span class="hide-menu">Library</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./global-search.html">
+                    <i class="ti ti-search"></i>
+                    <span class="hide-menu">Search</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link active" href="./reading-queue.html">
+                    <i class="ti ti-list-check"></i>
+                    <span class="hide-menu">Reading Queue</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./knowledge-graph.html">
+                <i class="ti ti-hierarchy"></i>
+                <span class="hide-menu">Knowledge Graph</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="#" data-submenu="write-submenu">
+                <i class="ti ti-pencil"></i>
+                <span class="hide-menu">Write</span>
+                <i class="ti ti-chevron-down ms-auto"></i>
+              </a>
+              <ul class="sidebar-submenu" id="write-submenu">
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./research-creator.html">
+                    <i class="ti ti-pencil-plus"></i>
+                    <span class="hide-menu">Create</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./research-dashboard.html">
+                    <i class="ti ti-layout-dashboard"></i>
+                    <span class="hide-menu">Dashboard</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 main-content-with-sidebar">
+      <!-- Header -->
+      <header class="app-header bg-white">
+        <div class="container-xxl px-4">
+          <div class="d-flex align-items-center justify-content-between">
+            <!-- Left side - Sidebar toggle -->
+            <div class="d-flex align-items-center">
+              <button class="header-sidebar-toggle" id="headerSidebarToggle" aria-label="Toggle Sidebar">
+                <i class="ti ti-menu-2"></i>
+              </button>
+            </div>
+
+            <!-- Right side - User Profile -->
+            <div class="d-flex align-items-center gap-4">
+              <a href="home-app-user.html" title="Home">
+                  <i class="ti ti-home fs-5"></i>
+              </a>
+              <div class="dropdown">
+                  <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                      <div class="profile-image-wrapper progress-25">
+                          <img src="../assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+                      </div>
+                  </div>
+                  <div class="dropdown-menu dropdown-menu-end">
+                      <!-- Profile Header -->
+                      <div class="p-3">
+                          <h6 class="fw-semibold">User Profile</h6>
+                      </div>
+                      <!-- User Info Section -->
+                      <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                          <img src="../assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+                          <div class="ms-3">
+                              <h6 class="fw-semibold">Mathew Anderson</h6>
+                              <small class="text-muted d-flex align-items-center gap-1">
+                                  <i class="ti ti-mail"></i> info@modernize.com
+                              </small>
+                          </div>
+                      </div>
+                      <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                          <small class="text-muted">Profile 30% complete</small>
+                          <span>&#8212;</span>
+                          <a href="./personal-goal-setup.html" class="small text-link text-decoration-none">Complete now</a>
+                      </div>
+                      <!-- Menu Items -->
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                          <i class="ti ti-user"></i>
+                          <span>My Profile</span>
+                      </a>
+                      <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                          <i class="ti ti-settings"></i>
+                          <span>Settings</span>
+                      </a>
+                      <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                          <i class="ti ti-chart-line"></i>
+                          <span>Analytics</span>
+                      </a>
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="./index.html">
+                          <i class="ti ti-logout"></i>
+                          <span>Logout</span>
+                      </a>
+                  </div>
+              </div>
+          </div>
+          </div>
+        </div>
+      </header>
+      
+        <!-- Main Content -->
+        <div class="container-xxl p-4">
+            <h1 class="fs-4 mb-5">Reading Queue</h1>
+        
+            <div class="mb-5">
+                <h5>What You’re Reading Next</h5>
+                <p class="text-muted mb-4">Drag to reorder by priority — the top book is your next read.</p>
+                  
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+                    <!-- Priority 1 Item -->
+                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                      <div class="card book-card h-100 shadow-sm">
+                        <div class="position-relative">
+                          <img class="card-img-top" src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Book cover">
+                          <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-primary-blue rounded-circle d-flex align-items-center justify-content-center border border-white round-32 fw-bold lh-1 text-white">1</span>
+                          </div>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                          <h6 class="card-title">Thinking, Fast and Slow</h6>
+                          <p class="card-text text-muted small">Daniel Kahneman</p>
+                          <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="text-muted">
+                                  <i class="ti ti-clock me-1"></i>
+                                  2h 30m
+                                </div>
+                                <div>
+                                    <span class="badge bg-green-dark rounded-4 text-white fw-normal">High Insight (9/10)</span>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                              <span class="badge badge-secondary me-1">Psychology</span>
+                              <span class="badge badge-secondary">Cognition</span>
+                            </div>
+                            <div>
+                              <a href="reading-interface.html" class="btn btn-sm btn-primary w-100">Read Now</a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Priority 2 Item -->
+                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                      <div class="card book-card h-100 shadow-sm">
+                        <div class="position-relative">
+                          <img class="card-img-top" src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Book cover">
+                          <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-primary-blue rounded-circle d-flex align-items-center justify-content-center border border-white round-32 fw-bold lh-1 text-white">2</span>
+                          </div>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                          <h6 class="card-title">Atomic Habits</h6>
+                          <p class="card-text text-muted small">James Clear</p>
+                          <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="text-muted">
+                                  <i class="ti ti-clock me-1"></i>
+                                  1h 45m
+                                </div>
+                              <div>
+                                <span class="badge bg-green rounded-4 text-white fw-normal">Very Insight (8/10)</span>
+                              </div>
+                            </div>
+                            <div class="mb-4">
+                              <span class="badge badge-secondary me-1">Self-Improvement</span>
+                              <span class="badge badge-secondary">Habits</span>
+                            </div>
+                            <div>
+                              <a href="reading-interface.html" class="btn btn-sm btn-blue-light w-100">Read Now</a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Priority 3 Item -->
+                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                      <div class="card book-card h-100 shadow-sm">
+                        <div class="position-relative">
+                          <img class="card-img-top" src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Book cover">
+                          <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-primary-blue rounded-circle d-flex align-items-center justify-content-center border border-white round-32 fw-bold lh-1 text-white">3</span>
+                          </div>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                          <h6 class="card-title">Deep Work</h6>
+                          <p class="card-text text-muted small">Cal Newport</p>
+                          <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="text-muted">
+                                  <i class="ti ti-clock me-1"></i>
+                                  3h 15m
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                              <span class="badge badge-secondary me-1">Productivity</span>
+                              <span class="badge badge-secondary">Focus</span>
+                            </div>
+                            <div>
+                              <a href="reading-interface.html" class="btn btn-sm btn-blue-light w-100">Read Now</a>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+              
+        <div class="mb-4 pt-5">
+            <div class="d-flex align-items-center justify-content-between">
+                <h5>What You’ve Already Read</h5>
+                <button class="btn btn-link text-primary small">Show all completed</button>
+            </div>
+            <p class="text-muted mb-4">Books you’ve finished — ready to revisit, reflect, or build on.</p>
+                
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+                <!-- Completed Item 1 -->
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+                    <div class="card book-card h-100 shadow-sm">
+                    <div class="position-relative">
+                        <img class="card-img-top" src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Book cover">
+                        <div class="position-absolute top-0 start-0 m-2">
+                        <span class="badge bg-primary-blue rounded-circle d-flex align-items-center justify-content-center border border-white round-32 fw-bold lh-1 text-white">✓</span>
+                        </div>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title">The Innovator's Dilemma</h6>
+                        <p class="card-text text-muted small">Clayton Christensen</p>
+                        <div class="mt-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="text-muted">
+                                <i class="ti ti-clock me-1"></i>
+                                3h 45m
+                            </div>
+                            <div>
+                            <span class="badge bg-green-dark rounded-4 text-white fw-normal">High Insight (9/10)</span>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <span class="badge badge-secondary me-1">Business</span>
+                            <span class="badge badge-secondary">Innovation</span>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <a href="reading-interface.html" class="btn btn-sm btn-outline-primary w-50">Revisit</a>
+                            <a href="writing-workspace.html" class="btn btn-sm btn-primary w-50">Add Notes</a>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                
+                <!-- Completed Item 2 -->
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+                    <div class="card book-card h-100 shadow-sm">
+                        <div class="position-relative">
+                            <img class="card-img-top" src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Book cover">
+                            <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-primary-blue rounded-circle d-flex align-items-center justify-content-center border border-white round-32 fw-bold lh-1 text-white">✓</span>
+                            </div>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="card-title">Creativity, Inc.</h6>
+                            <p class="card-text text-muted small">Ed Catmull</p>
+                            <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="text-muted">
+                                    <i class="ti ti-clock me-1"></i>
+                                    4h 15m
+                                </div>
+                                <div>
+                                <span class="badge bg-green rounded-4 text-white fw-normal">High Insight (8/10)</span>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <span class="badge badge-secondary">Creativity</span>
+                                <span class="badge badge-secondary">Leadership</span>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <a href="reading-interface.html" class="btn btn-sm btn-outline-primary w-50">Revisit</a>
+                                <a href="writing-workspace.html" class="btn btn-sm btn-primary w-50">Add Notes</a>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Completed Item 3 -->
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+                    <div class="card book-card h-100 shadow-sm">
+                        <div class="position-relative">
+                            <img class="card-img-top" src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Book cover">
+                            <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-primary-blue rounded-circle d-flex align-items-center justify-content-center border border-white round-32 fw-bold lh-1 text-white">✓</span>
+                            </div>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="card-title">Creativity, Inc.</h6>
+                            <p class="card-text text-muted small">Ed Catmull</p>
+                            <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="text-muted">
+                                    <i class="ti ti-clock me-1"></i>
+                                    4h 15m
+                                </div>
+                                <div>
+                                <span class="badge bg-green rounded-4 text-white fw-normal">High Insight (8/10)</span>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <span class="badge badge-secondary">Creativity</span>
+                                <span class="badge badge-secondary">Leadership</span>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <a href="reading-interface.html" class="btn btn-sm btn-outline-primary w-50">Revisit</a>
+                                <a href="writing-workspace.html" class="btn btn-sm btn-primary w-50">Add Notes</a>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Completed Item 4 -->
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+                    <div class="card book-card h-100 shadow-sm">
+                        <div class="position-relative">
+                            <img class="card-img-top" src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Book cover">
+                            <div class="position-absolute top-0 start-0 m-2">
+                            <span class="badge bg-primary-blue rounded-circle d-flex align-items-center justify-content-center border border-white round-32 fw-bold lh-1 text-white">✓</span>
+                            </div>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="card-title">Creativity, Inc.</h6>
+                            <p class="card-text text-muted small">Ed Catmull</p>
+                            <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="text-muted">
+                                    <i class="ti ti-clock me-1"></i>
+                                    4h 15m
+                                </div>
+                                <div>
+                                <span class="badge bg-green rounded-4 text-white fw-normal">High Insight (8/10)</span>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <span class="badge badge-secondary">Creativity</span>
+                                <span class="badge badge-secondary">Leadership</span>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <a href="reading-interface.html" class="btn btn-sm btn-outline-primary w-50">Revisit</a>
+                                <a href="writing-workspace.html" class="btn btn-sm btn-primary w-50">Add Notes</a>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/custom.js"></script>
+
+</body>
+</html> 

@@ -1,0 +1,33 @@
+{
+    "permissions": {
+        "deny": ["mcp__puppeteer__puppeteer_screenshot"]
+    },
+    "intelephense.files.maxSize": 5000000,
+    "intelephense.files.associations": [
+        "*.php",
+        "*.inc.php"
+    ],
+    "intelephense.files.exclude": [
+        "**/node_modules/**",
+        "**/bower_components/**",
+        "**/.git/**",
+        "**/.svn/**",
+        "**/.hg/**",
+        "**/CVS/**",
+        "**/.DS_Store/**"
+    ],
+    "intelephense.environment.includePaths": [
+        "/var/www/html/vendor"
+    ],
+    "intelephense.completion.triggerParameterHints": true,
+    "intelephense.completion.insertUseDeclaration": true,
+    "intelephense.completion.fullyQualifyGlobalConstantsAndFunctions": false,
+    "intelephense.diagnostics.undefinedTypes": true,
+    "intelephense.diagnostics.undefinedFunctions": true,
+    "intelephense.diagnostics.undefinedConstants": true,
+    "intelephense.diagnostics.undefinedClassConstants": true,
+    "intelephense.diagnostics.undefinedMethods": true,
+    "intelephense.diagnostics.undefinedProperties": true,
+    "intelephense.diagnostics.undefinedVariables": false,
+    "intelephense.trace.server": "off"
+}

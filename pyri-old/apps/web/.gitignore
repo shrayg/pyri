@@ -1,0 +1,34 @@
+node_modules/
+package-lock.json
+design-template/
+sitemap/
+vendor/
+uploads/
+# Core dump files from crashed processes (typically Chrome/Puppeteer)
+core.*
+*.core
+
+books/
+
+# EPUB book content and media files
+epub_content/*/media/
+epub_content/*/cover.*
+epub_content/*/*.jpg
+epub_content/*/*.jpeg
+epub_content/*/*.png
+epub_content/*/*.gif
+epub_content/*/*.svg
+
+# Environment configuration files
+.env
+.env.testing
+.env.production
+.env.*.local
+.env.local.flag
+
+# Test reports and cache files
+.phpunit.result.cache
+tests/reports/
+# Auto-generated OpenAPI specification (regenerated on Docker startup)
+api/openapi-spec.yaml
+tests/_output/

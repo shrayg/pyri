@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pyri - AI Companion Setup</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/custom-style.css">
+  
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/svg" href="assets/images/20250424-NH-Symbol.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nouislider@15.7.0/dist/nouislider.min.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "AI Companion Setup",
+      "description": "Customize your AI learning companion personality and interaction style",
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Profile Setup",
+        "description": "Complete your profile to get personalized recommendations"
+      }
+    }
+    </script>
+  <script src="/assets/js/logger-bundle.js"></script>
+</head>
+<body class="bg-gray-light">
+    <!-- Main Content Area -->
+      <main>
+        <div class="container-xxl p-4">
+        <div class="welcome-section mb-4">
+            <div class="card">
+              <div class="d-flex justify-content-between align-items-end">
+                <div class="d-flex m-4">
+                  <div class="flex-shrink-0">
+                    <img id="userAvatar" src="/assets/images/profile/user.png" alt="User" class="rounded-circle" width="80">
+                  </div>
+                  <div class="ms-3">
+                    <h3 id="welcomeMessage">Welcome to Pyri!</h3>
+                    <p>Let's explore how Pyri can enhance your reading, research, and writing experience.</p>
+
+                    <div class="row d-flex align-items-center">
+                        <div class="col-7 col-sm-8 col-lg-9">
+                            <div class="progress-indicator">
+                                <div class="progress-bar" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div class="col-5 col-sm-4 col-lg-3">
+                            <span class="small fw-bold ms-1">Step 3 of 3</span>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex-shrink-0 d-none d-md-block" style="width: 220px; text-align: center;">
+                  <img src="assets/images/chatgpt_image_jun_4__2025__10_27_47_am.png" alt="Illustration" class="img-fluid" style="max-width: 160px;">
+                </div>
+              </div>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <form id="aiCompanionSetupForm">
+            <!-- Personality Selection -->
+            <div class="row">
+              <div class="col-12 col-lg-6 col-xxl-4 mb-4">
+                <div class="card p-4 h-100 preference-card">
+                  <div class="card-header d-flex align-items-center">
+                    <h5 class="card-title mb-0">
+                      <i class="ti ti-id-badge-2 me-2"></i>AI Companion Personality
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <p>Choose the personality traits that best match your preferences for how Pyri should interact with you.</p>
+                    
+                    <div class="personality-container mb-4" id="personalityTraitsContainer">
+                      <!-- Personality traits will be populated here -->
+                    </div>
+                    
+                    <div class="slider-container">
+                      <label for="formalitySlider" class="form-label">Preferred level of formality</label>
+                      <div class="slider-label">
+                        <span>Casual</span>
+                        <span>Formal</span>
+                      </div>
+                      <div id="formalitySlider" class="mt-3 mb-3"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interaction Preferences -->
+              <div class="col-12 col-lg-6 col-xxl-4 mb-4">
+                <div class="card p-4 h-100 preference-card">
+                  <div class="card-header d-flex align-items-center">
+                    <h5 class="card-title mb-0">
+                      <i class="ti ti-message-dots me-2"></i>Interaction Style
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="mb-4">
+                      <label class="form-label">Preferred interaction methods</label>
+                      <div id="interactionMethodsContainer">
+                        <!-- Interaction methods will be populated here -->
+                      </div>
+                    </div>
+                    
+                    <div class="slider-container">
+                      <label for="proactivitySlider" class="form-label">AI proactivity level</label>
+                      <div class="slider-label">
+                        <span>Reactive</span>
+                        <span>Proactive</span>
+                      </div>
+                      <div id="proactivitySlider" class="mt-3 mb-3"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Learning Support -->
+              <div class="col-12 col-lg-6 col-xxl-4 mb-4">
+                <div class="card p-4 h-100 preference-card">
+                  <div class="card-header d-flex align-items-center">
+                    <h5 class="card-title mb-0">
+                      <i class="ti ti-book me-2"></i>Learning Support
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="mb-4">
+                      <label class="form-label">Preferred support types</label>
+                      <div id="learningSupportTypesContainer">
+                        <!-- Learning support types will be populated here -->
+                      </div>
+                    </div>
+                    
+                    <div class="slider-container">
+                      <label for="detailSlider" class="form-label">Preferred level of detail</label>
+                      <div class="slider-label">
+                        <span>Concise</span>
+                        <span>Detailed</span>
+                      </div>
+                      <div id="detailSlider" class="mt-3 mb-3"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="d-flex justify-content-between">
+              <a href="/cognitive-domain-preferences" class="btn btn-outline-secondary btn-pyri">
+                  <i class="ti ti-arrow-left me-2"></i>Previous
+              </a>
+              <button type="submit" class="btn btn-primary" id="completeSetupBtn">
+                  Complete Setup
+                  <i class="ti ti-arrow-right ms-2 text-white"></i>
+              </button>
+            </div>
+        </form>
+        </div>
+      </main>
+
+      <!-- Loading Modal -->
+      <div class="modal fade" id="loadingModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+          <div class="modal-dialog modal-sm modal-dialog-centered">
+              <div class="modal-content">
+                  <div class="modal-body text-center py-4">
+                      <div class="spinner-border text-primary" role="status">
+                          <span class="visually-hidden">Loading...</span>
+                      </div>
+                      <p class="mt-2 mb-0">Completing your setup...</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <!-- Error Modal -->
+      <div class="modal fade" id="errorModal" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                  <div class="modal-header">
+                      <h5 class="modal-title">Error</h5>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body">
+                      <p id="errorMessage">An error occurred while saving your preferences. Please try again.</p>
+                  </div>
+                  <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+  <!-- Bootstrap Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/nouislider@15.7.0/dist/nouislider.min.js"></script>
+  
+  <script src="assets/js/profile-menu.js"></script>
+  <script src="assets/js/ai-companion-setup.js"></script>
+  <script src="/assets/js/fab-chat-loader.js"></script>
+</body>
+</html>

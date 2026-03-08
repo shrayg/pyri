@@ -1,0 +1,2041 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 13
+			path: api/_chat.php
+
+		-
+			message: "#^Only booleans are allowed in &&, mixed given on the left side\\.$#"
+			count: 2
+			path: api/_chat.php
+
+		-
+			message: "#^Only booleans are allowed in &&, mixed given on the right side\\.$#"
+			count: 2
+			path: api/_chat.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, array given\\.$#"
+			count: 1
+			path: api/_chat.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, int\\|null given\\.$#"
+			count: 1
+			path: api/_chat.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 7
+			path: api/_chat.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, mixed given\\.$#"
+			count: 2
+			path: api/_chat.php
+
+		-
+			message: "#^Only booleans are allowed in an elseif condition, mixed given\\.$#"
+			count: 2
+			path: api/_chat.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, array\\|null given\\.$#"
+			count: 1
+			path: api/_chat.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, int\\|null given\\.$#"
+			count: 2
+			path: api/_chat.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, mixed given\\.$#"
+			count: 7
+			path: api/_chat.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string given\\.$#"
+			count: 1
+			path: api/_chat.php
+
+		-
+			message: "#^Strict comparison using \\=\\=\\= between int\\<1, max\\> and 0 will always evaluate to false\\.$#"
+			count: 1
+			path: api/_chat.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 24
+			path: api/_lattice.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: api/_lattice.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 2
+			path: api/_user-login.php
+
+		-
+			message: "#^Only booleans are allowed in &&, mixed given on the left side\\.$#"
+			count: 1
+			path: api/_user-login.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/_user-login.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, int\\|null given\\.$#"
+			count: 1
+			path: api/_user-profile.php
+
+		-
+			message: "#^Only booleans are allowed in &&, int\\|null given on the right side\\.$#"
+			count: 2
+			path: api/_writing-categories.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: api/admin-bug-reports---.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 7
+			path: api/admin-bug-reports---.php
+
+		-
+			message: "#^Else branch is unreachable because ternary operator condition is always true\\.$#"
+			count: 1
+			path: api/admin-bug-reports---.php
+
+		-
+			message: "#^Instanceof between PDO and PDO will always evaluate to true\\.$#"
+			count: 1
+			path: api/admin-bug-reports---.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, mixed given\\.$#"
+			count: 3
+			path: api/admin-bug-reports---.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: api/admin-queue-metrics---.php
+
+		-
+			message: "#^Comparison operation \"\\<\" between float\\|int\\<0, max\\> and \\(array\\|float\\|int\\) results in an error\\.$#"
+			count: 1
+			path: api/admin-system-logs---.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 2
+			path: api/admin-system-logs---.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: api/admin-system-logs---.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 2
+			path: api/admin-user-management---.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 7
+			path: api/admin-user-management---.php
+
+		-
+			message: "#^Variable \\$dblink might not be defined\\.$#"
+			count: 9
+			path: api/admin-user-management---.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/ai-companion-setup---.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 3
+			path: api/book-image.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 4
+			path: api/book-media.php
+
+		-
+			message: "#^Only booleans are allowed in &&, string\\|null given on the left side\\.$#"
+			count: 1
+			path: api/book-media.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, string\\|null given\\.$#"
+			count: 1
+			path: api/book-media.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/cognitive-domain-preferences---.php
+
+		-
+			message: "#^Constant COGNITO_CLIENT_ID not found\\.$#"
+			count: 1
+			path: api/cognito-config.php
+
+		-
+			message: "#^Constant COGNITO_DOMAIN not found\\.$#"
+			count: 3
+			path: api/cognito-config.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: api/cognito-config.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 2
+			path: api/data-export.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 4
+			path: api/data-export.php
+
+		-
+			message: "#^Negated boolean expression is always false\\.$#"
+			count: 2
+			path: api/data-export.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, string given\\.$#"
+			count: 2
+			path: api/data-export.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string\\|null given\\.$#"
+			count: 2
+			path: api/data-export.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: api/home-app-user---writing-progress.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 3
+			path: api/index---early-access.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/index---early-access.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 4
+			path: api/journey2/chat.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, array\\|null given\\.$#"
+			count: 1
+			path: api/journey2/chat.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, int\\|null given\\.$#"
+			count: 1
+			path: api/journey2/chat.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 2
+			path: api/journey2/chat.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, mixed given\\.$#"
+			count: 1
+			path: api/journey2/chat.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 4
+			path: api/journey2/highlight-trigger.php
+
+		-
+			message: "#^Offset 'applied_changes' on array\\{applied_changes\\: array, shadow_updates\\: array, event_id\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/journey2/highlight-trigger.php
+
+		-
+			message: "#^Offset 'event_id' on array\\{applied_changes\\: array, shadow_updates\\: array, event_id\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/journey2/highlight-trigger.php
+
+		-
+			message: "#^Offset 'shadow_updates' on array\\{applied_changes\\: array, shadow_updates\\: array, event_id\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/journey2/highlight-trigger.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, int\\|null given\\.$#"
+			count: 1
+			path: api/journey2/highlight-trigger.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 2
+			path: api/journey2/highlight-trigger.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, mixed given\\.$#"
+			count: 1
+			path: api/journey2/highlight-trigger.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/journey2/mock/response.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/journey2/mock/summary.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 2
+			path: api/journey2/response.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 2
+			path: api/journey2/response.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, array\\|null given\\.$#"
+			count: 1
+			path: api/journey2/response.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, int\\|null given\\.$#"
+			count: 1
+			path: api/journey2/response.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/journey2/response.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: api/journey2/response.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 8
+			path: api/journey2/session.php
+
+		-
+			message: "#^Offset 'session_id' on array\\{session_id\\: string, status\\: string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/journey2/session.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, array\\|null given\\.$#"
+			count: 1
+			path: api/journey2/session.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, int\\|null given\\.$#"
+			count: 1
+			path: api/journey2/session.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 4
+			path: api/journey2/session.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, mixed given\\.$#"
+			count: 1
+			path: api/journey2/session.php
+
+		-
+			message: "#^Casting to int something that's already int\\<min, \\-1\\>\\|int\\<1, max\\>\\.$#"
+			count: 2
+			path: api/journey2/sketch.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, int\\|null given\\.$#"
+			count: 1
+			path: api/journey2/sketch.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 1
+			path: api/journey2/summary.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, int\\|null given\\.$#"
+			count: 1
+			path: api/journey2/summary.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/journey2/summary.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: api/journey2/summary.php
+
+		-
+			message: "#^Casting to int something that's already int\\<min, \\-1\\>\\|int\\<1, max\\>\\.$#"
+			count: 4
+			path: api/journey2/transcript.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, int\\|null given\\.$#"
+			count: 3
+			path: api/journey2/transcript.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 2
+			path: api/knowledge-graph---chunks.php
+
+		-
+			message: "#^Only booleans are allowed in &&, mixed given on the left side\\.$#"
+			count: 2
+			path: api/knowledge-graph---chunks.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, mixed given\\.$#"
+			count: 1
+			path: api/knowledge-graph---chunks.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, mixed given\\.$#"
+			count: 3
+			path: api/knowledge-graph---chunks.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string given\\.$#"
+			count: 1
+			path: api/knowledge-graph---chunks.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: api/knowledge-graph---chunks.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 2
+			path: api/knowledge-graph---highlights.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 2
+			path: api/knowledge-graph---node-source.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 3
+			path: api/knowledge-graph---node-source.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, mixed given\\.$#"
+			count: 1
+			path: api/knowledge-graph---node-source.php
+
+		-
+			message: "#^Call to function array_search\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: api/knowledge-graph---query.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 3
+			path: api/knowledge-graph---query.php
+
+		-
+			message: "#^Offset 'edges' on array\\{user_id\\: string, nodes\\: array, edges\\: array, topics\\: array, total_count\\: int\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/knowledge-graph---query.php
+
+		-
+			message: "#^Offset 'nodes' on array\\{user_id\\: string, nodes\\: array, edges\\: array, topics\\: array, total_count\\: int\\} in isset\\(\\) always exists and is not nullable\\.$#"
+			count: 2
+			path: api/knowledge-graph---query.php
+
+		-
+			message: "#^Offset 'targets' on array\\{targets\\: array\\{\\}\\}\\|array\\{user_id\\: string, session_id\\: string, targets\\: array, total_count\\: int\\} in isset\\(\\) always exists and is not nullable\\.$#"
+			count: 1
+			path: api/knowledge-graph---query.php
+
+		-
+			message: "#^Offset 'topics' on array\\{user_id\\: string, nodes\\: array, edges\\: array, topics\\: array, total_count\\: int\\} in isset\\(\\) always exists and is not nullable\\.$#"
+			count: 1
+			path: api/knowledge-graph---query.php
+
+		-
+			message: "#^Offset 'type' on array\\{id\\: mixed, name\\: mixed, type\\: mixed, layer\\: 'shadow', properties\\: array\\{confidence_alpha\\: mixed, confidence_beta\\: mixed, evidence_weight\\: mixed, prior_strength\\: mixed, generativity\\: mixed\\}, maturity\\: mixed, description\\: mixed, source_session_id\\: mixed, \\.\\.\\.\\}\\|array\\{id\\: mixed, name\\: mixed, type\\: mixed, layer\\: 'shadow', properties\\: array\\{confidence_alpha\\: mixed, confidence_beta\\: mixed, evidence_weight\\: mixed, prior_strength\\: mixed, generativity\\: mixed\\}, maturity\\: mixed, status\\: mixed, importance\\: mixed, \\.\\.\\.\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/knowledge-graph---query.php
+
+		-
+			message: "#^Only booleans are allowed in &&, mixed given on the left side\\.$#"
+			count: 1
+			path: api/knowledge-graph---query.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, mixed given\\.$#"
+			count: 1
+			path: api/knowledge-graph---query.php
+
+		-
+			message: "#^Right side of && is always true\\.$#"
+			count: 4
+			path: api/knowledge-graph---query.php
+
+		-
+			message: "#^Anonymous function has an unused use \\$accessType\\.$#"
+			count: 1
+			path: api/library---.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 2
+			path: api/library---.php
+
+		-
+			message: "#^Comparison operation \"\\>\" between int\\<1, max\\> and 0 is always true\\.$#"
+			count: 1
+			path: api/library---.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 24
+			path: api/library---.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, int given\\.$#"
+			count: 1
+			path: api/library---.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/library---.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, mixed given\\.$#"
+			count: 1
+			path: api/library---.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string given\\.$#"
+			count: 1
+			path: api/library---.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 2
+			path: api/library---.php
+
+		-
+			message: "#^Variable \\$parsingMessage on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/library---.php
+
+		-
+			message: "#^Variable \\$pdo might not be defined\\.$#"
+			count: 1
+			path: api/library---.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 3
+			path: api/library---book-request.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 6
+			path: api/library---gutenberg-import.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 2
+			path: api/library---gutenberg-import.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string\\|null given\\.$#"
+			count: 1
+			path: api/library---gutenberg-import.php
+
+		-
+			message: "#^Parameter \\#2 \\$value of function ini_set expects string, int given\\.$#"
+			count: 3
+			path: api/library---gutenberg-import.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: api/library---gutenberg-import.php
+
+		-
+			message: "#^Variable \\$parsingStatus on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/library---gutenberg-import.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 16
+			path: api/library---gutenberg-search.php
+
+		-
+			message: "#^Foreach overwrites \\$url with its value variable\\.$#"
+			count: 1
+			path: api/library---gutenberg-search.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 2
+			path: api/library---gutenberg-search.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, array given\\.$#"
+			count: 1
+			path: api/library---gutenberg-search.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: api/library---gutenberg-search.php
+
+		-
+			message: "#^Variable \\$title in isset\\(\\) always exists and is not nullable\\.$#"
+			count: 1
+			path: api/library---gutenberg-search.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 3
+			path: api/library---search.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 19
+			path: api/library---search.php
+
+		-
+			message: "#^Function handleSearch invoked with 16 parameters, 1 required\\.$#"
+			count: 1
+			path: api/library---search.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 4
+			path: api/marks---.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 2
+			path: api/marks---.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, array\\<string, mixed\\>\\|null given\\.$#"
+			count: 1
+			path: api/marks---.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 10
+			path: api/onboarding---.php
+
+		-
+			message: "#^Only booleans are allowed in &&, int\\|null given on the left side\\.$#"
+			count: 1
+			path: api/onboarding---.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/onboarding---.php
+
+		-
+			message: "#^Variable \\$domains in empty\\(\\) always exists and is not falsy\\.$#"
+			count: 1
+			path: api/onboarding---.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 8
+			path: api/personal-goal-setup---.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/personal-goal-setup---.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: api/pyri-book-detail---.php
+
+		-
+			message: "#^Only booleans are allowed in &&, mixed given on the right side\\.$#"
+			count: 1
+			path: api/pyri-book-detail---.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, int given\\.$#"
+			count: 1
+			path: api/pyri-book-detail---.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, int\\|null given\\.$#"
+			count: 3
+			path: api/pyri-book-detail---.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 2
+			path: api/pyri-book-detail---.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 6
+			path: api/reading-interface---.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 86
+			path: api/reading-interface---.php
+
+		-
+			message: "#^Empty array passed to foreach\\.$#"
+			count: 1
+			path: api/reading-interface---.php
+
+		-
+			message: "#^Offset 'page_number' on \\*NEVER\\* on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/reading-interface---.php
+
+		-
+			message: "#^Offset 'word_count' on \\*NEVER\\* on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: api/reading-interface---.php
+
+		-
+			message: "#^Only booleans are allowed in &&, mixed given on the left side\\.$#"
+			count: 1
+			path: api/reading-interface---.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 2
+			path: api/reading-interface---.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, int given\\.$#"
+			count: 1
+			path: api/reading-interface---.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, int given\\.$#"
+			count: 1
+			path: api/reading-interface---.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 10
+			path: api/reading-interface---.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 6
+			path: api/research-creator---.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 2
+			path: api/research-creator---.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, mixed given\\.$#"
+			count: 1
+			path: api/research-creator---.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 2
+			path: api/research-creator---writing-projects.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 3
+			path: api/research-creator---writing-projects.php
+
+		-
+			message: "#^Only booleans are allowed in &&, float\\|int\\|string given on the right side\\.$#"
+			count: 6
+			path: api/research-creator---writing-projects.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/research-creator---writing-projects.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, mixed given\\.$#"
+			count: 1
+			path: api/research-creator---writing-projects.php
+
+		-
+			message: "#^Variable \\$count_params in empty\\(\\) always exists and is not falsy\\.$#"
+			count: 1
+			path: api/research-creator---writing-projects.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 5
+			path: api/research-creator---writing-search.php
+
+		-
+			message: "#^Variable \\$relevance_case might not be defined\\.$#"
+			count: 1
+			path: api/research-creator---writing-search.php
+
+		-
+			message: "#^Variable \\$relevance_params might not be defined\\.$#"
+			count: 1
+			path: api/research-creator---writing-search.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 3
+			path: api/security-monitor.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, int\\|null given\\.$#"
+			count: 4
+			path: api/security-monitor.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string\\|null given\\.$#"
+			count: 1
+			path: api/security-monitor.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/settings-ai-companion---.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, int\\|null given\\.$#"
+			count: 2
+			path: api/settings-ai-companion---.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: api/settings-ai-companion---.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 2
+			path: api/settings-notification---.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/settings-notification---.php
+
+		-
+			message: "#^Variable \\$errors in empty\\(\\) always exists and is not falsy\\.$#"
+			count: 1
+			path: api/settings-notification---.php
+
+		-
+			message: "#^Variable \\$errors in empty\\(\\) is never defined\\.$#"
+			count: 1
+			path: api/settings-notification---.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: api/settings-user-profile-preferences---.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 16
+			path: api/settings-user-profile-preferences---.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/settings-user-profile-preferences---.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 2
+			path: api/settings-user-profile-preferences---.php
+
+		-
+			message: "#^Variable \\$dblink might not be defined\\.$#"
+			count: 3
+			path: api/settings-user-profile-preferences---.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: api/shared/asset-versioning.inc.php
+
+		-
+			message: "#^Constant COGNITO_CLIENT_ID not found\\.$#"
+			count: 2
+			path: api/shared/cognito-token-verifier.inc.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 7
+			path: api/shared/cognito-token-verifier.inc.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/shared/cognito-token-verifier.inc.php
+
+		-
+			message: "#^Only booleans are allowed in an elseif condition, string\\|null given\\.$#"
+			count: 1
+			path: api/shared/cognito-token-verifier.inc.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, mixed given\\.$#"
+			count: 6
+			path: api/shared/cognito-token-verifier.inc.php
+
+		-
+			message: "#^Property CognitoTokenVerifier\\:\\:\\$jwks_cache_ttl is never read, only written\\.$#"
+			count: 1
+			path: api/shared/cognito-token-verifier.inc.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 1
+			path: api/shared/db.inc.php
+
+		-
+			message: "#^Empty array passed to foreach\\.$#"
+			count: 1
+			path: api/shared/db.inc.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/shared/db.inc.php
+
+		-
+			message: "#^Parameter \\#2 \\$value of function ini_set expects string, int given\\.$#"
+			count: 2
+			path: api/shared/db.inc.php
+
+		-
+			message: "#^Unreachable statement \\- code above always terminates\\.$#"
+			count: 1
+			path: api/shared/db.inc.php
+
+		-
+			message: "#^Variable \\$params might not be defined\\.$#"
+			count: 1
+			path: api/shared/db.inc.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 2
+			path: api/shared/email-validator.inc.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 1
+			path: api/shared/email-validator.inc.php
+
+		-
+			message: "#^Offset 'errors' on array\\{valid\\: false, email\\: string, normalized\\: string, errors\\: array\\{\\}, warnings\\: array\\{\\}\\|array\\{0\\: non\\-falsy\\-string, 1\\?\\: non\\-falsy\\-string, 2\\?\\: 'Email starts with…'\\}, suggestions\\: array\\{\\}\\|array\\{array\\{type\\: 'typo', message\\: non\\-falsy\\-string, suggested_email\\: non\\-falsy\\-string\\}\\}, mx_valid\\: bool\\} in empty\\(\\) always exists and is always falsy\\.$#"
+			count: 1
+			path: api/shared/email-validator.inc.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: api/shared/event_logger.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, array\\|null given\\.$#"
+			count: 1
+			path: api/shared/event_logger.php
+
+		-
+			message: "#^Parameter \\#2 \\$timestamp of function date expects int\\|null, float given\\.$#"
+			count: 1
+			path: api/shared/event_logger.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: api/shared/http-methods.inc.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, string\\|null given\\.$#"
+			count: 1
+			path: api/shared/ip-rate-limiter.inc.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string\\|null given\\.$#"
+			count: 1
+			path: api/shared/ip-rate-limiter.inc.php
+
+		-
+			message: "#^Casting to int something that's already int\\.$#"
+			count: 1
+			path: api/shared/jwt-auth.inc.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 1
+			path: api/shared/jwt-auth.inc.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, int\\|null given\\.$#"
+			count: 1
+			path: api/shared/jwt-auth.inc.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, string\\|null given\\.$#"
+			count: 2
+			path: api/shared/jwt-auth.inc.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: api/shared/jwt-auth.inc.php
+
+		-
+			message: "#^Parameter \\#1 \\$min of function mt_rand expects int, float given\\.$#"
+			count: 1
+			path: api/shared/retry_helpers.php
+
+		-
+			message: "#^Parameter \\#2 \\$max of function mt_rand expects int, float given\\.$#"
+			count: 1
+			path: api/shared/retry_helpers.php
+
+		-
+			message: "#^Parameter \\#2 \\$value of function ini_set expects string, int given\\.$#"
+			count: 2
+			path: api/shared/session-config.inc.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 1
+			path: api/shared/test-auth-bypass.inc.php
+
+		-
+			message: "#^Ternary operator condition is always false\\.$#"
+			count: 1
+			path: api/shared/test-auth-bypass.inc.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: api/shared/transaction_helpers.php
+
+		-
+			message: "#^Call to method PDO\\:\\:rollBack\\(\\) with incorrect case\\: rollback$#"
+			count: 1
+			path: api/shared/transaction_helpers.php
+
+		-
+			message: "#^Constant DB_USERNAME not found\\.$#"
+			count: 1
+			path: api/shared/transaction_helpers.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 1
+			path: api/shared/transaction_helpers.php
+
+		-
+			message: "#^Else branch is unreachable because previous condition is always true\\.$#"
+			count: 2
+			path: api/shared/transaction_helpers.php
+
+		-
+			message: "#^Instanceof between PDO and PDO will always evaluate to true\\.$#"
+			count: 4
+			path: api/shared/transaction_helpers.php
+
+		-
+			message: "#^Negated boolean expression is always false\\.$#"
+			count: 1
+			path: api/shared/transaction_helpers.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, PDO given\\.$#"
+			count: 1
+			path: api/shared/transaction_helpers.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, string\\|null given\\.$#"
+			count: 1
+			path: api/shared/transaction_helpers.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, Exception\\|null given\\.$#"
+			count: 1
+			path: api/shared/transaction_helpers.php
+
+		-
+			message: "#^Undefined variable\\: \\$dblink$#"
+			count: 2
+			path: api/shared/transaction_helpers.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: api/shared/writing-workspace-content.inc.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 9
+			path: api/shared/writing-workspace-content.inc.php
+
+		-
+			message: "#^Offset 1 on array\\{0\\: string, 1\\: non\\-empty\\-string\\|numeric\\-string, 2\\?\\: non\\-falsy\\-string&numeric\\-string, 3\\?\\: numeric\\-string\\} in isset\\(\\) always exists and is not nullable\\.$#"
+			count: 1
+			path: api/shared/writing-workspace-content.inc.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: api/shared/writing-workspace-db.inc.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 4
+			path: api/shared/writing-workspace-db.inc.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 6
+			path: api/shared/writing-workspace-validation.inc.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 5
+			path: api/shared/writing-workspace-validation.inc.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 5
+			path: api/study-plan---.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 11
+			path: api/study-plan---.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 1
+			path: api/user-onboarding-status.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, int\\|null given\\.$#"
+			count: 1
+			path: api/user-onboarding-status.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, int\\|null given\\.$#"
+			count: 1
+			path: api/writing-workspace---autosave.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: api/writing-workspace---autosave.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, mixed given\\.$#"
+			count: 2
+			path: api/writing-workspace---autosave.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 2
+			path: api/writing-workspace---content.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 1
+			path: api/writing-workspace---content.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, array\\|null given\\.$#"
+			count: 1
+			path: api/writing-workspace---content.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 3
+			path: api/writing-workspace---content.php
+
+		-
+			message: "#^Anonymous function has an unused use \\$user_id\\.$#"
+			count: 1
+			path: api/writing-workspace---history.php
+
+		-
+			message: "#^Only booleans are allowed in &&, mixed given on the right side\\.$#"
+			count: 1
+			path: api/writing-workspace---history.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 2
+			path: api/writing-workspace---history.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, float\\|int\\|string\\|null given\\.$#"
+			count: 1
+			path: api/writing-workspace---history.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, mixed given\\.$#"
+			count: 2
+			path: api/writing-workspace---history.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 1
+			path: api/writing-workspace---outline.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 2
+			path: api/writing-workspace---outline.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, array\\|null given\\.$#"
+			count: 1
+			path: api/writing-workspace---project.php
+
+		-
+			message: "#^Call to function is_array\\(\\) with non\\-empty\\-array will always evaluate to true\\.$#"
+			count: 1
+			path: components/BookContentParser.php
+
+		-
+			message: "#^Casting to int something that's already int\\.$#"
+			count: 1
+			path: components/BookContentParser.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 27
+			path: components/BookContentParser.php
+
+		-
+			message: "#^Else branch is unreachable because ternary operator condition is always true\\.$#"
+			count: 1
+			path: components/BookContentParser.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, BookParserInterface\\|null given\\.$#"
+			count: 1
+			path: components/BookContentParser.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string given\\.$#"
+			count: 1
+			path: components/BookContentParser.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: components/BookContentParser.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 1
+			path: components/CircuitBreaker.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 3
+			path: components/HighlightsProcessing.php
+
+		-
+			message: "#^Only booleans are allowed in &&, mixed given on the left side\\.$#"
+			count: 1
+			path: components/HighlightsProcessing.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, array\\|null given\\.$#"
+			count: 1
+			path: components/HighlightsProcessing.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string given\\.$#"
+			count: 1
+			path: components/HighlightsProcessing.php
+
+		-
+			message: "#^Comparison operation \"\\>\" between \\(array\\|float\\|int\\) and 0 results in an error\\.$#"
+			count: 1
+			path: components/QueueMetrics.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 1
+			path: components/QueueMetrics.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: components/auth/ResourceAccessControl.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 4
+			path: components/auth/ResourceAccessControl.php
+
+		-
+			message: "#^Property ResourceAccessControl\\:\\:\\$rateLimitCache is never read, only written\\.$#"
+			count: 1
+			path: components/auth/ResourceAccessControl.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: components/auth/ResourceAccessControl.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string\\|null given\\.$#"
+			count: 1
+			path: components/journey2/BehavioralSignalService.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string given\\.$#"
+			count: 1
+			path: components/journey2/DSPyClient.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: components/journey2/DSPyClient.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string given\\.$#"
+			count: 2
+			path: components/journey2/LatticeClient.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: components/journey2/LatticeClient.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 2
+			path: components/journey2/PostHogService.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 2
+			path: components/journey2/SessionService.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 10
+			path: components/journey2/SessionService.php
+
+		-
+			message: "#^Method Pyri\\\\Journey2\\\\SessionService\\:\\:recordLatticeWriteFailures\\(\\) is unused\\.$#"
+			count: 1
+			path: components/journey2/SessionService.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, array\\|null given\\.$#"
+			count: 6
+			path: components/journey2/SessionService.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, array\\|null given\\.$#"
+			count: 1
+			path: components/journey2/SessionService.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, mixed given\\.$#"
+			count: 1
+			path: components/journey2/SessionService.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 2
+			path: components/journey2/SessionService.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, array\\|null given\\.$#"
+			count: 1
+			path: components/journey2/SketchService.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, array\\|null given\\.$#"
+			count: 1
+			path: components/journey2/SketchService.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: components/journey2/SketchService.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, array\\|null given\\.$#"
+			count: 3
+			path: components/journey2/TranscriptService.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 2
+			path: components/journey2/TranscriptService.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: components/parsers/MobiParser.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 3
+			path: components/parsers/MobiParser.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 21
+			path: components/parsers/PdfParser.php
+
+		-
+			message: "#^Offset 'page_ranges' on array\\{chapter_number\\: int\\<1, max\\>, content\\: string, word_count\\: int\\} in isset\\(\\) does not exist\\.$#"
+			count: 1
+			path: components/parsers/PdfParser.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, int\\|null given\\.$#"
+			count: 1
+			path: components/parsers/PdfParser.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string\\|null given\\.$#"
+			count: 2
+			path: components/parsers/PdfParser.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: components/parsers/TextParser.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 7
+			path: components/parsers/TextParser.php
+
+		-
+			message: "#^Call to function array_search\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 2
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Comparison operation \"\\<\" between 0 and 3 is always true\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Comparison operation \"\\>\" between 0 and 0 is always false\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Comparison operation \"\\>\" between int\\<1, max\\> and 0 is always true\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Comparison operation \"\\>\\=\" between 0\\|1 and 3 is always false\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 35
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Method AnnotationTextMatcher\\:\\:findChaptersContainingPage\\(\\) is unused\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Method AnnotationTextMatcher\\:\\:getPageBoundaries\\(\\) is unused\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Method AnnotationTextMatcher\\:\\:getPageContext\\(\\) is unused\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Method AnnotationTextMatcher\\:\\:matchAnnotationInPage\\(\\) is unused\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Method AnnotationTextMatcher\\:\\:searchInChapter\\(\\) invoked with 3 parameters, 2 required\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Method AnnotationTextMatcher\\:\\:searchInPageContext\\(\\) is unused\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Offset 'id' on array\\{id\\: mixed, text\\: string, original\\: mixed\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Only booleans are allowed in &&, AnnotationParserInterface\\|null given on the left side\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Only booleans are allowed in &&, array\\<string, mixed\\>\\|null given on the left side\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Only booleans are allowed in &&, array\\|null given on the left side\\.$#"
+			count: 3
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Only booleans are allowed in &&, mixed given on the right side\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Only booleans are allowed in &&, string\\|null given on the right side\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, array\\|null given\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 8
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, array\\<int, \\(int\\|string\\)\\>\\|null given\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, DOMElement\\|null given\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, array\\<int, \\(float\\|int\\|string\\)\\>\\|null given\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, array\\<int, \\(int\\|string\\)\\>\\|null given\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, array\\|null given\\.$#"
+			count: 4
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, mixed given\\.$#"
+			count: 7
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string\\|null given\\.$#"
+			count: 2
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Right side of \\|\\| is always false\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Strict comparison using \\=\\=\\= between null and null will always evaluate to true\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Variable \\$nodeJsResults in empty\\(\\) always exists and is not falsy\\.$#"
+			count: 1
+			path: components/parsers/notes/AnnotationTextMatcher.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 5
+			path: components/parsers/notes/GooglePlayBooksParser.php
+
+		-
+			message: "#^Only booleans are allowed in &&, mixed given on the left side\\.$#"
+			count: 1
+			path: components/parsers/notes/GooglePlayBooksParser.php
+
+		-
+			message: "#^Only booleans are allowed in &&, mixed given on the right side\\.$#"
+			count: 1
+			path: components/parsers/notes/GooglePlayBooksParser.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 2
+			path: components/parsers/notes/GooglePlayBooksParser.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, array\\<string, int\\|string\\>\\|null given\\.$#"
+			count: 1
+			path: components/parsers/notes/GooglePlayBooksParser.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, array\\<string, int\\|string\\>\\|null given\\.$#"
+			count: 1
+			path: components/parsers/notes/GooglePlayBooksParser.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, array\\|null given\\.$#"
+			count: 1
+			path: components/parsers/notes/GooglePlayBooksParser.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, mixed given\\.$#"
+			count: 4
+			path: components/parsers/notes/GooglePlayBooksParser.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 8
+			path: components/parsers/notes/KindleNotebookParser.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, array\\<string, int\\|string\\>\\|null given\\.$#"
+			count: 1
+			path: components/parsers/notes/KindleNotebookParser.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, mixed given\\.$#"
+			count: 1
+			path: components/parsers/notes/KindleNotebookParser.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, array\\<string, int\\|string\\>\\|null given\\.$#"
+			count: 1
+			path: components/parsers/notes/KindleNotebookParser.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, mixed given\\.$#"
+			count: 1
+			path: components/parsers/notes/KindleNotebookParser.php
+
+		-
+			message: "#^Strict comparison using \\!\\=\\= between int and null will always evaluate to true\\.$#"
+			count: 1
+			path: components/parsers/notes/KindleNotebookParser.php
+
+		-
+			message: "#^Strict comparison using \\=\\=\\= between 'location' and 'location' will always evaluate to true\\.$#"
+			count: 1
+			path: components/parsers/notes/KindleNotebookParser.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 1
+			path: components/parsers/robust/AnchorProcessor.php
+
+		-
+			message: "#^Method AnchorProcessor\\:\\:anchorExists\\(\\) is unused\\.$#"
+			count: 1
+			path: components/parsers/robust/AnchorProcessor.php
+
+		-
+			message: "#^Offset 1 on array\\{string, string, string, string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: components/parsers/robust/AnchorProcessor.php
+
+		-
+			message: "#^Offset 2 on array\\{string, non\\-falsy\\-string, string, string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: components/parsers/robust/AnchorProcessor.php
+
+		-
+			message: "#^Offset 3 on array\\{string, string, string, string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: components/parsers/robust/AnchorProcessor.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string given\\.$#"
+			count: 1
+			path: components/parsers/robust/AnchorProcessor.php
+
+		-
+			message: "#^Property AnchorProcessor\\:\\:\\$processedAnchors is never read, only written\\.$#"
+			count: 1
+			path: components/parsers/robust/AnchorProcessor.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: components/parsers/robust/ContentIterator.php
+
+		-
+			message: "#^Comparison operation \"\\>\" between int\\<1, max\\> and 0 is always true\\.$#"
+			count: 3
+			path: components/parsers/robust/ContentIterator.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 16
+			path: components/parsers/robust/ContentIterator.php
+
+		-
+			message: "#^Only booleans are allowed in &&, string given on the left side\\.$#"
+			count: 3
+			path: components/parsers/robust/ContentIterator.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, string\\|null given\\.$#"
+			count: 1
+			path: components/parsers/robust/ContentIterator.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string\\|null given\\.$#"
+			count: 5
+			path: components/parsers/robust/ContentIterator.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: components/parsers/robust/ContentIterator.php
+
+		-
+			message: "#^Call to an undefined method DOMNode\\:\\:getAttribute\\(\\)\\.$#"
+			count: 12
+			path: components/parsers/robust/EPUBStructureAnalyzer.php
+
+		-
+			message: "#^Call to an undefined method DOMNode\\:\\:hasAttribute\\(\\)\\.$#"
+			count: 2
+			path: components/parsers/robust/EPUBStructureAnalyzer.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 2
+			path: components/parsers/robust/EPUBStructureAnalyzer.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 11
+			path: components/parsers/robust/EPUBStructureAnalyzer.php
+
+		-
+			message: "#^Method EPUBStructureAnalyzer\\:\\:extractFilesFromGuide\\(\\) is unused\\.$#"
+			count: 1
+			path: components/parsers/robust/EPUBStructureAnalyzer.php
+
+		-
+			message: "#^Method EPUBStructureAnalyzer\\:\\:extractFilesFromNavMap\\(\\) is unused\\.$#"
+			count: 1
+			path: components/parsers/robust/EPUBStructureAnalyzer.php
+
+		-
+			message: "#^Only booleans are allowed in &&, DOMNode\\|null given on the left side\\.$#"
+			count: 2
+			path: components/parsers/robust/EPUBStructureAnalyzer.php
+
+		-
+			message: "#^Only booleans are allowed in &&, string\\|null given on the left side\\.$#"
+			count: 1
+			path: components/parsers/robust/EPUBStructureAnalyzer.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, DOMNode\\|null given\\.$#"
+			count: 1
+			path: components/parsers/robust/EPUBStructureAnalyzer.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string\\|null given\\.$#"
+			count: 1
+			path: components/parsers/robust/EPUBStructureAnalyzer.php
+
+		-
+			message: "#^Property EPUBStructureAnalyzer\\:\\:\\$epubPath is never read, only written\\.$#"
+			count: 1
+			path: components/parsers/robust/EPUBStructureAnalyzer.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 2
+			path: components/parsers/robust/EPUBStructureAnalyzer.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 8
+			path: components/parsers/robust/HTMLNormalizer.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, DOMElement\\|null given\\.$#"
+			count: 1
+			path: components/parsers/robust/HTMLNormalizer.php
+
+		-
+			message: "#^Property HTMLNormalizer\\:\\:\\$preserveTags is never read, only written\\.$#"
+			count: 1
+			path: components/parsers/robust/HTMLNormalizer.php
+
+		-
+			message: "#^Offset 1 on array\\{string, string, non\\-empty\\-string, string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: components/parsers/robust/MediaHandler.php
+
+		-
+			message: "#^Offset 3 on array\\{string, string, non\\-empty\\-string, string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: components/parsers/robust/MediaHandler.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, int\\|null given\\.$#"
+			count: 1
+			path: components/parsers/robust/MediaHandler.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 2
+			path: components/parsers/robust/MediaHandler.php
+
+		-
+			message: "#^Call to function array_keys\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 1
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Call to function in_array\\(\\) requires parameter \\#3 to be set\\.$#"
+			count: 2
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Comparison operation \"\\>\" between int\\<1, max\\> and 0 is always true\\.$#"
+			count: 1
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 41
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Dynamic call to static method RobustEpubParser\\:\\:isGenericTitle\\(\\)\\.$#"
+			count: 4
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Method RobustEpubParser\\:\\:convertToChapterRelativePositions\\(\\) is unused\\.$#"
+			count: 1
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Offset 'author' on array\\<'contributor'\\|'coverage'\\|'creator'\\|'date'\\|'description'\\|'format'\\|'identifier'\\|'language'\\|'publisher'\\|'relation'\\|'rights'\\|'source'\\|'subject'\\|'title'\\|'type', array\\<int\\<0, max\\>, string\\>\\|string\\> in isset\\(\\) does not exist\\.$#"
+			count: 1
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Offset 'source_file' on array\\{chapter_number\\: int, chapter_title\\: mixed, content\\: non\\-falsy\\-string, level\\: mixed, source_file\\: string, anchors\\: mixed, page_ranges\\: array\\} in isset\\(\\) always exists and is not nullable\\.$#"
+			count: 1
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Offset 1 on array\\{string, string, numeric\\-string, non\\-falsy\\-string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Offset 1 on array\\{string, string, numeric\\-string, numeric\\-string, non\\-falsy\\-string\\} on left side of \\?\\? always exists and is not nullable\\.$#"
+			count: 1
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Only booleans are allowed in &&, string\\|null given on the left side\\.$#"
+			count: 3
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, array\\|null given\\.$#"
+			count: 2
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, DOMNode\\|null given\\.$#"
+			count: 1
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, array\\|null given\\.$#"
+			count: 2
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string\\|null given\\.$#"
+			count: 1
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Parameter \\#1 \\$number of method RobustEpubParser\\:\\:numberToRoman\\(\\) expects int, string given\\.$#"
+			count: 1
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Property RobustEpubParser\\:\\:\\$debugMode is never read, only written\\.$#"
+			count: 1
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: components/parsers/robust/RobustEpubParser.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 12
+			path: components/parsers/robust/TOCBuilder.php
+
+		-
+			message: "#^Only booleans are allowed in &&, string given on the left side\\.$#"
+			count: 1
+			path: components/parsers/robust/TOCBuilder.php
+
+		-
+			message: "#^Only booleans are allowed in an elseif condition, string given\\.$#"
+			count: 1
+			path: components/parsers/robust/TOCBuilder.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, int\\|string\\|null given\\.$#"
+			count: 1
+			path: components/parsers/robust/TOCBuilder.php
+
+		-
+			message: "#^Only booleans are allowed in an if condition, string\\|null given\\.$#"
+			count: 1
+			path: components/parsers/robust/TOCBuilder.php
+
+		-
+			message: "#^Property TOCBuilder\\:\\:\\$seenHrefs is never read, only written\\.$#"
+			count: 1
+			path: components/parsers/robust/TOCBuilder.php
+
+		-
+			message: "#^Property TOCBuilder\\:\\:\\$seenTitles is never read, only written\\.$#"
+			count: 1
+			path: components/parsers/robust/TOCBuilder.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: components/parsers/robust/TOCBuilder.php
+
+		-
+			message: "#^Only booleans are allowed in a negated boolean, mixed given\\.$#"
+			count: 1
+			path: components/queue/BackgroundJobQueue.php
+
+		-
+			message: "#^Constant ComprehensionScoreCalculator\\:\\:API_TIMEOUT is unused\\.$#"
+			count: 1
+			path: components/scoring/ComprehensionScoreCalculator.php
+
+		-
+			message: "#^Constant ComprehensionScoreCalculator\\:\\:BLOOM_NAME_TO_LEVEL is unused\\.$#"
+			count: 1
+			path: components/scoring/ComprehensionScoreCalculator.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 1
+			path: components/scoring/ComprehensionScoreCalculator.php
+
+		-
+			message: "#^Only booleans are allowed in \\|\\|, string given on the left side\\.$#"
+			count: 1
+			path: components/scoring/EngagementScoreCalculator.php
+
+		-
+			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
+			count: 1
+			path: components/scoring/EngagementScoreCalculator.php
+
+		-
+			message: "#^Constant TextChunker\\:\\:MAX_SENTENCE_WORDS is unused\\.$#"
+			count: 1
+			path: components/text/TextChunker.php
+
+		-
+			message: "#^Construct empty\\(\\) is not allowed\\. Use more strict comparison\\.$#"
+			count: 6
+			path: components/text/TextChunker.php
+
+		-
+			message: "#^Only booleans are allowed in a ternary operator condition, int\\<0, 1\\> given\\.$#"
+			count: 1
+			path: components/text/TextChunker.php

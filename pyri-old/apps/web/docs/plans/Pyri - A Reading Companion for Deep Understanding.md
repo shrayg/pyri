@@ -1,0 +1,11 @@
+# Pyri, a companion for deep reading
+
+I built Pyri because deep reading changed my life.  Deep reading is where inference, empathy, critical thinking, and contemplation converge, where the reader leaves themselves behind and returns to their own thinking transformed. In an age where distraction and efficiency compete with depth, this capacity is eroding, and with it our ability to lead a contemplative life. Pyri is a reading companion designed to rekindle and enrich it.
+
+Deep reading draws on many processes at once: vocabulary, argument structure, background knowledge, inference, perspective-taking. People read deeply when these processes **work in concert, a symphony of cognition, when insights accumulate into a coherent whole rather than scattered fragments**. When the notes don't resonate, when the insights scatter, readers drift to the surface and stay there.
+
+Pyri uses AI to help the reader find the harmony and flow: not to summarize, not to replace the struggle, but to **make the struggle productive**. The book stays at the center. The effort stays with the reader. Pyri handles the friction that gets in the way of thinking, the searching for connections, the organizing, the reviewing, so the reader can do the real cognitive work: constructing meaning and integrating it with what they already bring.
+
+What deep reading builds in the mind are **circuits, mental models of connected ideas**.  As the reader reads, Pyri quietly builds a graph of the reader's evolving understanding. This opens a question we find genuinely exciting: can the rich mathematics of graph theory help us see what integration looks like, measure it, and know where it is missing? An expert's comprehension appears densely cross-linked across domains; a novice's tends to fragment into isolated clusters. Pyri attempts to measure this difference and target it, identifying the specific connection that, once built, may transform scattered understanding into integrated comprehension.
+
+Pyri is being built today. The reader reads, annotates, and converses with a companion that **maps their growing understanding and surfaces the questions worth struggling with**. I would be grateful for the chance to show you where we are in a few months.

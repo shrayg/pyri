@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing & Subscription - Pyri</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../assets/css/custom-style.css">
+</head>
+
+<body class="bg-gray-light">
+    <header class="app-header bg-white sticky-top shadow-sm">
+        <div class="container-xxl px-4">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <!-- Logo on the left -->
+                <a href="./home-app-user.html" class="text-nowrap logo-img">
+                    <img src="../assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo" height="32">
+                </a>
+                <!-- Right side - User Profile Dropdown -->
+                <div class="d-flex align-items-center gap-4">
+                    <a href="home-app-user.html" class="text-link" title="Home">
+                        <i class="ti ti-home fs-5"></i>
+                    </a>
+                    <div class="dropdown">
+                        <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="profile-image-wrapper progress-25">
+                                <img src="../assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+                            </div>
+                        </div>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <!-- Profile Header -->
+                            <div class="p-3">
+                                <h6 class="mb-0 fw-semibold">User Profile</h6>
+                            </div>
+                            <!-- User Info Section -->
+                            <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                                <img src="../assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+                                <div class="ms-3">
+                                    <h6 class="mb-1 fw-semibold">Mathew Anderson</h6>
+                                    <small class="text-muted d-flex align-items-center gap-1">
+                                        <i class="ti ti-mail"></i> info@modernize.com
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                                <small class="text-muted">Profile 30% complete</small>
+                                <span>&#8212;</span>
+                                <a href="./personal-goal-setup.html" class="small text-link text-decoration-none">Complete now</a>
+                            </div>
+                            <!-- Menu Items -->
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                                <i class="ti ti-user"></i>
+                                <span>My Profile</span>
+                            </a>
+                            <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                                <i class="ti ti-settings"></i>
+                                <span>Settings</span>
+                            </a>
+                            <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                                <i class="ti ti-chart-line"></i>
+                                <span>Analytics</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="./index.html">
+                                <i class="ti ti-logout"></i>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="container-xxl p-4 mb-4">
+        <!-- Tabs Navigation -->
+        <div class="bg-white p-3 rounded-2 mb-4">
+            <ul class="nav nav-pills" id="settingsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-user-profile-preferences.html" role="tab">Profile</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-notification.html" role="tab">Notification</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-integrations-hub.html" role="tab">Integrations</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="./settings-ai-companion.html" role="tab">AI Companion</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link active" href="./settings-billing-subscription.html" role="tab">Billing</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Section 1: Plan Overview -->
+        <div class="bg-white rounded-3 card p-4 mb-4">
+            <div class="card-header d-flex align-items-center justify-content-between mb-3">
+                <h5 class="card-title d-flex align-items-center">
+                    <i class="ti ti-credit-card me-2"></i>Current Plan
+                </h5>
+            </div>
+            
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-md-between">
+                <div>
+                    <div class="d-flex align-items-center mb-2">
+                        <span class="fs-4 fw-bold">Professional</span>
+                        <span class="badge badge-notes concept ms-3 px-2 py-1 rounded-pill small fw-medium bg-primary bg-opacity-10 text-primary">Annual</span>
+                    </div>
+                    <p class="mb-2">$15.99 per month, billed annually ($191.88/year)</p>
+                    <p class="small text-muted">Next billing date: <span class="fw-medium">October 15, 2025</span></p>
+                </div>
+                
+                <div class="mt-4 mt-md-0">
+                    <button class="btn btn-blue-light btn-pyri">
+                        Change Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Usage Metrics -->
+        <div class="bg-white rounded-3 card p-4 mb-4">
+            <div class="card-header d-flex align-items-center justify-content-between mb-3">
+                <h5 class="card-title d-flex align-items-center">
+                    <i class="ti ti-chart-bar me-2"></i>Usage Metrics
+                </h5>
+            </div>
+            <p class="text-muted mb-4">Your resource usage for the current billing period</p>
+            
+            <div class="row g-4">
+                <!-- Highlight Volume -->
+                <div class="col-md-4">
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between">
+                            <p class="small fw-medium">Highlight Volume</p>
+                            <p class="small text-muted">1,245 / 5,000</p>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <p class="small text-muted mt-1">25% used</p>
+                    </div>
+                </div>
+                
+                <!-- AI Chat Credits -->
+                <div class="col-md-4">
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between">
+                            <p class="small fw-medium">AI Chat Credits</p>
+                            <p class="small text-muted">350 / 500</p>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 70%" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <p class="small text-muted mt-1">70% used</p>
+                    </div>
+                </div>
+                
+                <!-- Team Seats -->
+                <div class="col-md-4">
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between">
+                            <p class="small fw-medium">Team Seats</p>
+                            <p class="small text-muted">1 / 1</p>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <p class="small text-muted mt-1">100% used <a href="#" class="text-link ms-1">Upgrade for team access</a></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Usage reset information -->
+            <p class="small text-muted mt-4">Usage metrics reset on your next billing date. Unused credits do not roll over.</p>
+        </div>
+
+        <!-- Section 3: Invoice History -->
+        <div class="bg-white rounded-3 card p-4 mb-4">
+            <div class="card-header d-flex align-items-center justify-content-between mb-3">
+                <h5 class="card-title d-flex align-items-center">
+                    <i class="ti ti-receipt me-2"></i>Invoice History
+                </h5>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table">
+                    <thead class="bg-light">
+                        <tr>
+                            <th scope="col" class="text-uppercase small fw-medium text-muted">Date</th>
+                            <th scope="col" class="text-uppercase small fw-medium text-muted">Invoice ID</th>
+                            <th scope="col" class="text-uppercase small fw-medium text-muted">Amount</th>
+                            <th scope="col" class="text-uppercase small fw-medium text-muted">Status</th>
+                            <th scope="col" class="text-uppercase small fw-medium text-muted text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-nowrap">Oct 15, 2024</td>
+                            <td class="text-nowrap">INV-2024-1015</td>
+                            <td class="text-nowrap">$191.88</td>
+                            <td class="text-nowrap">
+                                <span class="badge badge-light bg-green-light">Paid</span>
+                            </td>
+                            <td class="text-end">
+                                <a href="#" class="text-primary">Download</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-nowrap">Oct 15, 2023</td>
+                            <td class="text-nowrap">INV-2023-1015</td>
+                            <td class="text-nowrap">$179.88</td>
+                            <td class="text-nowrap">
+                                <span class="badge badge-light bg-green-light">Paid</span>
+                            </td>
+                            <td class="text-end">
+                                <a href="#" class="text-primary">Download</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-nowrap">Oct 10, 2023</td>
+                            <td class="text-nowrap">INV-2023-1010</td>
+                            <td class="text-nowrap">$179.88</td>
+                            <td class="text-nowrap">
+                                <span class="badge badge-notes warning">Failed</span>
+                            </td>
+                            <td class="text-end">
+                                <span class="text-muted">N/A</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 4: Payment Method -->
+        <div class="bg-white rounded-3 card p-4 mb-4">
+            <div class="card-header d-flex align-items-center justify-content-between mb-3">
+                <h5 class="card-title d-flex align-items-center">
+                    <i class="ti ti-wallet me-2"></i>Payment Method
+                </h5>
+            </div>
+            
+            <div class="d-flex align-items-start justify-content-between">
+                <div class="d-flex align-items-center">
+                    <!-- Card Icon -->
+                    <div class="flex-shrink-0 me-3">
+                        <svg class="h-10 w-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                            <path fill="#ff9800" d="M32 10A14 14 0 1 0 32 38A14 14 0 1 0 32 10Z"></path>
+                            <path fill="#d50000" d="M16 10A14 14 0 1 0 16 38A14 14 0 1 0 16 10Z"></path>
+                            <path fill="#ff3d00" d="M18,24c0,4.755,2.376,8.95,6,11.48c3.624-2.53,6-6.725,6-11.48s-2.376-8.95-6-11.48 C20.376,15.05,18,19.245,18,24z"></path>
+                        </svg>
+                    </div>
+                    <!-- Card Info -->
+                    <div>
+                        <p class="small fw-medium">Mastercard ending in 4832</p>
+                        <p class="small text-muted">Expires 05/2026</p>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary btn-pyri">
+                    Update Payment Method
+                </button>
+            </div>
+        </div>
+
+        <!-- Cancel Subscription Link -->
+        <div class="text-center pt-2">
+            <a href="#" class="text-link  text-muted">Cancel subscription</a>
+        </div>
+    </main>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+</body>
+</html> 

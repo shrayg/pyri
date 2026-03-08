@@ -1,0 +1,124 @@
+RewriteEngine On
+
+# Security - Block access to protected directories (only /api/ and /s3/ should be accessible)
+# Block access to config directory (contains sensitive configuration)
+RewriteRule ^config/ - [F,L]
+
+# Block access to log directory (contains system logs)
+RewriteRule ^log/ - [F,L]
+
+# Block access to test directory (contains test scripts)
+RewriteRule ^test/ - [F,L]
+
+# Block access to books directory (protected content - must be served through API)
+RewriteRule ^books/ - [F,L]
+
+# Block access to uploads directory (user-generated content - must be served through API)
+RewriteRule ^uploads/ - [F,L]
+
+# Block access to vendor directory (Composer dependencies)
+RewriteRule ^vendor/ - [F,L]
+
+# Block access to node_modules directory (Node.js dependencies)
+RewriteRule ^node_modules/ - [F,L]
+
+# Block access to design-template directory (development files)
+RewriteRule ^design-template/ - [F,L]
+
+# Block access to sitemap directory (project documentation)
+RewriteRule ^sitemap/ - [F,L]
+
+# Block access to any hidden files/directories (starting with .)
+RewriteRule ^\.(.*)$ - [F,L]
+
+# Block access to sensitive file types
+RewriteRule \.(sql|md|log|sh|json|lock)$ - [F,L]
+
+# Maintenance Mode - CHECK FIRST BEFORE ANY OTHER RULES
+# Check if maintenance flag file exists
+RewriteCond %{DOCUMENT_ROOT}/pyri/maintenance.flag -f
+# Don't redirect if already accessing maintenance page (clean URL)
+RewriteCond %{REQUEST_URI} !^/pyri/maintenance/?$
+# Don't redirect if accessing the actual maintenance file
+RewriteCond %{REQUEST_URI} !^/pyri/s3/maintenance\.html$
+# Don't redirect assets needed for maintenance page
+RewriteCond %{REQUEST_URI} !^/pyri/s3/assets/
+# Redirect to maintenance page (clean URL)
+RewriteRule ^(.*)$ /pyri/maintenance [R=302,L]
+
+# Force revalidation of JS/CSS files on each request in development
+<FilesMatch "\.(js|css)$">
+    <IfModule mod_headers.c>
+        # Development: No caching at all
+        Header set Cache-Control "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+        
+        # Add timestamp to ETags to force revalidation
+        Header set ETag "\"%{REQUEST_TIME}e\""
+    </IfModule>
+</FilesMatch>
+
+# Cache Control for Static Assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # No caching for JS/CSS in development
+    ExpiresByType text/css "access plus 0 seconds"
+    ExpiresByType application/javascript "access plus 0 seconds"
+    ExpiresByType text/javascript "access plus 0 seconds"
+    
+    # Longer cache for images and fonts (rarely change)
+    ExpiresByType image/png "access plus 1 day"
+    ExpiresByType image/jpg "access plus 1 day"
+    ExpiresByType image/jpeg "access plus 1 day"
+    ExpiresByType image/gif "access plus 1 day"
+    ExpiresByType image/svg+xml "access plus 1 day"
+    ExpiresByType font/woff "access plus 1 week"
+    ExpiresByType font/woff2 "access plus 1 week"
+</IfModule>
+
+
+# Custom Error Pages
+ErrorDocument 404 /s3/404.html
+ErrorDocument 500 /s3/500.html
+ErrorDocument 503 /s3/maintenance.html
+
+# Redirect root to index page
+RewriteRule ^$ s3/index.html [L]
+RewriteRule ^/?$ s3/index.html [L]
+
+# Rewrite maintenance page to clean URL
+RewriteRule ^maintenance/?$ s3/maintenance.html [L]
+
+# Cache busting for CSS and JS files - strip version parameter before serving
+RewriteCond %{REQUEST_URI} \.(css|js)$
+RewriteCond %{QUERY_STRING} ^v=([0-9]+)$
+RewriteRule ^(.*)$ $1? [L]
+
+# Rewrite assets to s3/assets
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^assets/(.*)$ s3/assets/$1 [L]
+
+# Rewrite partials to s3/partials
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^partials/(.*)$ s3/partials/$1 [L]
+
+# Rewrite frontend pages (remove .html extension)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteCond %{REQUEST_URI} !^/assets/
+RewriteRule ^([^/]+)/?$ s3/$1.html [L]
+
+# Rewrite nested API endpoints (e.g., api/journey2/mock/response -> api/journey2/mock/response.php)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.+)/([^/]+)/?$ api/$1/$2.php [L]
+
+# Rewrite API endpoints (remove .php extension)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/([^/]+)/?$ api/$1.php [L]

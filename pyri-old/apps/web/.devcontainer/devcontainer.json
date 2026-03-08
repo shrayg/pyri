@@ -1,0 +1,64 @@
+{
+  "name": "Pyri Dev Container",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/var/www/html",
+  "shutdownAction": "stopCompose",
+  "overrideCommand": false,
+  "postCreateCommand": "bash -c 'composer install --optimize-autoloader && npm install'",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "php.validate.executablePath": "/usr/local/bin/php",
+        "php.debug.executablePath": "/usr/local/bin/php",
+        "files.watcherExclude": {
+          "**/node_modules/**": true,
+          "**/vendor/**": true,
+          "**/.git/**": true,
+          "**/storage/logs/**": true,
+          "**/storage/framework/cache/**": true
+        },
+        "search.exclude": {
+          "**/node_modules": true,
+          "**/vendor": true,
+          "**/.git": true,
+          "**/storage/logs": true
+        },
+        "intelephense.files.exclude": [
+          "**/node_modules/**",
+          "**/vendor/**/Tests/**",
+          "**/vendor/**/tests/**"
+        ]
+      },
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "xdebug.php-debug",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "eamodio.gitlens",
+        "ms-vscode.vscode-typescript-next",
+        "bradlc.vscode-tailwindcss"
+      ]
+    }
+  },
+  "postStartCommand": "service apache2 start && chromedriver --port=9515 &",
+  "remoteUser": "root",
+  "capAdd": ["SYS_ADMIN"],
+  "mounts": [
+    "source=/dev/shm,target=/dev/shm,type=bind,consistency=cached"
+  ],
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "configureZshAsDefaultShell": true,
+      "installOhMyZsh": true
+    }
+  },
+  "forwardPorts": [9003],
+  "portsAttributes": {
+    "9003": {
+      "label": "Xdebug"
+    }
+  }
+}

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature Flags & Experiments - Pyri</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../assets/css/custom-style.css">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+</head>
+<body class="bg-gray-light">
+    <div class="min-h-screen flex">
+        <!-- Dark overlay for mobile sidebar -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar" id="left-sidebar">
+            <div class="d-flex flex-column min-vh-100">
+                <div class="brand-logo d-flex align-items-center justify-content-between px-3 py-3">
+                    <a href="./index.html" class="text-nowrap logo-img">
+                        <img src="../assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo">
+                    </a>
+                    <!-- Close button for mobile -->
+                    <button class="sidebar-close-btn d-lg-none" id="sidebarCloseBtn" aria-label="Close Sidebar">
+                        <i class="ti ti-x"></i>
+                    </button>
+                </div>
+                <nav class="sidebar-nav p-3">
+                    <ul id="sidebarnav" class="p-0">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-dashboard.html">
+                                <i class="ti ti-layout-dashboard"></i>
+                                <span class="hide-menu">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-user-management.html">
+                                <i class="ti ti-users"></i>
+                                <span class="hide-menu">Users</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-content-management.html">
+                                <i class="ti ti-file-text"></i>
+                                <span class="hide-menu">Content</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-knowledge-graph-management.html">
+                                <i class="ti ti-hierarchy"></i>
+                                <span class="hide-menu">Knowledge Graph</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-AI-performance-metrics.html">
+                                <i class="ti ti-brain"></i>
+                                <span class="hide-menu">AI Metrics</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-usage-analytics.html">
+                                <i class="ti ti-chart-line"></i>
+                                <span class="hide-menu">Usage Analytics</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link active" href="./admin-feature-flags.html">
+                                <i class="ti ti-flag"></i>
+                                <span class="hide-menu">Feature Flags</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-system-logs-monitoring.html">
+                                <i class="ti ti-clipboard-list"></i>
+                                <span class="hide-menu">System Logs</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-support-ticket-management.html">
+                                <i class="ti ti-headset"></i>
+                                <span class="hide-menu">Support</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 main-content-with-sidebar">
+            <!-- Header -->
+            <header class="app-header bg-white">
+                <div class="container-xxl px-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <!-- Left side - Sidebar toggle -->
+                        <div class="d-flex align-items-center">
+                            <button class="header-sidebar-toggle" id="headerSidebarToggle" aria-label="Toggle Sidebar">
+                                <i class="ti ti-menu-2"></i>
+                            </button>
+                        </div>
+
+                        <!-- Right side - User Profile -->
+                        <div class="d-flex align-items-center gap-4">
+                            <div class="dropdown">
+                                <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="profile-image-wrapper progress-25">
+                                        <img src="../assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+                                    </div>
+                                </div>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <!-- Profile Header -->
+                                    <div class="p-3">
+                                        <h6 class="mb-0 ">Admin Profile</h6>
+                                    </div>
+                                    <!-- User Info Section -->
+                                    <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                                        <img src="../assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+                                        <div class="ms-3">
+                                            <h6 class="mb-1 fw-semibold">Admin User</h6>
+                                            <small class="text-muted d-flex align-items-center gap-1">
+                                                <i class="ti ti-mail"></i> admin@pyri.com
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                                        <small class="text-muted">Profile 100% complete</small>
+                                    </div>
+                                    <!-- Menu Items -->
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                                        <i class="ti ti-user"></i>
+                                        <span>My Profile</span>
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                                        <i class="ti ti-settings"></i>
+                                        <span>Settings</span>
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                                        <i class="ti ti-chart-line"></i>
+                                        <span>Analytics</span>
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="./index.html">
+                                        <i class="ti ti-logout"></i>
+                                        <span>Logout</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <div class="container-xxl p-4 mb-4">
+        <!-- Page Title -->
+                <div class="mb-4">
+                    <h1 class="fs-4">Feature Flags & Experiments</h1>
+                    <p class="text-muted">Manage rollouts, A/B tests, and feature experiments</p>
+        </div>
+        
+        <!-- Section 1: Active Experiments -->
+                <div class="bg-white rounded-3 card p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fs-5 mb-0">Active Experiments</h2>
+                        <button class="btn btn-primary btn-pyri">
+                            <i class="ti ti-plus me-1"></i>
+                            New Feature Flag
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Flag Name</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col" class="d-flex">Rollout %
+                                        <button type="button" class="ms-2 p-0 border-0 lead text-muted btn-popover lh-1" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top" data-bs-content="The percentage of users currently exposed to this feature." aria-describedby="popover975709">
+                                            <i class="ti ti-info-circle"></i>
+                                        </button>
+                                    </th>
+                                    <th scope="col" class="w-mw-170">Actions</th>
+                        </tr>
+                    </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="fw-medium">enhanced-recommendations</span></td>
+                                    <td>ML-powered reading recommendations based on knowledge gaps</td>
+                                    <td><span class="badge badge-light bg-green-light">Active</span></td>
+                                    <td>
+                                        <span>25%</span>
+                                        <div class="progress mt-1" >
+                                            <div class="progress-bar bg-green" style="width: 25%"></div>
+                                </div>
+                            </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri me-1" title="Pause">
+                                            <i class="ti ti-player-pause"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri" title="Edit">
+                                            <i class="ti ti-pencil"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="fw-medium">ai-generated-summaries</span></td>
+                                    <td>Auto-generated chapter and section summaries</td>
+                                    <td><span class="badge badge-light bg-green-light">Active</span></td>
+                                    <td>
+                                        <span>50%</span>
+                                        <div class="progress mt-1" >
+                                            <div class="progress-bar bg-green" style="width: 50%"></div>
+                                </div>
+                            </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri me-1" title="Pause">
+                                            <i class="ti ti-player-pause"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri" title="Edit">
+                                            <i class="ti ti-pencil"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="fw-medium">collaborative-notes</span></td>
+                                    <td>Real-time collaborative note-taking between study groups</td>
+                                    <td><span class="badge badge-light bg-orange-light">Limited</span></td>
+                                    <td>
+                                        <span>10%</span>
+                                        <div class="progress mt-1"  >
+                                            <div class="progress-bar bg-orange" style="width: 10%"></div>
+                                </div>
+                            </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri me-1" title="Pause">
+                                            <i class="ti ti-player-pause"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri" title="Edit">
+                                            <i class="ti ti-pencil"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="fw-medium">citation-generator</span></td>
+                                    <td>Automatic format detection and citation generation</td>
+                                    <td><span class="badge badge-light bg-blue-light">A/B Test</span></td>
+                                    <td>
+                                        <span>45%</span>
+                                        <div class="progress mt-1" >
+                                            <div class="progress-bar" style="width: 45%"></div>
+                                </div>
+                            </td>
+                                    <td>
+                                        <button class="btn btn-outline-primary btn-pyri btn-sm me-2">View Results</button>
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri" title="Edit">
+                                            <i class="ti ti-pencil"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="fw-medium">advanced-annotation</span></td>
+                                    <td>Multi-layer annotation system with AI-assisted note organization</td>
+                                    <td><span class="badge badge-light bg-secondary">Paused</span></td>
+                                    <td>
+                                        <span>0%</span>
+                                        <div class="progress mt-1" >
+                                            <div class="progress-bar" style="width: 0%"></div>
+                                </div>
+                            </td>
+                                    <td>
+                                        <button class="btn btn-outline-success btn-pyri btn-sm me-2">Resume</button>
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri" title="Edit">
+                                            <i class="ti ti-pencil"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Section 2: A/B Test Results -->
+                <div class="bg-white rounded-3 card p-4 mb-4">
+                    <h2 class="fs-5 mb-4">A/B Test Results</h2>
+                    <div class="row g-4 mb-4">
+                <!-- Citation Generator Test -->
+                        <div class="col-xxl-6">
+                            <div class="border rounded-3 overflow-hidden">
+                                <div class=" px-4 py-3 border-bottom">
+                                    <h3 class="fs-6 mb-1">Citation Generator</h3>
+                                    <p class="small mb-0">Test started May 2, 2025 • 14 days running</p>
+                    </div>
+                                <div class="row g-0 border-bottom">
+                        <!-- Variant A -->
+                                    <div class="col-6 p-4">
+                            <div class="text-center mb-4">
+                                            <span class="badge badge-light bg-blue-light">A</span>
+                                            <h4 class="fs-6 mt-2">Format Selection First</h4>
+                            </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="small text-muted">Conversion Rate</span>
+                                                <span class="small fw-medium ">34.2%</span>
+                                    </div>
+                                            <div class="progress" >
+                                                <div class="progress-bar " style="width: 34.2%"></div>
+                                    </div>
+                                </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="small text-muted">User Satisfaction</span>
+                                                <span class="small fw-medium text-dark">7.4/10</span>
+                                    </div>
+                                            <div class="progress" >
+                                                <div class="progress-bar " style="width: 74%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="small text-muted">Completion Time</span>
+                                                <span class="small fw-medium ">42s avg</span>
+                                    </div>
+                                            <div class="progress">
+                                                <div class="progress-bar " style="width: 70%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Variant B -->
+                                    <div class="col-6 p-4">
+                            <div class="text-center mb-4">
+                                            <span class="badge badge-light bg-green-light">B</span>
+                                            <h4 class="fs-6 mt-2">Auto-Detection</h4>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="small text-muted">Conversion Rate</span>
+                                                <span class="small fw-medium text-green">41.8%</span>
+                                            </div>
+                                            <div class="progress" >
+                                                <div class="progress-bar bg-green" style="width: 41.8%"></div>
+                                            </div>
+                            </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="small text-muted">User Satisfaction</span>
+                                                <span class="small fw-medium text-green">8.2/10</span>
+                                    </div>
+                                            <div class="progress" >
+                                                <div class="progress-bar bg-green" style="width: 82%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="small text-muted">Completion Time</span>
+                                                <span class="small fw-medium text-green">28s avg</span>
+                                            </div>
+                                            <div class="progress" >
+                                                <div class="progress-bar bg-green" style="width: 47%"></div>
+                                            </div>
+                                    </div>
+                                    </div>
+                                </div>
+                                <div class="bg-light px-4 py-3 text-end">
+                                    <span class="small fw-medium text-green">Variant B leading by 22.2%</span>
+                                    <button class="btn btn-outline-primary btn-pyri btn-sm ms-3">View Full Report</button>
+                                </div>
+                            </div>
+                        </div>
+                <!-- Enhanced Recommendations Test -->
+                        <div class="col-xxl-6">
+                            <div class="border rounded-3 overflow-hidden">
+                                <div class="px-4 py-3 border-bottom">
+                                    <h3 class="fs-6 mb-1">Enhanced Recommendations</h3>
+                                    <p class="small mb-0">Test started April 18, 2025 • 28 days running</p>
+                    </div>
+                                <div class="row g-0 border-bottom">
+                        <!-- Variant A -->
+                                    <div class="col-6 p-4">
+                            <div class="text-center mb-4">
+                                            <span class="badge badge-light bg-blue-light">A</span>
+                                            <h4 class="fs-6 mt-2">Content-based</h4>
+                            </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="small text-muted">Click-through Rate</span>
+                                                <span class="small fw-medium ">22.7%</span>
+                                    </div>
+                                            <div class="progress" >
+                                                <div class="progress-bar " style="width: 22.7%"></div>
+                                    </div>
+                                </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="small text-muted">Content Read</span>
+                                                <span class="small fw-medium ">64%</span>
+                                    </div>
+                                            <div class="progress" >
+                                                <div class="progress-bar " style="width: 64%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="small text-muted">User Rating</span>
+                                                <span class="small fw-medium ">6.8/10</span>
+                                    </div>
+                                            <div class="progress" >
+                                                <div class="progress-bar " style="width: 68%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Variant B -->
+                                    <div class="col-6 p-4">
+                            <div class="text-center mb-4">
+                                            <span class="badge badge-light bg-green-light">B</span>
+                                            <h4 class="fs-6 mt-2">Knowledge Gap</h4>
+                                        </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="small text-muted">Click-through Rate</span>
+                                                <span class="small fw-medium text-green">38.4%</span>
+                                            </div>
+                                            <div class="progress" >
+                                                <div class="progress-bar bg-green" style="width: 38.4%"></div>
+                                            </div>
+                            </div>
+                                        <div class="mb-3">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="small text-muted">Content Read</span>
+                                                <span class="small fw-medium text-green">82%</span>
+                                    </div>
+                                            <div class="progress" >
+                                                <div class="progress-bar bg-green" style="width: 82%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="small text-muted">User Rating</span>
+                                                <span class="small fw-medium text-green">8.9/10</span>
+                                            </div>
+                                            <div class="progress" >
+                                                <div class="progress-bar bg-green" style="width: 89%"></div>
+                                            </div>
+                                    </div>
+                                    </div>
+                                </div>
+                                <div class="bg-light px-4 py-3 text-end">
+                                    <span class="small fw-medium text-green">Variant B leading by 69.1%</span>
+                                    <button class="btn btn-outline-primary btn-pyri btn-sm ms-3">View Full Report</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-orange-light rounded-3 p-3 mt-2">
+                        <h4 class="fs-6 mb-2">Chart Enhancement Suggestion</h4>
+                        <p class="small mb-0">
+                            Consider adding significance indicators for each metric comparison with color-coded zones (green for statistically significant improvements, yellow for inconclusive results). This would help quickly identify which test variations are achieving meaningful improvements versus random fluctuations.
+                        </p>
+                    </div>
+        </div>
+        
+        <!-- Section 3: Gradual Rollout Manager -->
+                <div class="bg-white rounded-3 card p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fs-5 mb-0">Gradual Rollout Manager</h2>
+                        <select class="form-select w-auto">
+                        <option>collaborative-notes</option>
+                        <option>enhanced-recommendations</option>
+                        <option>ai-generated-summaries</option>
+                        <option>citation-generator</option>
+                        <option>advanced-annotation</option>
+                    </select>
+                </div>
+                    <div class="bg-light p-4 rounded-3">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div>
+                                <h3 class="fs-6">collaborative-notes</h3>
+                                <p class="small text-muted mb-0">Real-time collaborative note-taking between study groups</p>
+            </div>
+            
+                    </div>
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small fw-medium">User Exposure</span>
+                                <span class="small fw-medium text-info">10%</span>
+                    </div>
+                            <div class="position-relative mb-4">
+                                <input type="range" min="0" max="100" value="10" step="5" class="form-range w-100" disabled>
+                                <div class="position-absolute w-100 d-flex justify-content-between small px-2" >
+                            <span>0%</span>
+                            <span>25%</span>
+                            <span>50%</span>
+                            <span>75%</span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+                </div>
+                        <div class="row g-4 mt-2">
+                            <div class="col-12 col-md-6">
+                                <h4 class="fs-6">User Targeting</h4>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="user-target" id="all-users" checked>
+                                    <label class="form-check-label" for="all-users">All users (random selection)</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="user-target" id="premium-users">
+                                    <label class="form-check-label" for="premium-users">Premium users only</label>
+                            </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="user-target" id="study-groups">
+                                    <label class="form-check-label" for="study-groups">Users in study groups</label>
+                            </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <h4 class="fs-6">Rollout Schedule</h4>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="rollout-schedule" id="manual" checked>
+                                    <label class="form-check-label" for="manual">Manual adjustments only</label>
+                        </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="rollout-schedule" id="automatic">
+                                    <label class="form-check-label" for="automatic">Automatic weekly increments</label>
+                    </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="rollout-schedule" id="performance">
+                                    <label class="form-check-label" for="performance">Performance-based adjustments</label>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="bg-blue-light rounded-3 p-3 mt-4">
+                            <h4 class="fs-6 mb-2">Default Rollout Percentage Logic</h4>
+                            <p class="small mb-0">
+                                The system automatically assigns initial rollout percentages based on feature complexity and potential impact:
+                                <br>• Low complexity, low impact: Start at 25%
+                                <br>• Low complexity, high impact: Start at 10% 
+                                <br>• High complexity, low impact: Start at 5%
+                                <br>• High complexity, high impact: Start at 2%
+                                <br>Performance-based adjustments increase rollout when error rates stay below 0.5% and user satisfaction scores exceed 7/10.
+                            </p>
+                        </div>
+                        <div class="mt-4 d-flex justify-content-end gap-3">
+                            <button class="btn btn-outline-secondary btn-pyri">Reset</button>
+                            <button class="btn btn-primary btn-pyri">Apply Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/custom.js"></script>
+</body>
+</html> 

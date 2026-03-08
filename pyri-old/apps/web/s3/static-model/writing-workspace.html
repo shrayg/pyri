@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Pyri - Writing Workspace</title>
+
+		<!-- Bootstrap CSS -->
+		<link
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+			rel="stylesheet"
+		/>
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+		<!-- Working Page Specific CSS -->
+		<link href="../assets/css/working-interface.css" rel="stylesheet">
+		
+		<!-- Favicon -->
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href="../assets/images/20250424-NH-Symbol.svg"
+		/>
+	</head>
+	<body class="bg-light working-page writing">
+		<div class="external-sidebar-toggle right" id="external-right-sidebar-toggle">
+			<button
+				id="external-right-toggle-btn"
+				class="btn border-0 p-1 text-secondary"
+				aria-label="Open Right Sidebar"
+			>
+				<i class="bi bi-layout-sidebar-inset" style="font-size: 2rem;"></i>
+			</button>
+		</div>
+
+		<div class="min-vh-100 d-flex">
+			<div class="flex-fill main-content-with-sidebar">
+				<!-- Writing Interface -->
+				<div class="d-flex">
+                    <button
+                        id="sidebar-toggle"
+                        class="btn btn-sm btn-outline-secondary"
+                        aria-label="Toggle Sidebar"
+                    >
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+					
+					<!-- Left Pane - Outline and Annotations -->
+					<div class="left-pane" id="left-pane">
+						<div class="left-pane-nav pt-1 ps-3">
+							<a href="home-app-user.html" class="text-nowrap logo-img">
+								<i class="bi bi-house-door"></i>
+							</a>
+						</div>
+						<div class="pane-tabs pt-2 mx-2">
+							<div class="pane-tab active" data-target="outline-tab">
+								Outline
+							</div>
+							<div class="pane-tab" data-target="annotations-tab">
+								Annotations
+							</div>
+						</div>
+
+						<!-- Outline Tab Content -->
+						<div class="tab-content active" id="outline-tab">
+							<div class="write-tab-header">
+								<h6 class="write-section-title">Document Structure</h6>
+							</div>
+							
+							<!-- Outline Items -->
+							<div class="write-outline-section">
+								<div class="outline-item active">
+									<div class="outline-title">Introduction</div>
+									<div class="outline-desc">The overview of the problem and proposed solution.</div>
+								</div>
+								
+								<div class="outline-item">
+									<div class="outline-title">Background Research</div>
+									<div class="outline-desc">Summary of relevant studies and findings.</div>
+								</div>
+								
+								<div class="outline-item">
+									<div class="outline-title">Methodology</div>
+									<div class="outline-desc">Approach and techniques used.</div>
+								</div>
+								
+								<div class="outline-item">
+									<div class="outline-title">Results</div>
+									<div class="outline-desc">Key findings and data analysis.</div>
+								</div>
+								
+								<div class="outline-item">
+									<div class="outline-title">Discussion</div>
+									<div class="outline-desc">Interpretation of results and implications.</div>
+								</div>
+								
+								<div class="outline-item">
+									<div class="outline-title">Conclusion</div>
+									<div class="outline-desc">Summary of findings and future directions.</div>
+								</div>
+							</div>
+							
+							<!-- Add Section Button -->
+							<a href="#" class="add-section-btn" onclick="alert('Add section clicked')">
+								<i class="bi bi-plus me-2"></i>
+								Add Section
+							</a>
+						</div>
+
+						<!-- Annotations Tab Content -->
+						<div class="tab-content" id="annotations-tab">
+							<div class="write-tab-header">
+								<h6 class="write-section-title">From Your Reading</h6>
+							</div>
+							
+							<!-- Annotations -->
+							<div class="annotations-list">
+								<div class="annotation-card">
+									<div class="annotation-header">
+										<div class="annotation-source">Thinking, Fast and Slow</div>
+										<div class="annotation-page">p.45</div>
+									</div>
+									<div class="annotation-text">
+										"The psychologist Amos Tversky and I later dubbed this unwillingness to deduce the particular from the general the statistical base-rate fallacy."
+									</div>
+									<div class="d-flex justify-content-end">
+										<button class="insert-btn" onclick="alert('Insert quote clicked')">Insert</button>
+									</div>
+								</div>
+								
+								<div class="annotation-card">
+									<div class="annotation-header">
+										<div class="annotation-source">Deep Work</div>
+										<div class="annotation-page">p.123</div>
+									</div>
+									<div class="annotation-text">
+										"The ability to perform deep work is becoming increasingly rare at exactly the same time it is becoming increasingly valuable in our economy."
+									</div>
+									<div class="d-flex justify-content-end">
+										<button class="insert-btn" onclick="alert('Insert quote clicked')">Insert</button>
+									</div>
+								</div>
+								
+								<div class="annotation-card">
+									<div class="annotation-header">
+										<div class="annotation-source">Atomic Habits</div>
+										<div class="annotation-page">p.89</div>
+									</div>
+									<div class="annotation-text">
+										"You do not rise to the level of your goals. You fall to the level of your systems."
+									</div>
+									<div class="d-flex justify-content-end">
+										<button class="insert-btn" onclick="alert('Insert quote clicked')">Insert</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Center Pane - Editor -->
+					<div class="center-pane">
+						<div class="d-flex justify-content-start bg-light app-header"></div>
+
+                        <!-- Document Toolbar -->
+						<div class="write-toolbar">
+							<!-- Left: Close button and title -->
+							<div class="toolbar-left">
+								<button class="close-btn">
+									<i class="bi bi-x-lg"></i>
+								</button>
+								<div class="doc-title-dropdown">
+									<span class="doc-title">Pyri Pages Inventory</span>
+									<button class="dropdown-btn">
+										<i class="bi bi-chevron-down"></i>
+									</button>
+								</div>
+							</div>
+							
+							<!-- Right: Action buttons -->
+							<div class="toolbar-right">
+								<button class="toolbar-icon-btn" title="History">
+									<i class="bi bi-clock-history"></i>
+								</button>
+								<button class="toolbar-icon-btn" title="Undo">
+									<i class="bi bi-arrow-left"></i>
+								</button>
+								<button class="toolbar-icon-btn" title="Redo">
+									<i class="bi bi-arrow-right"></i>
+								</button>
+								<button class="toolbar-icon-btn danger" title="Delete">
+									<i class="bi bi-trash"></i>
+								</button>
+							</div>
+						</div>
+
+						<!-- Editor Content -->
+						<div class="editor-wrapper m-4 bg-white">
+							<div id="pyri-editor-demo" contenteditable="true" class="editor-content rounded-2">
+                                <div class="mw-680 m-auto">
+                                    <h2>Welcome to Pyri Writing Workspace</h2>
+                                    <p>Pyri is a secure, multi-user environment that supports collaborative research and writing. This workspace is designed to help you organize your thoughts, collaborate with others, and create high-quality content.</p>
+                                    
+                                    <h3>Key Features</h3>
+                                    <ul>
+                                        <li>Real-time collaboration with team members</li>
+                                        <li>AI-powered writing assistance</li>
+                                        <li>Smart text selection tools</li>
+                                        <li>Version control and history tracking</li>
+                                        <li>Integrated research tools</li>
+                                    </ul>
+
+                                    <h3>Getting Started</h3>
+                                    <p>Try selecting any text in this document to see the floating toolbar appear. You can use it to:</p>
+                                    <ul>
+                                        <li>Ask Pyri for AI assistance</li>
+                                        <li>Format your text (bold, italic)</li>
+                                        <li>Adjust text size</li>
+                                        <li>Add highlights and annotations</li>
+                                    </ul>
+
+                                    <p>The left panel contains your document outline and annotations, while the right panel provides access to AI assistance and notes. You can toggle these panels using the buttons in the top corners.</p>
+                                </div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Right Pane - Ask Pyri -->
+					<div class="right-pane h-100 collapsed" id="right-pane">
+						<div class="px-3">
+							<div class="d-flex pane-tabs">
+								<div class="pane-tab active" data-target="chat-tab">
+									Ask Pyri
+								</div>
+							</div>
+						</div>
+
+						<!-- Chat Tab Content -->
+						<div class="tab-content active" id="chat-tab">
+							<div class="pyri-chat-panel">
+								<!-- Chat Messages -->
+                                <div class="pyri-chat-messages">
+                                    <div class="pyri-message user">
+                                        <div class="pyri-message-bubble">
+                                            How can I make my introduction more compelling?
+                                        </div>
+                                    </div>
+                    
+                                    <div class="pyri-message ai">
+                                        <div class="pyri-message-bubble">
+                                            <span class="ai-label">Pyri:</span> Your introduction sets up the problem well! To make it more compelling, consider starting with a specific example or scenario that illustrates the problem before introducing the broader concept.
+                                            <br><br>
+                                            You could also add a surprising statistic or quote that hooks the reader immediately.
+                                        </div>
+                                    </div>
+                    
+                                    <div class="pyri-message user">
+                                        <div class="pyri-message-bubble">
+                                            Can you help me structure the methodology section?
+                                        </div>
+                                    </div>
+                    
+                                    <div class="pyri-message ai">
+                                        <div class="pyri-message-bubble">
+                                            <span class="ai-label">Pyri:</span> For your methodology section, I'd suggest this structure:
+                                            <br><br>
+                                            1. <strong>Overview</strong> - Brief summary of your approach<br>
+                                            2. <strong>Research Design</strong> - Why this approach fits your goals<br>
+                                            3. <strong>Data Collection</strong> - What sources and methods<br>
+                                            4. <strong>Analysis Framework</strong> - How you'll interpret findings
+                                        </div>
+                                    </div>
+                    
+                                    <div class="pyri-message user">
+                                        <div class="pyri-message-bubble">
+                                            Can you help me structure the methodology section?
+                                        </div>
+                                    </div>
+                    
+                                    <div class="pyri-message ai">
+                                        <div class="pyri-message-bubble">
+                                            <span class="ai-label">Pyri:</span> Great question! When you insert quotes from your annotations, I can automatically format them with proper citations. Just use the "Insert" button next to any quote in your annotations panel.
+                                            <br><br>
+                                            I'll add the citation in the format: (Author, Year, p. #) and include it in your references section.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Chat Input -->
+                                <div class="pyri-chat-input">
+                                    <div class="pyri-input-container">
+                                        <input type="text" class="pyri-message-input" placeholder="Ask for writing help...">
+                                        <button class="pyri-input-btn" title="Voice input">
+                                            <i class="bi bi-mic"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Selection Toolbar -->
+		<div id="pyri-selection-toolbar" class="rounded-3 shadow-lg bg-white px-2 py-1 align-items-center gap-2 animate-fade-in">
+			<!-- Default Buttons -->
+            <div class="default-buttons">
+                <button class="selection-btn primary" data-action="ask-pyri">
+                    <img src="../assets/images/logos/pyri-symbol-white.png"> Ask Pyri
+                </button>
+                <button class="selection-btn" data-action="bold">
+                    <strong>B</strong>
+                </button>
+                <button class="selection-btn" data-action="italic">
+                    <em>I</em>
+                </button>
+                <button class="selection-btn" data-action="size">
+                    Aa
+                </button>
+            </div>
+            
+            <!-- Ask Pyri Input Container -->
+            <div class="ask-pyri-input-container">
+                <div class="ask-pyri-input-wrapper">
+                    <input type="text" class="ask-pyri-input">
+                    <button class="ask-pyri-send-btn">
+                        <i class="bi bi-send"></i>
+                    </button>
+                </div>
+                <!--<button class="ask-pyri-cancel-btn">
+                    <i class="bi bi-x"></i>
+                </button>-->
+            </div>
+		</div>
+
+		<!-- Bootstrap JS Bundle -->
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+		<!-- Simplebar -->
+		<script src="https://cdn.jsdelivr.net/npm/simplebar@latest/dist/simplebar.min.js"></script>
+		<!-- Solar icons -->
+		<script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+
+        <script src="../assets/js/working-interface.js"></script>
+
+        <script>
+            console.log('Pyri selection popup script loaded');
+            (function() {
+                const editor = document.getElementById('pyri-editor-demo');
+                const toolbar = document.getElementById('pyri-selection-toolbar');
+                
+                let lastRange = null;
+                let isToolbarVisible = false;
+                let selectedText = '';
+            
+                if (!editor) {
+                    console.error('Editor not found!');
+                    return;
+                }
+                if (!toolbar) {
+                    console.error('Toolbar not found!');
+                    return;
+                }
+            
+                // Get elements after we confirm toolbar exists
+                const defaultButtons = toolbar.querySelector('.default-buttons');
+                const askPyriContainer = toolbar.querySelector('.ask-pyri-input-container');
+                const askPyriInput = toolbar.querySelector('.ask-pyri-input');
+                const sendBtn = toolbar.querySelector('.ask-pyri-send-btn');
+                const cancelBtn = toolbar.querySelector('.ask-pyri-cancel-btn');
+            
+                console.log('Editor and toolbar found, initializing...');
+            
+                function showToolbar(rect) {
+                    console.log('Showing toolbar...', rect);
+                    
+                    // First, temporarily show toolbar to get dimensions
+                    toolbar.style.visibility = 'hidden';
+                    toolbar.style.display = 'flex';
+                    
+                    // Get toolbar dimensions
+                    const toolbarWidth = toolbar.offsetWidth;
+                    const toolbarHeight = toolbar.offsetHeight;
+                    
+                    // Calculate position
+                    const scrollX = window.pageXOffset || document.documentElement.scrollLeft;
+                    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+                    
+                    const left = scrollX + rect.left + rect.width/2 - toolbarWidth/2;
+                    const top = scrollY + rect.top - toolbarHeight - 8;
+                    
+                    // Position toolbar
+                    toolbar.style.left = Math.max(10, left) + 'px';
+                    toolbar.style.top = Math.max(10, top) + 'px';
+                    
+                    // Now show toolbar properly
+                    toolbar.style.visibility = 'visible';
+                    toolbar.classList.add('show');
+                    isToolbarVisible = true;
+                    
+                    console.log('Toolbar positioned at:', left, top, 'Dimensions:', toolbarWidth, toolbarHeight);
+                }
+            
+                function hideToolbar() {
+                    console.log('Hiding toolbar...');
+                    toolbar.classList.remove('show');
+                    toolbar.style.display = 'none';  // Eksplicitno sakrivanje
+                    isToolbarVisible = false;
+                    lastRange = null;
+                    selectedText = '';
+                    // Reset to default state
+                    resetToDefaultButtons();
+                }
+            
+                function showAskPyriInput() {
+                    if (!defaultButtons || !askPyriContainer || !askPyriInput) {
+                        console.error('Ask Pyri elements not found!');
+                        return;
+                    }
+            
+                    defaultButtons.classList.add('hidden');
+                    askPyriContainer.classList.add('active');
+                    
+                    // Set placeholder with selected text context
+                    const truncatedText = selectedText.length > 30 ? 
+                        selectedText.substring(0, 30) + '...' : selectedText;
+                    askPyriInput.placeholder = `Ask about: "${truncatedText}"`;
+                    
+                    // Focus the input
+                    setTimeout(() => {
+                        askPyriInput.focus();
+                    }, 100);
+                    
+                    // Reposition toolbar to accommodate new size
+                    if (lastRange) {
+                        const rect = lastRange.getBoundingClientRect();
+                        showToolbar(rect);
+                    }
+                }
+            
+                function resetToDefaultButtons() {
+                    if (!defaultButtons || !askPyriContainer || !askPyriInput || !sendBtn) {
+                        return;
+                    }
+            
+                    askPyriContainer.classList.remove('active');
+                    defaultButtons.classList.remove('hidden');
+                    askPyriInput.value = '';
+                    askPyriInput.placeholder = 'Ask Pyri about the selected text...';
+                    sendBtn.disabled = true;
+                }
+            
+                function sendAskPyriMessage() {
+                    if (!askPyriInput) return;
+                    
+                    const question = askPyriInput.value.trim();
+                    if (!question) return;
+                    
+                    console.log('Sending to Pyri:', {
+                        selectedText: selectedText,
+                        question: question
+                    });
+                    
+                    // Here you would integrate with your Pyri AI system
+                    alert(`Question: "${question}"\nSelected text: "${selectedText}"\n\nThis would be sent to Pyri AI.`);
+                    
+                    hideToolbar();
+                }
+            
+                // Selection event handler
+                editor.addEventListener('mouseup', function(e) {
+                    console.log('Mouse up in editor');
+                    setTimeout(() => {
+                        const selection = window.getSelection();
+                        const currentSelectedText = selection.toString().trim();
+                        
+                        console.log('Selected text:', currentSelectedText);
+                        
+                        if (currentSelectedText.length > 0 && selection.rangeCount > 0) {
+                            const range = selection.getRangeAt(0);
+                            
+                            // Check if selection is within editor
+                            if (editor.contains(range.commonAncestorContainer) || 
+                                editor.contains(selection.anchorNode)) {
+                                
+                                lastRange = range.cloneRange();
+                                selectedText = currentSelectedText;
+                                const rect = range.getBoundingClientRect();
+                                
+                                console.log('Valid selection, showing toolbar');
+                                resetToDefaultButtons(); // Make sure we start with default buttons
+                                showToolbar(rect);
+                            } else {
+                                console.log('Selection outside editor');
+                                hideToolbar();
+                            }
+                        } else {
+                            console.log('No text selected');
+                            hideToolbar();
+                        }
+                    }, 50);
+                });
+            
+                // Click outside to hide
+                document.addEventListener('mousedown', function(e) {
+                    if (isToolbarVisible && !toolbar.contains(e.target) && !editor.contains(e.target)) {
+                        console.log('Click outside, hiding toolbar');
+                        hideToolbar();
+                    }
+                });
+            
+                // Global escape key handler
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && isToolbarVisible) {
+                        console.log('Escape pressed, hiding toolbar');
+                        hideToolbar();
+                    }
+                });
+            
+                // Scroll handler
+                window.addEventListener('scroll', function() {
+                    if (isToolbarVisible && lastRange) {
+                        const rect = lastRange.getBoundingClientRect();
+                        // Only reposition if toolbar is actually visible
+                        if (rect.width > 0 && rect.height > 0) {
+                            showToolbar(rect);
+                        }
+                    }
+                });
+            
+                // Toolbar button handlers
+                toolbar.addEventListener('click', function(e) {
+                    const button = e.target.closest('.selection-btn');
+                    if (!button) return;
+                    
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const action = button.dataset.action;
+                    console.log('Toolbar action:', action);
+                    
+                    switch (action) {
+                        case 'ask-pyri':
+                            showAskPyriInput();
+                            break;
+                        case 'bold':
+                            document.execCommand('bold');
+                            break;
+                        case 'italic':
+                            document.execCommand('italic');
+                            break;
+                        case 'size':
+                            alert('Text size options would appear here');
+                            break;
+                    }
+                });
+            
+                // Ask Pyri input event handlers - with null checks
+                if (askPyriInput) {
+                    askPyriInput.addEventListener('input', function() {
+                        if (sendBtn) {
+                            sendBtn.disabled = this.value.trim().length === 0;
+                        }
+                    });
+            
+                    askPyriInput.addEventListener('keydown', function(e) {
+                        if (e.key === 'Enter' && sendBtn && !sendBtn.disabled) {
+                            e.preventDefault();
+                            sendAskPyriMessage();
+                        } else if (e.key === 'Escape') {
+                            e.preventDefault();
+                            resetToDefaultButtons();
+                        }
+                    });
+                }
+            
+                if (sendBtn) {
+                    sendBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        sendAskPyriMessage();
+                    });
+                }
+            
+                if (cancelBtn) {
+                    cancelBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        resetToDefaultButtons();
+                    });
+                }
+            
+                console.log('Selection script initialized successfully');
+            })();
+        </script>
+	</body>
+</html>

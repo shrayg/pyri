@@ -1,0 +1,73 @@
+{
+  "mcpServers": {
+    "mysql": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@benborla29/mcp-server-mysql@2.0.3"
+      ],
+      "env": {
+        "MYSQL_HOST": "${DB_HOST}",
+        "MYSQL_PORT": "${DB_PORT}",
+        "MYSQL_USER": "${DB_USER}",
+        "MYSQL_PASS": "${DB_PASSWORD}",
+        "MYSQL_DB": "${DB_NAME}",
+        "ALLOW_INSERT_OPERATION": "true",
+        "ALLOW_UPDATE_OPERATION": "true",
+        "ALLOW_DELETE_OPERATION": "false",
+        "ALLOW_DDL_OPERATION": "true"
+      }
+    },
+    "puppeteer": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-puppeteer@latest"],
+      "env": {
+        "PUPPETEER_EXECUTABLE_PATH": "/usr/bin/google-chrome",
+        "PUPPETEER_LAUNCH_OPTIONS": "{\"headless\": \"new\", \"args\": [\"--no-sandbox\", \"--disable-setuid-sandbox\", \"--disable-dev-shm-usage\", \"--disable-crash-reporter\", \"--disable-gpu\", \"--disable-extensions\", \"--no-first-run\", \"--disable-default-apps\", \"--no-zygote\", \"--single-process\", \"--disable-software-rasterizer\"]}",
+        "ALLOW_DANGEROUS": "true"
+      }
+    },    
+    "filesystem": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@latest",
+        "/var/www/html"
+      ],
+      "env": {}
+    },
+    "curl": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mcp-get-community/server-curl"
+      ]
+    },
+    "github": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github@latest"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_MCP_SERVER_ACCESS_TOKEN}"
+      }
+    },
+    "asana": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@roychri/mcp-server-asana"
+      ],
+      "env": {
+        "ASANA_ACCESS_TOKEN": "2/1210787767355236/1210947667147124:7c2da5d7c77b178b32600c703a549ba4"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "validation_size": 200,
+  "pattern_layer": {
+    "accuracy": 0.06,
+    "correct": 12,
+    "miss_rate": 0.77,
+    "wrong_rate": 0.17
+  },
+  "legacy_3_layer": {
+    "accuracy": 0.555,
+    "correct": 111,
+    "total": 200,
+    "latency": {
+      "p50": 1721.934874999988,
+      "p95": 2316.4559169999848,
+      "p99": 13181.74779799999
+    },
+    "per_class": {
+      "['web_search']": {
+        "correct": 23,
+        "total": 50
+      },
+      "['lattice_search']": {
+        "correct": 36,
+        "total": 50
+      },
+      "[]": {
+        "correct": 32,
+        "total": 50
+      },
+      "['vector_search', 'web_search']": {
+        "correct": 7,
+        "total": 18
+      },
+      "['lattice_search', 'vector_search']": {
+        "correct": 7,
+        "total": 14
+      },
+      "['lattice_search', 'web_search']": {
+        "correct": 0,
+        "total": 5
+      },
+      "['lattice_search', 'vector_search', 'web_search']": {
+        "correct": 6,
+        "total": 13
+      }
+    }
+  }
+}

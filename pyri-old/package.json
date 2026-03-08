@@ -1,0 +1,17 @@
+{
+  "scripts": {
+    "test:e2e": "npx playwright test",
+    "test:e2e:update": "npx playwright test --update-snapshots",
+    "test:e2e:report": "npx playwright show-report"
+  },
+  "dependencies": {
+    "@syncfusion/ej2-base": "^32.2.3",
+    "@syncfusion/ej2-pdfviewer": "^32.2.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "pixelmatch": "^7.1.0",
+    "playwright": "^1.58.2",
+    "pngjs": "^7.0.0"
+  }
+}

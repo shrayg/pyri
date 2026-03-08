@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growth Analytics - Pyri</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../assets/css/custom-style.css">
+</head>
+<body class="bg-gray-light">
+    <header class="app-header bg-white sticky-top shadow-sm">
+        <div class="container-xxl px-4">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <!-- Logo on the left -->
+                <a href="./home-app-user.html" class="text-nowrap logo-img">
+                    <img src="../assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo" height="32">
+                </a>
+                <!-- Right side - User Profile Dropdown -->
+                <div class="d-flex align-items-center gap-4">
+                    <a href="home-app-user.html" class="text-link" title="Home">
+                        <i class="ti ti-home fs-5"></i>
+                    </a>
+                    <div class="dropdown">
+                        <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="profile-image-wrapper progress-25">
+                                <img src="../assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+                            </div>
+                        </div>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <!-- Profile Header -->
+                            <div class="p-3">
+                                <h6 class="mb-0 fw-semibold">User Profile</h6>
+                            </div>
+                            <!-- User Info Section -->
+                            <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                                <img src="../assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+                                <div class="ms-3">
+                                    <h6 class="mb-1 fw-semibold">Mathew Anderson</h6>
+                                    <small class="text-muted d-flex align-items-center gap-1">
+                                        <i class="ti ti-mail"></i> info@modernize.com
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                                <small class="text-muted">Profile 30% complete</small>
+                                <span>&#8212;</span>
+                                <a href="./personal-goal-setup.html" class="small text-link text-decoration-none">Complete now</a>
+                            </div>
+                            <!-- Menu Items -->
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                                <i class="ti ti-user"></i>
+                                <span>My Profile</span>
+                            </a>
+                            <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                                <i class="ti ti-settings"></i>
+                                <span>Settings</span>
+                            </a>
+                            <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                                <i class="ti ti-chart-line"></i>
+                                <span>Analytics</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="./index.html">
+                                <i class="ti ti-logout"></i>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-xxl p-4">
+        <!-- Tabs Navigation -->
+        <div class="bg-white p-3 rounded-2 mb-4">
+            <ul class="nav nav-pills" id="analyticsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="analytics-reading.html" role="tab">Reading</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link active" href="analytics-growth.html" role="tab">Growth</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="analytics-lifecycle.html" role="tab">Lifecycle</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="analytics-goals.html" role="tab">Goals</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="analytics-graph.html" role="tab">Graph</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Growth Analytics Content -->
+        <section class="d-flex flex-column gap-4">
+                
+                <section class="row g-4">
+                    <!-- Remembering Domain -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card p-4 h-100">
+                            <div class="card-header d-flex align-items-center justify-content-between mb-3 border-0">
+                                <h5 class="card-title">Remembering</h5>
+                                <span class="px-2 py-1 badge badge-notes concept rounded-pill">Level 3</span>
+                            </div>
+                            <div class="d-flex align-items-baseline mb-2">
+                                <span class="fs-2 fw-bold text-primary-blue">78%</span>
+                                <span class="ms-2 small text-muted">Last 90 days</span>
+                            </div>
+                            <!-- Trend line placeholder -->
+                            <div class="mt-3 rounded bg-blue-light position-relative overflow-hidden trend-line-placeholder" >
+                                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                                    <svg class="w-100" height="48" viewBox="0 0 100 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill="none" stroke="#3B82F6" stroke-width="2" d="M0,10 Q30,5 50,10 T100,10" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="mt-3 small text-muted">
+                                <div class="d-flex justify-content-between">
+                                    <span>3 months ago</span>
+                                    <span>Today</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 small">
+                                <span class="text-success fw-medium">+12%</span>
+                                <span class="text-muted ms-1">improvement since last assessment</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Understanding Domain -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card p-4 h-100">
+                            <div class="card-header d-flex align-items-center justify-content-between mb-3 border-0">
+                                <h5 class="card-title">Understanding</h5>
+                                <span class="px-2 py-1 badge badge-notes analysis rounded-pill">Level 4</span>
+                            </div>
+                            <div class="d-flex align-items-baseline mb-2">
+                                <span class="fs-2 fw-bold ">85%</span>
+                                <span class="ms-2 small text-muted">Last 90 days</span>
+                            </div>
+                            <!-- Trend line placeholder -->
+                            <div class="mt-3 rounded bg-purple-light position-relative overflow-hidden trend-line-placeholder" >
+                                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                                    <svg class="w-100" height="48" viewBox="0 0 100 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill="none" stroke="#8B5CF6" stroke-width="2" d="M0,15 Q25,18 50,10 T100,5" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="mt-3 small text-muted">
+                                <div class="d-flex justify-content-between">
+                                    <span>3 months ago</span>
+                                    <span>Today</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 small">
+                                <span class="text-success fw-medium">+8%</span>
+                                <span class="text-muted ms-1">improvement since last assessment</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Applying Domain -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card p-4 h-100">
+                            <div class="card-header d-flex align-items-center justify-content-between mb-3 border-0">
+                                <h5 class="card-title">Applying</h5>
+                                <span class="px-2 py-1 badge badge-notes success rounded-pill">Level 2</span>
+                            </div>
+                            <div class="d-flex align-items-baseline mb-2">
+                                <span class="fs-2 fw-bold ">62%</span>
+                                <span class="ms-2 small text-muted">Last 90 days</span>
+                            </div>
+                            <!-- Trend line placeholder -->
+                            <div class="mt-3 rounded bg-green-light position-relative overflow-hidden trend-line-placeholder" >
+                                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                                    <svg class="w-100" height="48" viewBox="0 0 100 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill="none" stroke="#10B981" stroke-width="2" d="M0,15 Q20,18 40,12 T70,15 T100,10" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="mt-3 small text-muted">
+                                <div class="d-flex justify-content-between">
+                                    <span>3 months ago</span>
+                                    <span>Today</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 small">
+                                <span class="text-success fw-medium">+5%</span>
+                                <span class="text-muted ms-1">improvement since last assessment</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Analyzing Domain -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card p-4 h-100">
+                            <div class="card-header d-flex align-items-center justify-content-between mb-3 border-0">
+                                <h5 class="card-title">Analyzing</h5>
+                                <span class="px-2 py-1 badge badge-notes concept rounded-pill">Level 3</span>
+                            </div>
+                            <div class="d-flex align-items-baseline mb-2">
+                                <span class="fs-2 fw-bold ">71%</span>
+                                <span class="ms-2 small text-muted">Last 90 days</span>
+                            </div>
+                            <!-- Trend line placeholder -->
+                            <div class="mt-3 rounded bg-blue-light position-relative overflow-hidden trend-line-placeholder" >
+                                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                                    <svg class="w-100" height="48" viewBox="0 0 100 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill="none" stroke="#3B82F6" stroke-width="2" d="M0,12 Q10,15 30,8 T60,10 T100,8" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="mt-3 small text-muted">
+                                <div class="d-flex justify-content-between">
+                                    <span>3 months ago</span>
+                                    <span>Today</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 small">
+                                <span class="text-success fw-medium">+9%</span>
+                                <span class="text-muted ms-1">improvement since last assessment</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Evaluating Domain -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card p-4 h-100">
+                            <div class="card-header d-flex align-items-center justify-content-between mb-3 border-0">
+                                <h5 class="card-title">Evaluating</h5>
+                                <span class="px-2 py-1 badge badge-notes concept rounded-pill">Level 3</span>
+                            </div>
+                            <div class="d-flex align-items-baseline mb-2">
+                                <span class="fs-2 fw-bold text-information">76%</span>
+                                <span class="ms-2 small text-muted">Last 90 days</span>
+                            </div>
+                            <!-- Trend line placeholder -->
+                            <div class="mt-3 rounded bg-blue-light position-relative overflow-hidden trend-line-placeholder" >
+                                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                                    <svg class="w-100" height="48" viewBox="0 0 100 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill="none" stroke="#3B82F6" stroke-width="2" d="M0,15 Q20,5 50,7 T100,5" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="mt-3 small text-muted">
+                                <div class="d-flex justify-content-between">
+                                    <span>3 months ago</span>
+                                    <span>Today</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 small">
+                                <span class="text-success fw-medium">+11%</span>
+                                <span class="text-muted ms-1">improvement since last assessment</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Creating Domain -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="card p-4 h-100">
+                            <div class="card-header d-flex align-items-center justify-content-between mb-3 border-0">
+                                <h5 class="card-title">Creating</h5>
+                                <span class="px-2 py-1 badge badge-notes analysis rounded-pill">Level 4</span>
+                            </div>
+                            <div class="d-flex align-items-baseline mb-2">
+                                <span class="fs-2 fw-bold">82%</span>
+                                <span class="ms-2 small text-muted">Last 90 days</span>
+                            </div>
+                            <!-- Trend line placeholder -->
+                            <div class="mt-3 rounded bg-purple-light position-relative overflow-hidden trend-line-placeholder" >
+                                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                                    <svg class="w-100" height="48" viewBox="0 0 100 20" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill="none" stroke="#8B5CF6" stroke-width="2" d="M0,10 Q30,18 60,5 T100,8" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="mt-3 small text-muted">
+                                <div class="d-flex justify-content-between">
+                                    <span>3 months ago</span>
+                                    <span>Today</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 small">
+                                <span class="text-success fw-medium">+14%</span>
+                                <span class="text-muted ms-1">improvement since last assessment</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+        </section>
+    </main>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
+</body>
+</html> 

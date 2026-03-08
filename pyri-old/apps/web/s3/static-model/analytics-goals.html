@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goals Analytics - Pyri</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../assets/css/custom-style.css">
+    <!-- noUiSlider CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nouislider@15.7.0/dist/nouislider.min.css">
+</head>
+<body class="bg-gray-light">
+    <header class="app-header bg-white sticky-top shadow-sm">
+        <div class="container-xxl px-4">
+            <div class="d-flex align-items-center justify-content-between py-2">
+                <!-- Logo on the left -->
+                <a href="./home-app-user.html" class="text-nowrap logo-img">
+                    <img src="../assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo" height="32">
+                </a>
+                <!-- Right side - User Profile Dropdown -->
+                <div class="d-flex align-items-center gap-4">
+                    <a href="home-app-user.html" class="text-link" title="Home">
+                        <i class="ti ti-home fs-5"></i>
+                    </a>
+                    <div class="dropdown">
+                        <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="profile-image-wrapper progress-25">
+                                <img src="../assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+                            </div>
+                        </div>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <!-- Profile Header -->
+                            <div class="p-3">
+                                <h6 class="mb-0 fw-semibold">User Profile</h6>
+                            </div>
+                            <!-- User Info Section -->
+                            <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                                <img src="../assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+                                <div class="ms-3">
+                                    <h6 class="mb-1 fw-semibold">Mathew Anderson</h6>
+                                    <small class="text-muted d-flex align-items-center gap-1">
+                                        <i class="ti ti-mail"></i> info@modernize.com
+                                    </small>
+                                </div>
+                            </div>
+                            <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                                <small class="text-muted">Profile 30% complete</small>
+                                <span>&#8212;</span>
+                                <a href="./personal-goal-setup.html" class="small text-link text-decoration-none">Complete now</a>
+                            </div>
+                            <!-- Menu Items -->
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                                <i class="ti ti-user"></i>
+                                <span>My Profile</span>
+                            </a>
+                            <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                                <i class="ti ti-settings"></i>
+                                <span>Settings</span>
+                            </a>
+                            <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                                <i class="ti ti-chart-line"></i>
+                                <span>Analytics</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="./index.html">
+                                <i class="ti ti-logout"></i>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-xxl p-4">
+        <!-- Tabs Navigation -->
+        <div class="bg-white p-3 rounded-2 mb-4">
+            <ul class="nav nav-pills" id="analyticsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="analytics-reading.html" role="tab">Reading</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="analytics-growth.html" role="tab">Growth</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="analytics-lifecycle.html" role="tab">Lifecycle</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link active" href="analytics-goals.html" role="tab">Goals</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" href="analytics-graph.html" role="tab">Graph</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Goals Analytics Content -->
+        <section class="row g-4">
+            <!-- Left Column: Goal Setting Form -->
+            <div class="col-12 col-lg-6">
+                <div class="p-4 border rounded bg-white shadow-sm h-100">
+                    <div class="card-header border-0 mb-3">
+                        <h5 class="card-title">Set Your Goals</h5>
+                    </div>
+                    <form class="d-flex flex-column gap-3">
+                        <!-- Reading Volume Goal -->
+                        <div>
+                            <label for="reading-volume" class="form-label mb-1">Reading Volume</label>
+                            <div class="row">
+                                <div class="col-12 col-sm-6 mb-3 mb-sm-0">
+                                    <input type="number" id="reading-volume" class="form-control" placeholder="10" min="1">
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <select class="form-select">
+                                        <option>books per month</option>
+                                        <option>articles per week</option>
+                                        <option>pages per day</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Reading Comprehension Goal -->
+                        <div>
+                            <label for="comprehension-level" class="form-label mb-1">Comprehension Level</label>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Basic</span>
+                                    <span>Advanced</span>
+                                </div>
+                                <div id="comprehension-level" class="mt-3 mb-3"></div>
+                            </div>
+                        </div>
+                        <!-- Insights Goal -->
+                        <div>
+                            <label for="insights" class="form-label mb-1">Insights Generated</label>
+                            <div class="row g-2">
+                                <div class="col-12 col-sm-6">
+                                    <input type="number" id="insights" class="form-control" placeholder="5" min="1">
+                                </div>
+                                <div class="col-12 col-sm-6 d-flex align-items-center">
+                                    <span class="small text-muted">insights per month</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Knowledge Connections Goal -->
+                        <div>
+                            <label for="connections" class="form-label mb-1">Knowledge Connections</label>
+                            <div class="row g-2">
+                                <div class="col-12 col-sm-6">
+                                    <input type="number" id="connections" class="form-control" placeholder="15" min="1">
+                                </div>
+                                <div class="col-12 col-sm-6 d-flex align-items-center">
+                                    <span class="small text-muted">new connections per month</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Focus Time Goal -->
+                        <div>
+                            <label for="focus-time" class="form-label mb-1">Daily Focus Time</label>
+                            <div class="row g-2">
+                                <div class="col-12 col-sm-6">
+                                    <input type="number" id="focus-time" class="form-control" placeholder="30" min="5">
+                                </div>
+                                <div class="col-12 col-sm-6 d-flex align-items-center">
+                                    <span class="small text-muted">minutes per day</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Submit Button -->
+                        <div class="pt-2">
+                            <button type="button" class="btn btn-primary btn-pyri w-100 w-sm-auto min-w-200 py-2 px-4">Save Goals</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Progress Dashboard -->
+            <div class="col-12 col-lg-6">
+                <div class="p-4 border rounded bg-white shadow-sm h-100">
+                    <div class="card-header border-0 mb-3">
+                        <h5 class="card-title">Goal Progress</h5>
+                    </div>
+                    <div class="d-flex flex-column gap-3">
+                        <!-- Reading Volume Goal Card -->
+                        <div class="bg-white p-3 border rounded-3 shadow-sm">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h4 class="fs-6 fw-medium">Reading Volume</h4>
+                                    <p class="small text-muted">8 of 10 books this month</p>
+                                </div>
+                                <span class="px-2 py-1 badge badge-notes analysis rounded-pill">On Track</span>
+                            </div>
+                            <div class="mt-3">
+                                <div class="progress mb-3">
+                                    <div class="progress-bar bg-purple" role="progressbar" style="width: 80%"></div>
+                                </div>
+                                <div class="d-flex justify-content-between small text-muted">
+                                    <span>0</span>
+                                    <span>5</span>
+                                    <span>10</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 d-flex align-items-center gap-2">
+                                <i class="ti ti-star-filled text-warning"></i>
+                                <span class="small text-muted">Next milestone: 10 books in a month</span>
+                            </div>
+                        </div>
+                        <!-- Insights Goal Card -->
+                        <div class="bg-white p-3 border rounded-3 shadow-sm">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h4 class="fs-6 fw-medium">Insights Generated</h4>
+                                    <p class="small text-muted">3 of 5 insights this month</p>
+                                </div>
+                                <span class="px-2 py-1 badge badge-notes warning rounded-pill">Needs Attention</span>
+                            </div>
+                            <div class="mt-3">
+                                <div class="progress mb-1">
+                                    <div class="progress-bar bg-red" role="progressbar" style="width: 60%"></div>
+                                </div>
+                                <div class="d-flex justify-content-between small text-muted">
+                                    <span>0</span>
+                                    <span>3</span>
+                                    <span>5</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 d-flex align-items-center gap-2">
+                                <i class="ti ti-bulb text-muted"></i>
+                                <span class="small text-muted">Try using the insight generator tool</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- noUiSlider JS -->
+    <script src="https://cdn.jsdelivr.net/npm/nouislider@15.7.0/dist/nouislider.min.js"></script>
+    <script src="../assets/js/custom.js"></script>
+
+</body>
+</html> 

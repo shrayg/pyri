@@ -1,0 +1,355 @@
+/* Reading Objectives Styles - Using Pyri Design System */
+
+/* Right pane objectives container - matching Notes tab styling */
+.objectives-container-minimal {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.objectives-header-minimal {
+    border-bottom: 1px solid var(--pyri-border-gray);
+    padding-bottom: 0.75rem;
+}
+
+.objectives-title-minimal {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--pyri-text-primary);
+    font-family: 'Inter', sans-serif;
+}
+
+.objectives-list-minimal {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.objectives-list-minimal::-webkit-scrollbar {
+    width: 6px;
+}
+
+.objectives-list-minimal::-webkit-scrollbar-track {
+    background: var(--pyri-bg-gray-light);
+    border-radius: 10px;
+}
+
+.objectives-list-minimal::-webkit-scrollbar-thumb {
+    background: var(--pyri-secondary-gray);
+    border-radius: 10px;
+}
+
+.objectives-list-minimal::-webkit-scrollbar-thumb:hover {
+    background: var(--pyri-gray-dark);
+}
+
+.objectives-actions {
+    border-top: 1px solid var(--pyri-border-gray);
+    padding-top: 0.75rem;
+}
+
+/* Tab badge */
+.pane-tab .objective-badge {
+    font-size: 0.65rem;
+    padding: 0.25em 0.5em;
+}
+
+/* Legacy dropdown styles (keep for backwards compatibility if needed) */
+.objectives-dropdown .objectives-menu {
+    max-height: 500px;
+    overflow-y: auto;
+    z-index: 1200 !important;
+    position: absolute !important;
+}
+
+.objectives-dropdown .objective-badge {
+    font-size: 0.65rem;
+    padding: 0.25em 0.5em;
+}
+
+/* Objective items - matching card design from reading interface */
+.objective-item {
+    transition: all 0.2s ease;
+    border-radius: 0.375rem;
+    background-color: white;
+}
+
+.objective-item:hover {
+    background-color: var(--pyri-bg-hover);
+}
+
+.objective-item.border-primary {
+    background-color: var(--pyri-blue-light);
+    border-color: var(--pyri-primary) !important;
+    border-width: 2px !important;
+}
+
+.objective-item p {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--pyri-text-primary);
+    font-family: 'Inter', sans-serif;
+}
+
+/* Full objective text with scroll for long content */
+.objective-item p.mb-0,
+.objective-item .pending-objective-text {
+    max-height: 150px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* Custom scrollbar for objective text */
+.objective-item p.mb-0::-webkit-scrollbar,
+.objective-item .pending-objective-text::-webkit-scrollbar {
+    width: 4px;
+}
+
+.objective-item p.mb-0::-webkit-scrollbar-track,
+.objective-item .pending-objective-text::-webkit-scrollbar-track {
+    background: var(--pyri-bg-gray);
+    border-radius: 2px;
+}
+
+.objective-item p.mb-0::-webkit-scrollbar-thumb,
+.objective-item .pending-objective-text::-webkit-scrollbar-thumb {
+    background: var(--pyri-text-muted);
+    border-radius: 2px;
+}
+
+.objective-item p.mb-0::-webkit-scrollbar-thumb:hover,
+.objective-item .pending-objective-text::-webkit-scrollbar-thumb:hover {
+    background: var(--pyri-text-secondary);
+}
+
+/* Complete session button - match existing header buttons */
+#completeSessionBtn {
+    transition: all 0.2s ease;
+}
+
+#completeSessionBtn:hover {
+    background-color: var(--pyri-green);
+    color: white;
+}
+
+#completeSessionBtn i {
+    font-size: 1.1rem;
+}
+
+/* Objectives dropdown header - matching design system */
+.objectives-menu .dropdown-header {
+    padding: 0.75rem 1rem;
+    background-color: var(--pyri-bg-gray-light);
+    border-bottom: 1px solid var(--pyri-border-gray);
+}
+
+.objectives-menu .dropdown-header h6 {
+    color: var(--pyri-text-primary);
+    font-family: 'Inter', sans-serif;
+}
+
+/* Objectives list scrollbar */
+.objectives-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.objectives-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.objectives-list::-webkit-scrollbar-track {
+    background: var(--pyri-bg-gray-light);
+    border-radius: 10px;
+}
+
+.objectives-list::-webkit-scrollbar-thumb {
+    background: var(--pyri-secondary-gray);
+    border-radius: 10px;
+}
+
+.objectives-list::-webkit-scrollbar-thumb:hover {
+    background: var(--pyri-gray-dark);
+}
+
+/* Generate objective button */
+#generateObjectiveBtn {
+    min-width: 200px;
+    background-color: var(--pyri-primary);
+    border-color: var(--pyri-primary);
+}
+
+#generateObjectiveBtn:hover {
+    background-color: var(--pyri-primary-hover);
+    border-color: var(--pyri-primary-hover);
+}
+
+/* Summary modal styles */
+#summaryHistoryModal .summary-content {
+    line-height: 1.6;
+    white-space: pre-wrap;
+    font-size: 0.9375rem;
+    color: var(--pyri-text-primary);
+    font-family: 'Inter', sans-serif;
+}
+
+#summaryHistoryModal .card {
+    transition: all 0.2s ease;
+    border-color: var(--pyri-border-gray);
+}
+
+#summaryHistoryModal .card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+#summaryHistoryModal .card-header {
+    background-color: var(--pyri-bg-gray-light);
+    border-bottom: 1px solid var(--pyri-border-gray);
+}
+
+/* Loading states */
+.objectives-list .spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.15em;
+}
+
+/* Empty state */
+.objectives-list .bi-bullseye {
+    color: var(--pyri-text-muted);
+    opacity: 0.5;
+}
+
+/* Icon styles - using Pyri colors */
+.objective-item .bi-check-circle-fill {
+    font-size: 1.2rem;
+    color: var(--pyri-green);
+}
+
+.objective-item .bi-circle-fill {
+    font-size: 1.2rem;
+    color: var(--pyri-primary);
+}
+
+.objective-item .bi-circle {
+    font-size: 1.2rem;
+    color: var(--pyri-text-muted);
+}
+
+/* History button styling */
+#viewSummariesBtn {
+    color: var(--pyri-secondary-gray);
+}
+
+#viewSummariesBtn:hover {
+    color: var(--pyri-primary);
+}
+
+/* Success alert in modal */
+#summaryHistoryContent .alert-success {
+    border-left: 4px solid var(--pyri-green);
+    background-color: rgba(16, 185, 129, 0.1);
+}
+
+#summaryHistoryContent .alert-success .alert-heading {
+    color: var(--pyri-green);
+}
+
+/* Dark theme support */
+.theme-dark .objectives-header-minimal {
+    border-bottom-color: var(--pyri-border-dark-theme);
+}
+
+.theme-dark .objectives-title-minimal {
+    color: var(--pyri-text-theme-dark);
+}
+
+.theme-dark .objectives-actions {
+    border-top-color: var(--pyri-border-dark-theme);
+}
+
+.theme-dark .objective-item {
+    background-color: var(--pyri-bg-gray-theme-dark);
+    border-color: var(--pyri-border-dark-theme);
+}
+
+.theme-dark .objective-item p {
+    color: var(--pyri-text-theme-dark);
+}
+
+.theme-dark .objective-item:hover {
+    background-color: var(--pyri-bg-dark-slate);
+}
+
+.theme-dark .objective-item.border-primary {
+    background-color: rgba(59, 130, 246, 0.2);
+}
+
+/* Dark theme scrollbar for objective text */
+.theme-dark .objective-item p.mb-0::-webkit-scrollbar-track,
+.theme-dark .objective-item .pending-objective-text::-webkit-scrollbar-track {
+    background: var(--pyri-bg-dark-slate);
+}
+
+.theme-dark .objective-item p.mb-0::-webkit-scrollbar-thumb,
+.theme-dark .objective-item .pending-objective-text::-webkit-scrollbar-thumb {
+    background: var(--pyri-text-muted-theme-dark);
+}
+
+.theme-dark .objective-item p.mb-0::-webkit-scrollbar-thumb:hover,
+.theme-dark .objective-item .pending-objective-text::-webkit-scrollbar-thumb:hover {
+    background: var(--pyri-text-secondary-theme-dark);
+}
+
+.theme-dark .objectives-menu .dropdown-header {
+    background-color: var(--pyri-bg-dark-slate);
+    border-bottom-color: var(--pyri-border-dark-theme);
+}
+
+.theme-dark #summaryHistoryModal .card {
+    background-color: var(--pyri-bg-gray-theme-dark);
+    border-color: var(--pyri-border-dark-theme);
+}
+
+.theme-dark #summaryHistoryModal .card-header {
+    background-color: var(--pyri-bg-dark-slate);
+}
+
+.theme-dark #summaryHistoryModal .summary-content {
+    color: var(--pyri-text-theme-dark);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .objectives-dropdown .objectives-menu {
+        min-width: 300px !important;
+        max-width: 90vw;
+    }
+
+    .objectives-list {
+        max-height: 300px;
+    }
+
+    #generateObjectiveBtn {
+        min-width: 150px;
+        font-size: 0.875rem;
+    }
+}
+
+/* Animation for new objectives */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.objective-item.new {
+    animation: slideIn 0.3s ease-out;
+}

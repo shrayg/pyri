@@ -1,0 +1,47 @@
+# Ignore log files and directories to prevent permission issues during deployment
+log/
+*.log
+logs/
+tmp/
+temp/
+cache/
+.cache/
+
+# Ignore vendor and node_modules (will be installed during build)
+vendor/
+node_modules/
+
+# Ignore environment files
+.env
+.env.local
+.env.*.local
+
+# Ignore git files
+.git/
+.gitignore
+.gitmodules
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Ignore backup files
+*.bak
+*.backup
+*.old
+
+# Ignore test files
+test/
+tests/
+phpunit.xml
+.phpunit.result.cache
+
+# Ignore user uploads to prevent overwriting production data
+uploads/
+books/user_uploads/
+books/covers/
+avatars/

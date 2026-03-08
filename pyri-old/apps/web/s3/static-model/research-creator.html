@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pyri - Library</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="../assets/css/custom-style.css">
+</head>
+<body class="bg-gray-light">
+
+  <div class="min-h-screen flex">
+    <!-- Dark overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="left-sidebar" id="left-sidebar">
+      <div class="d-flex flex-column min-vh-100">
+        <div class="brand-logo d-flex align-items-center justify-content-between px-3 py-3">
+          <a href="./home-app-user.html" class="text-nowrap logo-img">
+            <img src="../assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo">
+          </a>
+          <!-- Close button for mobile -->
+          <button class="sidebar-close-btn d-lg-none" id="sidebarCloseBtn" aria-label="Close Sidebar">
+            <i class="ti ti-x"></i>
+          </button>
+        </div>
+        <nav class="sidebar-nav p-3">
+          <ul id="sidebarnav" class="p-0">
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./home-app-user.html">
+                <i class="ti ti-home"></i>
+                <span class="hide-menu">Home</span>
+              </a>
+            </li>
+            
+            <li class="sidebar-item">
+                <a class="sidebar-link" href="./library.html">
+                <i class="ti ti-book-2"></i>
+                <span class="hide-menu">Library</span>
+                </a>
+            </li>
+
+            <li class="sidebar-item">
+                <a class="sidebar-link active" href="./research-creator.html">
+                  <i class="ti ti-pencil-plus"></i>
+                  <span class="hide-menu">Writing</span>
+                </a>
+            </li>
+                
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./knowledge-graph.html">
+                <i class="ti ti-hierarchy"></i>
+                <span class="hide-menu">Knowledge Graph</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 main-content-with-sidebar">
+      <!-- Header -->
+      <header class="app-header bg-white">
+        <div class="container-xxl px-4">
+          <div class="d-flex align-items-center justify-content-between py-1">
+            <!-- Left side - Sidebar toggle -->
+            <div class="d-flex align-items-center">
+              <button class="header-sidebar-toggle icon-hover-bg" id="headerSidebarToggle" aria-label="Toggle Sidebar">
+                <i class="ti ti-menu-2"></i>
+              </button>
+            </div>
+
+            <!-- Right side - User Profile -->
+            <div class="d-flex align-items-center gap-3">
+              <a href="home-app-user.html" class="icon-hover-bg d-flex align-items-center justify-content-center" title="Home">
+                  <i class="ti ti-home fs-5"></i>
+              </a>
+              <div class="dropdown">
+                  <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                      <div class="profile-image-wrapper progress-25">
+                          <img src="../assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+                      </div>
+                  </div>
+                  <div class="dropdown-menu dropdown-menu-end">
+                      <!-- Profile Header -->
+                      <div class="p-3">
+                          <h6 class="mb-0 fw-semibold">User Profile</h6>
+                      </div>
+                      <!-- User Info Section -->
+                      <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                          <img src="../assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+                          <div class="ms-3">
+                              <h6 class="mb-1 fw-semibold">Mathew Anderson</h6>
+                              <small class="text-muted d-flex align-items-center gap-1">
+                                  <i class="ti ti-mail"></i> info@modernize.com
+                              </small>
+                          </div>
+                      </div>
+                      <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                          <small class="text-muted">Profile 30% complete</small>
+                          <span>&#8212;</span>
+                          <a href="./personal-goal-setup.html" class="small text-link text-decoration-none">Complete now</a>
+                      </div>
+                      <!-- Menu Items -->
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                          <i class="ti ti-user"></i>
+                          <span>My Profile</span>
+                      </a>
+                      <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                          <i class="ti ti-settings"></i>
+                          <span>Settings</span>
+                      </a>
+                      <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                          <i class="ti ti-chart-line"></i>
+                          <span>Analytics</span>
+                      </a>
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="./index.html">
+                          <i class="ti ti-logout"></i>
+                          <span>Logout</span>
+                      </a>
+                  </div>
+              </div>
+          </div>
+          </div>
+        </div>
+      </header>
+      
+        <!-- Main Content -->
+        <div class="container-xxl p-4">
+        
+            <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                <div>
+                    <h1 class="fs-3 fw-bold">Your Projects</h1>
+                    <p class="fs-6 text-gray-dark mb-0">Organize your thoughts and bring ideas to life</p>
+                </div>
+                <a href="writing-workspace.html" class="btn btn-primary btn-pyri ms-sm-3 mt-3 mt-sm-0 w-xs-100">
+                    <i class="ti ti-plus me-2"></i>
+                    Create New Project
+                </a>
+            </div>
+
+            <div class="bg-white rounded-3 p-3 shadow-sm mb-5">
+                <div class="row align-items-center library-filter">
+
+                    <div class="col-md-6 col-xl-5">
+                        <form class="mb-3 mb-md-0">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0 pe-1"><i class="ti ti-search text-muted"></i></span>
+                                <input type="search" class="form-control border-start-0 shadow-none" placeholder="Search across your writing" aria-label="Search library">
+                            </div>
+                        </form>
+                    </div>
+                
+                    <!-- View Toggle and Sort -->
+                    <div class="col-md-6 col-xl-3 offset-xl-4">
+                        <div class="d-flex justify-content-end align-items-center gap-2">
+
+                            <div class="btn-group list-grid" role="group">
+                                <button type="button" class="btn btn-outline-secondary btn-pyri btn-sm" id="list-view-btn">
+                                    <i class="ti ti-list fs-5"></i>
+                                </button>
+                                <button type="button" class="btn btn-primary btn-pyri btn-sm" id="grid-view-btn">
+                                    <i class="ti ti-layout-grid fs-5"></i>
+                                </button>
+                            </div>
+                        
+                            <div class="dropdown">
+                                <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                    Recently Added
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Recently Added</a></li>
+                                    <li><a class="dropdown-item" href="#">Title (A-Z)</a></li>
+                                    <li><a class="dropdown-item" href="#">Title (Z-A)</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+            <!-- End Filter Controls -->
+                
+            <!-- Grid View -->
+            <div id="grid-view"> 
+                <div class="d-flex align-items-center mb-3">
+                    <div class="icon-frame me-3">
+                        <i class="ti ti-pencil"></i>
+                    </div>
+                    <h4 class="card-title mb-0 fw-bold">Currently Writing</h4>
+                </div>
+                <p class="fs-6 text-gray-dark mb-4">Active projects waiting for your next creative session — keep the momentum going!</p>
+
+                <div class="row g-4 mb-5">
+
+                    <!-- Card 1 -->
+                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                        <div class="card writing-card h-100 shadow-sm">
+                            <div class="card-header p-3">
+                                <h6>The Silent Cost of Multitasking</h6>
+                                <span class="badge badge-light bg-purple-light">
+                                    Analysis
+                                </span>
+                                <span class="text-muted font-12 ms-2">Jun 22</span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <p class="card-text small">Exploring how scattered focus shapes our thinking — part essay, part reflection.
+                                </p>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between font-12 text-muted px-3">
+                                <div class="word-count">
+                                    <i class="ti ti-file-text"></i>
+                                    956 words
+                                </div>
+                                <div class="last-edited">Edited 2h ago</div>
+                            </div>
+                            <div class="mt-2 p-3">
+                                <a href="./writing-workspace.html" class="btn btn-sm btn-outline-primary">Continue Writing</a>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <!-- Card 2 -->
+                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                        <div class="card writing-card h-100 shadow-sm">
+                            <div class="card-header p-3">
+                                <h6>Notes on Reading ‘Sapiens’</h6>
+                                <span class="badge badge-light bg-orange-light">
+                                    Insight
+                                </span>
+                                <span class="text-muted font-12 ms-2">Jun 05</span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <p class="card-text small">A working synthesis of ideas sparked by Harari’s historical narrative.
+                                </p>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between font-12 text-muted px-3">
+                                <div class="word-count">
+                                    <i class="ti ti-file-text"></i>
+                                    2,018 words
+                                </div>
+                                <div class="last-edited">Edited 3 days ago</div>
+                            </div>
+                            <div class="mt-2 p-3">
+                                <a href="./writing-workspace.html" class="btn btn-sm btn-outline-primary">Continue Writing</a>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <!-- Card 3  -->
+                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                        <div class="card writing-card h-100 shadow-sm">
+                            <div class="card-header p-3">
+                                <h6>AI, Agency, and Attention</h6>
+                                <span class="badge badge-light bg-blue-light">
+                                    Concept
+                                </span>
+                                <span class="text-muted font-12 ms-2">Apr 10</span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <p class="card-text small">Drafting thoughts on how tools like Pyri influence human autonomy in learning.
+                                </p>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between font-12 text-muted px-3">
+                                <div class="word-count">
+                                    <i class="ti ti-file-text"></i>
+                                    1,615 words
+                                </div>
+                                <div class="last-edited">Edited 2 mo ago</div>
+                            </div>
+                            <div class="mt-2 p-3">
+                                <a href="./writing-workspace.html" class="btn btn-sm btn-outline-primary">Continue Writing</a>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <!-- Card 4 -->
+                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                        <div class="card writing-card h-100 shadow-sm">
+                            <div class="card-header p-3">
+                                <h6>Writing as a Form of Memory</h6>
+                                <span class="badge badge-light bg-green-light">
+                                    Practice
+                                </span>
+                                <span class="text-muted font-12 ms-2">Feb 07</span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <p class="card-text small">A personal piece connecting journaling, insight retention, and mental clarity.
+                                </p>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between font-12 text-muted px-3">
+                                <div class="word-count">
+                                    <i class="ti ti-file-text"></i>
+                                    2,036 words
+                                </div>
+                                <div class="last-edited">Edited 3 mo ago</div>
+                            </div>
+                            <div class="mt-2 p-3">
+                                <a href="./writing-workspace.html" class="btn btn-sm btn-outline-primary">Continue Writing</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- end row -->
+
+                <div class="d-flex align-items-center justify-content-between pt-5 mb-3">
+                    <div class="d-flex align-items-center border-0">
+                        <div class="icon-frame me-3">
+                            <i class="ti ti-check"></i>
+                        </div>
+                        <h4 class="card-title mb-0 fw-bold">Finished Work</h4>
+                    </div>
+                    <button class="btn btn-link text-primary small">Show all completed</button>
+                </div>
+                <p class="fs-6 text-gray-dark mb-4">Completed pieces ready to share, revisit, or build upon — your thinking captured and refined.</p>
+
+                <div class="row g-4 mb-5">
+
+                    <!-- Card 1 -->
+                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                        <div class="card writing-card h-100 shadow-sm bg-gray-light">
+                            <div class="card-header p-3 pb-1 border-0">
+                                <h6>The Silent Cost of Multitasking</h6>
+                                <span class="badge badge-light bg-purple-light">
+                                    Analysis
+                                </span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <p class="card-text small">Exploring how scattered focus shapes our thinking — part essay, part reflection.
+                                </p>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between font-12 text-muted px-3">
+                                <div class="word-count">
+                                    <i class="ti ti-file-text"></i>
+                                    1,956 words
+                                </div>
+                                <div class="last-edited">May 12</div>
+                            </div>
+                            <div class="mt-2 p-3">
+                                <a href="./writing-workspace.html" class="btn btn-sm btn-outline-secondary">Revisit</a>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <!-- Card 2 -->
+                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                        <div class="card writing-card h-100 shadow-sm bg-gray-light">
+                            <div class="card-header p-3 pb-1 border-0">
+                                <h6>Notes on Reading ‘Sapiens’</h6>
+                                <span class="badge badge-light bg-orange-light">
+                                    Insight
+                                </span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <p class="card-text small">A working synthesis of ideas sparked by Harari’s historical narrative.
+                                </p>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between font-12 text-muted px-3">
+                                <div class="word-count">
+                                    <i class="ti ti-file-text"></i>
+                                    2,448 words
+                                </div>
+                                <div class="last-edited">Jan 25</div>
+                            </div>
+                            <div class="mt-2 p-3">
+                                <a href="./writing-workspace.html" class="btn btn-sm btn-outline-secondary">Revisit</a>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <!-- Card 3  -->
+                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                        <div class="card writing-card h-100 shadow-sm bg-gray-light">
+                            <div class="card-header p-3 pb-1 border-0">
+                                <h6>AI, Agency, and Attention</h6>
+                                <span class="badge badge-light bg-blue-light">
+                                    Concept
+                                </span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <p class="card-text small">Drafting thoughts on how tools like Pyri influence human autonomy in learning.
+                                </p>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between font-12 text-muted px-3">
+                                <div class="word-count">
+                                    <i class="ti ti-file-text"></i>
+                                    1,615 words
+                                </div>
+                                <div class="last-edited">Sep 13, 2024</div>
+                            </div>
+                            <div class="mt-2 p-3">
+                                <a href="./writing-workspace.html" class="btn btn-sm btn-outline-secondary">Revisit</a>
+                            </div>
+                        </div>
+                    </div>
+            
+                    <!-- Card 4 -->
+                    <div class="col-sm-6 col-lg-4 col-xl-3">
+                        <div class="card writing-card h-100 shadow-sm bg-gray-light">
+                            <div class="card-header p-3 pb-1 border-0">
+                                <h6>Writing as a Form of Memory</h6>
+                                <span class="badge badge-light bg-green-light">
+                                    Practice
+                                </span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <p class="card-text small">A personal piece connecting journaling, insight retention, and mental clarity.
+                                </p>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between font-12 text-muted px-3">
+                                <div class="word-count">
+                                    <i class="ti ti-file-text"></i>
+                                    2,036 words
+                                </div>
+                                <div class="last-edited">Jun 05, 2024</div>
+                            </div>
+                            <div class="mt-2 p-3">
+                                <a href="./writing-workspace.html" class="btn btn-sm btn-outline-secondary">Revisit</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- end row -->
+            </div>
+            <!-- End Book Grid View -->
+        
+            <!-- List View (Hidden by default) -->
+            <div id="list-view" class="library-list-view d-none">
+                <div class="card book-card shadow-sm">
+                    <div class="card-body p-0">
+
+                        <!-- List Item 1 -->
+                        <div class="p-3 border-bottom">
+                            <!-- Desktop layout -->
+                            <div class="d-none d-md-flex">
+                                <div class="flex-shrink-0 me-3">
+                                    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80" 
+                                        class="rounded book-cover" alt="Book cover">
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div>
+                                            <div class="d-flex mb-1">
+                                                <h6 class="mb-0 me-3">Thinking, Fast and Slow</h6>
+                                                <span class="badge bg-green-light">
+                                                    Favorite
+                                                </span>
+                                            </div>
+                                            <small class="text-muted">Cal Newport</small>
+                                        </div>
+                                        <a href="#" class="btn btn-sm btn-primary btn-pyri">Start Reading</a>
+                                    </div>
+                                    <!-- Desktop metadata -->
+                                    <div class="d-flex align-items-center gap-4 text-muted small mb-3">
+                                        <span class="d-flex align-items-center">
+                                            <i class="ti ti-star-filled text-warning me-1"></i>
+                                            4.8 Rating
+                                        </span>
+                                        <span class="d-flex align-items-center">
+                                            <i class="ti ti-file-text me-1"></i>
+                                            EPUB
+                                        </span>
+                                        <span class="d-flex align-items-center">
+                                            <i class="ti ti-calendar me-1"></i>
+                                            Apr 23, 2025
+                                        </span>
+                                    </div>
+                                    <!-- Desktop progress -->
+                                    <div class="text-muted small">
+                                        <i class="ti ti-clock me-1"></i>
+                                        Last read: Not started
+                                    </div>
+                                </div>
+                            </div>
+            
+                            <!-- Mobile layout - d-md-none -->
+                            <div class="d-md-none">
+                                <div class="d-flex align-items-start mb-2">
+                                    <div class="flex-shrink-0 me-3">
+                                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80" 
+                                            class="rounded book-cover" alt="Book cover">
+                                    </div>
+                                    <div class="flex-grow-1 min-w-0">
+                                        <div class="d-flex mb-1">
+                                            <h6 class="mb-0 me-3">Thinking, Fast and Slow</h6>
+                                            <span class="badge bg-green-light">
+                                                Favorite
+                                            </span>
+                                        </div>
+                                        <small class="text-muted d-block">Cal Newport</small>
+                                        
+                                        <div class="d-flex align-items-center mt-2">
+                                            <a href="#" class="btn btn-sm btn-primary">Start Reading</a>
+                                            <button class="btn btn-link p-0 text-link small text-decoration-none ms-3" 
+                                                    onclick="toggleMobileExpand(this)">
+                                                <i class="ti ti-chevron-down me-1"></i>More info
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Mobile expandable content -->
+                                <div class="mobile-expandable">
+                                    <div class="pt-3 border-top">
+                                        <div class="d-flex flex-wrap gap-4 text-muted small mb-3">
+                                            <span class="d-flex align-items-center">
+                                                <i class="ti ti-star-filled text-warning me-1"></i>
+                                                4.8 Rating
+                                            </span>
+                                            <span class="d-flex align-items-center">
+                                                <i class="ti ti-file-text me-1"></i>
+                                                EPUB
+                                            </span>
+                                            <span class="d-flex align-items-center">
+                                                <i class="ti ti-calendar me-1"></i>
+                                                Apr 23, 2025
+                                            </span>
+                                        </div>
+                                        
+                                        <!-- Progress bar -->
+                                        <div class="text-muted small">
+                                            <i class="ti ti-clock me-1"></i>
+                                            Last read: Not started
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+            
+                        <!-- List Item 2 -->
+                        <div class="p-3 border-bottom">
+                            <!-- Desktop layout -->
+                            <div class="d-none d-md-flex">
+                                <div class="flex-shrink-0 me-3">
+                                    <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=800&q=80" 
+                                        class="rounded book-cover" alt="Book cover">
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div>
+                                            <div class="d-flex mb-1">
+                                                <h6 class="mb-0 me-3">Atomic Habits</h6>
+                                                <span class="badge bg-orange-light">
+                                                    Recommended
+                                                </span>
+                                            </div>
+                                            <small class="text-muted">James Clear</small>
+                                        </div>
+                                        <a href="#" class="btn btn-sm btn-outline-primary">Continue Reading</a>
+                                    </div>
+                                    <!-- Desktop metadata -->
+                                    <div class="d-flex align-items-center gap-4 text-muted small mb-3">
+                                        <span class="d-flex align-items-center">
+                                            <i class="ti ti-star-filled text-warning me-1"></i>
+                                            4.9 Rating
+                                        </span>
+                                        <span class="d-flex align-items-center">
+                                            <i class="ti ti-file-text me-1"></i>
+                                            PDF
+                                        </span>
+                                        <span class="d-flex align-items-center">
+                                            <i class="ti ti-calendar me-1"></i>
+                                            Apr 24, 2025
+                                        </span>
+                                    </div>
+                                    <!-- Desktop progress -->
+                                    <div class="row align-items-center">
+                                        <div class="col-sm-6">
+                                            <div class="text-muted small">
+                                                <i class="ti ti-clock me-1"></i>
+                                                Last read: 2 days ago
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-5 offset-sm-1">
+                                            <small class="text-muted">10% Complete</small>
+                                            <div class="progress">
+                                                <div class="progress-bar low" style="width: 10%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mobile layout -->
+                            <div class="d-md-none">
+                                <div class="d-flex align-items-start mb-2">
+                                    <div class="flex-shrink-0 me-3">
+                                        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=800&q=80" 
+                                            class="rounded book-cover" alt="Book cover">
+                                    </div>
+                                    <div class="flex-grow-1 min-w-0">
+                                        <div class="d-flex mb-1">
+                                            <h6 class="mb-0 me-3">Atomic Habits</h6>
+                                            <span class="badge bg-orange-light">
+                                                Recommended
+                                            </span>
+                                        </div>
+                                        <small class="text-muted d-block">James Clear</small>
+                                        
+                                        <div class="d-flex align-items-center mt-2">
+                                            <a href="#" class="btn btn-sm btn-outline-primary">Continue Reading</a>
+                                            <button class="btn btn-link p-0 text-link small text-decoration-none ms-3" 
+                                                    onclick="toggleMobileExpand(this)">
+                                                <i class="ti ti-chevron-down me-1"></i>More info
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Mobile expandable content -->
+                                <div class="mobile-expandable">
+                                    <div class="pt-3 border-top">
+                                        <div class="d-flex flex-wrap gap-4 text-muted small mb-3">
+                                            <span class="d-flex align-items-center">
+                                                <i class="ti ti-star-filled text-warning me-1"></i>
+                                                4.9 Rating
+                                            </span>
+                                            <span class="d-flex align-items-center">
+                                                <i class="ti ti-file-text me-1"></i>
+                                                PDF
+                                            </span>
+                                            <span class="d-flex align-items-center">
+                                                <i class="ti ti-calendar me-1"></i>
+                                                Apr 24, 2025
+                                            </span>
+                                        </div>
+                                        
+                                        <!-- Progress bar -->
+                                        <div class="row align-items-center">
+                                            <div class="col-sm-6">
+                                                <div class="text-muted small">
+                                                    <i class="ti ti-clock me-1"></i>
+                                                    Last read: 2 days ago
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-5 offset-sm-1 mt-2 mt-sm-0">
+                                                <small class="text-muted">10% Complete</small>
+                                                <div class="progress">
+                                                    <div class="progress-bar low" style="width: 10%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+            
+                        <!-- List Item 3 -->
+                        <div class="p-3">
+                            <!-- Desktop layout -->
+                            <div class="d-none d-md-flex">
+                                <div class="flex-shrink-0 me-3">
+                                    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=80" 
+                                        class="rounded book-cover" alt="Book cover">
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <div>
+                                            <div class="d-flex mb-1">
+                                                <h6 class="mb-0 me-3">Digital Minimalism</h6>
+                                                <span class="badge bg-pink-light">
+                                                    New
+                                                </span>
+                                            </div>
+                                            <small class="text-muted">Cal Newport</small>
+                                        </div>
+                                        <a href="#" class="btn btn-sm btn-outline-primary">Continue Reading</a>
+                                    </div>
+                                    <!-- Desktop metadata -->
+                                    <div class="d-flex align-items-center gap-4 text-muted small">
+                                        <span class="d-flex align-items-center">
+                                            <i class="ti ti-star-filled text-warning me-1"></i>
+                                            4.7 Rating
+                                        </span>
+                                        <span class="d-flex align-items-center">
+                                            <i class="ti ti-file-text me-1"></i>
+                                            EPUB
+                                        </span>
+                                        <span class="d-flex align-items-center">
+                                            <i class="ti ti-calendar me-1"></i>
+                                            Apr 23, 2025
+                                        </span>
+                                    </div>
+                                    <!-- Desktop progress -->
+                                    <div class="row align-items-center mt-3">
+                                        <div class="col-sm-6">
+                                            <div class="text-muted small">
+                                                <i class="ti ti-clock me-1"></i>
+                                                Last read: 5 days ago
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-5 offset-sm-1">
+                                            <small class="text-muted">40% Complete</small>
+                                            <div class="progress">
+                                                <div class="progress-bar middle" style="width: 40%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mobile layout -->
+                            <div class="d-md-none">
+                                <div class="d-flex align-items-start mb-2">
+                                    <div class="flex-shrink-0 me-3">
+                                        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=80" 
+                                            class="rounded book-cover" alt="Book cover">
+                                    </div>
+                                    <div class="flex-grow-1 min-w-0">
+                                        <div class="d-flex mb-1">
+                                            <h6 class="mb-0 me-3">Digital Minimalism</h6>
+                                            <span class="badge bg-pink-light">
+                                                New
+                                            </span>
+                                        </div>
+                                        <small class="text-muted d-block">Cal Newport</small>
+                                        
+                                        <div class="d-flex align-items-center mt-2">
+                                            <a href="#" class="btn btn-sm btn-outline-primary">Continue Reading</a>
+                                            <button class="btn btn-link p-0 text-link small text-decoration-none ms-3" 
+                                                    onclick="toggleMobileExpand(this)">
+                                                <i class="ti ti-chevron-down me-1"></i>More info
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Mobile expandable content -->
+                                <div class="mobile-expandable">
+                                    <div class="pt-3 border-top">
+                                        <div class="d-flex flex-wrap gap-4 text-muted small mb-3">
+                                            <span class="d-flex align-items-center">
+                                                <i class="ti ti-star-filled text-warning me-1"></i>
+                                                4.7 Rating
+                                            </span>
+                                            <span class="d-flex align-items-center">
+                                                <i class="ti ti-file-text me-1"></i>
+                                                EPUB
+                                            </span>
+                                            <span class="d-flex align-items-center">
+                                                <i class="ti ti-calendar me-1"></i>
+                                                Apr 23, 2025
+                                            </span>
+                                        </div>
+                                        
+                                        <!-- Progress bar -->
+                                        <div class="row align-items-center">
+                                            <div class="col-sm-6">
+                                                <div class="text-muted small">
+                                                    <i class="ti ti-clock me-1"></i>
+                                                    Last read: 5 days ago
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-5 offset-sm-1 mt-2 mt-sm-0">
+                                                <small class="text-muted">40% Complete</small>
+                                                <div class="progress">
+                                                    <div class="progress-bar middle" style="width: 40%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End List view -->
+            
+        </div>
+        <!-- End container-xxl -->
+    </div>
+</div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/custom.js"></script>
+</body>
+</html>

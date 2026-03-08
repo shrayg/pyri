@@ -1,0 +1,2 @@
+when I parse a book, if it already exists for another user, it's not added at all.
+so make sure that I am allowed to upload books, even if they exist for another user. Need to update BookContentParser.php and fix the check which says the user already has that book, when he hasn't. The book is in the books table but for another user.

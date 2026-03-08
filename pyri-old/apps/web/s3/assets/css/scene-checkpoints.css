@@ -1,0 +1,213 @@
+/**
+ * Scene Checkpoints - Reading Interface
+ * Displays active scene checkpoints in the top 30% of the right pane
+ */
+
+/* Container - Top 30% of right pane */
+.scene-checkpoints-section {
+    max-height: 30%;
+    min-height: 120px;
+    overflow-y: auto;
+    padding: 1rem;
+    border-bottom: 1px solid var(--pyri-border-color, #dee2e6);
+    background-color: var(--pyri-card-bg, #ffffff);
+}
+
+/* Title */
+.scene-checkpoints-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--pyri-text-primary, #212529);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Empty state */
+.scene-checkpoints-empty {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    color: var(--pyri-text-muted, #6c757d);
+    font-size: 0.875rem;
+}
+
+.scene-checkpoints-empty i {
+    font-size: 2rem;
+    opacity: 0.5;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* Checkpoints list */
+.scene-checkpoints-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Individual checkpoint item */
+.checkpoint-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.625rem;
+    border-radius: 6px;
+    background-color: var(--pyri-card-bg, #ffffff);
+    border: 1px solid var(--pyri-border-color, #dee2e6);
+    transition: all 0.2s ease;
+}
+
+.checkpoint-item:hover {
+    background-color: var(--pyri-hover-bg, #f8f9fa);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Checkpoint icon */
+.checkpoint-icon {
+    font-size: 1.125rem;
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+}
+
+/* Checkpoint text */
+.checkpoint-text {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--pyri-text-primary, #212529);
+    flex-grow: 1;
+}
+
+/* Status-based styling */
+.checkpoint-item.status-pending {
+    border-color: var(--pyri-border-color, #dee2e6);
+}
+
+.checkpoint-item.status-pending .checkpoint-icon {
+    color: var(--pyri-text-muted, #6c757d);
+}
+
+.checkpoint-item.status-pending .checkpoint-text {
+    color: var(--pyri-text-secondary, #6c757d);
+}
+
+.checkpoint-item.status-in_progress {
+    border-color: var(--pyri-primary, #0d6efd);
+    background-color: var(--pyri-primary-subtle, #cfe2ff);
+}
+
+.checkpoint-item.status-in_progress .checkpoint-icon {
+    color: var(--pyri-primary, #0d6efd);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.checkpoint-item.status-in_progress .checkpoint-text {
+    color: var(--pyri-primary-dark, #0a58ca);
+    font-weight: 500;
+}
+
+.checkpoint-item.status-completed {
+    border-color: var(--pyri-success, #198754);
+    background-color: var(--pyri-success-subtle, #d1e7dd);
+}
+
+.checkpoint-item.status-completed .checkpoint-icon {
+    color: var(--pyri-success, #198754);
+}
+
+.checkpoint-item.status-completed .checkpoint-text {
+    color: var(--pyri-success-dark, #146c43);
+    text-decoration: line-through;
+    opacity: 0.8;
+}
+
+/* Pulse animation for in-progress checkpoints */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Custom scrollbar for checkpoint list */
+.scene-checkpoints-section::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scene-checkpoints-section::-webkit-scrollbar-track {
+    background: var(--pyri-bg, #f8f9fa);
+    border-radius: 3px;
+}
+
+.scene-checkpoints-section::-webkit-scrollbar-thumb {
+    background: var(--pyri-border-color, #dee2e6);
+    border-radius: 3px;
+}
+
+.scene-checkpoints-section::-webkit-scrollbar-thumb:hover {
+    background: var(--pyri-text-muted, #6c757d);
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+    .scene-checkpoints-section {
+        background-color: var(--pyri-dark-card-bg, #212529);
+        border-bottom-color: var(--pyri-dark-border-color, #495057);
+    }
+
+    .scene-checkpoints-title {
+        color: var(--pyri-dark-text-primary, #f8f9fa);
+    }
+
+    .checkpoint-item {
+        background-color: var(--pyri-dark-card-bg, #212529);
+        border-color: var(--pyri-dark-border-color, #495057);
+    }
+
+    .checkpoint-item:hover {
+        background-color: var(--pyri-dark-hover-bg, #343a40);
+    }
+
+    .checkpoint-text {
+        color: var(--pyri-dark-text-primary, #f8f9fa);
+    }
+
+    .checkpoint-item.status-pending .checkpoint-text {
+        color: var(--pyri-dark-text-secondary, #adb5bd);
+    }
+
+    .checkpoint-item.status-in_progress {
+        background-color: rgba(13, 110, 253, 0.15);
+    }
+
+    .checkpoint-item.status-completed {
+        background-color: rgba(25, 135, 84, 0.15);
+    }
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+    .scene-checkpoints-section {
+        padding: 0.75rem;
+        min-height: 100px;
+    }
+
+    .scene-checkpoints-title {
+        font-size: 0.8125rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .checkpoint-item {
+        padding: 0.5rem;
+        gap: 0.5rem;
+    }
+
+    .checkpoint-icon {
+        font-size: 1rem;
+    }
+
+    .checkpoint-text {
+        font-size: 0.8125rem;
+    }
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Logs & Monitoring - Pyri</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./assets/css/custom-style.css">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="./assets/images/20250424-NH-Symbol.svg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "DashboardPage",
+      "name": "System Logs & Monitoring",
+      "description": "Real-time system logs, error tracking, and job health monitoring"
+    }
+    </script>
+  <script src="/assets/js/logger-bundle.js"></script>
+</head>
+<body class="bg-gray-light">
+    <div class="min-h-screen flex">
+        <!-- Dark overlay for mobile sidebar -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Left Sidebar - Will be loaded from partial -->
+        <div id="sidebarContainer"></div>
+
+        <!-- Main Content -->
+        <div class="flex-1 main-content-with-sidebar">
+            <!-- Header -->
+            <header class="app-header bg-white">
+                <div class="container-xxl px-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <!-- Left side - Sidebar toggle -->
+                        <div class="d-flex align-items-center">
+                            <button class="header-sidebar-toggle" id="headerSidebarToggle" aria-label="Toggle Sidebar">
+                                <i class="ti ti-menu-2"></i>
+                            </button>
+                        </div>
+
+                        <!-- Right side - User Profile -->
+                        <div class="d-flex align-items-center gap-4">
+                            <div class="dropdown" id="userProfileDropdown">
+                                <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="profile-image-wrapper progress-25">
+                                        <img src="./assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img" id="userProfileImage">
+                                    </div>
+                                </div>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <!-- Profile Header -->
+                                    <div class="p-3">
+                                        <h6 class="mb-0">User Profile</h6>
+                                    </div>
+                                    <!-- User Info Section -->
+                                    <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                                        <img src="./assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar" id="userAvatarImage">
+                                        <div class="ms-3">
+                                            <h6 class="mb-1 fw-semibold" id="userName">Loading...</h6>
+                                            <small class="text-muted d-flex align-items-center gap-1">
+                                                <i class="ti ti-mail"></i> <span id="userEmail">Loading...</span>
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                                        <small class="text-muted" id="profileCompleteness">Profile loading...</small>
+                                    </div>
+                                    <!-- Menu Items -->
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                                        <i class="ti ti-user"></i>
+                                        <span>My Profile</span>
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                                        <i class="ti ti-settings"></i>
+                                        <span>Settings</span>
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                                        <i class="ti ti-chart-line"></i>
+                                        <span>Analytics</span>
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="./index.html">
+                                        <i class="ti ti-logout"></i>
+                                        <span>Logout</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <div class="container-xxl p-4 mb-4">
+                <!-- Page Title -->
+                <div class="mb-4">
+                    <h1 class="fs-4">System Logs & Monitoring</h1>
+                    <p class="text-muted">Track system health, performance metrics, and error logs</p>
+                </div>
+
+                <!-- Section 1: Error Feed -->
+                <div class="bg-white rounded-3 card p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fs-5 mb-0">Error Feed</h2>
+                        <div class="d-flex gap-2">
+                            <select class="form-select w-auto" id="periodFilter">
+                                <option value="24h">Last 24 hours</option>
+                                <option value="7d">Last 7 days</option>
+                                <option value="30d">Last 30 days</option>
+                            </select>
+                            <button class="btn btn-sm btn-outline-primary btn-pyri" id="refreshLogs">
+                                <i class="ti ti-refresh"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive" id="errorLogsContainer">
+                        <div class="d-flex justify-content-center py-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Performance Stats -->
+                <div class="bg-white rounded-3 card p-4 mb-4">
+                    <h2 class="fs-5 mb-4">Performance Stats</h2>
+                    <div class="row g-4">
+                        <!-- Response Time Graph -->
+                        <div class="col-xl-6">
+                            <div class="rounded-3 p-3 h-50">
+                                <h3 class="fs-6 mb-3">API Response Times</h3>
+                                <div class="bg-orange-light rounded-3 p-4 mb-4 d-flex align-items-center justify-content-center h-100">
+                                    <div class="text-center">
+                                        <p class="text-muted small mb-0">Response time graph would appear here</p>
+                                        <p class="text-muted small mt-1">Showing 95th percentile response times over time</p>
+                                    </div>
+                                </div>
+                                <div class="row mt-4 text-center small g-2" id="responseTimesContainer">
+                                    <div class="d-flex justify-content-center">
+                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- System Load Graph -->
+                        <div class="col-xl-6">
+                            <div class="rounded-3 p-3 h-50">
+                                <h3 class="fs-6 mb-3">System Load Averages</h3>
+                                <div class="bg-green-light rounded-3 p-4 mb-4 d-flex align-items-center justify-content-center h-100">
+                                    <div class="text-center">
+                                        <p class="text-muted small mb-0">System load graph would appear here</p>
+                                        <p class="text-muted small mt-1">Showing CPU, memory, and database load</p>
+                                    </div>
+                                </div>
+                                <div class="row mt-4 text-center small g-2" id="systemLoadContainer">
+                                    <div class="d-flex justify-content-center">
+                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Job Health Status -->
+                <div class="bg-white rounded-3 card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fs-5 mb-0">Job Health Status</h2>
+                        <button class="btn btn-primary btn-pyri" id="runAllJobs">
+                            <i class="ti ti-player-play"></i> Run All Jobs
+                        </button>
+                    </div>
+                    <div id="jobHealthContainer">
+                        <div class="d-flex justify-content-center py-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Log Context Modal -->
+    <div class="modal fade" id="logContextModal" tabindex="-1" aria-labelledby="logContextModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="logContextModalLabel">Log Context</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="logContextContent">
+                        <div class="d-flex justify-content-center py-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./assets/js/app-core.js"></script>
+    <script src="./assets/js/admin-system-logs.js"></script>
+    
+    <!-- Load Navigation Partial -->
+    <script>
+        // Load the admin navigation partial
+        fetch('/partials/admin-navigation.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('sidebarContainer').innerHTML = html;
+                
+                // Re-initialize sidebar handlers after loading
+                if (typeof initializeSidebar === 'function') {
+                    initializeSidebar();
+                }
+            })
+            .catch(error => {
+                console.error('Error loading navigation partial:', error);
+            });
+    </script>
+  <script src="/assets/js/fab-chat-loader.js"></script>
+</body>
+</html>

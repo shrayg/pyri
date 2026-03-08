@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pyri - Under Maintenance</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/custom-style.css">
+    
+    <style>
+        
+        .maintenance-container {
+            max-width: 600px;
+            padding: 2rem;
+        }
+        
+        .maintenance-card {
+            padding: 3rem 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--pyri-gray-light);
+        }
+        
+        .maintenance-subtitle {
+            font-size: 1.125rem;
+            color: var(--pyri-text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .maintenance-message {
+            font-size: 1rem;
+            color: var(--pyri-text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .progress-indicator {
+            background: var(--pyri-bg-gray-light);
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--pyri-blue-light), var(--pyri-primary));
+            height: 100%;
+            border-radius: 10px;
+            animation: progress 3s ease-in-out infinite;
+        }
+        
+        @keyframes progress {
+            0% { width: 30%; }
+            50% { width: 70%; }
+            100% { width: 30%; }
+        }
+        
+        .contact-info {
+            background: var(--pyri-bg-light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-info h6 {
+            color: var(--pyri-text-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .contact-info p {
+            color: var(--pyri-text-secondary);
+            margin-bottom: 0;
+            font-size: 0.875rem;
+        }
+        
+        
+        .timestamp {
+            font-size: 0.75rem;
+            color: var(--pyri-text-light-gray);
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 576px) {
+            .maintenance-container {
+                padding: 1rem;
+            }
+            
+            .maintenance-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .maintenance-title {
+                font-size: 1.5rem;
+            }
+            
+            .maintenance-subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-light d-flex align-items-center justify-content-center min-vh-100">
+    <div class="maintenance-container">
+        <div class="maintenance-card bg-white rounded-4 text-center">
+            <a href="./home-app-user" class="text-nowrap logo-img">
+                <img src="assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo" height="32">
+            </a>
+
+            <h1 class="card-title fw-bold d-flex align-items-center justify-content-center fs-2 mt-5 mb-4">
+                <div class="icon-frame me-3">
+                    <i class="ti ti-tool"></i>
+                </div>
+                Under Maintenance
+            </h1>
+            
+            <p class="maintenance-subtitle">
+                We're currently performing scheduled maintenance to improve your experience.
+            </p>
+            
+            <div class="progress-indicator">
+                <div class="progress-bar"></div>
+            </div>
+            
+            <p class="maintenance-message">
+                Our team is working hard to enhance the platform with new features and improvements. 
+                We'll be back online shortly. Thank you for your patience.
+            </p>
+            
+            <div class="contact-info">
+                <h6>Need immediate assistance?</h6>
+                <p>If you have urgent questions or need support, please contact our team directly.</p>
+            </div>
+            
+            
+            <div class="timestamp">
+                Maintenance started: <span id="maintenance-time"></span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Set maintenance start time
+        document.getElementById('maintenance-time').textContent = new Date().toLocaleString();
+        
+        // Auto-refresh every 5 minutes to check if maintenance is complete
+        setTimeout(() => {
+            window.location.reload();
+        }, 300000); // 5 minutes
+    </script>
+</body>
+</html>

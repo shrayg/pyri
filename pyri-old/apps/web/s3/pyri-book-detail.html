@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Detail - Pyri Reading Companion</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="/assets/images/20250424-NH-Symbol.svg">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/assets/css/variables.css" />
+    <link rel="stylesheet" href="/assets/css/custom-style.css" />
+    <link rel="stylesheet" href="/assets/css/apple-rings.css" />
+    <link rel="stylesheet" href="/assets/css/pyri-book-detail.css" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Book Details",
+      "description": "Detailed view of book with reading progress, notes, and metadata",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "/" },
+          { "@type": "ListItem", "position": 2, "name": "Library", "item": "/library" },
+          { "@type": "ListItem", "position": 3, "name": "Book Details" }
+        ]
+      }
+    }
+    </script>
+</head>
+<body class="bg-gray-light">
+
+    <div class="min-h-screen flex">
+        <!-- Dark overlay for mobile sidebar -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar Navigation Partial -->
+        <div id="sidebar-navigation-container">
+            <!-- Sidebar will be loaded here -->
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 main-content-with-sidebar">
+            <!-- Header -->
+            <header class="app-header bg-white">
+                <div class="container-xxl px-4">
+                    <div class="d-flex align-items-center justify-content-between py-1">
+                        <!-- Left side - Top Toolbar Partial -->
+                        <div id="top-toolbar-container">
+                            <!-- Top toolbar will be loaded here -->
+                        </div>
+
+                        <!-- Right side - User Profile -->
+                        <div class="d-flex align-items-center gap-3">
+                            <a href="/home-app-user" class="icon-hover-bg d-flex align-items-center justify-content-center" title="Home">
+                                <i class="ti ti-home fs-5"></i>
+                            </a>
+                            <div id="profile-menu-container">
+                                <!-- Profile menu will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Main Content -->
+            <div class="container-xxl p-4">
+            <!-- Book Header -->
+            <div class="book-header" id="book-header">
+                <div class="book-header-top">
+                    <div class="book-cover" id="book-cover-initials">BK</div>
+                    <div class="book-info">
+                        <!-- Apple Rings + Title Row -->
+                        <div class="title-rings-row" style="display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:12px;">
+                            <div id="apple-rings-wrapper"></div>
+                            <div style="flex:1; min-width:240px;">
+                                <h1 class="book-title" id="book-title">Loading...</h1>
+                                <p class="book-author" id="book-author">by ...</p>
+                            </div>
+                            <div id="rings-legend" class="rings-legend" style="display:flex; gap:12px; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.5px; color:#6B7280; flex-wrap:wrap;">
+                                <span><span class="legend-dot reading" style="width:10px; height:10px; background:#F59E0B; border-radius:50%;"></span>Reading</span>
+                                <span><span class="legend-dot comprehension" style="width:10px; height:10px; background:#10B981; border-radius:50%;"></span>Comprehension</span>
+                                <span><span class="legend-dot engagement" style="width:10px; height:10px; background:#3B82F6; border-radius:50%;"></span>Engagement</span>
+                            </div>
+                        </div>
+                        <!-- Original meta moved below -->
+                        <div class="book-meta">
+                            <div class="meta-item">
+                                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span id="meta-start-finish">Started —</span>
+                            </div>
+                            <div class="meta-item">
+                                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                <span id="meta-pages-duration">-- pages</span>
+                            </div>
+                            <div class="meta-item">
+                                <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                                <span id="meta-genres">—</span>
+                            </div>
+                        </div>
+                        <div class="book-progress" id="book-progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <p class="progress-text" id="progress-status-text">Loading progress...</p>
+                    </div>
+                </div>
+                <div class="book-actions">
+                    <button class="btn btn-primary btn-pyri" id="read-book-btn">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                        <span id="read-button-text">Read</span>
+                    </button>
+                    <button class="btn btn-secondary btn-pyri" id="create-synthesis-btn">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                        Create Synthesis
+                    </button>
+                    <button class="btn btn-secondary btn-pyri" id="discuss-with-pyri-btn">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                        Discuss with Pyri
+                    </button>
+                    <button class="btn btn-secondary btn-pyri" id="export-notes-btn">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Export Notes
+                    </button>
+                    <button class="btn btn-secondary btn-pyri" id="import-annotations-btn">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l4 4m0 0l-4 4m4-4H8"></path>
+                        </svg>
+                        Import Annotations
+                    </button>
+                </div>
+            </div>
+            <!-- Insights Summary -->
+            <div class="content-section full-width" style="margin-bottom:24px;" id="completion-summary-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        Completion Summary <span class="tag tag-green" id="completion-status-tag" style="margin-left:8px; display:none;">Completed</span>
+                    </h2>
+                </div>
+                <div class="insights-grid">
+                    <div class="insight-card"><div class="insight-value" id="summary-literature-notes">0</div><div class="insight-label">Literature Notes</div></div>
+                    <div class="insight-card"><div class="insight-value" id="summary-permanent-notes">0</div><div class="insight-label">Permanent Notes</div></div>
+                    <div class="insight-card"><div class="insight-value" id="summary-discussions">0</div><div class="insight-label">Discussions</div></div>
+                    <div class="insight-card"><div class="insight-value" id="summary-total-reading-time">0h</div><div class="insight-label">Total Reading Time</div></div>
+                </div>
+            </div>
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Literature Notes -->
+                <div class="content-section" id="literature-notes-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Literature Notes</h2>
+                        <a href="#" class="section-action" id="view-all-notes-link">View All →</a>
+                    </div>
+                    <div id="literature-notes-list"></div>
+                    <div id="literature-notes-empty" style="display:none; color:#6B7280; font-size:.9rem;">No notes yet.</div>
+                </div>
+                <!-- Permanent Notes / Themes -->
+                <div class="content-section" id="themes-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Permanent Notes</h2>
+                        <a href="#" class="section-action" id="explore-themes-link">Explore →</a>
+                    </div>
+                    <div id="permanent-notes-list"></div>
+                    <div id="permanent-notes-empty" style="display:none; color:#6B7280; font-size:.9rem;">No permanent notes created yet.</div>
+                </div>
+            </div>
+            <!-- Discussion History -->
+            <div class="content-section full-width" style="margin-bottom:24px;" id="discussion-history-section">
+                <div class="section-header">
+                    <h2 class="section-title"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg> Discussion History <span class="section-badge" id="discussion-sessions-count">0 sessions</span></h2>
+                    <a href="#" class="section-action" id="view-all-discussions-link">View All →</a>
+                </div>
+                <div id="discussion-history-list" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px;"></div>
+                <div id="discussion-history-empty" style="display:none; color:#6B7280; font-size:.9rem;">No discussions yet.</div>
+            </div>
+            <!-- Related Books -->
+            <div class="content-section full-width" style="margin-bottom:24px;" id="related-books-section">
+                <div class="section-header">
+                    <h2 class="section-title"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg> Related Books & Cross-References</h2>
+                    <a href="#" class="section-action" id="link-another-book-link">Link Another Book →</a>
+                </div>
+                <div id="related-books-list" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px;"></div>
+                <div id="related-books-empty" style="display:none; color:#6B7280; font-size:.9rem;">No related books yet.</div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Notifications Container -->
+    <div id="notifications" class="position-fixed top-0 end-0 p-3" style="z-index: 1055;">
+        <!-- Notifications will be inserted here -->
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Pyri API Client Bundle -->
+    <script src="/assets/js/logger-bundle.js"></script>
+    <script src="/assets/js/pyri-api-client-bundle.js"></script>
+    
+    <!-- JWT Authentication Interceptor (production-ready) -->
+    <script src="/assets/js/jwt-auth-interceptor.js"></script>
+    
+    <!-- Navigation Components -->
+    <script src="/assets/js/sidebar-navigation.js"></script>
+    <script src="/assets/js/profile-menu.js"></script>
+    <script src="/assets/js/top-toolbar.js"></script>
+  <script src="/assets/js/fab-chat-loader.js"></script>
+    
+    <!-- Book Detail Components -->
+    <script src="/assets/js/components/AppleRingsComponent.js"></script>
+    <script src="/assets/js/utils/ScoreCalculator.js"></script>
+    <script src="/assets/js/components/ImportAnnotationsModal.js"></script>
+    <script src="/assets/js/pyri-book-detail.js?v=20251022-base64-fix"></script>
+</body>
+</html>

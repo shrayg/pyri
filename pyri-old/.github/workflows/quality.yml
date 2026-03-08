@@ -1,0 +1,75 @@
+name: Code Quality
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+
+jobs:
+  phpstan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+      - run: composer install --no-progress --no-interaction
+        working-directory: apps/web
+      - run: vendor/bin/phpstan analyse --no-progress --memory-limit=512M
+        working-directory: apps/web
+
+  phpmd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+      - run: composer install --no-progress --no-interaction
+        working-directory: apps/web
+      - run: vendor/bin/phpmd api/,components/ text phpmd.xml
+        working-directory: apps/web
+
+  eslint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+        working-directory: apps/web
+      - run: npx eslint s3/assets/js/
+        working-directory: apps/web
+
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: pyri_root_pw
+          MYSQL_DATABASE: pyri
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+      - run: composer install --no-progress --no-interaction
+        working-directory: apps/web
+      - run: vendor/bin/phpunit --testsuite Unit
+        working-directory: apps/web
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_USER: root
+          DB_PASSWORD: pyri_root_pw
+          DB_NAME: pyri

@@ -1,0 +1,65 @@
+# Pyri Monorepo Environment Configuration
+# This file contains ALL environment variables for both services
+# Copy to .env and fill in your keys (never commit real keys)
+
+# ============================================
+# LLM API Keys (Required)
+# ============================================
+ANTHROPIC_API_KEY=your_anthropic_key_here
+OPENAI_API_KEY=your_openai_key_here
+GOOGLE_API_KEY=your_google_key_here
+
+# ============================================
+# AI Service Configuration (apps/ai)
+# ============================================
+DSPY_HOST=0.0.0.0
+DSPY_PORT=8001
+DSPY_DEBUG=false
+
+# MLflow Configuration
+MLFLOW_TRACKING_URI=http://mlflow:5001
+MLFLOW_EXPERIMENT=pyri-journey2
+MLFLOW_ENABLED=true
+
+# Redis Configuration
+REDIS_HOST=redis
+REDIS_PORT=6379
+REDIS_DB=0
+
+# Model Overrides
+LATTICE_MODEL=claude-haiku-4-5-20251001
+
+# ============================================
+# Web Search (Brave API)
+# ============================================
+BRAVE_API_KEY=your_brave_key_here
+
+# ============================================
+# DeepSeek OCR-2 via Novita AI (PDF Text View)
+# ============================================
+NOVITA_API_KEY=your_novita_key_here
+NOVITA_BASE_URL=https://api.novita.ai/openai
+NOVITA_OCR_MODEL=deepseek/deepseek-ocr-2
+
+# ============================================
+# Analytics (Shared)
+# ============================================
+POSTHOG_API_KEY=your_posthog_key_here
+POSTHOG_HOST=https://us.i.posthog.com
+
+# ============================================
+# Error Monitoring (Sentry)
+# ============================================
+SENTRY_DSN=your_sentry_dsn_here
+SENTRY_ENVIRONMENT=development
+SENTRY_TRACES_SAMPLE_RATE=1.0
+SENTRY_PROFILES_SAMPLE_RATE=1.0
+
+# ============================================
+# Web Service Configuration (apps/web) - FOR FUTURE STEP
+# ============================================
+# DB_HOST=mysql
+# DB_PORT=3306
+# DB_NAME=pyri
+# DB_USER=root
+# DB_PASSWORD=pyri_root_pw

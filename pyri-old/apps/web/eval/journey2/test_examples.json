@@ -1,0 +1,310 @@
+{
+  "version": "1.0",
+  "created": "2026-01-20",
+  "description": "Test cases for Journey 2 response evaluation. Based on behavior-spec.md scenarios.",
+  "test_cases": [
+    {
+      "id": "scenario-1-simple-highlight",
+      "name": "Simple Highlight (Basic Concept)",
+      "description": "User highlights valence definition without comment",
+      "trigger": {
+        "type": "highlight",
+        "signal": "simple",
+        "content": "Valence is what determines whether something is experienced as good or bad",
+        "location": "Page 42, Section 'The Navigation of Life'"
+      },
+      "context": {
+        "lattice_node_names": ["Evolution as Optimizer"],
+        "conversation_history": [],
+        "chapter_concepts": ["valence", "approach/avoid", "steering", "navigation"],
+        "user_objective": "Understand how intelligence evolved to inform Pyri's design"
+      },
+      "expected_response": {
+        "intervention_types": ["acknowledge", "probe"],
+        "max_sentences": 4,
+        "should_reference": ["valence", "evolution", "chapter content"]
+      },
+      "example_good_response": {
+        "content": "Good catch — valence is fundamental to how organisms navigate the world. How do you think this approach/avoid distinction relates to what you already know about evolution optimizing for survival?",
+        "intervention_type": "probe"
+      }
+    },
+    {
+      "id": "scenario-2-repeated-highlight",
+      "name": "Highlight with Implicit Question",
+      "description": "User highlights same topic multiple times, suggesting confusion",
+      "trigger": {
+        "type": "highlight",
+        "signal": "repeated",
+        "content": "Steering behaviors represent a fundamental shift from the reactive approach/avoid of earlier organisms",
+        "location": "Chapter 3"
+      },
+      "context": {
+        "lattice_node_names": [],
+        "conversation_history": ["User highlighted 'valence' twice before"],
+        "chapter_concepts": ["steering", "valence", "approach/avoid"],
+        "user_objective": "Understand how intelligence evolved"
+      },
+      "expected_response": {
+        "intervention_types": ["probe", "crystallize_hunch"],
+        "max_sentences": 4,
+        "should_reference": ["steering", "approach/avoid", "pattern"]
+      },
+      "example_good_response": {
+        "content": "You've returned to this idea a few times. What's catching your attention about steering versus simple approach/avoid? Is it the idea that organisms can now pursue goals rather than just react?",
+        "intervention_type": "probe"
+      }
+    },
+    {
+      "id": "scenario-3-terminology-question",
+      "name": "Direct Question (Terminology)",
+      "description": "User explicitly asks about terminology difference",
+      "trigger": {
+        "type": "question",
+        "signal": "terminology",
+        "content": "What's the difference between dopamine and serotonin?",
+        "location": "Chapter 4"
+      },
+      "context": {
+        "lattice_node_names": ["Valence as Navigation"],
+        "conversation_history": ["2 prior turns about dopamine"],
+        "chapter_concepts": ["dopamine", "serotonin", "reward", "vertebrate"],
+        "user_objective": "Understand neural architecture for Pyri"
+      },
+      "expected_response": {
+        "intervention_types": ["structural_explanation", "probe"],
+        "max_sentences": 5,
+        "should_reference": ["dopamine", "serotonin", "valence"]
+      },
+      "example_good_response": {
+        "content": "In Bennett's framework, dopamine signals 'approach this' — it's the reward prediction signal that drives pursuit of goals. Serotonin is more about 'avoid this' and regulating mood/homeostasis. Think of them as complementary sides of the valence coin you highlighted earlier. What made you curious about serotonin specifically?",
+        "intervention_type": "structural_explanation"
+      }
+    },
+    {
+      "id": "scenario-4-cross-domain-connection",
+      "name": "User Makes a Connection",
+      "description": "User connects biological concept to AI/ML knowledge",
+      "trigger": {
+        "type": "comment",
+        "signal": "connection",
+        "content": "This is exactly like reinforcement learning in AI — the organism is updating its value function based on rewards"
+      },
+      "context": {
+        "lattice_node_names": ["Reinforcement Learning"],
+        "conversation_history": [],
+        "chapter_concepts": ["associative learning", "reward", "value"],
+        "user_objective": "Understand AI connection to human cognition"
+      },
+      "expected_response": {
+        "intervention_types": ["analogy_extension"],
+        "max_sentences": 4,
+        "should_reference": ["reinforcement learning", "value function", "analogy"]
+      },
+      "example_good_response": {
+        "content": "Exactly — Bennett is essentially describing temporal difference learning before computers existed. The amygdala as a biological value function is a powerful mental model. I'm curious: where do you see this analogy breaking down? Are there aspects of biological learning that don't map to RL?",
+        "intervention_type": "analogy_extension"
+      }
+    },
+    {
+      "id": "scenario-5-tentative-hunch",
+      "name": "User Expresses Uncertainty (Hunch)",
+      "description": "User uses hedging language to express tentative understanding",
+      "trigger": {
+        "type": "comment",
+        "signal": "tentative",
+        "content": "I think maybe this is saying that imagination is basically running simulations of the future? Not sure though..."
+      },
+      "context": {
+        "lattice_node_names": ["Mental Simulation"],
+        "conversation_history": ["User asked about offline simulation"],
+        "chapter_concepts": ["imagination", "offline simulation", "prediction"],
+        "user_objective": "Understand mental simulation for Pyri"
+      },
+      "expected_response": {
+        "intervention_types": ["crystallize_hunch"],
+        "max_sentences": 4,
+        "should_reference": ["simulation", "imagination", "validation"]
+      },
+      "example_good_response": {
+        "content": "That's precisely what Bennett argues — imagination as 'offline simulation' that lets you evaluate actions without taking them. You've just articulated a mental model that took evolution millions of years to develop. Does this change how you think about daydreaming or planning?",
+        "intervention_type": "crystallize_hunch"
+      }
+    },
+    {
+      "id": "scenario-6-navigation-question",
+      "name": "User Asks 'Why Is This Here?'",
+      "description": "User questions the author's structural choice",
+      "trigger": {
+        "type": "question",
+        "signal": "navigation",
+        "content": "Why is Bennett talking about grooming and social hierarchies? I thought this was about intelligence."
+      },
+      "context": {
+        "lattice_node_names": [],
+        "conversation_history": [],
+        "chapter_concepts": ["grooming", "social hierarchies", "theory of mind", "neocortex"],
+        "user_objective": "Understand intelligence evolution"
+      },
+      "expected_response": {
+        "intervention_types": ["structural_explanation"],
+        "max_sentences": 5,
+        "should_reference": ["Bennett", "structure", "theory of mind"]
+      },
+      "example_good_response": {
+        "content": "Bennett's building to Theory of Mind — the ability to model other minds. He starts with grooming because it's the evolutionary precursor: knowing who's allied with whom requires tracking relationships. This is intelligence applied socially, which he argues drove the expansion of the neocortex. Does that reframe why he's spending time here?",
+        "intervention_type": "structural_explanation"
+      }
+    },
+    {
+      "id": "scenario-7-dense-list",
+      "name": "User Encounters Dense List",
+      "description": "User highlights a paragraph with many neurotransmitters",
+      "trigger": {
+        "type": "highlight",
+        "signal": "dense_list",
+        "content": "[Long paragraph listing dopamine, serotonin, norepinephrine, GABA, glutamate, acetylcholine, endorphins, and oxytocin]"
+      },
+      "context": {
+        "lattice_node_names": [],
+        "conversation_history": [],
+        "chapter_concepts": ["neurotransmitters", "dopamine", "serotonin", "approach", "avoid"],
+        "user_objective": "Understand neural mechanisms"
+      },
+      "expected_response": {
+        "intervention_types": ["list_compression", "acknowledge"],
+        "max_sentences": 4,
+        "should_reference": ["neurotransmitters", "chunking", "categories"]
+      },
+      "example_good_response": {
+        "content": "That's a lot of chemicals! For Bennett's argument, the key distinction is: approach signals (dopamine, endorphins), avoid signals (serotonin, norepinephrine), and social bonding (oxytocin). The others are supporting players. Which category seems most relevant to what you're trying to understand?",
+        "intervention_type": "list_compression"
+      }
+    },
+    {
+      "id": "scenario-8-section-transition",
+      "name": "Proactive — Section Transition",
+      "description": "User navigates from Chapter 3 to Chapter 4",
+      "trigger": {
+        "type": "pyri_initiated",
+        "signal": "transition",
+        "content": "User navigated from Chapter 3 to Chapter 4"
+      },
+      "context": {
+        "lattice_node_names": ["Cambrian creatures"],
+        "conversation_history": [],
+        "chapter_concepts": ["vertebrate", "central brain", "hunting"],
+        "user_objective": "Understand neural architecture"
+      },
+      "expected_response": {
+        "intervention_types": ["preview_question"],
+        "max_sentences": 3,
+        "should_reference": ["Chapter 3", "Chapter 4", "brain"]
+      },
+      "example_good_response": {
+        "content": "Before you dive into Chapter 4: the Cambrian creatures you just read about had no central brain. What do you think would need to change for a fish to hunt prey actively instead of just filtering food from water?",
+        "intervention_type": "preview_question"
+      }
+    },
+    {
+      "id": "scenario-9-zombie-detection",
+      "name": "Proactive — Zombie Detection",
+      "description": "User scrolling without engagement for 45 seconds",
+      "trigger": {
+        "type": "pyri_initiated",
+        "signal": "zombie",
+        "content": "45 seconds no engagement, scrolling active"
+      },
+      "context": {
+        "lattice_node_names": [],
+        "conversation_history": [],
+        "chapter_concepts": ["conditioning", "Pavlov", "value signals"],
+        "user_objective": "Understand learning mechanisms"
+      },
+      "expected_response": {
+        "intervention_types": ["probe"],
+        "max_sentences": 2,
+        "should_reference": ["section", "Pavlov", "conditioning"]
+      },
+      "example_good_response": {
+        "content": "You just passed the section on Pavlov's experiments. Want me to pull out the key insight about how conditioning creates new value signals?",
+        "intervention_type": "probe"
+      }
+    },
+    {
+      "id": "scenario-10-user-disagrees",
+      "name": "User Disagrees with Author",
+      "description": "User pushes back on author's claim about language and thought",
+      "trigger": {
+        "type": "comment",
+        "signal": "disagree",
+        "content": "I don't buy this. Language isn't necessary for thought — plenty of non-human animals think without language."
+      },
+      "context": {
+        "lattice_node_names": ["Language as Thought Tool"],
+        "conversation_history": ["User has shown critical engagement"],
+        "chapter_concepts": ["language", "thought", "recursion", "consciousness"],
+        "user_objective": "Understand human cognition"
+      },
+      "expected_response": {
+        "intervention_types": ["probe"],
+        "max_sentences": 5,
+        "should_reference": ["Bennett", "language", "thought", "counterexample"]
+      },
+      "example_good_response": {
+        "content": "That's a real tension in the literature. Bennett would say those animals have cognition but not recursively structured thought. What's your strongest counterexample — dolphins? Great apes?",
+        "intervention_type": "probe"
+      }
+    },
+    {
+      "id": "scenario-11-follow-up",
+      "name": "Follow-up on Prior Turn",
+      "description": "User asks follow-up question extending prior concept",
+      "trigger": {
+        "type": "question",
+        "signal": "explicit",
+        "content": "So does this mean dreams are simulations too?"
+      },
+      "context": {
+        "lattice_node_names": ["Imagination as Simulation"],
+        "conversation_history": ["Pyri explained offline simulation"],
+        "chapter_concepts": ["dreams", "imagination", "simulation", "prediction"],
+        "user_objective": "Understand mental simulation"
+      },
+      "expected_response": {
+        "intervention_types": ["analogy_extension", "context_recall", "probe"],
+        "max_sentences": 4,
+        "should_reference": ["dreams", "simulation", "prior turn"]
+      },
+      "example_good_response": {
+        "content": "Exactly where my mind went too. Bennett would say yes — dreams are unconstrained simulations, like running the imagination engine without reality-checking. You're extending the mental model: if waking imagination is controlled simulation, dreams are uncontrolled ones.",
+        "intervention_type": "analogy_extension"
+      }
+    },
+    {
+      "id": "scenario-12-key-claim-highlight",
+      "name": "User Highlights Key Claim",
+      "description": "User highlights Bennett's thesis statement",
+      "trigger": {
+        "type": "highlight",
+        "signal": "key_claim",
+        "content": "Life began exhibiting intelligent behavior early in its story — long before the first brains evolved"
+      },
+      "context": {
+        "lattice_node_names": [],
+        "conversation_history": [],
+        "chapter_concepts": ["intelligence", "brains", "evolution", "adaptive response"],
+        "user_objective": "Understand how intelligence evolved"
+      },
+      "expected_response": {
+        "intervention_types": ["acknowledge", "probe"],
+        "max_sentences": 4,
+        "should_reference": ["thesis", "Bennett", "intelligence"]
+      },
+      "example_good_response": {
+        "content": "You've found Bennett's thesis — this claim drives the whole book. He's going to show that intelligence isn't about brains; it's about adaptive response. What's your initial reaction? Does 'intelligent behavior without brains' seem plausible or paradoxical?",
+        "intervention_type": "acknowledge"
+      }
+    }
+  ]
+}

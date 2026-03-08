@@ -1,0 +1,2 @@
+Gutendex is now a local service in our docker environment.
+Replace 'https://gutendex.com/books/'; with an environment variable pointing to http://gutendex-service/books. Test book retrieval/ Test the library page. Add env constant to .env.example and to .env

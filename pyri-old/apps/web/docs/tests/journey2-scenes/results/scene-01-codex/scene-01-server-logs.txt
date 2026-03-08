@@ -1,0 +1,200 @@
+[2026-01-23 22:07:48] [api] Successfully fetched graph data: 1 topics, 0 insights, 0 sources, 30 nodes (cursor: none, has_more: no)
+[2026-01-23 21:15:18] GET /api/environment-config - Environment: development
+[2026-01-23 22:15:18] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-23 22:15:18] [api] Calling getUserGraph for user 1
+[2026-01-23 22:15:18] [api] getUserGraph called for user_id: 1
+[2026-01-23 22:15:18] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-23 22:15:18] [api] Successfully fetched graph data: 1 topics, 0 insights, 0 sources, 30 nodes (cursor: none, has_more: no)
+[2026-01-23 21:15:41] GET /api/environment-config - Environment: development
+[2026-01-23 22:15:42] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-23 22:15:42] [api] Calling getUserGraph for user 1
+[2026-01-23 22:15:42] [api] getUserGraph called for user_id: 1
+[2026-01-23 22:15:42] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-23 22:15:42] [api] Successfully fetched graph data: 1 topics, 0 insights, 0 sources, 30 nodes (cursor: none, has_more: no)
+[2026-01-23 21:16:22] GET /api/environment-config - Environment: development
+[2026-01-23 22:16:22] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-23 22:16:22] [api] Calling getUserGraph for user 1
+[2026-01-23 22:16:22] [api] getUserGraph called for user_id: 1
+[2026-01-23 22:16:22] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-23 22:16:22] [api] Successfully fetched graph data: 1 topics, 0 insights, 0 sources, 30 nodes (cursor: none, has_more: no)
+[2026-01-23 21:20:30] GET /api/environment-config - Environment: development
+[2026-01-23 22:20:30] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-23 22:20:30] [api] Calling getUserGraph for user 1
+[2026-01-23 22:20:30] [api] getUserGraph called for user_id: 1
+[2026-01-23 22:20:30] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-23 22:20:30] [api] Successfully fetched graph data: 1 topics, 0 insights, 0 sources, 30 nodes (cursor: none, has_more: no)
+[2026-01-23 21:24:55] GET /api/environment-config - Environment: development
+[2026-01-23 22:24:55] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-23 22:24:55] [api] Calling getUserGraph for user 1
+[2026-01-23 22:24:55] [api] getUserGraph called for user_id: 1
+[2026-01-23 22:24:55] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-23 22:24:56] [api] Successfully fetched graph data: 1 topics, 0 insights, 0 sources, 30 nodes (cursor: none, has_more: no)
+[2026-01-23 21:25:54] GET /api/environment-config - Environment: development
+[2026-01-23 22:25:54] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-23 22:25:54] [api] Calling getUserGraph for user 1
+[2026-01-23 22:25:54] [api] getUserGraph called for user_id: 1
+[2026-01-23 22:25:54] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-23 22:25:55] [api] Successfully fetched graph data: 1 topics, 0 insights, 0 sources, 30 nodes (cursor: none, has_more: no)
+[2026-01-23 21:36:01] GET /api/environment-config - Environment: development
+[2026-01-23 22:36:01] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-23 22:36:01] [api] Calling getUserGraph for user 1
+[2026-01-23 22:36:01] [api] getUserGraph called for user_id: 1
+[2026-01-23 22:36:01] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-23 22:36:02] [api] Successfully fetched graph data: 1 topics, 0 insights, 0 sources, 30 nodes (cursor: none, has_more: no)
+[2026-01-23 23:05:49] GET /api/environment-config - Environment: development
+[2026-01-24 00:05:49] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-24 00:05:49] [api] Calling getUserGraph for user 1
+[2026-01-24 00:05:49] [api] getUserGraph called for user_id: 1
+[2026-01-24 00:05:49] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-24 00:05:50] [api] Successfully fetched graph data: 1 topics, 0 insights, 0 sources, 30 nodes (cursor: none, has_more: no)
+[2026-01-24 02:06:54] [api] Socket.IO config requested - URL: http://localhost:3005
+[2026-01-24 02:06:56] [api] Socket.IO config requested - URL: http://localhost:3005
+[2026-01-24 02:06:56] [API] API Request: /api/user-profile - []
+[2026-01-24 02:06:56] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-24 02:06:56] [api] Calling getUserGraph for user 1
+[2026-01-24 02:06:56] [api] getUserGraph called for user_id: 1
+[2026-01-24 02:06:56] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-24 02:06:56] [API] API Request: /api/user-profile - []
+[2026-01-24 02:06:58] [api] Successfully fetched graph data: 1 topics, 0 insights, 0 sources, 30 nodes (cursor: none, has_more: no)
+[2026-01-25 19:38:32] GET /api/environment-config - Environment: development
+[2026-01-25 20:38:32] [API] API Request: /api/user-profile - []
+[2026-01-25 19:38:32] GET /api/environment-config - Environment: development
+[2026-01-25 19:38:32] GET /api/environment-config - Environment: development
+[2026-01-25 20:38:32] [API] API Request: /api/user-profile - []
+[2026-01-25 20:38:33] [API] API Request: /api/knowledge-graph - []
+[2026-01-25 20:38:33] [API] API Request: /api/reading-progress - []
+[2026-01-25 19:38:33] GET /api/environment-config - Environment: development
+[2026-01-25 20:38:33] [API] API Request: /api/user-profile - []
+[2026-01-25 20:38:33] [api] General chat history retrieval failed: [0] cURL error 7: Failed to connect to pyri-chat port 3000: Connection refused (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://pyri-chat:3000/chat/general/history
+[2026-01-25 20:38:33] [api] Failed to retrieve conversation history: Unable to load conversation history. Please try again.
+[2026-01-25 20:38:33] [API] API Request: /api/user-profile - []
+[2026-01-25 20:38:33] [API] API Request: /api/user-profile - []
+[2026-01-25 19:38:36] GET /api/environment-config - Environment: development
+[2026-01-25 20:38:36] [API] API Request: /api/user-profile - []
+[2026-01-25 19:38:36] GET /api/environment-config - Environment: development
+[2026-01-25 20:38:36] [API] API Request: /api/user-profile - []
+[2026-01-25 20:38:37] [api] General chat history retrieval failed: [0] cURL error 7: Failed to connect to pyri-chat port 3000: Connection refused (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://pyri-chat:3000/chat/general/history
+[2026-01-25 20:38:37] [api] Failed to retrieve conversation history: Unable to load conversation history. Please try again.
+[2026-01-25 20:38:37] [API] API Request: /api/user-profile - []
+[2026-01-25 19:38:39] GET /api/environment-config - Environment: development
+[2026-01-25 20:38:39] [api] Socket.IO config requested - URL: http://localhost:3005
+[2026-01-25 20:38:39] [API] API Request: /api/user-profile - []
+[2026-01-25 19:38:39] GET /api/environment-config - Environment: development
+[2026-01-25 20:11:10] GET /api/environment-config - Environment: development
+[2026-01-25 21:11:10] [api] Socket.IO config requested - URL: http://localhost:3005
+[2026-01-25 21:11:10] [API] API Request: /api/user-profile - []
+[2026-01-25 20:11:11] GET /api/environment-config - Environment: development
+[2026-01-25 21:13:21] [api] Socket.IO config requested - URL: http://localhost:3005
+[2026-01-25 21:13:21] [API] API Request: /api/user-profile - []
+[2026-01-25 20:27:49] GET /api/environment-config - Environment: development
+[2026-01-25 21:27:49] [api] Socket.IO config requested - URL: http://localhost:3005
+[2026-01-25 21:27:49] [API] API Request: /api/user-profile - []
+[2026-01-25 20:27:50] GET /api/environment-config - Environment: development
+[2026-01-25 20:27:56] GET /api/environment-config - Environment: development
+[2026-01-25 21:27:56] [api] Socket.IO config requested - URL: http://localhost:3005
+[2026-01-25 21:27:56] [API] API Request: /api/user-profile - []
+[2026-01-25 20:27:56] GET /api/environment-config - Environment: development
+[2026-01-25 20:29:09] GET /api/environment-config - Environment: development
+[2026-01-25 21:29:10] [api] Socket.IO config requested - URL: http://localhost:3005
+[2026-01-25 21:29:10] [API] API Request: /api/user-profile - []
+[2026-01-25 20:29:10] GET /api/environment-config - Environment: development
+[2026-01-25 20:29:11] GET /api/environment-config - Environment: development
+[2026-01-25 21:29:11] [API] API Request: /api/user-profile - []
+[2026-01-25 20:29:11] GET /api/environment-config - Environment: development
+[2026-01-25 21:29:11] [API] API Request: /api/user-profile - []
+[2026-01-25 21:29:12] [API] API Request: /api/user-profile - []
+[2026-01-25 21:29:12] [api] General chat history retrieval failed: [0] cURL error 7: Failed to connect to pyri-chat port 3000: Connection refused (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://pyri-chat:3000/chat/general/history
+[2026-01-25 21:29:12] [api] Failed to retrieve conversation history: Unable to load conversation history. Please try again.
+[2026-01-25 20:29:13] GET /api/environment-config - Environment: development
+[2026-01-25 21:29:13] [api] General chat history retrieval failed: [0] cURL error 7: Failed to connect to pyri-chat port 3000: Connection refused (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://pyri-chat:3000/chat/general/history
+[2026-01-25 21:29:13] [api] Failed to retrieve conversation history: Unable to load conversation history. Please try again.
+[2026-01-25 21:29:13] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-25 21:29:13] [api] Calling getUserGraph for user 1
+[2026-01-25 21:29:13] [api] getUserGraph called for user_id: 1
+[2026-01-25 21:29:13] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-25 21:29:13] [api] Error fetching persona graph data: [0] cURL error 6: Could not resolve host: persona-app (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://persona-app:8000/api/v1/users/1/graph-ui-data?limit=1000
+[2026-01-25 21:29:13] [api] Knowledge graph query error: [0] cURL error 6: Could not resolve host: persona-app (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://persona-app:8000/api/v1/users/1/graph-ui-data?limit=1000
+[2026-01-25 21:29:13] [api] General chat history retrieval failed: [0] cURL error 7: Failed to connect to pyri-chat port 3000: Connection refused (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://pyri-chat:3000/chat/general/history
+[2026-01-25 21:29:13] [api] Failed to retrieve conversation history: Unable to load conversation history. Please try again.
+[2026-01-25 20:30:12] GET /api/environment-config - Environment: development
+[2026-01-25 21:30:12] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-25 21:30:12] [api] Calling getUserGraph for user 1
+[2026-01-25 21:30:12] [api] getUserGraph called for user_id: 1
+[2026-01-25 21:30:12] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-25 21:30:12] [api] General chat history retrieval failed: [0] cURL error 7: Failed to connect to pyri-chat port 3000: Connection refused (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://pyri-chat:3000/chat/general/history
+[2026-01-25 21:30:12] [api] Failed to retrieve conversation history: Unable to load conversation history. Please try again.
+[2026-01-25 21:30:12] [api] Error fetching persona graph data: [0] cURL error 6: Could not resolve host: persona-app (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://persona-app:8000/api/v1/users/1/graph-ui-data?limit=1000
+[2026-01-25 21:30:12] [api] Knowledge graph query error: [0] cURL error 6: Could not resolve host: persona-app (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://persona-app:8000/api/v1/users/1/graph-ui-data?limit=1000
+[2026-01-25 21:30:13] [api] General chat history retrieval failed: [0] cURL error 7: Failed to connect to pyri-chat port 3000: Connection refused (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://pyri-chat:3000/chat/general/history
+[2026-01-25 21:30:13] [api] Failed to retrieve conversation history: Unable to load conversation history. Please try again.
+[2026-01-25 21:30:28] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-25 21:30:28] [api] Calling getUserGraph for user 1
+[2026-01-25 21:30:28] [api] getUserGraph called for user_id: 1
+[2026-01-25 21:30:28] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-25 21:30:28] [api] Error fetching persona graph data: [0] cURL error 6: Could not resolve host: persona-app (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://persona-app:8000/api/v1/users/1/graph-ui-data?limit=1000
+[2026-01-25 21:30:28] [api] Knowledge graph query error: [0] cURL error 6: Could not resolve host: persona-app (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://persona-app:8000/api/v1/users/1/graph-ui-data?limit=1000
+[2026-01-25 20:31:14] GET /api/environment-config - Environment: development
+[2026-01-25 21:31:14] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-25 21:31:14] [api] Calling getUserGraph for user 1
+[2026-01-25 21:31:14] [api] getUserGraph called for user_id: 1
+[2026-01-25 21:31:14] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-25 21:31:14] [api] General chat history retrieval failed: [0] cURL error 7: Failed to connect to pyri-chat port 3000: Connection refused (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://pyri-chat:3000/chat/general/history
+[2026-01-25 21:31:14] [api] Failed to retrieve conversation history: Unable to load conversation history. Please try again.
+[2026-01-25 21:31:14] [api] Error fetching persona graph data: [0] cURL error 6: Could not resolve host: persona-app (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://persona-app:8000/api/v1/users/1/graph-ui-data?limit=1000
+[2026-01-25 21:31:14] [api] Knowledge graph query error: [0] cURL error 6: Could not resolve host: persona-app (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://persona-app:8000/api/v1/users/1/graph-ui-data?limit=1000
+[2026-01-25 21:31:14] [api] General chat history retrieval failed: [0] cURL error 7: Failed to connect to pyri-chat port 3000: Connection refused (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://pyri-chat:3000/chat/general/history
+[2026-01-25 21:31:14] [api] Failed to retrieve conversation history: Unable to load conversation history. Please try again.
+[2026-01-25 21:32:49] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-25 21:32:49] [api] Calling getUserGraph for user 1
+[2026-01-25 21:32:49] [api] getUserGraph called for user_id: 1
+[2026-01-25 21:32:49] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-25 21:32:51] [api] Successfully fetched graph data: 1 topics, 0 insights, 0 sources, 30 nodes (cursor: none, has_more: no)
+[2026-01-25 20:32:57] GET /api/environment-config - Environment: development
+[2026-01-25 21:32:57] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-25 21:32:57] [api] Calling getUserGraph for user 1
+[2026-01-25 21:32:57] [api] getUserGraph called for user_id: 1
+[2026-01-25 21:32:57] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-25 21:32:57] [api] General chat history retrieval failed: [0] cURL error 7: Failed to connect to pyri-chat port 3000: Connection refused (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://pyri-chat:3000/chat/general/history
+[2026-01-25 21:32:57] [api] Failed to retrieve conversation history: Unable to load conversation history. Please try again.
+[2026-01-25 21:32:57] [api] Successfully fetched graph data: 1 topics, 0 insights, 0 sources, 30 nodes (cursor: none, has_more: no)
+[2026-01-25 21:32:58] [api] General chat history retrieval failed: [0] cURL error 7: Failed to connect to pyri-chat port 3000: Connection refused (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://pyri-chat:3000/chat/general/history
+[2026-01-25 21:32:58] [api] Failed to retrieve conversation history: Unable to load conversation history. Please try again.
+[2026-01-27 16:30:35] GET /api/environment-config - Environment: development
+[2026-01-27 17:30:35] [API] API Request: /api/user-profile - []
+[2026-01-27 16:30:35] GET /api/environment-config - Environment: development
+[2026-01-27 17:30:35] [API] API Request: /api/user-profile - []
+[2026-01-27 17:30:35] [API] API Request: /api/user-profile - []
+[2026-01-27 17:30:35] [api] General chat history retrieval failed: [0] cURL error 7: Failed to connect to pyri-chat port 3000: Connection refused (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://pyri-chat:3000/chat/general/history
+[2026-01-27 17:30:35] [api] Failed to retrieve conversation history: Unable to load conversation history. Please try again.
+[2026-01-27 16:31:26] GET /api/environment-config - Environment: development
+[2026-01-27 17:31:26] [api] Socket.IO config requested - URL: http://localhost:3005
+[2026-01-27 17:31:26] [API] API Request: /api/user-profile - []
+[2026-01-27 16:31:26] GET /api/environment-config - Environment: development
+[2026-01-27 16:33:31] GET /api/environment-config - Environment: development
+[2026-01-27 17:33:31] [api] Socket.IO config requested - URL: http://localhost:3005
+[2026-01-27 17:33:31] [API] API Request: /api/user-profile - []
+[2026-01-27 16:33:31] GET /api/environment-config - Environment: development
+[2026-01-27 16:35:21] GET /api/environment-config - Environment: development
+[2026-01-27 16:35:21] GET /api/environment-config - Environment: development
+[2026-01-27 17:35:21] [API] API Request: /api/user-profile - []
+[2026-01-27 16:35:30] GET /api/environment-config - Environment: development
+[2026-01-27 17:35:30] [API] API Request: /api/user-profile - []
+[2026-01-27 16:35:30] GET /api/environment-config - Environment: development
+[2026-01-27 17:35:30] [API] API Request: /api/user-profile - []
+[2026-01-27 17:35:30] [API] API Request: /api/user-profile - []
+[2026-01-27 17:35:31] [api] General chat history retrieval failed: [0] cURL error 7: Failed to connect to pyri-chat port 3000: Connection refused (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://pyri-chat:3000/chat/general/history
+[2026-01-27 17:35:31] [api] Failed to retrieve conversation history: Unable to load conversation history. Please try again.
+[2026-01-27 16:35:46] GET /api/environment-config - Environment: development
+[2026-01-27 17:35:46] [api] Socket.IO config requested - URL: http://localhost:3005
+[2026-01-27 16:35:46] GET /api/environment-config - Environment: development
+[2026-01-27 17:35:48] [API] API Request: /api/user-profile - []
+[2026-01-27 16:36:14] GET /api/environment-config - Environment: development
+[2026-01-27 17:36:14] [api] Knowledge graph API called: action=get_user_graph, user_id=1
+[2026-01-27 17:36:14] [api] Calling getUserGraph for user 1
+[2026-01-27 17:36:14] [api] getUserGraph called for user_id: 1
+[2026-01-27 17:36:14] [api] Calling persona service with filters - book_id: , highlight_id: , writing_id: , date_from: , date_to: , limit: 1000, cursor: 
+[2026-01-27 17:36:14] [api] General chat history retrieval failed: [0] cURL error 7: Failed to connect to pyri-chat port 3000: Connection refused (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://pyri-chat:3000/chat/general/history
+[2026-01-27 17:36:14] [api] Failed to retrieve conversation history: Unable to load conversation history. Please try again.
+[2026-01-27 17:36:14] [api] Successfully fetched graph data: 1 topics, 0 insights, 0 sources, 30 nodes (cursor: none, has_more: no)
+[2026-01-27 17:36:14] [api] General chat history retrieval failed: [0] cURL error 7: Failed to connect to pyri-chat port 3000: Connection refused (see https://curl.haxx.se/libcurl/c/libcurl-errors.html) for http://pyri-chat:3000/chat/general/history
+[2026-01-27 17:36:14] [api] Failed to retrieve conversation history: Unable to load conversation history. Please try again.

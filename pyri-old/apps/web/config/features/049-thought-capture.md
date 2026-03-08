@@ -1,0 +1,6 @@
+Devise a plan to implement this Asana task: https://app.asana.com/1/1210383399791967/project/1210787748738137/task/1211581845663737
+
+Here is how to do it:
+Add a socket io client listener for the current user which listens to the chat:thought_capture event. On that event - display the inline prompt next to the highlighted text or if the user has scrolled up or down - near the bottom or top of the page maybe? (think about the best UX for this).
+Use the design from the s3/static-model/reading interface. For example: <div class="margin-insight-indicator conceptual active visible"><div class="indicator-ripple" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 3px; height: 3px; pointer-events: none;"></div></div>
+Also show the <div class="pyri-breathing-orb ms-0"></div> in the pyri-selection toolbar after creating a highlight and/or adding a note for 10 seconds, or until we receive that event. If it's already shown - reset the timer to new 10 seconds (debounce).

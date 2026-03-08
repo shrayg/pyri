@@ -1,0 +1,3 @@
+we need to improve @components/parsers/robust/RobustEpubParser.php book 32 (php console/parse_books.php --book-id=32 --force) is not parsed correctly: the I who have never known men didn't import correctly: ToC is not correct - so most of the book shows up after the copyright section. The content is jumbled. Fix it without affecting other books. Use the @components/parsers/okular-epub-converter-reference.cpp for reference to see why the RobustEpubParser doesn't handle the book correctly.
+
+write a status.md file in the same folder after you're done

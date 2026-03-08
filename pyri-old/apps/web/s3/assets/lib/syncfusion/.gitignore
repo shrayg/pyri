@@ -1,0 +1,2 @@
+# WASM binary is too large for git — rebuild from npm
+ej2-pdfviewer-lib/pdfium.wasm

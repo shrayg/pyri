@@ -1,0 +1,4259 @@
+/**
+ * Knowledge Graph Interface
+ * Handles graph visualization, data loading from persona service, and user interactions
+ * VERSION: consolidated-20251028
+ */
+
+(function() {
+    'use strict';
+
+    // Version marker for debugging
+    window.KNOWLEDGE_GRAPH_VERSION = 'cleaned-20251028';
+
+    // Graph data
+    let graphData = {
+        nodes: [],
+        relationships: [],
+        topics: [],
+        insights: [],
+        sources: []
+    };
+
+    // Store original unfiltered sources for sidebar display
+    let originalSources = [];
+
+    // Store source connection counts from initial load (never changes with filters)
+    let sourceConnectionCounts = {};
+
+    // Active filters
+    let activeFilters = {
+        selectedTopic: null,   // Currently selected topic for filtering
+        selectedInsight: null, // Currently selected insight for filtering
+        selectedSource: null   // Currently selected source for filtering
+    };
+
+
+    // === HELPER FUNCTIONS ===
+
+    /**
+     * Check if any filters (topic, insight, or source) are currently active
+     * @returns {boolean} True if any filter is active
+     */
+    function hasActiveFilters() {
+        return !!(activeFilters.selectedTopic || activeFilters.selectedInsight || activeFilters.selectedSource);
+    }
+
+    /**
+     * Check if node type filters are currently active
+     * @returns {boolean} True if node type filters are active
+     */
+    function hasNodeTypeFilters() {
+        return !!(window.selectedNodeTypes && window.selectedNodeTypes.size > 0);
+    }
+
+    /**
+     * Check if OptimizedGraphState should be used (no filters active)
+     * @returns {boolean} True if OptimizedGraphState should be used
+     */
+
+    // === GRAPH CALCULATION HELPERS ===
+
+    /**
+     * Calculate node radius based on degree, descendants, and confidence
+     * @param {Object} node - Node object with degree, descendantCount, and confidence
+     * @returns {number} Calculated radius in pixels
+     */
+    function calculateNodeRadius(node) {
+        const baseSize = 15;
+        const degreeBoost = node.degree > 0 ? Math.sqrt(node.degree) * 28.8 : 0;
+        const descendantBoost = node.descendantCount > 0 ? Math.sqrt(node.descendantCount) * 8 : 0;
+        const confidenceBoost = node.confidence ? (node.confidence * 2) : 0;
+        return baseSize + degreeBoost + descendantBoost + confidenceBoost;
+    }
+
+    /**
+     * Calculate link width based on connected node sizes
+     * @param {Object} link - Link object with source and target nodes
+     * @returns {number} Width in pixels
+     */
+    function calculateLinkWidth(link) {
+        const sourceSize = link.source.descendantCount || 0;
+        const targetSize = link.target.descendantCount || 0;
+        const maxSize = Math.max(sourceSize, targetSize);
+        if (maxSize > 100) return 2.5;
+        if (maxSize > 20) return 2;
+        return 1.5;
+    }
+
+    /**
+     * Calculate node importance (degree + descendants)
+     * @param {Object} node - Node object
+     * @param {Array} relationships - Array of all relationships
+     * @returns {Object} Node with added importance, degree properties
+     */
+    function calculateNodeImportance(node, relationships) {
+        const descendants = node.descendantCount || 0;
+
+        const degree = relationships.filter(r => {
+            const source = r.source || r.from;
+            const target = r.target || r.to;
+            return source === node.name || target === node.name;
+        }).length;
+
+        return {
+            ...node,
+            importance: descendants + degree,
+            degree: degree
+        };
+    }
+
+    /**
+     * Deduplicate nodes by name, keeping highest importance
+     * @param {Array} nodes - Array of nodes to deduplicate
+     * @returns {Array} Deduplicated nodes with allTypes property
+     */
+    function deduplicateNodesByName(nodes) {
+        const nameGroupsMap = new Map();
+        nodes.forEach(node => {
+            const name = node.name;
+            if (!nameGroupsMap.has(name)) {
+                nameGroupsMap.set(name, []);
+            }
+            nameGroupsMap.get(name).push(node);
+        });
+
+        const uniqueNodesWithTypes = [];
+        nameGroupsMap.forEach((nodes) => {
+            const sortedNodes = nodes.sort((a, b) => b.importance - a.importance);
+            const primaryNode = sortedNodes[0];
+            const allTypes = [...new Set(nodes.map(n => ({
+                type: n.type,
+                discipline: n.discipline || '',
+                importance: n.importance,
+                node: n
+            })))];
+            uniqueNodesWithTypes.push({ ...primaryNode, allTypes: allTypes });
+        });
+
+        return uniqueNodesWithTypes;
+    }
+
+    /**
+     * Clear filter selections by type
+     * @param {string} filterType - 'topic', 'insight', 'source', or 'all'
+     */
+    function clearFilterSelection(filterType) {
+        const selectors = {
+            'topic': { class: '.topic-item', key: 'selectedTopic' },
+            'insight': { class: '.insight-item', key: 'selectedInsight' },
+            'source': { class: '.source-card', key: 'selectedSource' }
+        };
+
+        if (filterType === 'all') {
+            Object.values(selectors).forEach(({ class: className, key }) => {
+                document.querySelectorAll(className).forEach(el =>
+                    el.classList.remove('selected')
+                );
+                activeFilters[key] = null;
+            });
+        } else {
+            const config = selectors[filterType];
+            if (config) {
+                document.querySelectorAll(config.class).forEach(el =>
+                    el.classList.remove('selected')
+                );
+                activeFilters[config.key] = null;
+            }
+        }
+    }
+
+    // === GRAPH STATE MANAGEMENT ===
+    // Tracks selected node and highlighted connections
+    let selectedNode = null;
+    let highlightedNodes = new Set();
+    let highlightedLinks = new Set();
+
+    // Hover state for highlighting
+    let hoveredNode = null;
+    let hoverHighlightedNodes = new Set();
+    let hoverHighlightedLinks = new Set();
+
+    // === GRAPH HIGHLIGHTING HELPERS ===
+
+    /**
+     * Extract link source and target names (handles both object and string format)
+     */
+    function getLinkNodeNames(link) {
+        const sourceName = typeof link.source === 'object' ? link.source.name : link.source;
+        const targetName = typeof link.target === 'object' ? link.target.name : link.target;
+        return { sourceName, targetName };
+    }
+
+    /**
+     * Find all nodes connected to a given node (by ID, not just name)
+     * This is critical for CognitiveLevel nodes which can have duplicate names
+     */
+    function findConnectedNodesSet(nodeId, graphData) {
+        const connectedNodeIds = new Set([nodeId]);
+
+        graphData.links.forEach(link => {
+            const sourceId = link.source?.id || link.source;
+            const targetId = link.target?.id || link.target;
+
+            if (sourceId === nodeId) {
+                connectedNodeIds.add(targetId);
+            }
+            if (targetId === nodeId) {
+                connectedNodeIds.add(sourceId);
+            }
+        });
+
+        return connectedNodeIds;
+    }
+
+    /**
+     * Apply highlighting to graph data for a specific node (by ID)
+     * Uses node IDs to avoid highlighting all nodes with same name
+     */
+    function applyNodeHighlighting(nodeId, graphData) {
+        const connectedNodeIds = findConnectedNodesSet(nodeId, graphData);
+
+        // Highlight connected links
+        graphData.links.forEach(link => {
+            const sourceId = link.source?.id || link.source;
+            const targetId = link.target?.id || link.target;
+            link.__highlighted = (sourceId === nodeId || targetId === nodeId);
+        });
+
+        // Highlight connected nodes by ID
+        graphData.nodes.forEach(node => {
+            node.__highlighted = connectedNodeIds.has(node.id);
+        });
+
+        return connectedNodeIds;
+    }
+
+    /**
+
+    /**
+     * Highlight a node and its connected nodes
+     * @param {Object} node - The node to highlight
+     * @param {Object} graphData - The current graph data with nodes and links
+     */
+    function highlightAndSelectNode(node, graphData) {
+        selectedNode = node;
+        const connectedNodes = applyNodeHighlighting(node.id, graphData);
+
+        // Update tracking sets
+        highlightedNodes = connectedNodes;
+        highlightedLinks.clear();
+        graphData.links.forEach(link => {
+            if (link.__highlighted) {
+                const { sourceName, targetName } = getLinkNodeNames(link);
+                highlightedLinks.add(`${sourceName}-${targetName}`);
+            }
+        });
+        
+        return connectedNodes;
+    }
+
+    /**
+     * Center and zoom to a specific node
+     * @param {Object} node - The node to center and zoom to
+     * @param {number} zoomLevel - The zoom level (default: 0.5)
+     * @param {number} duration - Animation duration in milliseconds (default: 1000)
+     */
+    function centerAndZoomToNode(node, zoomLevel = 0.5, duration = 1000) {
+        if (!window.currentCanvasGraph) {
+            console.warn('[KG] Cannot center: graph not initialized');
+            return;
+        }
+        
+        window.currentCanvasGraph.centerAt(node.x, node.y, duration);
+        window.currentCanvasGraph.zoom(zoomLevel, duration);
+    }
+
+    /**
+     * Check if a node would be dimmed by current active filters
+     * @param {Object} node - The node to check
+     * @returns {boolean} True if node is dimmed by filters
+     */
+    function isNodeDimmedByFilters(node) {
+        let nodeOpacity = 1.0;
+        
+        // Check Bloom level filter
+        if (window.selectedBloomLevels && window.selectedBloomLevels.size > 0) {
+            const nodes = window.currentCanvasGraph.graphData().nodes;
+            const links = window.currentCanvasGraph.graphData().links;
+            
+            const hasSelectedBloomLevel = links.some(link => {
+                const sourceId = link.source?.id || link.source;
+                const targetId = link.target?.id || link.target;
+                const sourceNode = nodes.find(n => n.id === sourceId);
+                const targetNode = nodes.find(n => n.id === targetId);
+
+                if (sourceId === node.id && targetNode?.type === 'CognitiveLevel') {
+                    return window.selectedBloomLevels.has(targetNode.name);
+                }
+                if (targetId === node.id && sourceNode?.type === 'CognitiveLevel') {
+                    return window.selectedBloomLevels.has(sourceNode.name);
+                }
+                return false;
+            });
+
+            if (node.type === 'CognitiveLevel') {
+                nodeOpacity = window.selectedBloomLevels.has(node.name) ? 1.0 : 0.1;
+            } else {
+                nodeOpacity = hasSelectedBloomLevel ? 1.0 : 0.1;
+            }
+        }
+
+        // Check source filter (book_id)
+        if (activeFilters.selectedSource && nodeOpacity > 0.1) {
+            if (node.book_id) {
+                const bookIds = Array.isArray(node.book_id) ? node.book_id : [node.book_id];
+                if (!bookIds.includes(activeFilters.selectedSource.id)) {
+                    nodeOpacity = 0.1;
+                }
+            }
+        }
+
+        // Check topic filter (matches nodes by discipline)
+        if (activeFilters.selectedTopic && nodeOpacity > 0.1) {
+            const topicLabel = activeFilters.selectedTopic.label;
+            const nodeDiscipline = node.discipline || '';
+            if (!nodeDiscipline.includes(topicLabel)) {
+                nodeOpacity = 0.1;
+            }
+        }
+
+        // Node is dimmed if opacity is 0.1 or less
+        return nodeOpacity <= 0.1;
+    }
+
+    /**
+     * Apply the default node click logic (highlighting and detail modal)
+     * @param {Object} node - The node that was clicked
+     */
+    function applyNodeClickLogic(node) {
+        // Set selected node and apply highlighting
+        selectedNode = node;
+        const currentGraphData = window.currentCanvasGraph.graphData();
+        const connectedNodes = applyNodeHighlighting(node.id, currentGraphData);
+
+        // Update tracking sets
+        highlightedNodes = connectedNodes;
+        highlightedLinks.clear();
+        currentGraphData.links.forEach(link => {
+            if (link.__highlighted) {
+                const { sourceName, targetName } = getLinkNodeNames(link);
+                highlightedLinks.add(`${sourceName}-${targetName}`);
+            }
+        });
+
+        console.log('[KG] Selected node:', node.name, 'with', connectedNodes.size - 1, 'connected nodes');
+
+        // Trigger canvas repaint (lightweight - does NOT restart physics)
+        if (window.currentCanvasGraph && window.currentCanvasGraph.refresh) {
+            window.currentCanvasGraph.refresh();
+        }
+
+        // Show node detail modal
+        showNodeDetailModal(node);
+    }
+
+
+    /** Recalculate top nodes for label visibility based on currently visible/filtered nodes
+     */
+    function updateTopVisibleNodesForLabels() {
+        if (!window.currentCanvasGraph) return;
+
+        const graphData = window.currentCanvasGraph.graphData();
+        if (!graphData || !graphData.nodes) return;
+
+        const hasActiveFilters = !!(
+            activeFilters.selectedSource ||
+            activeFilters.selectedTopic ||
+            activeFilters.selectedInsight ||
+            (window.selectedBloomLevels && window.selectedBloomLevels.size > 0)
+        );
+
+        const hasHighlighting = !!selectedNode;
+
+        if (hasHighlighting || hasActiveFilters) {
+            // Filter to visible nodes based on current state
+            const visibleNodes = graphData.nodes.filter(node => {
+                // Check if node would be visible (opacity > 0.1) with current filters
+                // Replicate the same filter logic from nodeCanvasObject rendering
+
+                // If highlighting is active, only highlighted nodes are visible
+                if (hasHighlighting) {
+                    return node.__highlighted === true;
+                }
+
+                // Otherwise check filters
+                // Source filter
+                if (activeFilters.selectedSource) {
+                    if (node.book_id) {
+                        const bookIds = Array.isArray(node.book_id) ? node.book_id : [node.book_id];
+                        if (!bookIds.includes(activeFilters.selectedSource.id)) {
+                            return false;
+                        }
+                    }
+                }
+
+                // Topic filter
+                if (activeFilters.selectedTopic) {
+                    const topicLabel = activeFilters.selectedTopic.label.toLowerCase();
+                    const nodeDiscipline = node.discipline ? node.discipline.toLowerCase() : '';
+                    const nodeType = node.type ? node.type.toLowerCase() : '';
+                    const nodeName = node.name ? node.name.toLowerCase() : '';
+
+                    const matches = nodeDiscipline.includes(topicLabel) ||
+                                  nodeType.includes(topicLabel) ||
+                                  nodeName.includes(topicLabel);
+
+                    if (!matches) {
+                        return false;
+                    }
+                }
+
+                // Insight filter
+                if (activeFilters.selectedInsight) {
+                    if (node.insight_id && node.insight_id !== activeFilters.selectedInsight.id) {
+                        return false;
+                    }
+                }
+
+                // Bloom level filter
+                if (window.selectedBloomLevels && window.selectedBloomLevels.size > 0) {
+                    const links = graphData.links;
+                    const hasSelectedBloomLevel = links.some(link => {
+                        const sourceId = link.source?.id || link.source;
+                        const targetId = link.target?.id || link.target;
+                        const sourceNode = graphData.nodes.find(n => n.id === sourceId);
+                        const targetNode = graphData.nodes.find(n => n.id === targetId);
+
+                        if (sourceId === node.id && targetNode?.type === 'CognitiveLevel') {
+                            return window.selectedBloomLevels.has(targetNode.name);
+                        }
+                        if (targetId === node.id && sourceNode?.type === 'CognitiveLevel') {
+                            return window.selectedBloomLevels.has(sourceNode.name);
+                        }
+                        return false;
+                    });
+
+                    if (node.type === 'CognitiveLevel') {
+                        return window.selectedBloomLevels.has(node.name);
+                    } else {
+                        return hasSelectedBloomLevel;
+                    }
+                }
+
+                return true;
+            });
+
+            // Calculate importance and select top nodes from visible set
+            const calculateNodeImportance = (n) => {
+                const degreeScore = (n.degree || 0) * 2;
+                const descendantScore = (n.descendantCount || 0) * 3;
+                return degreeScore + descendantScore;
+            };
+
+            const topNodeCount = Math.min(20, Math.ceil(visibleNodes.length * 0.1)); // Top 10% or max 20
+            const sortedNodes = [...visibleNodes].sort((a, b) =>
+                calculateNodeImportance(b) - calculateNodeImportance(a)
+            );
+            window.topVisibleNodesForLabels = new Set(sortedNodes.slice(0, topNodeCount).map(n => n.name));
+
+            console.log(`[KG] Updated top visible nodes for labels: ${topNodeCount} from ${visibleNodes.length} visible nodes`);
+        } else {
+            // No filters or highlighting - use all nodes
+            window.topVisibleNodesForLabels = window.topNodeNamesForLabels;
+        }
+    }
+
+
+    /**
+     * Update visible node count based on current graph state
+     * This is the single source of truth for the node counter
+     */
+    function updateVisibleNodeCount() {
+        if (!window.currentCanvasGraph) return;
+
+        const graphData = window.currentCanvasGraph.graphData();
+        if (!graphData || !graphData.nodes) return;
+
+        const totalNodes = graphData.nodes.length;
+
+        // Update which nodes should show labels based on visible set
+        updateTopVisibleNodesForLabels();
+
+        // Count visible nodes based on current filters and highlighting
+        let visibleCount = 0;
+
+        const hasActiveFilters = !!(
+            activeFilters.selectedSource ||
+            activeFilters.selectedTopic ||
+            activeFilters.selectedInsight ||
+            (window.selectedBloomLevels && window.selectedBloomLevels.size > 0)
+        );
+
+        const hasHighlighting = !!selectedNode;
+
+        if (hasHighlighting) {
+            // If a node is highlighted, count only highlighted nodes
+            visibleCount = graphData.nodes.filter(n => n.__highlighted === true).length;
+        } else if (hasActiveFilters) {
+            // If filters are active but no highlighting, count nodes that pass filters
+            visibleCount = graphData.nodes.filter(node => {
+                // Check source filter
+                if (activeFilters.selectedSource) {
+                    // book_id is an array, check if it contains the selected source
+                    if (node.book_id && Array.isArray(node.book_id)) {
+                        if (!node.book_id.includes(activeFilters.selectedSource.id)) {
+                            return false;
+                        }
+                    } else if (node.book_id && node.book_id !== activeFilters.selectedSource.id) {
+                        return false;
+                    }
+                }
+
+                // Check topic filter (matches by discipline or topic label)
+                if (activeFilters.selectedTopic) {
+                    const topicLabel = activeFilters.selectedTopic.label.toLowerCase();
+                    const nodeDiscipline = node.discipline ? node.discipline.toLowerCase() : '';
+                    const nodeType = node.type ? node.type.toLowerCase() : '';
+                    const nodeName = node.name ? node.name.toLowerCase() : '';
+
+                    // Match by discipline, type, or name containing the topic
+                    const matches = nodeDiscipline.includes(topicLabel) ||
+                                  nodeType.includes(topicLabel) ||
+                                  nodeName.includes(topicLabel);
+
+                    // Debug logging for first few nodes
+                    if (window.debugTopicFilter && window.debugTopicFilterCount < 10) {
+                        console.log('[DEBUG] Topic filter check:', {
+                            nodeName: node.name,
+                            nodeDiscipline: node.discipline,
+                            topicLabel: activeFilters.selectedTopic.label,
+                            matches: matches
+                        });
+                        window.debugTopicFilterCount++;
+                    }
+
+                    if (!matches) {
+                        return false;
+                    }
+                }
+
+                // Insight filter uses highlight system, not visibility filtering
+                // All nodes remain visible when insight is selected
+
+                // Check Bloom level filter
+                if (window.selectedBloomLevels && window.selectedBloomLevels.size > 0) {
+                    const links = graphData.links;
+                    const hasSelectedBloomLevel = links.some(link => {
+                        const sourceId = link.source?.id || link.source;
+                        const targetId = link.target?.id || link.target;
+                        const sourceNode = graphData.nodes.find(n => n.id === sourceId);
+                        const targetNode = graphData.nodes.find(n => n.id === targetId);
+
+                        if (sourceId === node.id && targetNode?.type === 'CognitiveLevel') {
+                            return window.selectedBloomLevels.has(targetNode.name);
+                        }
+                        if (targetId === node.id && sourceNode?.type === 'CognitiveLevel') {
+                            return window.selectedBloomLevels.has(sourceNode.name);
+                        }
+                        return false;
+                    });
+
+                    if (node.type === 'CognitiveLevel') {
+                        return window.selectedBloomLevels.has(node.name);
+                    } else {
+                        return hasSelectedBloomLevel;
+                    }
+                }
+
+                return true;
+            }).length;
+        } else {
+            // No filters, no highlighting - all nodes visible
+            visibleCount = totalNodes;
+        }
+
+        // Update the budget indicator
+        updateBudgetIndicator(visibleCount, totalNodes);
+    }
+
+    /**
+     * Refresh graph visualization if available
+     */
+    function refreshGraph() {
+        if (typeof Graph !== 'undefined' && Graph && Graph.refresh) {
+            Graph.refresh();
+        }
+    }
+
+    /**
+     * Check if graph data is available and has nodes
+     */
+    function hasGraphData() {
+        return graphData && graphData.nodes && graphData.nodes.length > 0;
+    }
+
+    // === DOM ELEMENT CACHE ===
+    // Cache frequently accessed DOM elements
+    let cachedElements = {};
+
+    function getCachedElement(id) {
+        if (!cachedElements[id]) {
+            cachedElements[id] = document.getElementById(id);
+        }
+        return cachedElements[id];
+    }
+
+    // Global instance of optimized graph state (will be initialized after data loads)
+
+    // Relationship type color mapping (global scope for use in graph and detail card)
+    const relationshipTypeColors = {
+        // Structural relationships (blue tones)
+        'PARENT_OF': '#4A90E2',
+        'CHILD_OF': '#5BA3F5',
+        'PART_OF': '#6BB6FF',
+        'CONTAINS': '#357ABD',
+
+        // Semantic relationships (purple tones)
+        'RELATED_TO': '#9B59B6',
+        'SIMILAR_TO': '#8E44AD',
+        'EXTENDS': '#A569BD',
+        'SPECIALIZES': '#BB8FCE',
+
+        // Support/Agreement (green tones)
+        'SUPPORTS': '#27AE60',
+        'ENABLES': '#2ECC71',
+        'SUPPORTED_BY': '#52BE80',
+        'ENHANCES': '#58D68D',
+        'CELEBRATES': '#7DCEA0',
+
+        // Opposition/Conflict (red tones)
+        'OPPOSES': '#E74C3C',
+        'CONFLICTS_WITH': '#C0392B',
+        'CONTRASTS_WITH': '#E67E73',
+        'CRITIQUES': '#EC7063',
+        'CRITIQUE_OF': '#F1948A',
+
+        // Influence/Impact (orange tones)
+        'INFLUENCES': '#E67E22',
+        'SHAPES': '#F39C12',
+        'IMPACT_ON': '#F8B739',
+        'RESULTS_IN': '#F5B041',
+        'LEADS_TO': '#FAD7A0',
+
+        // Transformation/Evolution (amber tones)
+        'EVOLVES_INTO': '#D68910',
+        'TRANSFORMS_INTO': '#CA6F1E',
+        'DERIVES_FROM': '#BA4A00',
+        'PRECEDES': '#DC7633',
+
+        // Content relationships (teal tones)
+        'EXPLORES_THEME': '#16A085',
+        'WRITTEN_BY': '#1ABC9C',
+        'FEATURES_CHARACTER': '#48C9B0',
+        'HAS_GENRE': '#73C6B6',
+        'PUBLISHED_BY': '#85C1B5',
+
+        // Contextual (cyan tones)
+        'PROVIDES_CONTEXT_FOR': '#3498DB',
+        'CONTEXTUALIZES': '#5DADE2',
+        'BRIDGES': '#7FB3D5',
+        'ENCOMPASSES': '#A9CCE3',
+
+        // Association (gray-blue tones)
+        'ASSOCIATED_WITH': '#5D6D7E',
+        'RELATES_TO': '#717D8C',
+        'RESONATES_WITH': '#85929E',
+
+        // Mentorship/Influence (warm tones)
+        'MENTORED': '#D35400',
+        'DISILLUSIONED_WITH': '#A04000',
+        'REVIVES': '#E59866',
+
+        // Default
+        'DEFAULT': '#95A5A6'
+    };
+
+    /**
+     * Get relationship color by type
+     */
+    function getRelationshipColor(relationType) {
+        return relationshipTypeColors[relationType] || relationshipTypeColors['DEFAULT'];
+    }
+
+    // Initialize on page load
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+        });
+    } else {
+        // DOM is already loaded, initialize immediately
+        initializePage();
+    }
+
+    /**
+     * Initialize page - authentication is handled by OpenAPI client
+     */
+    function initializePage() {
+        // Authentication is already configured by the OpenAPI client configuration
+        // in pyri-api-client-bundle.js which sets up the bearer token
+
+        // Initialize the interface
+        initializeInterface();
+
+        // Check for URL parameters (e.g., node_id from book detail page)
+        const urlParams = new URLSearchParams(window.location.search);
+        const nodeId = urlParams.get('node_id');
+        const nodeName = urlParams.get('node_name');
+
+
+        // Load graph data with streaming for better performance
+        // Use batch size of 1000 nodes for smooth incremental rendering
+        loadGraphDataStreaming({}, 1000).then(() => {
+            // If node_id is provided, focus on that node
+            if (nodeId) {
+                focusOnNode(nodeId, nodeName);
+            }
+        });
+    }
+
+    /**
+     * Initialize UI components
+     */
+    function initializeInterface() {
+        // Sidebar toggle functionality
+        setupSidebarToggles();
+
+        // Tab switching functionality
+        setupTabSwitching();
+
+        // Search functionality
+        setupSearchHandlers();
+
+        // Chat functionality
+        setupChatHandlers();
+
+        // Date filter functionality
+        setupDateFilterHandlers();
+
+        // Bloom's level filter functionality
+        setupBloomFilterHandlers();
+    }
+
+    /**
+     * Setup sidebar toggle buttons
+     */
+    function setupSidebarToggles() {
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const leftPane = document.getElementById('left-pane');
+
+        const rightToggleBtn = document.getElementById('external-right-toggle-btn');
+        const rightPane = document.getElementById('right-pane');
+
+        if (sidebarToggle && leftPane) {
+            sidebarToggle.addEventListener('click', function() {
+                leftPane.classList.toggle('collapsed');
+                const icon = sidebarToggle.querySelector('i');
+                if (leftPane.classList.contains('collapsed')) {
+                    icon.classList.remove('bi-chevron-left');
+                    icon.classList.add('bi-chevron-right');
+                } else {
+                    icon.classList.remove('bi-chevron-right');
+                    icon.classList.add('bi-chevron-left');
+                }
+            });
+        }
+
+        if (rightToggleBtn && rightPane) {
+            rightToggleBtn.addEventListener('click', function() {
+                rightPane.classList.toggle('collapsed');
+            });
+        }
+    }
+
+    /**
+     * Setup tab switching
+     */
+    function setupTabSwitching() {
+        const paneTabs = document.querySelectorAll('.pane-tab');
+
+        paneTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const parentPane = this.closest('.left-pane') || this.closest('.right-pane');
+
+                // Remove active class from all tabs in this pane
+                const tabsInPane = parentPane.querySelectorAll('.pane-tab');
+                tabsInPane.forEach(t => t.classList.remove('active'));
+
+                // Add active class to clicked tab
+                this.classList.add('active');
+
+                // Hide all tab content in this pane
+                const tabContents = parentPane.querySelectorAll('.tab-content');
+                tabContents.forEach(content => content.classList.remove('active'));
+
+                // Show target tab content
+                const targetContent = document.getElementById(targetId);
+                if (targetContent) {
+                    targetContent.classList.add('active');
+                }
+            });
+        });
+    }
+
+    /**
+     * Setup search handlers
+     */
+    function setupSearchHandlers() {
+        // Topic search - frontend filtering only
+        const topicSearch = document.getElementById('topicSearch');
+        if (topicSearch) {
+            topicSearch.addEventListener('input', function(e) {
+                filterTopics(e.target.value.trim());
+            });
+        }
+
+        // Insights search - frontend filtering only
+        const insightsSearch = document.getElementById('insightsSearch');
+        if (insightsSearch) {
+            insightsSearch.addEventListener('input', function(e) {
+                filterInsights(e.target.value.trim());
+            });
+        }
+
+        // Sources search - frontend filtering only
+        const sourcesSearch = document.getElementById('sourcesSearch');
+        if (sourcesSearch) {
+            sourcesSearch.addEventListener('input', function(e) {
+                filterSources(e.target.value.trim());
+            });
+        }
+    }
+
+    /**
+     * Setup chat handlers
+     */
+    function setupChatHandlers() {
+        const chatInput = document.getElementById('chat-input');
+        const chatSendBtn = document.getElementById('chat-send-btn');
+
+        if (chatSendBtn) {
+            chatSendBtn.addEventListener('click', sendChatMessage);
+        }
+
+        if (chatInput) {
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendChatMessage();
+                }
+            });
+        }
+    }
+
+    /**
+     * Setup date filter handlers
+     */
+    function setupDateFilterHandlers() {
+        const applyDateFilterBtn = document.getElementById('apply-date-filter');
+        const clearDateFilterBtn = document.getElementById('clear-date-filter');
+        const dateFromInput = document.getElementById('date-from');
+        const dateToInput = document.getElementById('date-to');
+
+        if (applyDateFilterBtn) {
+            applyDateFilterBtn.addEventListener('click', async function() {
+                const dateFrom = dateFromInput?.value || null;
+                const dateTo = dateToInput?.value || null;
+
+                // Build filters object with date range
+                const filters = {};
+                if (dateFrom) filters.date_from = dateFrom;
+                if (dateTo) filters.date_to = dateTo;
+
+                // Clear other active filters (topics, sources, insights)
+                clearAllActiveFilters();
+
+                // Reload graph with date filter
+                await loadGraphData(filters);
+
+                console.log('[KG] Date filter applied:', filters);
+            });
+        }
+
+        if (clearDateFilterBtn) {
+            clearDateFilterBtn.addEventListener('click', async function() {
+                // Clear date inputs
+                if (dateFromInput) dateFromInput.value = '';
+                if (dateToInput) dateToInput.value = '';
+
+                // Reload graph without date filter
+                await loadGraphData();
+
+                console.log('[KG] Date filter cleared');
+            });
+        }
+    }
+
+    /**
+     * Setup Bloom's level filter handlers
+     */
+    function setupBloomFilterHandlers() {
+        const bloomCheckboxes = document.querySelectorAll('.bloom-filter');
+        const selectAllBtn = document.getElementById('bloom-select-all');
+        const selectNoneBtn = document.getElementById('bloom-select-none');
+
+        // Apply bloom filter when any checkbox changes
+        bloomCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                applyBloomLevelFilter();
+            });
+        });
+
+        // Select all button
+        if (selectAllBtn) {
+            selectAllBtn.addEventListener('click', function() {
+                bloomCheckboxes.forEach(cb => cb.checked = true);
+                applyBloomLevelFilter();
+            });
+        }
+
+        // Select none / clear button
+        if (selectNoneBtn) {
+            selectNoneBtn.addEventListener('click', function() {
+                bloomCheckboxes.forEach(cb => cb.checked = false);
+                applyBloomLevelFilter();
+            });
+        }
+    }
+
+    /**
+     * Auto-center and zoom to fit all visible nodes after filtering
+     */
+    function autoZoomToVisibleNodes() {
+        if (!window.currentCanvasGraph) {
+            console.warn('[KG] Cannot auto-zoom: graph not initialized');
+            return;
+        }
+
+        const graph = window.currentCanvasGraph;
+        const graphData = graph.graphData();
+
+        if (!graphData.nodes || graphData.nodes.length === 0) {
+            console.warn('[KG] Cannot auto-zoom: no nodes in graph');
+            return;
+        }
+
+        // Filter visible nodes based on Bloom level
+        const visibleNodes = graphData.nodes.filter(node => {
+            if (!window.selectedBloomLevels || window.selectedBloomLevels.size === 0) {
+                return true; // All visible if no filter
+            }
+
+            // CognitiveLevel nodes are visible if their name is in selected levels
+            if (node.type === 'CognitiveLevel') {
+                return window.selectedBloomLevels.has(node.name);
+            }
+
+            // Other nodes are visible if connected to a selected CognitiveLevel
+            const hasSelectedBloomLevel = graphData.links.some(link => {
+                const sourceId = link.source?.id || link.source;
+                const targetId = link.target?.id || link.target;
+                const sourceNode = graphData.nodes.find(n => n.id === sourceId);
+                const targetNode = graphData.nodes.find(n => n.id === targetId);
+
+                // Check if this node is connected to a CognitiveLevel node
+                if (sourceId === node.id && targetNode?.type === 'CognitiveLevel') {
+                    return window.selectedBloomLevels.has(targetNode.name);
+                }
+                if (targetId === node.id && sourceNode?.type === 'CognitiveLevel') {
+                    return window.selectedBloomLevels.has(sourceNode.name);
+                }
+                return false;
+            });
+
+            return hasSelectedBloomLevel;
+        });
+
+        if (visibleNodes.length === 0) {
+            console.warn('[KG] No visible nodes after filter');
+            return;
+        }
+
+        console.log(`[KG] Auto-zooming to ${visibleNodes.length} visible nodes`);
+
+        // Calculate bounding box of visible nodes
+        const bounds = visibleNodes.reduce((acc, node) => {
+            return {
+                minX: Math.min(acc.minX, node.x || 0),
+                maxX: Math.max(acc.maxX, node.x || 0),
+                minY: Math.min(acc.minY, node.y || 0),
+                maxY: Math.max(acc.maxY, node.y || 0)
+            };
+        }, {
+            minX: Infinity,
+            maxX: -Infinity,
+            minY: Infinity,
+            maxY: -Infinity
+        });
+
+        // Calculate center point
+        const centerX = (bounds.minX + bounds.maxX) / 2;
+        const centerY = (bounds.minY + bounds.maxY) / 2;
+
+        // Calculate appropriate zoom level to fit all visible nodes
+        const graphContainer = document.getElementById('graph-container');
+        if (!graphContainer) return;
+
+        const containerWidth = graphContainer.clientWidth;
+        const containerHeight = graphContainer.clientHeight;
+
+        const contentWidth = bounds.maxX - bounds.minX;
+        const contentHeight = bounds.maxY - bounds.minY;
+
+        // Add padding (20% on each side)
+        const padding = 0.2;
+        const zoomX = containerWidth / (contentWidth * (1 + padding * 2));
+        const zoomY = containerHeight / (contentHeight * (1 + padding * 2));
+
+        // Use the smaller zoom to ensure everything fits
+        let targetZoom = Math.min(zoomX, zoomY);
+
+        // Clamp zoom between reasonable bounds
+        targetZoom = Math.max(0.05, Math.min(2, targetZoom));
+
+        console.log(`[KG] Centering at (${centerX.toFixed(0)}, ${centerY.toFixed(0)}) with zoom ${targetZoom.toFixed(3)}`);
+
+        // Apply smooth animation to center and zoom
+        graph.centerAt(centerX, centerY, 1000);
+        graph.zoom(targetZoom, 1000);
+    }
+
+    /**
+     * Reset all filters - clears ALL filter state and makes all nodes visible
+     * Does not reload data or change zoom/position
+     */
+    function resetAllFilters() {
+        console.log('[KG] Resetting all filters');
+
+        // Clear source filter
+        if (activeFilters.selectedSource) {
+            document.querySelectorAll('.source-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            activeFilters.selectedSource = null;
+        }
+
+        // Clear topic filter
+        if (activeFilters.selectedTopic) {
+            document.querySelectorAll('.topic-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            activeFilters.selectedTopic = null;
+        }
+
+        // Clear insight filter
+        if (activeFilters.selectedInsight) {
+            document.querySelectorAll('.insight-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            activeFilters.selectedInsight = null;
+        }
+
+        // Clear Bloom level filter - check all checkboxes
+        const bloomCheckboxes = document.querySelectorAll('.bloom-filter');
+        bloomCheckboxes.forEach(cb => cb.checked = true);
+        window.selectedBloomLevels = null;
+
+        // Clear any date range filters if they exist
+        const dateFromInput = document.getElementById('filter-date-from');
+        const dateToInput = document.getElementById('filter-date-to');
+        if (dateFromInput) dateFromInput.value = '';
+        if (dateToInput) dateToInput.value = '';
+
+        // Clear any topic type filters if they exist
+        const topicTypeCheckboxes = document.querySelectorAll('.topic-type-filter');
+        topicTypeCheckboxes.forEach(cb => cb.checked = true);
+
+        // Update visible node count after clearing filters
+        updateVisibleNodeCount();
+
+        // Don't refresh here - let the caller handle refresh after applying highlighting
+        console.log('[KG] All filters cleared - ready for highlighting');
+    }
+
+    /**
+     * Apply Bloom's level filter to graph visualization
+     * This is a frontend-only filter that hides/shows nodes based on selected Bloom levels
+     */
+    function applyBloomLevelFilter() {
+        const selectedLevels = Array.from(document.querySelectorAll('.bloom-filter:checked'))
+            .map(cb => cb.value);
+
+        console.log('[KG] Applying Bloom filter:', selectedLevels);
+
+        // Store selected Bloom levels globally for canvas rendering
+        window.selectedBloomLevels = selectedLevels.length > 0 ? new Set(selectedLevels) : null;
+
+            // Trigger canvas repaint
+            if (window.currentCanvasGraph && window.currentCanvasGraph.refresh) {
+                window.currentCanvasGraph.refresh();
+            }
+
+        // Update visible node count
+        updateVisibleNodeCount();
+    }
+
+    /**
+     * Clear all active filters (topics, sources, insights)
+     */
+    function clearAllActiveFilters() {
+        clearFilterSelection('all');
+    }
+
+    /**
+     * Stream graph data progressively with pagination for better performance
+     * Loads nodes in batches and renders incrementally
+     * @param {Object} filters - Optional filters: {search, topics, sources, minConfidence}
+     * @param {number} batchSize - Number of nodes to load per batch (default: 1000)
+     */
+    async function loadGraphDataStreaming(filters = {}, batchSize = 1000) {
+        try {
+            console.log('[KG] Starting streaming load with batch size:', batchSize);
+            showLoadingState();
+
+            // Get auth token from localStorage (optional when TEST_USER_ENABLED)
+            const authToken = localStorage.getItem('pyri_auth_token') || 'test-jwt-token-for-puppeteer';
+
+            // Reset graph data for fresh load
+            graphData = {
+                nodes: [],
+                relationships: [],
+                topics: [],
+                insights: [],
+                sources: []
+            };
+
+            let cursor = null;
+            let hasMore = true;
+            let batchCount = 0;
+
+            // Stream data in batches
+            while (hasMore) {
+                batchCount++;
+                console.log(`[KG] Loading batch ${batchCount} (cursor: ${cursor || 'start'})`);
+
+                // Build query parameters
+                const queryParams = new URLSearchParams({
+                    action: 'get_user_graph',
+                    limit: batchSize
+                });
+
+                // Add cursor if not first batch
+                if (cursor) {
+                    queryParams.append('cursor', cursor);
+                }
+
+                // Add optional filters
+                if (filters.book_id) queryParams.append('book_id', filters.book_id);
+                if (filters.highlight_id) queryParams.append('highlight_id', filters.highlight_id);
+                if (filters.writing_id) queryParams.append('writing_id', filters.writing_id);
+                if (filters.date_from) queryParams.append('date_from', filters.date_from);
+                if (filters.date_to) queryParams.append('date_to', filters.date_to);
+
+                // Fetch batch
+                const response = await fetch(`/api/knowledge-graph---query?${queryParams.toString()}`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error(data.message || 'Failed to load graph data');
+                }
+
+                const batchData = data.data;
+
+                // Merge batch data into existing graph data
+                if (batchData.nodes) {
+                    graphData.nodes.push(...batchData.nodes);
+                }
+                if (batchData.relationships) {
+                    graphData.relationships.push(...batchData.relationships);
+                }
+
+                // Topics, insights, sources only in first batch
+                if (batchCount === 1) {
+                    graphData.topics = batchData.topics || [];
+                    graphData.insights = batchData.insights || [];
+                    graphData.sources = batchData.sources || [];
+                }
+
+                // Check pagination
+                const pagination = batchData.pagination || {};
+                hasMore = pagination.has_more || false;
+                cursor = pagination.next_cursor || null;
+
+                console.log(`[KG] Batch ${batchCount} loaded: ${batchData.nodes?.length || 0} nodes, ${batchData.relationships?.length || 0} relationships`);
+                console.log(`[KG] Total so far: ${graphData.nodes.length} nodes, ${graphData.relationships.length} relationships`);
+
+                // Don't render during streaming - wait until all data is loaded
+                // This prevents the jarring experience of the graph being destroyed and recreated multiple times
+
+                // Small delay between batches to prevent overwhelming the browser
+                if (hasMore) {
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                }
+            }
+
+            console.log(`[KG] Streaming complete: ${batchCount} batches, ${graphData.nodes.length} total nodes`);
+
+            // Store original sources (first batch has complete metadata)
+            if (!filters || Object.keys(filters).length === 0) {
+                originalSources = graphData.sources || [];
+            }
+
+            // Load all nodes at once, no progressive disclosure
+            // OptimizedGraphState is disabled by default
+            console.log('[KG] Loading all', graphData.nodes.length, 'nodes at once');
+
+            // Render ONCE with all data loaded (prevents graph from reloading during cooldown)
+            renderTopics();
+            renderInsights();
+            renderSources();
+            renderOptions();
+            renderGraphVisualizationCanvas();
+
+        } catch (error) {
+            console.error('[KG] Error streaming graph data:', error);
+            showErrorState(error.message);
+        }
+    }
+
+    /**
+     * Load graph data from persona service via PHP API (non-streaming, legacy)
+     * Authentication is handled automatically by the OpenAPI client
+     * @param {Object} filters - Optional filters: {search, topics, sources, minConfidence}
+     */
+    async function loadGraphData(filters = {}) {
+        try {
+            console.log('[KG] Loading graph data with filters:', filters);
+            showLoadingState();
+
+            // Get auth token from localStorage
+            const authToken = localStorage.getItem('pyri_auth_token');
+            console.log('[KG] Auth token:', authToken ? 'present' : 'missing');
+
+            // Build query parameters
+            const queryParams = new URLSearchParams({
+                action: 'get_user_graph'
+            });
+
+            // Add optional filters if provided
+            if (filters.book_id) {
+                queryParams.append('book_id', filters.book_id);
+            }
+            if (filters.highlight_id) {
+                queryParams.append('highlight_id', filters.highlight_id);
+            }
+            if (filters.writing_id) {
+                queryParams.append('writing_id', filters.writing_id);
+            }
+            if (filters.date_from) {
+                queryParams.append('date_from', filters.date_from);
+            }
+            if (filters.date_to) {
+                queryParams.append('date_to', filters.date_to);
+            }
+
+            // Call our PHP API which queries the persona service
+            const response = await fetch(`/api/knowledge-graph---query?${queryParams.toString()}`, {
+                headers: {
+                    'Authorization': `Bearer ${authToken}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            console.log('[KG] API response status:', response.status);
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            console.log('[KG] API response data:', data);
+
+            if (data.success) {
+                graphData = data.data;
+
+                // Store original sources and connection counts if this is unfiltered data (no filters parameter)
+                if (!filters || Object.keys(filters).length === 0) {
+                    originalSources = graphData.sources || [];
+
+                    // Calculate and store connection counts for each source (book)
+                    sourceConnectionCounts = {};
+
+                    // First, create a map of chunk_id to book_title
+                    const chunkToBook = {};
+                    originalSources.forEach(source => {
+                        if (source.chunk_id && source.book_title) {
+                            chunkToBook[source.chunk_id] = source.book_title;
+                        }
+                    });
+
+                    // Count nodes per book by looking at their chunk_ids
+                    const bookNodeCounts = {};
+
+                    if (hasGraphData()) {
+                        graphData.nodes.forEach(node => {
+                            // A node can have multiple chunk_ids
+                            if (node.chunk_ids && Array.isArray(node.chunk_ids)) {
+                                node.chunk_ids.forEach(chunkId => {
+                                    const bookTitle = chunkToBook[chunkId];
+                                    if (bookTitle) {
+                                        if (!bookNodeCounts[bookTitle]) {
+                                            bookNodeCounts[bookTitle] = new Set();
+                                        }
+                                        bookNodeCounts[bookTitle].add(node.id);
+                                    }
+                                });
+                            }
+                        });
+                    }
+
+                    // Convert Sets to counts
+                    Object.keys(bookNodeCounts).forEach(bookTitle => {
+                        sourceConnectionCounts[bookTitle] = bookNodeCounts[bookTitle].size;
+                    });
+
+                    console.log('[KG] Stored original sources:', originalSources.length);
+                    console.log('[KG] Stored connection counts:', sourceConnectionCounts);
+                }
+
+                console.log('[KG] Graph data loaded:', {
+                    nodes: graphData.nodes?.length || 0,
+                    relationships: graphData.relationships?.length || 0,
+                    topics: graphData.topics?.length || 0,
+                    sources: graphData.sources?.length || 0
+                });
+                renderGraphData();
+            } else {
+                throw new Error(data.message || 'Failed to load graph data');
+            }
+
+        } catch (error) {
+            console.error('[KG] Error loading graph data:', error);
+            showErrorState('Failed to load knowledge graph. Please try again later.');
+        }
+    }
+
+    /**
+     * Render all graph data to the UI
+     */
+    function renderGraphData() {
+        console.log('[KG] Rendering graph data...');
+        console.log('[KG] D3 available:', typeof d3 !== 'undefined');
+        renderTopics();
+        renderInsights();
+        renderSources();
+        renderOptions();
+        renderGraphVisualizationCanvas();
+    }
+
+    /**
+     * Render topics list
+     */
+    function renderTopics() {
+        const topicsList = getCachedElement('topics-list');
+        const topicsCount = document.getElementById('topics-count');
+
+        if (!topicsList) return;
+
+        if (!graphData.topics || graphData.topics.length === 0) {
+            topicsList.innerHTML = '<div class="text-center py-4 text-muted">No topics found</div>';
+            if (topicsCount) topicsCount.textContent = '0';
+            return;
+        }
+
+        // Calculate actual node counts for each topic by matching against discipline
+        const topicsWithNodeCounts = graphData.topics.map(topic => {
+            const nodeCount = graphData.nodes.filter(node => {
+                const nodeDiscipline = node.discipline || '';
+                return nodeDiscipline.includes(topic.name);
+            }).length;
+
+            return {
+                ...topic,
+                nodeCount: nodeCount
+            };
+        });
+
+        // Filter out topics with empty names, sort by node count (descending) and take top 50
+        const sortedTopics = topicsWithNodeCounts
+            .filter(topic => topic.name && topic.name.trim() !== '') // Filter out empty names
+            .sort((a, b) => (b.nodeCount || 0) - (a.nodeCount || 0))
+            .slice(0, 50);
+
+        // Update count display
+        if (topicsCount) {
+            topicsCount.textContent = sortedTopics.length;
+        }
+
+        const topicsHTML = sortedTopics.map(topic => `
+            <div class="topic-item" data-topic="${topic.id}" data-type="${topic.type}">
+                <div class="topic-main" onclick="window.KnowledgeGraph.toggleTopic(this)">
+                    <div class="topic-dot ${topic.type}"></div>
+                    <span class="topic-label">${escapeHtml(topic.name)}</span>
+                    <span class="topic-count">${topic.nodeCount || 0}</span>
+                </div>
+                ${topic.subtopics && topic.subtopics.length > 0 ? `
+                    <div class="subtopics">
+                        ${topic.subtopics.map(sub => `
+                            <div class="subtopic-item" data-id="${sub.id}" onclick="window.KnowledgeGraph.selectSubtopic('${sub.id}')">
+                                ${escapeHtml(sub.name)}
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+            </div>
+        `).join('');
+
+        topicsList.innerHTML = topicsHTML;
+    }
+
+    /**
+     * Generate color from type string using hash function
+     * This ensures consistent colors for the same type across nodes and badges
+     */
+    function getNodeColor(type) {
+        if (!type) return '#999999';
+
+        // Simple hash function to convert string to number
+        let hash = 0;
+        for (let i = 0; i < type.length; i++) {
+            hash = type.charCodeAt(i) + ((hash << 5) - hash);
+        }
+
+        // Convert hash to HSL color (fixed saturation and lightness for good visibility)
+        const hue = Math.abs(hash) % 360;
+        return `hsl(${hue}, 65%, 60%)`; // 65% saturation, 60% lightness
+    }
+
+    /**
+     * Format node type for display - just return the type as-is
+     * The type name itself is already human-readable
+     */
+    function mapNodeTypeToInsightType(nodeType) {
+        // Return the node type as-is for display
+        // This ensures badge names match actual node types
+        return nodeType || 'Unknown';
+    }
+
+    /**
+     * Render insights list
+     */
+    function renderInsights() {
+        const insightsList = getCachedElement('insights-list');
+        const insightsCount = document.getElementById('insights-count');
+
+        if (!insightsList) return;
+
+        // Generate insights from the 50 largest nodes (by descendants + degrees)
+        // instead of using the limited API insights
+        let insightsToDisplay = [];
+
+        if (hasGraphData()) {
+            // Calculate node importance using helper function
+            const nodesWithImportance = graphData.nodes.map(node =>
+                calculateNodeImportance(node, graphData.relationships || [])
+            );
+
+            // Deduplicate nodes by name using helper function
+            const uniqueNodesWithTypes = deduplicateNodesByName(nodesWithImportance);
+
+            // Sort by importance and take top 50
+            const top50Nodes = uniqueNodesWithTypes
+                .sort((a, b) => b.importance - a.importance)
+                .slice(0, 50);
+
+            // Convert to insight format
+            insightsToDisplay = top50Nodes.map((node, index) => ({
+                id: 'insight_node_' + index,
+                description: node.name,
+                confidence: Math.min(node.importance / 100, 1), // Normalize to 0-1
+                source: node.discipline || node.type,
+                type: 'factual',
+                node: node, // Include primary node data
+                allTypes: node.allTypes // Include all type variants
+            }));
+        }
+
+        if (insightsToDisplay.length === 0) {
+            insightsList.innerHTML = '<div class="text-center py-4 text-muted">No insights yet</div>';
+            if (insightsCount) insightsCount.textContent = '0';
+            return;
+        }
+
+        if (insightsCount) {
+            insightsCount.textContent = insightsToDisplay.length;
+        }
+
+        const insightsHTML = insightsToDisplay.map(insight => {
+            // Extract title and preview from description
+            const description = insight.description || '';
+
+            // Use the node data stored in the insight (already deduplicated)
+            const matchingNode = insight.node;
+            const allTypes = insight.allTypes || [];
+
+            let title, preview, enhancedDescription, insightType, badgeColor;
+            if (matchingNode) {
+                // Use node data to create richer insight
+                title = description;
+
+                // Show count of types if multiple exist
+                const typeCount = allTypes.length;
+                preview = typeCount > 1
+                    ? `${typeCount} types from ${matchingNode.discipline || insight.source}`
+                    : `${matchingNode.type} from ${matchingNode.discipline || insight.source}`;
+
+                // Map node type to insight display type
+                insightType = mapNodeTypeToInsightType(matchingNode.type);
+
+                // Get color using hash-based color generation from node type
+                badgeColor = getNodeColor(matchingNode.type);
+
+                // Create enhanced description with node properties
+                enhancedDescription = `<strong>${escapeHtml(description)}</strong> - ${escapeHtml(matchingNode.type)}`;
+                if (matchingNode.discipline) {
+                    enhancedDescription += ` in ${escapeHtml(matchingNode.discipline)}`;
+                }
+                if (matchingNode.bloom_level) {
+                    enhancedDescription += ` (${escapeHtml(matchingNode.bloom_level)} level)`;
+                }
+
+                // Add connection info
+                const connections = graphData.relationships.filter(r =>
+                    r.source === description || r.target === description
+                );
+                if (connections.length > 0) {
+                    enhancedDescription += `<br><small class="text-muted">${connections.length} connection${connections.length !== 1 ? 's' : ''} in knowledge graph</small>`;
+                }
+            } else {
+                // Fallback to basic description
+                title = description.substring(0, 60) + (description.length > 60 ? '...' : '');
+                preview = description.substring(0, 120) + (description.length > 120 ? '...' : '');
+                enhancedDescription = escapeHtml(description);
+                insightType = insight.type || 'Unknown';
+                // Use hash-based color from the insight type string
+                badgeColor = getNodeColor(insightType);
+            }
+
+            // Build type variants HTML (child items)
+            let typeVariantsHTML = '';
+            if (allTypes.length > 1) {
+                typeVariantsHTML = allTypes.map(typeInfo => {
+                    const typeBadgeColor = getNodeColor(typeInfo.type);
+                    const typeInsightType = mapNodeTypeToInsightType(typeInfo.type);
+
+                    return `
+                        <div class="insight-type-variant" style="padding: 8px 12px; margin: 4px 0; background: var(--pyri-bg-light); border-radius: 6px; cursor: pointer;"
+                             data-type="${escapeHtml(typeInfo.type)}"
+                             onclick="window.KnowledgeGraph.selectTypeVariant(this, '${escapeHtml(description)}', '${escapeHtml(typeInfo.type)}')">
+                            <span class="insight-type ${typeInsightType}" style="background-color: ${typeBadgeColor}; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; text-transform: uppercase; margin-right: 8px;">${escapeHtml(typeInsightType)}</span>
+                            <span style="font-size: 13px;">${escapeHtml(typeInfo.type)}${typeInfo.discipline ? ' from ' + escapeHtml(typeInfo.discipline) : ''}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            return `
+            <div class="insight-item" data-insight="${insight.id}">
+                <div class="insight-main" onclick="window.KnowledgeGraph.toggleInsight(this)">
+                    <div class="insight-header">
+                        <span class="insight-source">${escapeHtml(insight.source || 'Unknown')}</span>
+                        <span class="insight-timestamp">${insight.confidence ? Math.round(insight.confidence * 100) + '%' : ''}</span>
+                    </div>
+                    <div class="insight-title">${escapeHtml(title)}</div>
+                    <div class="insight-preview">${escapeHtml(preview)}</div>
+                    <div class="insight-meta">
+                        ${allTypes.length > 1 ? (() => {
+                            // Get unique badge types to avoid duplicates (e.g., "factual" appearing multiple times)
+                            const uniqueBadges = new Map();
+                            allTypes.forEach(typeInfo => {
+                                const typeInsightType = mapNodeTypeToInsightType(typeInfo.type);
+                                if (!uniqueBadges.has(typeInsightType)) {
+                                    const typeBadgeColor = getNodeColor(typeInfo.type);
+                                    uniqueBadges.set(typeInsightType, { color: typeBadgeColor, type: typeInsightType });
+                                }
+                            });
+                            return Array.from(uniqueBadges.values()).map(badge =>
+                                `<span class="insight-type ${badge.type}" style="background-color: ${badge.color}; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; text-transform: uppercase; margin-right: 4px;">${escapeHtml(badge.type)}</span>`
+                            ).join('');
+                        })() : `<span class="insight-type ${insightType}" style="background-color: ${badgeColor}; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; text-transform: uppercase;">${escapeHtml(insightType)}</span>`}
+                        <i class="bi bi-chevron-right expand-toggle"></i>
+                    </div>
+                </div>
+                <div class="insight-details">
+                    <div class="insight-cards">
+                        <div class="insight-card heard">
+                            <div class="card-header">
+                                <div class="card-icon heard">
+                                    <i class="bi bi-lightbulb"></i>
+                                </div>
+                                <span class="card-title">Entity Details</span>
+                            </div>
+                            <div class="card-content">${enhancedDescription}</div>
+                        </div>
+                        ${typeVariantsHTML ? `
+                        <div class="insight-card heard" style="margin-top: 12px;">
+                            <div class="card-header">
+                                <div class="card-icon heard">
+                                    <i class="bi bi-layers"></i>
+                                </div>
+                                <span class="card-title">Type Variants (${allTypes.length})</span>
+                            </div>
+                            <div class="card-content">
+                                ${typeVariantsHTML}
+                            </div>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            </div>
+        `;
+        }).join('');
+
+        insightsList.innerHTML = insightsHTML;
+    }
+
+    /**
+     * Render sources list - extract book_ids from nodes and fetch book info
+     * Always shows all sources (from initial unfiltered load) so user can switch filters
+     */
+    async function renderSources() {
+        const sourcesList = getCachedElement('sources-list');
+        if (!sourcesList) return;
+
+        // If we already have original sources loaded, use them (don't re-fetch)
+        if (originalSources.length > 0) {
+            renderSourcesList(originalSources);
+            return;
+        }
+
+        // First time loading - extract unique book_ids from nodes
+        const bookIds = new Set();
+        const bookNodeCounts = {}; // Count nodes per book_id
+
+        if (hasGraphData()) {
+            graphData.nodes.forEach(node => {
+                if (node.book_id) {
+                    const nodeBookIds = Array.isArray(node.book_id) ? node.book_id : [node.book_id];
+
+                    nodeBookIds.forEach(bookId => {
+                        bookIds.add(bookId);
+
+                        // Count nodes for this book
+                        if (!bookNodeCounts[bookId]) {
+                            bookNodeCounts[bookId] = 0;
+                        }
+                        bookNodeCounts[bookId]++;
+                    });
+                }
+            });
+        }
+
+        if (bookIds.size === 0) {
+            sourcesList.innerHTML = '<div class="text-center py-4 text-muted">No sources found</div>';
+            return;
+        }
+
+        // Show loading state
+        sourcesList.innerHTML = `
+            <div class="text-center py-4">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading sources...</span>
+                </div>
+            </div>
+        `;
+
+        // Fetch book info for each book_id
+        const authToken = localStorage.getItem('pyri_auth_token');
+        const books = [];
+
+        for (const bookId of bookIds) {
+            try {
+                const response = await fetch(`/api/_book-info?action=get&id=${bookId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.success && result.data) {
+                        books.push({
+                            book_id: bookId,
+                            book_title: result.data.title,
+                            author: result.data.author,
+                            last_read_date: result.data.last_read_at,
+                            nodeCount: bookNodeCounts[bookId] || 0
+                        });
+                    }
+                }
+            } catch (error) {
+                console.error(`[KG] Error fetching book info for book ${bookId}:`, error);
+            }
+        }
+
+        // Store original sources permanently (never changes with filters)
+        originalSources = books;
+
+        // Store connection counts (never changes with filters)
+        books.forEach(book => {
+            sourceConnectionCounts[book.book_title] = book.nodeCount;
+        });
+
+        // Render the sources list
+        renderSourcesList(books);
+    }
+
+    /**
+     * Render the actual sources list HTML
+     * Separated function so we can re-render without re-fetching
+     */
+    function renderSourcesList(books) {
+        const sourcesList = getCachedElement('sources-list');
+        if (!sourcesList) return;
+
+        if (books.length === 0) {
+            sourcesList.innerHTML = '<div class="text-center py-4 text-muted">No sources found</div>';
+            return;
+        }
+
+        const sourcesHTML = books.map(book => {
+            const isSelected = activeFilters.selectedSource && activeFilters.selectedSource.id === book.book_id;
+            const selectedClass = isSelected ? ' selected' : '';
+
+            return `
+                <div class="source-card p-3${selectedClass}" data-source-id="${book.book_id}" data-source-title="${escapeHtml(book.book_title)}" onclick="window.KnowledgeGraph.selectSource(${book.book_id}, '${escapeHtml(book.book_title).replace(/'/g, "\\'")}')">
+                    <h6 class="mb-1 fw-semibold font-13">${escapeHtml(book.book_title)}</h6>
+                    ${book.author ? `<p class="text-muted small mb-2">${escapeHtml(book.author)}</p>` : ''}
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="text-muted small">${book.last_read_date ? formatDate(book.last_read_date) : 'Not read yet'}</span>
+                        <span class="connection-badge">${sourceConnectionCounts[book.book_title] || book.nodeCount} connection${(sourceConnectionCounts[book.book_title] || book.nodeCount) !== 1 ? 's' : ''}</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        sourcesList.innerHTML = sourcesHTML;
+    }
+
+    /**
+     * Render options/filters
+     */
+    function renderOptions() {
+        const optionsContainer = document.getElementById('topic-type-filters');
+        if (!optionsContainer) return;
+
+        // Extract unique node types from all nodes
+        const nodeTypes = [...new Set(graphData.nodes.map(n => n.type).filter(t => t))];
+
+        // Sort alphabetically for better UX
+        nodeTypes.sort();
+
+        // Add Select All / Select None buttons at the top
+        const buttonsHTML = `
+            <div class="col-12 mb-3">
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary" id="select-all-types">Select All</button>
+                    <button class="btn btn-sm btn-outline-secondary" id="select-none-types">Select None</button>
+                </div>
+            </div>
+        `;
+
+        const checkboxesHTML = nodeTypes.map(type => `
+            <div class="col-6">
+                <div class="form-check">
+                    <input class="form-check-input node-type-filter" type="checkbox" id="filter-${type}" value="${type}">
+                    <label class="form-check-label" for="filter-${type}">${capitalize(type)}</label>
+                </div>
+            </div>
+        `).join('');
+
+        optionsContainer.innerHTML = buttonsHTML + checkboxesHTML;
+
+        // Add event listeners to filters
+        const filterCheckboxes = optionsContainer.querySelectorAll('.node-type-filter');
+        filterCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', applyNodeTypeFilters);
+        });
+
+        // Add event listeners to buttons
+        const selectAllBtn = document.getElementById('select-all-types');
+        const selectNoneBtn = document.getElementById('select-none-types');
+
+        if (selectAllBtn) {
+            selectAllBtn.addEventListener('click', () => {
+                filterCheckboxes.forEach(cb => cb.checked = true);
+                applyNodeTypeFilters();
+            });
+        }
+
+        if (selectNoneBtn) {
+            selectNoneBtn.addEventListener('click', () => {
+                filterCheckboxes.forEach(cb => cb.checked = false);
+                applyNodeTypeFilters();
+            });
+        }
+    }
+
+    /**
+     * Filter topics list by search query (frontend only)
+     */
+    /**
+     * Filter topics list by search query (searches ALL topics, not just top 50)
+     */
+    function filterTopics(query) {
+        const topicsList = getCachedElement('topics-list');
+        const topicsCount = document.getElementById('topics-count');
+
+        if (!topicsList) return;
+
+        const lowerQuery = query.toLowerCase().trim();
+
+        if (!query) {
+            // Re-render top 50 when search is cleared
+            renderTopics();
+            return;
+        }
+
+        // Search across ALL topics, not just the top 50 displayed
+        if (!graphData.topics || graphData.topics.length === 0) {
+            topicsList.innerHTML = '<div class="text-center py-4 text-muted">No topics to search</div>';
+            if (topicsCount) topicsCount.textContent = '0';
+            return;
+        }
+
+        // Filter topics by name or type, excluding empty names
+        const matchingTopics = graphData.topics.filter(topic => {
+            // Skip topics with empty names
+            if (!topic.name || topic.name.trim() === '') return false;
+
+            const name = (topic.name || '').toLowerCase();
+            const type = (topic.type || '').toLowerCase();
+
+            return name.includes(lowerQuery) || type.includes(lowerQuery);
+        });
+
+        // Calculate node counts for matching topics
+        const matchesWithNodeCounts = matchingTopics.map(topic => {
+            const nodeCount = graphData.nodes.filter(node => {
+                const nodeDiscipline = node.discipline || '';
+                return nodeDiscipline.includes(topic.name);
+            }).length;
+
+            return {
+                ...topic,
+                nodeCount: nodeCount
+            };
+        });
+
+        // Sort by node count (descending)
+        const sortedMatches = matchesWithNodeCounts.sort((a, b) => (b.nodeCount || 0) - (a.nodeCount || 0));
+
+        if (sortedMatches.length === 0) {
+            topicsList.innerHTML = `<div class="text-center py-4 text-muted">No results for "${escapeHtml(query)}"</div>`;
+            if (topicsCount) topicsCount.textContent = '0';
+            return;
+        }
+
+        // Update count
+        if (topicsCount) {
+            topicsCount.textContent = sortedMatches.length;
+        }
+
+        // Render matching topics
+        const topicsHTML = sortedMatches.map(topic => `
+            <div class="topic-item" data-topic="${topic.id}" data-type="${topic.type}">
+                <div class="topic-main" onclick="window.KnowledgeGraph.toggleTopic(this)">
+                    <div class="topic-dot ${topic.type}"></div>
+                    <span class="topic-label">${escapeHtml(topic.name)}</span>
+                    <span class="topic-count">${topic.nodeCount || 0}</span>
+                </div>
+                ${topic.subtopics && topic.subtopics.length > 0 ? `
+                    <div class="subtopics">
+                        ${topic.subtopics.map(sub => `
+                            <div class="subtopic-item" data-id="${sub.id}" onclick="window.KnowledgeGraph.selectSubtopic('${sub.id}')">
+                                ${escapeHtml(sub.name)}
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : ''}
+            </div>
+        `).join('');
+
+        topicsList.innerHTML = topicsHTML;
+    }
+
+    /**
+     * Filter insights list by search query (searches ALL nodes, not just top 50)
+     */
+    function filterInsights(query) {
+        const insightsList = getCachedElement('insights-list');
+        const insightsCount = document.getElementById('insights-count');
+
+        if (!insightsList) return;
+
+        const lowerQuery = query.toLowerCase().trim();
+
+        if (!query) {
+            // Re-render top 50 when search is cleared
+            renderInsights();
+            return;
+        }
+
+        // Search across ALL nodes, not just the top 50 displayed
+        if (!graphData.nodes || graphData.nodes.length === 0) {
+            insightsList.innerHTML = '<div class="text-center py-4 text-muted">No nodes to search</div>';
+            if (insightsCount) insightsCount.textContent = '0';
+            return;
+        }
+
+        // Calculate importance for all nodes using helper function
+        const nodesWithImportance = graphData.nodes.map(node =>
+            calculateNodeImportance(node, graphData.relationships || [])
+        );
+
+        // Filter nodes by search query (name, type, discipline)
+        const matchingNodes = nodesWithImportance.filter(node => {
+            const name = (node.name || '').toLowerCase();
+            const type = (node.type || '').toLowerCase();
+            const discipline = (node.discipline || '').toLowerCase();
+
+            return name.includes(lowerQuery) ||
+                   type.includes(lowerQuery) ||
+                   discipline.includes(lowerQuery);
+        });
+
+        // Deduplicate nodes by name using helper function
+        const uniqueNodesWithTypes = deduplicateNodesByName(matchingNodes);
+
+        // Sort by importance
+        const sortedMatches = uniqueNodesWithTypes.sort((a, b) => b.importance - a.importance);
+
+        if (sortedMatches.length === 0) {
+            insightsList.innerHTML = `<div class="text-center py-4 text-muted">No results for "${escapeHtml(query)}"</div>`;
+            if (insightsCount) insightsCount.textContent = '0';
+            return;
+        }
+
+        // Update count
+        if (insightsCount) {
+            insightsCount.textContent = sortedMatches.length;
+        }
+
+        // Convert to insights and render (using same logic as renderInsights)
+        const searchInsights = sortedMatches.map((node, index) => ({
+            id: 'search_insight_' + index,
+            description: node.name,
+            confidence: Math.min(node.importance / 100, 1),
+            source: node.discipline || node.type,
+            type: 'factual',
+            node: node,
+            allTypes: node.allTypes // Include all type variants
+        }));
+
+        // Render the search results (same HTML generation as renderInsights)
+        const insightsHTML = searchInsights.map(insight => {
+            const description = insight.description || '';
+            const matchingNode = insight.node;
+            const allTypes = insight.allTypes || [];
+
+            let title, preview, enhancedDescription, insightType, badgeColor;
+            if (matchingNode) {
+                title = description;
+
+                // Show count of types if multiple exist
+                const typeCount = allTypes.length;
+                preview = typeCount > 1
+                    ? `${typeCount} types from ${matchingNode.discipline || insight.source}`
+                    : `${matchingNode.type} from ${matchingNode.discipline || insight.source}`;
+
+                insightType = mapNodeTypeToInsightType(matchingNode.type);
+                badgeColor = getNodeColor(matchingNode.type);
+
+                enhancedDescription = `<strong>${escapeHtml(description)}</strong> - ${escapeHtml(matchingNode.type)}`;
+                if (matchingNode.discipline) {
+                    enhancedDescription += ` in ${escapeHtml(matchingNode.discipline)}`;
+                }
+                if (matchingNode.bloom_level) {
+                    enhancedDescription += ` (${escapeHtml(matchingNode.bloom_level)} level)`;
+                }
+
+                const connections = graphData.relationships.filter(r =>
+                    r.source === description || r.target === description
+                );
+                if (connections.length > 0) {
+                    enhancedDescription += `<br><small class="text-muted">${connections.length} connection${connections.length !== 1 ? 's' : ''} in knowledge graph</small>`;
+                }
+            } else {
+                title = description.substring(0, 60) + (description.length > 60 ? '...' : '');
+                preview = description.substring(0, 120) + (description.length > 120 ? '...' : '');
+                enhancedDescription = escapeHtml(description);
+                insightType = insight.type || 'Unknown';
+                // Use hash-based color from the insight type string
+                badgeColor = getNodeColor(insightType);
+            }
+
+            // Build type variants HTML (child items) - same as renderInsights
+            let typeVariantsHTML = '';
+            if (allTypes.length > 1) {
+                typeVariantsHTML = allTypes.map(typeInfo => {
+                    const typeBadgeColor = getNodeColor(typeInfo.type);
+                    const typeInsightType = mapNodeTypeToInsightType(typeInfo.type);
+
+                    return `
+                        <div class="insight-type-variant" style="padding: 8px 12px; margin: 4px 0; background: var(--pyri-bg-light); border-radius: 6px; cursor: pointer;"
+                             data-type="${escapeHtml(typeInfo.type)}"
+                             onclick="window.KnowledgeGraph.selectTypeVariant(this, '${escapeHtml(description)}', '${escapeHtml(typeInfo.type)}')">
+                            <span class="insight-type ${typeInsightType}" style="background-color: ${typeBadgeColor}; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; text-transform: uppercase; margin-right: 8px;">${escapeHtml(typeInsightType)}</span>
+                            <span style="font-size: 13px;">${escapeHtml(typeInfo.type)}${typeInfo.discipline ? ' from ' + escapeHtml(typeInfo.discipline) : ''}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            return `
+            <div class="insight-item" data-insight="${insight.id}">
+                <div class="insight-main" onclick="window.KnowledgeGraph.toggleInsight(this)">
+                    <div class="insight-header">
+                        <span class="insight-source">${escapeHtml(insight.source || 'Unknown')}</span>
+                        <span class="insight-timestamp">${insight.confidence ? Math.round(insight.confidence * 100) + '%' : ''}</span>
+                    </div>
+                    <div class="insight-title">${escapeHtml(title)}</div>
+                    <div class="insight-preview">${escapeHtml(preview)}</div>
+                    <div class="insight-meta">
+                        ${allTypes.length > 1 ? (() => {
+                            // Get unique badge types to avoid duplicates (e.g., "factual" appearing multiple times)
+                            const uniqueBadges = new Map();
+                            allTypes.forEach(typeInfo => {
+                                const typeInsightType = mapNodeTypeToInsightType(typeInfo.type);
+                                if (!uniqueBadges.has(typeInsightType)) {
+                                    const typeBadgeColor = getNodeColor(typeInfo.type);
+                                    uniqueBadges.set(typeInsightType, { color: typeBadgeColor, type: typeInsightType });
+                                }
+                            });
+                            return Array.from(uniqueBadges.values()).map(badge =>
+                                `<span class="insight-type ${badge.type}" style="background-color: ${badge.color}; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; text-transform: uppercase; margin-right: 4px;">${escapeHtml(badge.type)}</span>`
+                            ).join('');
+                        })() : `<span class="insight-type ${insightType}" style="background-color: ${badgeColor}; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; text-transform: uppercase;">${escapeHtml(insightType)}</span>`}
+                        <i class="bi bi-chevron-right expand-toggle"></i>
+                    </div>
+                </div>
+                <div class="insight-details">
+                    <div class="insight-cards">
+                        <div class="insight-card heard">
+                            <div class="card-header">
+                                <div class="card-icon heard">
+                                    <i class="bi bi-lightbulb"></i>
+                                </div>
+                                <span class="card-title">Entity Details</span>
+                            </div>
+                            <div class="card-content">${enhancedDescription}</div>
+                        </div>
+                        ${typeVariantsHTML ? `
+                        <div class="insight-card heard" style="margin-top: 12px;">
+                            <div class="card-header">
+                                <div class="card-icon heard">
+                                    <i class="bi bi-layers"></i>
+                                </div>
+                                <span class="card-title">Type Variants (${allTypes.length})</span>
+                            </div>
+                            <div class="card-content">
+                                ${typeVariantsHTML}
+                            </div>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            </div>
+        `;
+        }).join('');
+
+        insightsList.innerHTML = insightsHTML;
+    }
+
+    /**
+     * Filter sources list by search query (frontend only)
+     */
+    function filterSources(query) {
+        const sourcesList = getCachedElement('sources-list');
+        if (!sourcesList) return;
+
+        const sourceCards = sourcesList.querySelectorAll('.source-card');
+        const lowerQuery = query.toLowerCase();
+
+        if (!query) {
+            // Show all sources if search is empty
+            sourceCards.forEach(card => {
+                card.style.display = '';
+            });
+            return;
+        }
+
+        // Filter sources by book title or author
+        sourceCards.forEach(card => {
+            const title = card.querySelector('h6')?.textContent.toLowerCase() || '';
+            const author = card.querySelector('.text-muted.small.mb-2')?.textContent.toLowerCase() || '';
+
+            if (title.includes(lowerQuery) || author.includes(lowerQuery)) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    /**
+     * Apply topic filter to nodes array
+     * Filters nodes by topic label matching type, discipline, or name
+     * Also includes connected nodes to show context
+     */
+    function applyTopicFilter(nodes) {
+        const topicLabel = activeFilters.selectedTopic.label.toLowerCase();
+
+        // Filter nodes that match the topic
+        // Match by type, discipline, or name containing the topic
+        const filteredNodes = nodes.filter(n => {
+            const matchesType = n.type && n.type.toLowerCase().includes(topicLabel);
+            const matchesDiscipline = n.discipline && n.discipline.toLowerCase().includes(topicLabel);
+            const matchesName = n.name && n.name.toLowerCase().includes(topicLabel);
+
+            return matchesType || matchesDiscipline || matchesName;
+        });
+
+        // Also include nodes that are connected to the filtered nodes
+        // to show the context around the topic
+        const filteredNodeNames = new Set(filteredNodes.map(n => n.name));
+
+        // Find all relationships involving filtered nodes
+        const relatedLinks = (graphData.relationships || []).filter(r => {
+            const source = r.source || r.from;
+            const target = r.target || r.to;
+            return filteredNodeNames.has(source) || filteredNodeNames.has(target);
+        });
+
+        // Collect all node names that appear in these relationships
+        const relatedNodeNames = new Set();
+        relatedLinks.forEach(r => {
+            relatedNodeNames.add(r.source || r.from);
+            relatedNodeNames.add(r.target || r.to);
+        });
+
+        // IMPORTANT: Always include the matched nodes themselves, even if they have no relationships
+        filteredNodes.forEach(n => relatedNodeNames.add(n.name));
+
+        // Include both directly matching nodes and their connected nodes
+        const result = nodes.filter(n => relatedNodeNames.has(n.name));
+
+        console.log('[KG] Topic filter active:', activeFilters.selectedTopic.label);
+        console.log('[KG] Filtered nodes:', result.length, 'from original:', graphData.nodes.length);
+
+        return result;
+    }
+
+    /**
+     * Apply insight filter to nodes array
+     * Uses multiple matching strategies to find the insight node and its connections
+     */
+    function applyInsightFilter(nodes) {
+        const insightTitle = activeFilters.selectedInsight.title.toLowerCase();
+
+        // Try multiple matching strategies to find the insight node
+        const filteredNodes = nodes.filter(n => {
+            const nodeName = n.name ? n.name.toLowerCase() : '';
+
+            // Strategy 1: Exact match
+            if (nodeName === insightTitle) return true;
+
+            // Strategy 2: Partial match (node name contains insight or vice versa)
+            if (nodeName.includes(insightTitle) || insightTitle.includes(nodeName)) return true;
+
+            // Strategy 3: Word overlap (for multi-word titles)
+            const insightWords = insightTitle.split(/\s+/).filter(w => w.length > 3); // Filter out short words
+            const nodeWords = nodeName.split(/\s+/).filter(w => w.length > 3);
+
+            // Check if there's significant word overlap (at least 50% of words match)
+            if (insightWords.length > 0 && nodeWords.length > 0) {
+                const matchingWords = insightWords.filter(word =>
+                    nodeWords.some(nw => nw.includes(word) || word.includes(nw))
+                );
+                const overlapRatio = matchingWords.length / Math.min(insightWords.length, nodeWords.length);
+                if (overlapRatio >= 0.5) return true;
+            }
+
+            return false;
+        });
+
+        // If we found matches, show them and their connected nodes
+        if (filteredNodes.length > 0) {
+            const matchedNodeNames = filteredNodes.map(n => n.name);
+            console.log('[KG] Found', filteredNodes.length, 'matching nodes for insight:', insightTitle);
+            console.log('[KG] Matching nodes:', matchedNodeNames.slice(0, 5));
+
+            // If we only found partial/fuzzy matches (no exact match), show a warning
+            const hasExactMatch = filteredNodes.some(n =>
+                n.name.toLowerCase() === insightTitle
+            );
+            if (!hasExactMatch && filteredNodes.length < 5) {
+                console.warn('[KG] No exact match found, showing partial matches based on word overlap');
+            }
+
+            const filteredNodeNames = new Set(filteredNodes.map(n => n.name));
+
+            // Find all relationships involving filtered nodes (both directions)
+            const relatedLinks = (graphData.relationships || []).filter(r => {
+                const source = r.source || r.from;
+                const target = r.target || r.to;
+                return filteredNodeNames.has(source) || filteredNodeNames.has(target);
+            });
+
+            // Collect all node names that appear in these relationships
+            const relatedNodeNames = new Set();
+            relatedLinks.forEach(r => {
+                relatedNodeNames.add(r.source || r.from);
+                relatedNodeNames.add(r.target || r.to);
+            });
+
+            // IMPORTANT: Always include the matched nodes themselves, even if they have no relationships
+            filteredNodes.forEach(n => relatedNodeNames.add(n.name));
+
+            // Include the insight node and all connected nodes
+            const result = nodes.filter(n => relatedNodeNames.has(n.name));
+
+            console.log('[KG] Insight filter active:', activeFilters.selectedInsight.title);
+            console.log('[KG] Filtered to', result.length, 'nodes (including connections) from original:', graphData.nodes.length);
+
+            return result;
+        } else {
+            console.warn('[KG] No nodes found matching insight:', insightTitle);
+            console.warn('[KG] Sample node names:', nodes.slice(0, 10).map(n => n.name));
+
+            // Show message instead of empty graph
+            const graphContainer = getCachedElement('graph-container');
+            if (graphContainer) {
+                graphContainer.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="bi bi-search" style="font-size: 4rem; color: #ccc;"></i>
+                        <p class="mt-3 text-muted">No nodes found matching "${escapeHtml(activeFilters.selectedInsight.title)}"</p>
+                        <p class="text-muted small">This insight may not have been added to the knowledge graph yet</p>
+                    </div>
+                `;
+            }
+            return null; // Signal that no matches were found
+        }
+    }
+
+    /**
+     * Render graph visualization using Canvas (force-graph library)
+     * Provides 5x better performance than SVG for large graphs (1000+ nodes)
+     */
+    function renderGraphVisualizationCanvas() {
+        console.log('[KG] renderGraphVisualizationCanvas called');
+        const graphContainer = getCachedElement('graph-container');
+        if (!graphContainer) {
+            console.error('[KG] Graph container not found!');
+            return;
+        }
+
+        // Check if ForceGraph library is available
+        if (typeof ForceGraph === 'undefined') {
+            console.error('[KG] ForceGraph library not loaded!');
+            graphContainer.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="bi bi-exclamation-triangle" style="font-size: 4rem; color: #dc3545;"></i>
+                    <p class="mt-3 text-danger">ForceGraph library failed to load</p>
+                    <p class="text-muted small">Please refresh the page</p>
+                </div>
+            `;
+            return;
+        }
+
+        console.log('[KG] Graph nodes:', graphData.nodes?.length || 0);
+        console.log('[KG] Graph relationships:', graphData.relationships?.length || 0);
+
+        // Check if we have nodes and relationships to visualize
+        if (!graphData.nodes || graphData.nodes.length === 0) {
+            console.log('[KG] No nodes to visualize');
+            graphContainer.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="bi bi-diagram-3" style="font-size: 4rem; color: #ccc;"></i>
+                    <p class="mt-3 text-muted">No graph data available yet</p>
+                    <p class="text-muted small">Your knowledge graph will appear here as you read and annotate content</p>
+                </div>
+            `;
+            return;
+        }
+
+        // CANVAS RENDERING PATH - Use force-graph for better performance
+        console.log('[KG] Creating Canvas visualization with force-graph...');
+
+        const width = graphContainer.clientWidth;
+        const height = graphContainer.clientHeight;
+
+        // Render all nodes at once
+        let nodesToRender = graphData.nodes;
+
+        // Helper function to generate unique node ID
+        const getNodeId = (node) => {
+            if (node.type === 'CognitiveLevel' && node.concept_uuid) {
+                return `${node.name}_${node.concept_uuid}`;
+            }
+            return node.name;
+        };
+
+        // Build lookup map: name -> node (for relationship processing)
+        const nodesMap = {};
+        nodesToRender.forEach(node => {
+            if (!nodesMap[node.name]) {
+                nodesMap[node.name] = [];
+            }
+            nodesMap[node.name].push(node);
+        });
+
+        // Prepare nodes - map to canvas-compatible format with unique IDs
+        let nodes = nodesToRender.map(n => ({
+            id: getNodeId(n),  // Unique ID: name_uuid for CognitiveLevel, name for others
+            neo4jId: n.id,
+            name: n.name,
+            concept_uuid: n.concept_uuid,
+            type: n.type,
+            discipline: n.discipline,
+            bloom_level: n.bloom_level,
+            confidence: n.confidence,
+            descendantCount: n.descendantCount || 0,
+            degree: n.degree || 0,
+            importance: n.overallImportance || 0,
+            // Preserve OptimizedGraphState properties for later use
+            children: n.children,
+            parents: n.parents,
+            isLeaf: n.isLeaf,
+            isCategory: n.isCategory,
+            // Preserve metadata for node detail cards
+            chunk_ids: n.chunk_ids,
+            book_id: n.book_id,
+            highlight_id: n.highlight_id
+        }));
+
+        // Apply node type filter if active
+        if (window.selectedNodeTypes && window.selectedNodeTypes.size > 0) {
+            nodes = nodes.filter(n => window.selectedNodeTypes.has(n.type));
+            console.log('[KG] Filtered by node types:', nodes.length, 'nodes remaining');
+        }
+
+        // Apply topic filter if active
+        if (activeFilters.selectedTopic) {
+            nodes = applyTopicFilter(nodes);
+        }
+
+        // Apply insight filter if active
+        if (activeFilters.selectedInsight) {
+            nodes = applyInsightFilter(nodes);
+            if (!nodes) return; // Filter returned null = no matches found
+        }
+
+        // Deduplicate nodes by unique ID (not by name - allows multiple "Remember" nodes)
+        const seenIds = new Set();
+        nodes = nodes.filter(node => {
+            if (seenIds.has(node.id)) {
+                console.warn('[KG] Removing duplicate node ID:', node.id, node.name);
+                return false;
+            }
+            seenIds.add(node.id);
+            return true;
+        });
+
+        // Build ID lookup map for link processing
+        const nodeIdMap = new Map();
+        nodes.forEach(node => {
+            nodeIdMap.set(node.id, node);
+        });
+
+        // Prepare links - convert name-based relationships to ID-based
+        let links = [];
+        (graphData.relationships || []).forEach(r => {
+            const sourceName = r.source || r.from;
+            const targetName = r.target || r.to;
+
+            // Find all nodes with this name
+            const sourceNodes = nodesMap[sourceName] || [];
+            const targetNodes = nodesMap[targetName] || [];
+
+            // Special handling for CognitiveLevel <-> Concept relationships
+            // They should only connect when concept_uuid matches
+            const isCognitiveLevelRelationship =
+                (sourceNodes.some(n => n.type === 'CognitiveLevel') && targetNodes.some(n => n.type === 'Concept')) ||
+                (sourceNodes.some(n => n.type === 'Concept') && targetNodes.some(n => n.type === 'CognitiveLevel'));
+
+            if (isCognitiveLevelRelationship) {
+                // Match by concept_uuid
+                let matchedLinks = 0;
+                sourceNodes.forEach(sourceNode => {
+                    const sourceId = getNodeId(sourceNode);
+                    if (!nodeIdMap.has(sourceId)) return;
+
+                    targetNodes.forEach(targetNode => {
+                        const targetId = getNodeId(targetNode);
+                        if (!nodeIdMap.has(targetId)) return;
+
+                        // Only create link if concept_uuid matches
+                        if (sourceNode.concept_uuid && targetNode.concept_uuid &&
+                            sourceNode.concept_uuid === targetNode.concept_uuid) {
+                            links.push({
+                                source: sourceId,
+                                target: targetId,
+                                type: r.relation || r.type || 'COGNITIVE_LEVEL_OF'
+                            });
+                            matchedLinks++;
+                        }
+                    });
+                });
+
+                if (matchedLinks > 0) {
+                    console.log(`[KG] Matched ${matchedLinks} CognitiveLevel links for ${sourceName} <-> ${targetName}`);
+                }
+            } else {
+                // Normal handling: create links for all combinations (handles duplicate names)
+                sourceNodes.forEach(sourceNode => {
+                    const sourceId = getNodeId(sourceNode);
+                    if (!nodeIdMap.has(sourceId)) return;
+
+                    targetNodes.forEach(targetNode => {
+                        const targetId = getNodeId(targetNode);
+                        if (!nodeIdMap.has(targetId)) return;
+
+                        links.push({
+                            source: sourceId,
+                            target: targetId,
+                            type: r.relation || r.type || 'RELATED_TO'
+                        });
+                    });
+                });
+            }
+        });
+
+        // Deduplicate links - multiple relationships might create duplicate links
+        const linkMap = new Map();
+        links.forEach(link => {
+            const linkKey = `${link.source}|${link.target}|${link.type}`;
+            if (!linkMap.has(linkKey)) {
+                linkMap.set(linkKey, link);
+            }
+        });
+        links = Array.from(linkMap.values());
+
+        console.log('[KG] Prepared', nodes.length, 'nodes and', links.length, 'links for Canvas rendering (after deduplication)');
+
+        // Calculate metrics only if OptimizedGraphState wasn't used (i.e., when filters are active)
+        if (true) {
+            console.log('[KG] Calculating metrics for filtered view...');
+
+            // Calculate descendant counts using BFS to handle cycles and multiple paths correctly
+            const calculateDescendants = (nodeId) => {
+                const allDescendants = new Set();
+                const queue = [nodeId];
+                const visited = new Set([nodeId]); // Track visited to avoid infinite loops
+
+                while (queue.length > 0) {
+                    const currentId = queue.shift();
+
+                    // Get all children of current node
+                    const children = links
+                        .filter(link => link.source === currentId)
+                        .map(link => link.target);
+
+                    children.forEach(childId => {
+                        allDescendants.add(childId); // Add to descendants set
+
+                        // Only traverse if not visited (prevents infinite loops in cycles)
+                        if (!visited.has(childId)) {
+                            visited.add(childId);
+                            queue.push(childId);
+                        }
+                    });
+                }
+
+                return allDescendants.size;
+            };
+
+            nodes.forEach(node => {
+                node.descendantCount = calculateDescendants(node.id);
+            });
+
+            // Calculate degree (incoming + outgoing connections) using node IDs
+            nodes.forEach(node => {
+                const incoming = links.filter(link => link.target === node.id).length;
+                const outgoing = links.filter(link => link.source === node.id).length;
+                node.degree = incoming + outgoing;
+            });
+        } else {
+            console.log('[KG] Using pre-computed metrics from OptimizedGraphState');
+        }
+
+        // Calculate top nodes by importance for label visibility
+        // Show labels for top ~20 nodes by importance
+        const calculateNodeImportance = (node) => {
+            const degreeScore = (node.degree || 0) * 2;
+            const descendantScore = (node.descendantCount || 0) * 3;
+            return degreeScore + descendantScore;
+        };
+
+        // Sort nodes by importance and mark top N for label display
+        const nodesWithImportance = nodes.map(n => ({
+            ...n,
+            importance: calculateNodeImportance(n)
+        }));
+
+        const topNodeCount = Math.min(20, Math.ceil(nodes.length * 0.05)); // Top 20 or 5% of nodes
+        const sortedNodes = [...nodesWithImportance].sort((a, b) => b.importance - a.importance);
+        const topNodeNames = new Set(sortedNodes.slice(0, topNodeCount).map(n => n.name));
+
+        console.log(`[KG] Marking top ${topNodeCount} nodes for label visibility:`,
+            Array.from(topNodeNames).slice(0, 5).join(', ') + '...');
+
+        // Store top node names globally for label rendering
+        window.topNodeNamesForLabels = topNodeNames;
+
+        // LOD disabled for Canvas - performance is good enough without it
+
+        // Use global helper function
+        const getNodeRadius = calculateNodeRadius;
+
+        const getNodeOpacity = (node) => {
+            if (node.descendantCount > 50) return 0.95;
+            if (node.descendantCount > 10) return 0.85;
+            if (node.descendantCount > 0) return 0.75;
+            return 0.65;
+        };
+
+        // Use global helper function
+        const getLinkWidth = calculateLinkWidth;
+
+        const truncateLabel = (name, descendantCount) => {
+            const baseLength = 15;
+            const bonusLength = descendantCount > 0 ? Math.floor(Math.sqrt(descendantCount) * 2) : 0;
+            const maxLength = baseLength + bonusLength;
+            return name.length > maxLength ? name.substring(0, maxLength) + '...' : name;
+        };
+
+        // LOD visibility check removed - Canvas performs well without it
+
+        // Clear container
+        graphContainer.innerHTML = '';
+
+        // Create force-graph instance with beautiful styling
+        const Graph = ForceGraph()(graphContainer)
+            .graphData({ nodes, links })
+            .width(width)
+            .height(height)
+            .backgroundColor('#fafafa') // Light background
+
+            // Node configuration
+            .nodeId('id')
+            .nodeLabel(null) // No tooltip - labels are always visible
+            .nodeRelSize(4) // Size multiplier (force-graph uses sqrt(nodeVal) * nodeRelSize)
+            .nodeVal(node => {
+                const radius = getNodeRadius(node);
+                // force-graph uses Math.sqrt(nodeVal) * nodeRelSize for actual radius
+                // So we need to square our desired radius and divide by nodeRelSize squared
+                return Math.pow(radius / 4, 2);
+            }) // Dynamic radius based on degree/descendants
+            .nodeColor(node => getNodeColor(node.type))
+            .nodeCanvasObject((node, ctx, globalScale) => {
+                // Check all filters and apply transparency
+                let nodeOpacity = 1.0;
+
+                // Check Bloom level filter
+                if (window.selectedBloomLevels && window.selectedBloomLevels.size > 0) {
+                    const hasSelectedBloomLevel = links.some(link => {
+                        const sourceId = link.source?.id || link.source;
+                        const targetId = link.target?.id || link.target;
+                        const sourceNode = nodes.find(n => n.id === sourceId);
+                        const targetNode = nodes.find(n => n.id === targetId);
+
+                        // Check if this node is connected to a CognitiveLevel node
+                        if (sourceId === node.id && targetNode?.type === 'CognitiveLevel') {
+                            return window.selectedBloomLevels.has(targetNode.name);
+                        }
+                        if (targetId === node.id && sourceNode?.type === 'CognitiveLevel') {
+                            return window.selectedBloomLevels.has(sourceNode.name);
+                        }
+                        return false;
+                    });
+
+                    // CognitiveLevel nodes themselves are always shown
+                    // Other nodes are shown only if connected to selected CognitiveLevel
+                    if (node.type === 'CognitiveLevel') {
+                        nodeOpacity = window.selectedBloomLevels.has(node.name) ? 1.0 : 0.1;
+                    } else {
+                        nodeOpacity = hasSelectedBloomLevel ? 1.0 : 0.1;
+                    }
+                }
+
+                // Check source filter (book_id)
+                if (activeFilters.selectedSource && nodeOpacity > 0.1) {
+                    // Node is visible only if it has the selected source's book_id
+                    // book_id is an array, check if it contains the selected source
+                    if (node.book_id) {
+                        const bookIds = Array.isArray(node.book_id) ? node.book_id : [node.book_id];
+                        if (!bookIds.includes(activeFilters.selectedSource.id)) {
+                            nodeOpacity = 0.1;
+                        }
+                    }
+                }
+
+                // Check topic filter (matches nodes by discipline)
+                if (activeFilters.selectedTopic && nodeOpacity > 0.1) {
+                    const topicLabel = activeFilters.selectedTopic.label; // e.g., "Intellectual History"
+                    const nodeDiscipline = node.discipline || '';
+
+                    // Match if discipline contains the topic label
+                    // e.g., "Intellectual History" matches "Intellectual History"
+                    // and "Biography / Intellectual History" matches "Intellectual History"
+                    if (!nodeDiscipline.includes(topicLabel)) {
+                        nodeOpacity = 0.1;
+                    }
+                }
+
+                // Insight filter uses the highlight system instead of opacity-based filtering
+                // so we don't need to check activeFilters.selectedInsight here
+
+                // Dim all nodes by default except selected/hovered
+                // Hover takes precedence over click selection
+                if (hoveredNode) {
+                    // Hover is active - check if this node is in the hover set
+                    if (!hoverHighlightedNodes.has(node.name)) {
+                        nodeOpacity *= 0.2; // Dim non-highlighted nodes to 20%
+                    }
+                } else if (selectedNode) {
+                    // No hover active, but click selection is active
+                    if (node.__highlighted === false) {
+                        nodeOpacity *= 0.2; // Dim non-highlighted nodes to 20%
+                    }
+                } else {
+                    // Check if any filters are active
+                    const hasActiveFilters = !!(
+                        activeFilters.selectedSource ||
+                        activeFilters.selectedTopic ||
+                        activeFilters.selectedInsight ||
+                        (window.selectedBloomLevels && window.selectedBloomLevels.size > 0)
+                    );
+
+                    // Only apply default dimming if no filters are active
+                    // When filters are active, the filter opacity (0.1 or 1.0) is already set above
+                    if (!hasActiveFilters) {
+                        nodeOpacity *= 0.3; // All nodes dimmed to 30% when nothing selected
+                    }
+                }
+
+                // Save current context state
+                ctx.save();
+                ctx.globalAlpha = nodeOpacity;
+
+                // Draw the node circle first (since we're in 'replace' mode)
+                const radius = getNodeRadius(node);
+                const nodeColor = getNodeColor(node.type);
+                const nodeOpacityValue = getNodeOpacity(node);
+
+                // Add vibrant glow effect for beautiful appearance
+                ctx.shadowBlur = 20; // Stronger glow
+                ctx.shadowColor = nodeColor;
+
+                // Draw circle with enhanced glow
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, radius, 0, 2 * Math.PI, false);
+                ctx.fillStyle = nodeColor;
+                ctx.globalAlpha = nodeOpacity * nodeOpacityValue; // Combine Bloom filter opacity with node's natural opacity
+                ctx.fill();
+
+                // Draw stroke for crisp definition (adjusted for light background)
+                ctx.shadowBlur = 0; // Reset shadow for stroke
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)'; // Subtle white stroke on light bg
+                ctx.lineWidth = 1.5; // Moderate stroke
+                ctx.globalAlpha = nodeOpacity * 0.7; // Subtle stroke opacity
+                ctx.stroke();
+
+                // Show labels conditionally
+                // 1. Always show for top nodes by importance (degree + descendants)
+                // 2. Show for highlighted nodes (on hover/click)
+                // When filters are active, show labels for top nodes among visible nodes
+                const isTopNode = (nodeOpacity > 0.1) &&
+                                 window.topVisibleNodesForLabels &&
+                                 window.topVisibleNodesForLabels.has(node.name);
+                const isHighlighted = node.__highlighted === true;
+
+                // Check if THIS node should show label
+                const shouldShowLabel = isTopNode || isHighlighted;
+
+                if (shouldShowLabel) {
+                    const label = node.name;
+
+                    // Static label size that doesn't scale with zoom
+                    // Get current zoom level and counteract it
+                    const currentZoom = Graph.zoom ? Graph.zoom() : 1;
+                    const baseFontSize = 12; // Base font size in pixels
+                    const fontSize = baseFontSize / currentZoom; // Adjust font size inversely to zoom
+
+                    ctx.font = `${fontSize}px Sans-Serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'top';
+                    ctx.fillStyle = '#333333'; // Darker text for better contrast
+                    ctx.globalAlpha = 1.0; // Full opacity for labels
+
+                    // Text wrapping for long labels
+                    const maxWidth = radius * 6; // Max width is 6x the node radius
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = '';
+
+                    // Word-wrap algorithm
+                    words.forEach(word => {
+                        const testLine = currentLine ? currentLine + ' ' + word : word;
+                        const metrics = ctx.measureText(testLine);
+
+                        if (metrics.width > maxWidth && currentLine) {
+                            lines.push(currentLine);
+                            currentLine = word;
+                        } else {
+                            currentLine = testLine;
+                        }
+                    });
+                    if (currentLine) {
+                        lines.push(currentLine);
+                    }
+
+                    // Adjust label position gap based on zoom and number of lines
+                    const gap = 4 / currentZoom;
+                    const lineHeight = fontSize * 1.2;
+                    const startY = node.y + radius + gap;
+
+                    // Draw each line
+                    lines.forEach((line, index) => {
+                        ctx.fillText(line, node.x, startY + (index * lineHeight));
+                    });
+                }
+
+                // Restore context state
+                ctx.restore();
+            })
+            .nodeCanvasObjectMode(() => 'replace') // Replace default node rendering to apply opacity to circles too
+
+            // Link configuration
+            .linkSource('source')
+            .linkTarget('target')
+            .linkColor(link => {
+                // Get base color
+                const baseColor = getRelationshipColor(link.type);
+
+                // Simple opacity logic: show highlighted links, hide others
+                const isHighlighted = link.__highlighted === true;
+
+                if (isHighlighted) {
+                    return baseColor + '66'; // 40% opacity for highlighted
+                } else {
+                    return baseColor + '00'; // Fully transparent (hidden)
+                }
+            })
+            .linkWidth(0.5) // Very thin lines
+            .linkDirectionalArrowLength(link => {
+                // Show arrows only for highlighted links
+                // Make arrow size static (independent of zoom) like labels
+                if (link.__highlighted !== true) return 0;
+
+                const currentZoom = Graph.zoom ? Graph.zoom() : 1;
+                const baseArrowLength = 15; // Base arrow length in pixels
+                return baseArrowLength / currentZoom; // Adjust inversely to zoom
+            })
+            .linkDirectionalArrowRelPos(0.33) // Position arrows at 1/3 point to reduce overlap with reverse arrows
+            .linkDirectionalParticles(4) // More particles for dynamic appearance
+            .linkDirectionalParticleWidth(3) // Larger particles for better visibility
+            .linkDirectionalParticleSpeed(0.005) // Slower, more elegant movement
+            .linkCanvasObjectMode(() => 'after')
+            .linkCanvasObject((link, ctx, globalScale) => {
+                // Check Bloom level filter for link opacity
+                let linkOpacity = 1.0;
+                if (window.selectedBloomLevels && window.selectedBloomLevels.size > 0) {
+                    const start = link.source;
+                    const end = link.target;
+
+                    // Helper function to check if node is visible based on CognitiveLevel connections
+                    const isNodeVisible = (node) => {
+                        if (!node) return false;
+
+                        // CognitiveLevel nodes are visible if their name is in selected levels
+                        if (node.type === 'CognitiveLevel') {
+                            return window.selectedBloomLevels.has(node.name);
+                        }
+
+                        // Other nodes are visible if connected to a selected CognitiveLevel
+                        const hasSelectedBloomLevel = links.some(l => {
+                            const sourceId = l.source?.id || l.source;
+                            const targetId = l.target?.id || l.target;
+                            const sourceNode = nodes.find(n => n.id === sourceId);
+                            const targetNode = nodes.find(n => n.id === targetId);
+
+                            // Check if this node is connected to a CognitiveLevel node
+                            if (sourceId === node.id && targetNode?.type === 'CognitiveLevel') {
+                                return window.selectedBloomLevels.has(targetNode.name);
+                            }
+                            if (targetId === node.id && sourceNode?.type === 'CognitiveLevel') {
+                                return window.selectedBloomLevels.has(sourceNode.name);
+                            }
+                            return false;
+                        });
+
+                        return hasSelectedBloomLevel;
+                    };
+
+                    const sourceVisible = isNodeVisible(start);
+                    const targetVisible = isNodeVisible(end);
+
+                    // If either node is filtered out, make link very transparent
+                    linkOpacity = (sourceVisible && targetVisible) ? 1.0 : 0.05;
+                }
+
+                // Simple link visibility: only show for highlighted links (hover/click)
+                if (hoveredNode) {
+                    // Hover is active - check if this link is in the hover set
+                    const start = link.source;
+                    const end = link.target;
+                    const sourceName = typeof start === 'object' ? start.name : start;
+                    const targetName = typeof end === 'object' ? end.name : end;
+                    const linkKey = `${sourceName}-${targetName}`;
+                    const reverseLinkKey = `${targetName}-${sourceName}`;
+
+                    if (!hoverHighlightedLinks.has(linkKey) && !hoverHighlightedLinks.has(reverseLinkKey)) {
+                        linkOpacity = 0; // Hide non-highlighted links
+                    }
+                } else if (selectedNode) {
+                    // Click selection is active - only show highlighted links
+                    if (link.__highlighted !== true) {
+                        linkOpacity = 0; // Hide non-highlighted links
+                    }
+                } else {
+                    // No highlighting - hide all links
+                    linkOpacity = 0;
+                }
+
+                // Don't draw labels for invisible links
+                if (linkOpacity === 0) {
+                    return; // Skip label rendering for hidden links
+                }
+
+                // Save context and apply opacity
+                ctx.save();
+                ctx.globalAlpha = linkOpacity;
+
+                // Draw link labels with white halo for readability
+                const start = link.source;
+                const end = link.target;
+
+                // Format label from UPPER_CASE to Title Case
+                const formatLabel = (type) => {
+                    if (!type) return '';
+                    return type.split('_')
+                        .map(word => word.charAt(0) + word.slice(1).toLowerCase())
+                        .join(' ');
+                };
+
+                const label = formatLabel(link.type);
+                if (!label) {
+                    ctx.restore();
+                    return;
+                }
+
+                // Calculate midpoint
+                const midX = (start.x + end.x) / 2;
+                const midY = (start.y + end.y) / 2;
+
+                // Check for bidirectional edges and apply offset
+                const hasReverse = links.some(l =>
+                    l !== link &&
+                    ((typeof l.source === 'object' ? l.source.name : l.source) === (typeof end === 'object' ? end.name : end)) &&
+                    ((typeof l.target === 'object' ? l.target.name : l.target) === (typeof start === 'object' ? start.name : start))
+                );
+
+                let labelX = midX;
+                let labelY = midY;
+
+                if (hasReverse) {
+                    // Calculate perpendicular offset for bidirectional edges
+                    const dx = end.x - start.x;
+                    const dy = end.y - start.y;
+                    const length = Math.sqrt(dx * dx + dy * dy);
+
+                    if (length > 0) {
+                        const perpX = -dy / length;
+                        const perpY = dx / length;
+                        const offset = 15 / globalScale; // Scale offset with zoom
+
+                        labelX = midX + perpX * offset;
+                        labelY = midY + perpY * offset;
+                    }
+                }
+
+                // Set font
+                const fontSize = 9 / globalScale; // Scale font with zoom
+                ctx.font = `${fontSize}px Sans-Serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                // Light background with dark text
+                // Draw white stroke/halo for readability on light background
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+                ctx.lineWidth = 4 / globalScale; // Thicker stroke for better contrast
+                ctx.strokeText(label, labelX, labelY);
+
+                // Draw actual label text in dark color for light background
+                ctx.fillStyle = '#333333'; // Dark gray text
+                ctx.fillText(label, labelX, labelY);
+
+                // Restore context state
+                ctx.restore();
+            })
+
+            // Interactions
+            .onNodeClick(node => {
+                try {
+                    console.log('[KG] Node clicked:', node.name);
+                    window.lastClickedNode = node.name; // Debug marker
+
+                    // Check if node is currently dimmed due to active filters
+                    const isNodeDimmed = isNodeDimmedByFilters(node);
+                    
+                    if (isNodeDimmed) {
+                        console.log('[KG] Node is dimmed by filters - clearing filters first');
+                        resetAllFilters();
+                        // Small delay to allow UI to update before applying highlighting
+                        setTimeout(() => {
+                            applyNodeClickLogic(node);
+                        }, 100);
+                    } else {
+                        // Node is visible - apply normal click logic
+                        applyNodeClickLogic(node);
+                    }
+                } catch (error) {
+                    console.error('[KG] Error in node click handler:', error);
+                    window.lastClickError = error.message;
+                }
+            })
+            .onNodeHover(node => {
+                // Show connections on hover
+                graphContainer.style.cursor = node ? 'pointer' : 'default';
+
+                if (node) {
+                    // Hovering over a node - highlight it and its connections
+                    hoveredNode = node;
+                    const currentGraphData = Graph.graphData();
+
+                    // Apply highlighting using consolidated helper
+                    const connectedNodes = applyNodeHighlighting(node.id, currentGraphData);
+
+                    // Update tracking sets
+                    hoverHighlightedNodes = connectedNodes;
+                    hoverHighlightedLinks.clear();
+                    currentGraphData.links.forEach(link => {
+                        if (link.__highlighted) {
+                            const { sourceName, targetName } = getLinkNodeNames(link);
+                            hoverHighlightedLinks.add(`${sourceName}-${targetName}`);
+                        }
+                    });
+
+                    // Trigger re-render without restarting physics
+                    refreshGraph();
+                } else {
+                    // Mouse left - clear hover highlighting
+                    hoveredNode = null;
+                    hoverHighlightedNodes.clear();
+                    hoverHighlightedLinks.clear();
+
+                    const currentGraphData = Graph.graphData();
+
+                    // Restore selection if there was one
+                    if (selectedNode) {
+                        applyNodeHighlighting(selectedNode.id, currentGraphData);
+                    } else {
+                        // Clear all highlighting
+                        currentGraphData.links.forEach(link => {
+                            link.__highlighted = false;
+                        });
+                        currentGraphData.nodes.forEach(n => {
+                            n.__highlighted = false;
+                        });
+                    }
+
+                    // Trigger re-render without restarting physics
+                    refreshGraph();
+                }
+            })
+            .onZoom(() => {
+                // LOD visibility updates automatically via nodeCanvasObject
+            })
+
+            // Enable interactions
+            .enableZoomInteraction(true)
+            .enablePanInteraction(true)
+            .enableNodeDrag(false) // Disable drag to allow clicks
+
+            // Force simulation settings for smooth, organic movement
+            .warmupTicks(150) // More pre-calculation for better initial layout
+            .cooldownTime(4000) // Longer stabilization time for elegant settling
+            .d3AlphaDecay(0.008) // Even slower decay for gradual, smooth movement
+            .d3VelocityDecay(0.25); // Lower velocity decay for fluid, organic motion
+
+        // Store reference for global functions
+        window.currentCanvasGraph = Graph;
+
+        // Clear any existing auto-center timeout
+        if (window.autoCenterTimeout) {
+            clearTimeout(window.autoCenterTimeout);
+        }
+
+        // After 2-3 seconds, center on most important node with smooth animation
+        window.autoCenterTimeout = setTimeout(() => {
+            if (!Graph) return;
+
+            // Don't auto-center if user has already interacted with filters
+            if (window.userHasFilteredGraph) {
+                console.log('[KG] Skipping auto-center - user has filtered graph');
+                return;
+            }
+
+            // Get current graph data to find most important node
+            const currentGraphData = Graph.graphData();
+            if (!currentGraphData.nodes || currentGraphData.nodes.length === 0) return;
+
+            // Find the most important node from the current graph
+            const nodesArray = currentGraphData.nodes;
+
+            // Calculate importance for each node
+            const nodesWithImportance = nodesArray.map(n => ({
+                node: n,
+                importance: ((n.degree || 0) * 2) + ((n.descendantCount || 0) * 3)
+            }));
+
+            // Sort by importance and get the top node
+            nodesWithImportance.sort((a, b) => b.importance - a.importance);
+            const mostImportantNode = nodesWithImportance[0]?.node;
+
+            if (!mostImportantNode) {
+                console.log('[KG] Cannot center - no most important node found');
+                return;
+            }
+
+            console.log('[KG] Centering on most important node:', mostImportantNode.name);
+
+            // Calculate appropriate zoom level based on graph size
+            // Zoom WAY out to show the entire graph structure
+            const nodeCount = nodesArray.length;
+            let targetZoom;
+
+            if (nodeCount > 500) {
+                targetZoom = 0.08; // Extremely zoomed out for massive graphs
+            } else if (nodeCount > 200) {
+                targetZoom = 0.1; // Very zoomed out for large graphs (show all nodes)
+            } else if (nodeCount > 100) {
+                targetZoom = 0.12; // Zoomed out for medium graphs
+            } else if (nodeCount > 50) {
+                targetZoom = 0.14; // Show full small graph
+            } else {
+                targetZoom = 0.16; // Show entire tiny graph
+            }
+
+            console.log('[KG] Applying smart zoom:', targetZoom, 'for', nodeCount, 'nodes');
+
+            // Stop the force simulation to prevent nodes from moving
+            // This only stops physics, not user interactions
+            if (Graph.d3Force) {
+                Graph.d3Force('charge').strength(0);
+                Graph.d3Force('link').strength(0);
+                Graph.d3Force('center', null);
+            }
+            console.log('[KG] Force simulation stopped - nodes locked in position');
+
+            // Center and zoom simultaneously for smooth unified animation
+            Graph.centerAt(mostImportantNode.x, mostImportantNode.y, 1200);
+            Graph.zoom(targetZoom, 1200);
+
+            console.log('[KG] Centering on', mostImportantNode.name, 'and zooming to', targetZoom, 'simultaneously');
+            console.log('[KG] Graph animation complete - user can interact (click, zoom, pan)');
+
+        }, 2500); // 2.5 seconds after load
+
+        // Mark container as rendered (for potential future use)
+        graphContainer.dataset.hasRendered = 'true';
+
+        // Update budget indicator
+        updateBudgetIndicator(nodes.length, graphData.nodes.length);
+
+        // Configure D3 forces after graph creation
+        // Link force - control distance between connected nodes based on actual node sizes
+        const linkForce = Graph.d3Force('link');
+        if (linkForce) {
+            linkForce.distance(link => {
+                // Calculate actual radii of both nodes
+                const sourceRadius = getNodeRadius(link.source);
+                const targetRadius = getNodeRadius(link.target);
+
+                // Distance = 2.5 * (sum of radii) + extra space for edge labels and comfortable viewing
+                const radiusSum = sourceRadius + targetRadius;
+                const minDistance = radiusSum * 2.5; // Increased from 1.5 to 2.5 for more comfortable spacing
+                const edgeLabelSpace = 150; // Increased from 80 to 150 for more room for edge labels
+
+                return minDistance + edgeLabelSpace;
+            });
+            // Increase link force strength to enforce distance
+            linkForce.strength(0.7); // Stronger link force to maintain distances
+        }
+
+        // Charge force - Very strong repulsion (-6000)
+        const chargeForce = Graph.d3Force('charge');
+        if (chargeForce) {
+            chargeForce.strength(-6000) // Increased from -4000 to -6000 for stronger repulsion
+                .distanceMax(2500) // Increased from 2000 to 2500 for wider spread
+                .theta(0.9); // Barnes-Hut approximation parameter
+        }
+
+        // Collision force - prevent node overlap using actual radii
+        const collisionForce = Graph.d3Force('collide');
+        if (collisionForce) {
+            collisionForce
+                .radius(node => getNodeRadius(node) + 150) // Increased from 100 to 150 for even more spacing
+                .strength(1.0) // Maximum collision strength
+                .iterations(5); // Increased from 3 to 5 iterations for better collision resolution
+        }
+
+        // Auto-select the largest node by default to show its connections
+        // This happens after graph stabilizes
+        setTimeout(() => {
+            if (!selectedNode && graphData.nodes.length > 0) {
+                // Find the largest node (by val/size)
+                const largestNode = graphData.nodes.reduce((largest, node) => {
+                    const nodeVal = node.val || 1;
+                    const largestVal = largest.val || 1;
+                    return nodeVal > largestVal ? node : largest;
+                }, graphData.nodes[0]);
+
+                console.log('[KG] Auto-selecting largest node:', largestNode.name, 'with size:', largestNode.val);
+
+                // Manually trigger the selection logic without opening the modal
+                selectedNode = largestNode;
+                const highlightedNodes = new Set([largestNode.name]);
+                const highlightedLinks = new Set();
+
+                // Find all connected nodes and links
+                const currentGraphData = Graph.graphData();
+                currentGraphData.links.forEach(link => {
+                    const sourceName = typeof link.source === 'object' ? link.source.name : link.source;
+                    const targetName = typeof link.target === 'object' ? link.target.name : link.target;
+
+                    if (sourceName === largestNode.name) {
+                        highlightedNodes.add(targetName);
+                        highlightedLinks.add(`${sourceName}-${targetName}`);
+                    }
+                    if (targetName === largestNode.name) {
+                        highlightedNodes.add(sourceName);
+                        highlightedLinks.add(`${sourceName}-${targetName}`);
+                    }
+                });
+
+                console.log('[KG] Auto-highlighted', highlightedNodes.size - 1, 'connected nodes');
+
+                // Update node and link highlighting
+                currentGraphData.nodes.forEach(n => {
+                    n.__highlighted = highlightedNodes.has(n.name);
+                });
+                currentGraphData.links.forEach(l => {
+                    const sourceName = typeof l.source === 'object' ? l.source.name : l.source;
+                    const targetName = typeof l.target === 'object' ? l.target.name : l.target;
+                    const linkKey = `${sourceName}-${targetName}`;
+                    const reverseLinkKey = `${targetName}-${sourceName}`;
+                    l.__highlighted = highlightedLinks.has(linkKey) || highlightedLinks.has(reverseLinkKey);
+                });
+
+                // Trigger re-render by updating graph data
+                const tempData = Graph.graphData();
+                Graph.graphData(tempData);
+            }
+        }, 4500); // Wait for cooldown to complete (4000ms + 500ms buffer)
+
+        console.log('[KG] Canvas graph visualization complete!');
+    }
+
+    /**
+     * Show node detail modal with connections, sources, and conflicts
+     */
+    async function showNodeDetailModal(node) {
+        const card = document.getElementById('nodeDetailCard');
+        const cardTitle = document.getElementById('nodeDetailCardTitle');
+        const cardContent = document.getElementById('nodeDetailContent');
+
+        // Update card title
+        cardTitle.textContent = node.name;
+
+        // Show loading state
+        cardContent.innerHTML = `
+            <div class="text-center py-4">
+                <div class="spinner-border spinner-border-sm text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        `;
+
+        // Show card
+        card.style.display = 'flex';
+
+        // No centering/zooming on node click
+        // Graph stays at current position for better context
+
+        try {
+            // Find source data for this node from graphData
+            let nodeDetails = null;
+
+            // Handle both chunk_ids array (new format) and chunk_id single value (old format)
+            let chunkIds = [];
+
+            if (node.chunk_ids && Array.isArray(node.chunk_ids)) {
+                // New format: chunk_ids is an array
+                chunkIds = node.chunk_ids;
+            } else if (node.chunk_id) {
+                // Old format: chunk_id is a single value
+                chunkIds = [node.chunk_id];
+            } else if (graphData.node_chunk_map && graphData.node_chunk_map[node.name]) {
+                // Fallback: check node_chunk_map
+                const mappedValue = graphData.node_chunk_map[node.name];
+                chunkIds = Array.isArray(mappedValue) ? mappedValue : [mappedValue];
+            }
+
+            if (chunkIds.length > 0) {
+                // Try to find all sources with these chunk_ids in local data first
+                const sources = graphData.sources?.filter(s => chunkIds.includes(s.chunk_id)) || [];
+
+                if (sources.length > 0) {
+                    nodeDetails = {
+                        sources: sources.map(source => ({
+                            title: source.book_title || 'Unknown Book',
+                            author: source.author,
+                            excerpt: source.chunk_text,
+                            chapter_title: source.chapter_title,
+                            chunk_id: source.chunk_id,
+                            book_id: source.book_id,
+                            chapter_number: source.chapter_number
+                        }))
+                    };
+                } else {
+                    // Source data not available locally - fetch from API using OpenAPI client
+                    console.log('[KG] Fetching chunk text from API for chunk_ids:', chunkIds);
+
+                    try {
+                        const api = new PyriAPIClient.KnowledgeGraphApi(PyriAPIClient.ApiClient.instance);
+                        const request = new PyriAPIClient.KnowledgeGraphChunksPostRequest();
+                        request.chunk_ids = chunkIds;
+
+                        const result = await api.knowledgeGraphChunksPost(request);
+
+                        if (result.success && result.data && result.data.length > 0) {
+                            nodeDetails = {
+                                sources: result.data.map(chunk => ({
+                                    title: chunk.book_title || 'Unknown Book',
+                                    author: chunk.author || 'Unknown Author',
+                                    excerpt: chunk.content || chunk.chunk_text || '',
+                                    chapter_title: chunk.chapter_title || chunk.chapter || '',
+                                    chunk_id: chunk.chunk_id || chunk.id,
+                                    book_id: chunk.book_id,
+                                    chapter_number: chunk.chapter_number
+                                }))
+                            };
+                            console.log('[KG] Successfully fetched', result.data.length, 'chunks from API');
+                        } else {
+                            console.log('[KG] API returned empty or unsuccessful response');
+                            nodeDetails = {
+                                chunk_ids: chunkIds,
+                                sources: []
+                            };
+                        }
+                    } catch (error) {
+                        console.error('[KG] Error fetching chunks from API:', error);
+                        nodeDetails = {
+                            chunk_ids: chunkIds,
+                            sources: []
+                        };
+                    }
+                }
+            }
+
+            // Handle highlight_ids similarly to chunk_ids
+            let highlightIds = [];
+
+            if (node.highlight_ids && Array.isArray(node.highlight_ids)) {
+                highlightIds = node.highlight_ids;
+            } else if (node.highlight_id) {
+                highlightIds = [node.highlight_id];
+            }
+
+            if (highlightIds.length > 0) {
+                console.log('[KG] Fetching highlight details from API for highlight_ids:', highlightIds);
+
+                try {
+                    const api = new PyriAPIClient.KnowledgeGraphApi(PyriAPIClient.ApiClient.instance);
+                    const request = new PyriAPIClient.KnowledgeGraphHighlightsPostRequest();
+                    request.highlight_ids = highlightIds;
+
+                    const result = await api.knowledgeGraphHighlightsPost(request);
+
+                    if (result.success && result.data && result.data.length > 0) {
+                        // Initialize highlights array in nodeDetails
+                        if (!nodeDetails) {
+                            nodeDetails = {};
+                        }
+                        nodeDetails.highlights = result.data.map(highlight => ({
+                            id: highlight.id,
+                            book_id: highlight.book_id,
+                            book_title: highlight.book_title || 'Unknown Book',
+                            author: highlight.author || 'Unknown Author',
+                            selected_text: highlight.selected_text,
+                            highlight_color: highlight.highlight_color || 'yellow',
+                            chapter_number: highlight.chapter_number,
+                            page_number: highlight.page_number,
+                            note_text: highlight.note_text,
+                            note_id: highlight.note_id,
+                            created_at: highlight.created_at
+                        }));
+                        console.log('[KG] Successfully fetched', result.data.length, 'highlights from API');
+                    } else {
+                        console.log('[KG] API returned empty or unsuccessful highlight response');
+                    }
+                } catch (error) {
+                    console.error('[KG] Error fetching highlights from API:', error);
+                }
+            }
+
+            // Handle book_id metadata - fetch book info for source display
+            let bookIds = [];
+            if (node.book_id) {
+                // Handle both array and single value formats
+                bookIds = Array.isArray(node.book_id) ? node.book_id : [node.book_id];
+            }
+
+            if (bookIds.length > 0) {
+                console.log('[KG] Fetching book info from API for book_ids:', bookIds);
+
+                // Initialize sources array in nodeDetails if not already present
+                if (!nodeDetails) {
+                    nodeDetails = {};
+                }
+                if (!nodeDetails.sources) {
+                    nodeDetails.sources = [];
+                }
+
+                // Fetch book info for each book_id
+                for (const bookId of bookIds) {
+                    try {
+                        const api = new PyriAPIClient.ReadingApi(PyriAPIClient.ApiClient.instance);
+                        const bookInfo = await api.readingInterfaceGet('get_book_info', bookId);
+
+                        if (bookInfo.success && bookInfo.data) {
+                            // Add book as a source
+                            // Check if node metadata has chapter information, or use first highlight's chapter
+                            let chapterNumber = node.chapter_number || node.metadata?.chapter_number || null;
+                            let chapterTitle = node.chapter_title || node.metadata?.chapter_title || null;
+
+                            // If no chapter info yet, try to get it from highlights
+                            if (!chapterNumber && nodeDetails.highlights && nodeDetails.highlights.length > 0) {
+                                const firstHighlight = nodeDetails.highlights[0];
+                                chapterNumber = firstHighlight.chapter_number || null;
+                                chapterTitle = firstHighlight.chapter_title || null;
+                            }
+
+                            // If still no chapter info, try to get it from sources (chunks)
+                            if (!chapterNumber && nodeDetails.sources && nodeDetails.sources.length > 0) {
+                                const sourceWithChapter = nodeDetails.sources.find(s => s.chapter_number);
+                                if (sourceWithChapter) {
+                                    chapterNumber = sourceWithChapter.chapter_number;
+                                    chapterTitle = sourceWithChapter.chapter_title || null;
+                                }
+                            }
+
+                            nodeDetails.sources.push({
+                                book_id: bookInfo.data.id,
+                                title: bookInfo.data.title,
+                                author: bookInfo.data.author,
+                                cover_image: bookInfo.data.cover_image,
+                                chapter_number: chapterNumber,
+                                chapter_title: chapterTitle,
+                                excerpt: '' // Empty string instead of null to prevent rendering errors
+                            });
+                            console.log('[KG] Successfully fetched book info:', bookInfo.data.title);
+                        }
+                    } catch (error) {
+                        console.error('[KG] Error fetching book info from API for book_id', bookId, ':', error);
+                    }
+                }
+            }
+
+            // Deduplicate sources by book_id - prefer sources with excerpts and chapter info
+            if (nodeDetails && nodeDetails.sources && nodeDetails.sources.length > 0) {
+                const seenBookIds = new Map(); // Map of book_id -> source object
+
+                nodeDetails.sources.forEach(source => {
+                    if (source.book_id) {
+                        const existingSource = seenBookIds.get(source.book_id);
+
+                        // Keep this source if:
+                        // 1. We haven't seen this book_id before, OR
+                        // 2. This source has an excerpt and the existing one doesn't, OR
+                        // 3. Both have excerpts but this one has chapter_number and existing doesn't
+                        if (!existingSource ||
+                            (source.excerpt && !existingSource.excerpt) ||
+                            (source.excerpt && existingSource.excerpt && source.chapter_number && !existingSource.chapter_number)) {
+                            seenBookIds.set(source.book_id, source);
+                        }
+                    }
+                });
+
+                // Replace sources array with deduplicated version
+                nodeDetails.sources = Array.from(seenBookIds.values());
+                console.log('[KG] Deduplicated sources, now have', nodeDetails.sources.length, 'unique sources');
+            }
+
+            // Render node details
+            renderNodeDetails(cardContent, node, nodeDetails);
+
+        } catch (error) {
+            console.error('Error loading node details:', error);
+            // Even if lookup fails, show what we have from the graph data
+            renderNodeDetails(cardContent, node, null);
+        }
+    }
+
+    /**
+     * Close node detail card
+     */
+    function closeNodeDetail() {
+        const card = document.getElementById('nodeDetailCard');
+        if (card) {
+            card.style.display = 'none';
+        }
+    }
+
+    // centerOnNode function removed - graph stays at current position
+
+    /**
+     * Format edge labels - convert UPPER_CASE to Title Case
+     */
+    function formatRelationType(type) {
+        if (!type) return '';
+        return type
+            .toLowerCase()
+            .split('_')
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+    }
+
+    /**
+     * Render node details in modal
+     */
+    function renderNodeDetails(container, node, details) {
+        // For CognitiveLevel nodes, we need to match by concept_uuid as well as name
+        // because multiple CognitiveLevel nodes can have the same name but different concepts
+        const isCognitiveLevelNode = node.type === 'CognitiveLevel';
+
+        // Find connections to/from this node in graphData
+        // Use the graph's actual links which have been properly matched
+        const graphLinks = window.currentCanvasGraph ? window.currentCanvasGraph.graphData().links : [];
+
+        const connections = [];
+        graphLinks.forEach(link => {
+            const sourceId = link.source?.id || link.source;
+            const targetId = link.target?.id || link.target;
+            const sourceName = link.source?.name || link.source;
+            const targetName = link.target?.name || link.target;
+
+            // Check if this link connects to the clicked node
+            const isSourceMatch = sourceId === node.id || (sourceName === node.name && !isCognitiveLevelNode);
+            const isTargetMatch = targetId === node.id || (targetName === node.name && !isCognitiveLevelNode);
+
+            if (isSourceMatch || isTargetMatch) {
+                connections.push({
+                    source: sourceName,
+                    target: targetName,
+                    type: link.type || 'RELATED_TO',
+                    relation: link.type || 'RELATED_TO'
+                });
+            }
+        });
+
+        const incomingConnections = connections.filter(r =>
+            r.target === node.name || (isCognitiveLevelNode && r.target === node.name)
+        );
+        const outgoingConnections = connections.filter(r =>
+            r.source === node.name || (isCognitiveLevelNode && r.source === node.name)
+        );
+
+        // Deduplicate connections by creating a unique key (source + relation + target)
+        const deduplicateConnections = (conns) => {
+            const seen = new Set();
+            return conns.filter(c => {
+                const relationType = c.relation || c.type;
+                const key = `${c.source}|${relationType}|${c.target}`;
+                if (seen.has(key)) {
+                    return false; // Skip duplicate
+                }
+                seen.add(key);
+                return true;
+            });
+        };
+
+        const uniqueIncoming = deduplicateConnections(incomingConnections);
+        const uniqueOutgoing = deduplicateConnections(outgoingConnections);
+
+        let html = `
+            <div class="node-detail-container" style="padding: 0;">
+                <!-- Node Information -->
+                <div class="mb-3" class="kg-card-divider">
+                    <div class="kg-section-header">Type</div>
+                    <div style="font-size: 13px; color: #212529;">${escapeHtml(node.type)}</div>
+                </div>
+
+                ${node.discipline ? `
+                <div class="mb-3" class="kg-card-divider">
+                    <div class="kg-section-header">Discipline</div>
+                    <div style="font-size: 13px; color: #212529;">${escapeHtml(node.discipline)}</div>
+                </div>
+                ` : ''}
+
+                ${node.bloom_level ? `
+                <div class="mb-3" class="kg-card-divider">
+                    <div class="kg-section-header">Bloom Level</div>
+                    <div style="font-size: 13px; color: #212529;">${escapeHtml(node.bloom_level)}</div>
+                </div>
+                ` : ''}
+
+                ${node.confidence ? `
+                <div class="mb-3" class="kg-card-divider">
+                    <div class="kg-section-header">Confidence</div>
+                    <div style="font-size: 13px; color: #212529;">${(node.confidence * 100).toFixed(0)}%</div>
+                </div>
+                ` : ''}
+
+                ${node.descendantCount !== undefined ? `
+                <div class="mb-3" class="kg-card-divider">
+                    <div class="kg-section-header">Descendants</div>
+                    <div style="font-size: 13px; color: #212529;">${node.descendantCount} ${node.descendantCount === 1 ? 'descendant' : 'descendants'}</div>
+                    <div style="font-size: 11px; color: #6c757d; margin-top: 4px;">Total nodes reachable through outgoing connections</div>
+                </div>
+                ` : ''}
+
+                <!-- Connections -->
+                ${connections.length > 0 ? `
+                <div class="mb-3" class="kg-card-divider">
+                    <div class="kg-section-header">Connections</div>
+                    ${uniqueIncoming.length > 0 ? `
+                        <div class="mb-2">
+                            <div style="font-size: 12px; font-weight: 500; color: #495057; margin-bottom: 6px;">Incoming (${uniqueIncoming.length})</div>
+                            ${uniqueIncoming.map(c => {
+                                const relationType = c.relation || c.type;
+                                const relationColor = getRelationshipColor(relationType);
+                                return `
+                                <div style="font-size: 12px; color: #6c757d; margin-bottom: 4px; padding-left: 12px; border-left: 3px solid ${relationColor}; padding-left: 8px;">
+                                    <span style="color: #0d6efd; font-weight: 500;">${escapeHtml(c.source)}</span>
+                                    <span style="color: ${relationColor}; font-weight: 600; font-style: italic;"> ${formatRelationType(relationType)} </span>
+                                    <span>${escapeHtml(node.name)}</span>
+                                </div>
+                            `}).join('')}
+                        </div>
+                    ` : ''}
+                    ${uniqueOutgoing.length > 0 ? `
+                        <div>
+                            <div style="font-size: 12px; font-weight: 500; color: #495057; margin-bottom: 6px;">Outgoing (${uniqueOutgoing.length})</div>
+                            ${uniqueOutgoing.map(c => {
+                                const relationType = c.relation || c.type;
+                                const relationColor = getRelationshipColor(relationType);
+                                return `
+                                <div style="font-size: 12px; color: #6c757d; margin-bottom: 4px; padding-left: 12px; border-left: 3px solid ${relationColor}; padding-left: 8px;">
+                                    <span>${escapeHtml(node.name)}</span>
+                                    <span style="color: ${relationColor}; font-weight: 600; font-style: italic;"> ${formatRelationType(relationType)} </span>
+                                    <span style="color: #198754; font-weight: 500;">${escapeHtml(c.target)}</span>
+                                </div>
+                            `}).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+                ` : ''}
+
+                <!-- Source -->
+                ${details && details.sources ? `
+                <div class="mb-3">
+                    <div class="kg-section-header">Source</div>
+                    ${details.sources.map(source => {
+                        // Build reading interface URL
+                        const bookUrl = source.book_id
+                            ? `/reading-interface?book_id=${source.book_id}${source.chapter_number ? '&chapter=' + source.chapter_number : ''}`
+                            : null;
+
+                        // Process excerpt only if it exists
+                        let excerptText = '';
+                        if (source.excerpt && source.excerpt.length > 0) {
+                            // Highlight node name in excerpt
+                            excerptText = escapeHtml(source.excerpt.substring(0, 800));
+                            const needsEndEllipsis = source.excerpt.length > 800;
+
+                            // Create case-insensitive regex to find node name in text with partial matching
+                            // Split node name into words and look for them in the text
+                            const nodeWords = node.name.split(/\s+/).filter(w => w.length > 3); // Only words longer than 3 chars
+                            nodeWords.forEach(word => {
+                                // Use partial matching: match the word as a substring anywhere in another word
+                                // This will match "partnerships" with "partner", "father-son" with "father", etc.
+                                const escapedWord = escapeHtml(word).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                                const regex = new RegExp(`([^\\s<>]*${escapedWord}[^\\s<>]*)`, 'gi');
+                                excerptText = excerptText.replace(regex, '<mark style="background-color: #fff3cd; padding: 1px 2px;">$1</mark>');
+                            });
+
+                            // Add ellipsis at start and optionally at end
+                            excerptText = '...' + excerptText;
+                            if (needsEndEllipsis) excerptText += '...';
+                        }
+
+                        return `
+                        <div>
+                            ${bookUrl
+                                ? `<a href="${bookUrl}" style="font-size: 14px; font-weight: 600; color: #0d6efd; text-decoration: none; margin-bottom: 4px; display: block;" title="Open in reading interface">${escapeHtml(source.title || 'Unknown Book')} <i class="bi bi-box-arrow-up-right" style="font-size: 11px;"></i></a>`
+                                : `<div style="font-size: 14px; font-weight: 600; color: #212529; margin-bottom: 4px;">${escapeHtml(source.title || 'Unknown Book')}</div>`
+                            }
+                            ${source.author ? `<div style="font-size: 12px; color: #6c757d; margin-bottom: 8px;">${escapeHtml(source.author)}</div>` : ''}
+                            ${source.chapter_title ? `<div style="font-size: 11px; color: #868e96; margin-bottom: 8px;"><strong>Chapter:</strong> ${escapeHtml(source.chapter_title)}</div>` : ''}
+                            ${excerptText ? `
+                                <div style="max-height: 200px; overflow-y: auto; padding: 8px 0; border-top: 1px solid #e9ecef; margin-top: 8px;">
+                                    <p style="font-size: 11px; color: #6c757d; line-height: 1.5; margin: 0; white-space: pre-wrap;">${excerptText}</p>
+                                </div>
+                            ` : ''}
+                        </div>
+                        `;
+                    }).join('')}
+                </div>
+                ` : ''}
+
+                <!-- Highlights -->
+                ${details && details.highlights && details.highlights.length > 0 ? `
+                <div class="mb-3">
+                    <div class="kg-section-header">Highlights</div>
+                    ${details.highlights.map(highlight => {
+                        // Map highlight color to border color
+                        const colorMap = {
+                            'yellow': '#FB8C00',  // var(--pyri-orange)
+                            'green': 'rgba(76, 175, 80, 0.8)',
+                            'blue': 'rgba(33, 150, 243, 0.8)',
+                            'purple': 'rgba(156, 39, 176, 0.6)',
+                            'pink': 'rgba(233, 30, 99, 0.6)'
+                        };
+                        const borderColor = colorMap[highlight.highlight_color] || colorMap['yellow'];
+
+                        // Build reading interface URL with highlight parameter
+                        const highlightUrl = `/reading-interface?book_id=${highlight.book_id}${highlight.chapter_number ? '&chapter=' + highlight.chapter_number : ''}&highlight=${highlight.id}`;
+
+                        return `
+                        <a href="${highlightUrl}" style="text-decoration: none; color: inherit; display: block; margin-bottom: 16px;" title="Open in reading interface">
+                            <div class="note-item-minimal" style="border-left: 4px solid ${borderColor}; padding: 12px; border-bottom: 1px solid #e9ecef; cursor: pointer;">
+                                <div class="note-quote-minimal" style="font-style: italic; font-size: 14px; line-height: 1.5; color: #495057; margin-bottom: ${highlight.note_text ? '12px' : '8px'}; padding-left: 12px; border-left: 2px solid #e9ecef; border-radius: 4px;">
+                                    ${escapeHtml(highlight.selected_text)}
+                                </div>
+                                ${highlight.note_text ? `
+                                    <div class="note-text-minimal" style="font-size: 14px; line-height: 1.4; color: #212529; margin-bottom: 8px;">
+                                        ${escapeHtml(highlight.note_text)}
+                                    </div>
+                                ` : ''}
+                                <div style="font-size: 11px; color: #868e96;">
+                                    ${escapeHtml(highlight.book_title)} ${highlight.chapter_number ? `• Chapter ${highlight.chapter_number}` : ''}${highlight.page_number ? ` • Page ${highlight.page_number}` : ''}
+                                </div>
+                            </div>
+                        </a>
+                        `;
+                    }).join('')}
+                </div>
+                ` : ''}
+            </div>
+        `;
+
+        container.innerHTML = html;
+    }
+
+    /**
+     * Filter topics based on search term
+     */
+
+
+
+    /**
+     * Apply node type filters (filters the graph visualization by node type)
+     * If nothing is selected, show all nodes
+     */
+    function applyNodeTypeFilters() {
+        // Get selected node types from checkboxes
+        const checkedTypes = new Set(
+            Array.from(document.querySelectorAll('.node-type-filter:checked'))
+                .map(cb => cb.value)
+        );
+
+        console.log('[KG] Applying node type filters:', Array.from(checkedTypes));
+
+        // If nothing is selected, set to null to show all nodes
+        // Otherwise, store the selected types for filtering
+        window.selectedNodeTypes = checkedTypes.size > 0 ? checkedTypes : null;
+
+        // Re-render the graph with the filter applied
+        renderGraphVisualizationCanvas();
+    }
+
+    /**
+     * Send chat message
+     */
+    async function sendChatMessage() {
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = getCachedElement('chat-messages');
+
+        if (!chatInput || !chatMessages) return;
+
+        const message = chatInput.value.trim();
+        if (!message) return;
+
+        // Add user message to chat
+        addChatMessage(message, 'user');
+        chatInput.value = '';
+
+        // TODO: Send message to Pyri chat API
+        // For now, show a placeholder response
+        setTimeout(() => {
+            addChatMessage('I\'m analyzing your knowledge graph. This feature is coming soon!', 'ai');
+        }, 1000);
+    }
+
+    /**
+     * Add message to chat
+     */
+    function addChatMessage(text, sender) {
+        const chatMessages = getCachedElement('chat-messages');
+        if (!chatMessages) return;
+
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `pyri-message ${sender}`;
+        messageDiv.innerHTML = `
+            <div class="pyri-message-bubble">
+                ${escapeHtml(text)}
+            </div>
+        `;
+
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    /**
+     * Show loading state
+     */
+    function showLoadingState() {
+        // Loading spinners are already in the HTML
+    }
+
+    /**
+     * Update budget indicator badge
+     */
+    function updateBudgetIndicator(visibleCount, totalCount) {
+        const indicator = document.getElementById('graph-budget-indicator');
+        const visibleSpan = document.getElementById('visible-nodes-count');
+        const totalSpan = document.getElementById('total-nodes-count');
+        const optimizedBadge = document.getElementById('optimized-badge');
+
+        if (!indicator || !visibleSpan || !totalSpan) return;
+
+        // Update counts
+        visibleSpan.textContent = visibleCount;
+        totalSpan.textContent = totalCount;
+
+
+        // Show indicator
+        indicator.style.display = 'block';
+    }
+
+    /**
+     * Show error state
+     */
+    function showErrorState(message) {
+        const containers = [
+            'topics-list',
+            'insights-list',
+            'sources-list',
+            'graph-container'
+        ];
+
+        containers.forEach(id => {
+            const container = document.getElementById(id);
+            if (container) {
+                container.innerHTML = `
+                    <div class="text-center py-4 text-danger">
+                        <i class="bi bi-exclamation-triangle" style="font-size: 2rem;"></i>
+                        <p class="mt-2">${escapeHtml(message)}</p>
+                    </div>
+                `;
+            }
+        });
+    }
+
+    /**
+     * Toggle topic expansion and filter graph by selected topic
+     */
+    function toggleTopic(element) {
+        const topicItem = element.closest('.topic-item');
+        const topicId = topicItem.getAttribute('data-topic');
+        const topicLabel = topicItem.querySelector('.topic-label').textContent.trim();
+
+        // Check if this topic is already selected (active filter)
+        const isCurrentlySelected = topicItem.classList.contains('selected');
+
+        if (isCurrentlySelected) {
+            // Deselect - clear filter and show all nodes (frontend only)
+            topicItem.classList.remove('selected');
+            activeFilters.selectedTopic = null;
+            console.log('[KG] Cleared topic filter - showing all nodes');
+
+            // Trigger canvas repaint
+            if (window.currentCanvasGraph && window.currentCanvasGraph.refresh) {
+                window.currentCanvasGraph.refresh();
+            }
+
+            // Trigger canvas repaint
+            if (window.currentCanvasGraph && window.currentCanvasGraph.refresh) {
+                window.currentCanvasGraph.refresh();
+            }
+
+            // Update visible node count
+            updateVisibleNodeCount();
+        } else {
+            // Select this topic - filter on frontend only
+            // Remove selection from all other topics
+            document.querySelectorAll('.topic-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+
+            // Clear insight and source filters if active
+            if (activeFilters.selectedInsight) {
+                document.querySelectorAll('.insight-item').forEach(item => {
+                    item.classList.remove('selected');
+                });
+                activeFilters.selectedInsight = null;
+            }
+
+            if (activeFilters.selectedSource) {
+                document.querySelectorAll('.source-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                activeFilters.selectedSource = null;
+            }
+
+            // Clear any node highlighting from previous selections
+            selectedNode = null;
+            const graphData = window.currentCanvasGraph ? window.currentCanvasGraph.graphData() : null;
+            if (graphData) {
+                graphData.nodes.forEach(node => node.__highlighted = false);
+                graphData.links.forEach(link => link.__highlighted = false);
+            }
+            highlightedNodes.clear();
+            highlightedLinks.clear();
+
+            // Mark this topic as selected
+            topicItem.classList.add('selected');
+            activeFilters.selectedTopic = {
+                id: topicId,
+                label: topicLabel
+            };
+            console.log('[KG] Filtering graph by topic (frontend only):', topicLabel);
+
+            // Trigger canvas repaint without repositioning nodes
+            if (window.currentCanvasGraph && window.currentCanvasGraph.refresh) {
+                window.currentCanvasGraph.refresh();
+            }
+
+            // Trigger canvas repaint
+            if (window.currentCanvasGraph && window.currentCanvasGraph.refresh) {
+                window.currentCanvasGraph.refresh();
+            }
+
+            // Update visible node count
+            updateVisibleNodeCount();
+        }
+
+        // Always toggle expansion state
+        topicItem.classList.toggle('expanded');
+    }
+
+    /**
+     * Toggle insight expansion and filter graph by selected insight
+     */
+    function toggleInsight(element) {
+        const insightItem = element.closest('.insight-item');
+        const insightId = insightItem.getAttribute('data-insight');
+        const insightTitle = insightItem.querySelector('.insight-title').textContent;
+
+        // Check if this insight is already selected (active filter)
+        const isCurrentlySelected = insightItem.classList.contains('selected');
+
+        if (isCurrentlySelected) {
+            // Deselect - clear filter and show all nodes (frontend only)
+            insightItem.classList.remove('selected');
+            activeFilters.selectedInsight = null;
+            console.log('[KG] Cleared insight filter - showing all nodes');
+
+            // Trigger canvas repaint
+            if (window.currentCanvasGraph && window.currentCanvasGraph.refresh) {
+                window.currentCanvasGraph.refresh();
+            }
+
+            // Update visible node count
+            updateVisibleNodeCount();
+        } else {
+            // Select this insight - filter on frontend only
+            // Remove selection from all other insights
+            document.querySelectorAll('.insight-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+
+            // Clear topic and source filters if active
+            if (activeFilters.selectedTopic) {
+                document.querySelectorAll('.topic-item').forEach(item => {
+                    item.classList.remove('selected');
+                });
+                activeFilters.selectedTopic = null;
+            }
+
+            if (activeFilters.selectedSource) {
+                document.querySelectorAll('.source-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                activeFilters.selectedSource = null;
+            }
+
+            // Mark this insight as selected
+            insightItem.classList.add('selected');
+            activeFilters.selectedInsight = {
+                id: insightId,
+                title: insightTitle
+            };
+            console.log('[KG] Centering on insight node:', insightTitle);
+
+            // After rendering, zoom to the insight node (using original logic)
+            setTimeout(() => {
+                if (window.currentCanvasGraph) {
+                    const currentGraphData = window.currentCanvasGraph.graphData();
+                    const insightTitleLower = insightTitle.toLowerCase();
+
+                    // Try to get the insight preview (type) for more accurate matching
+                    const insightPreview = insightItem.querySelector('.insight-preview')?.textContent || '';
+                    const insightType = insightPreview.split(' ')[0]; // Extract type like "Concept", "Theme", etc.
+
+                    // Find node matching the insight title - prefer exact matches with type
+                    let matchingNode = currentGraphData.nodes.find(n => {
+                        const nodeName = n.name ? n.name.toLowerCase() : '';
+                        const nodeType = n.type ? n.type.toLowerCase() : '';
+
+                        // Exact match on name and type
+                        if (nodeName === insightTitleLower && nodeType === insightType.toLowerCase()) {
+                            return true;
+                        }
+                        return false;
+                    });
+
+                    // If no exact match with type, try exact name match only
+                    if (!matchingNode) {
+                        matchingNode = currentGraphData.nodes.find(n => {
+                            const nodeName = n.name ? n.name.toLowerCase() : '';
+                            return nodeName === insightTitleLower;
+                        });
+                    }
+
+                    if (matchingNode) {
+                        console.log('[KG] Zooming to insight node:', matchingNode.name);
+
+                        // Set as selected node and highlight
+                        highlightAndSelectNode(matchingNode, currentGraphData);
+
+                        // Center and zoom to node
+                        centerAndZoomToNode(matchingNode);
+
+                        // Show node detail card
+                        showNodeDetailModal(matchingNode);
+                    } else {
+                        console.log('[KG] No exact node match found for insight:', insightTitle);
+                    }
+                }
+            }, 600); // Wait for graph to render
+
+            // Trigger canvas repaint
+            if (window.currentCanvasGraph && window.currentCanvasGraph.refresh) {
+                window.currentCanvasGraph.refresh();
+            }
+
+            // Update visible node count
+            updateVisibleNodeCount();
+        }
+
+        // Close all other insights
+        document.querySelectorAll('.insight-item').forEach(item => {
+            if (item !== insightItem) {
+                item.classList.remove('expanded');
+            }
+        });
+
+        // Always toggle expansion state
+        insightItem.classList.toggle('expanded');
+    }
+
+    /**
+     * Select a specific type variant when user clicks on a child type item
+     */
+    function selectTypeVariant(element, nodeName, nodeType) {
+        console.log('[KG] Selected type variant:', nodeName, nodeType);
+
+        // Prevent event from bubbling to parent insight item
+        event.stopPropagation();
+
+        // Find the specific node with this name and type
+        const matchingNode = graphData.nodes.find(n =>
+            n.name === nodeName && n.type === nodeType
+        );
+
+        if (matchingNode && window.currentCanvasGraph) {
+            // Highlight the selected variant
+            element.style.background = 'var(--pyri-primary-light)';
+            element.style.fontWeight = '600';
+
+            // Remove highlight from siblings
+            element.parentElement.querySelectorAll('.insight-type-variant').forEach(sibling => {
+                if (sibling !== element) {
+                    sibling.style.background = 'var(--pyri-bg-light)';
+                    sibling.style.fontWeight = 'normal';
+                }
+            });
+
+            // Zoom to this specific node in the graph
+            setTimeout(() => {
+                const graphData = window.currentCanvasGraph.graphData();
+                const node = graphData.nodes.find(n =>
+                    n.name === nodeName && n.type === nodeType
+                );
+
+                if (node) {
+                    console.log('[KG] Zooming to type variant node:', node.name, node.type);
+                    centerAndZoomToNode(node);
+                }
+            }, 300);
+        }
+    }
+
+    /**
+     * Select subtopic and load related nodes
+     */
+    async function selectSubtopic(subtopicId) {
+        // Remove active class from all subtopics
+        document.querySelectorAll('.subtopic-item').forEach(el => {
+            el.classList.remove('active');
+        });
+
+        // Add active class to selected subtopic
+        event.currentTarget.classList.add('active');
+
+        // TODO: Load and focus on selected subtopic in graph
+        console.log('Selected subtopic:', subtopicId);
+    }
+
+    /**
+     * Select source and filter graph by book_id (uses backend API filtering)
+     */
+    async function selectSource(bookId, bookTitle) {
+        const sourceCard = document.querySelector(`.source-card[data-source-id="${bookId}"]`);
+        if (!sourceCard) {
+            console.warn('[KG] Source card not found:', bookId);
+            return;
+        }
+
+        // Check if this source is already selected (active filter)
+        const isCurrentlySelected = sourceCard.classList.contains('selected');
+
+        if (isCurrentlySelected) {
+            // Deselect - clear filter and show all nodes (frontend only)
+            sourceCard.classList.remove('selected');
+            activeFilters.selectedSource = null;
+            console.log('[KG] Cleared source filter - showing all nodes');
+
+            // Trigger canvas repaint
+            if (window.currentCanvasGraph && window.currentCanvasGraph.refresh) {
+                window.currentCanvasGraph.refresh();
+            }
+
+            // Update visible node count
+            updateVisibleNodeCount();
+        } else {
+            // Select this source - filter on frontend only
+            // Remove selection from all other sources
+            document.querySelectorAll('.source-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+
+            // Clear topic and insight filters if active
+            if (activeFilters.selectedTopic) {
+                document.querySelectorAll('.topic-item').forEach(item => {
+                    item.classList.remove('selected');
+                });
+                activeFilters.selectedTopic = null;
+            }
+
+            if (activeFilters.selectedInsight) {
+                document.querySelectorAll('.insight-item').forEach(item => {
+                    item.classList.remove('selected');
+                });
+                activeFilters.selectedInsight = null;
+            }
+
+            // Mark this source as selected
+            sourceCard.classList.add('selected');
+            activeFilters.selectedSource = {
+                id: bookId,
+                name: bookTitle
+            };
+            console.log('[KG] Filtering graph by source (frontend only):', bookId, bookTitle);
+
+            // Trigger canvas repaint
+            if (window.currentCanvasGraph && window.currentCanvasGraph.refresh) {
+                window.currentCanvasGraph.refresh();
+            }
+
+            // Update visible node count
+            updateVisibleNodeCount();
+        }
+    }
+
+    /**
+     * Utility: Escape HTML
+     */
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    /**
+     * Utility: Format date
+     */
+    function formatDate(dateString) {
+        if (!dateString) return '';
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+    }
+
+    /**
+     * Utility: Capitalize first letter
+     */
+    function capitalize(str) {
+        return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    /**
+     * Focus on a specific node by ID (e.g., from book detail page)
+     */
+    function focusOnNode(nodeId, nodeName) {
+        console.log('[KG] Focusing on node:', nodeId, nodeName);
+
+        // Wait for graph to be ready with timeout to ensure nodes have loaded
+        setTimeout(() => {
+            if (!window.currentCanvasGraph) {
+                console.warn('[KG] Graph not initialized yet');
+                return;
+            }
+
+            const currentGraphData = window.currentCanvasGraph.graphData();
+
+            // Find the node in the graph data
+            // Priority: 1) Use nodeName if provided, 2) Try nodeId as-is, 3) Try parseInt of nodeId
+            let node = null;
+            
+            if (nodeName) {
+                // Try exact match on node name first
+                node = currentGraphData.nodes.find(n => n.name === nodeName);
+                
+                // If no exact match, try case-insensitive match
+                if (!node) {
+                    const lowerName = nodeName.toLowerCase();
+                    node = currentGraphData.nodes.find(n => n.name && n.name.toLowerCase() === lowerName);
+                }
+            }
+            
+            // If not found by name, try by ID
+            if (!node && nodeId) {
+                node = currentGraphData.nodes.find(n => n.id === nodeId || n.id === parseInt(nodeId, 10));
+            }
+
+            if (!node) {
+                console.warn('[KG] Node not found in graph. NodeId:', nodeId, 'NodeName:', nodeName);
+                return;
+            }
+
+            console.log('[KG] Found node, zooming to:', node.name);
+
+            // Set as selected node and apply highlighting (same as insight behavior)
+            highlightAndSelectNode(node, currentGraphData);
+
+            // Center and zoom to node (same as insight behavior)
+            centerAndZoomToNode(node);
+
+            // Show node details in side panel
+            showNodeDetailModal(node);
+
+            console.log('[KG] Successfully focused on node:', node.name);
+        }, 800); // Wait for graph to render and position nodes
+    }
+
+    // Export functions to global scope for onclick handlers
+    window.KnowledgeGraph = {
+        toggleTopic,
+        toggleInsight,
+        selectTypeVariant,
+        selectSubtopic,
+        selectSource,
+        closeNodeDetail,
+        focusOnNode,
+        renderGraphVisualizationCanvas, // Needed for Bloom filter re-rendering
+        graphData,  // Expose for debugging
+        activeFilters  // Expose for debugging
+    };
+
+})();
+Timestamp: 1761666915

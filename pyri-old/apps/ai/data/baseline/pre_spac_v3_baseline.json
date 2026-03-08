@@ -1,0 +1,23 @@
+{
+  "captured_at": "2026-02-12",
+  "neo4j_state": {
+    "user_lattice_node_count": 71,
+    "avg_sensitivity": 0.5253521126760564,
+    "avg_precision": 0.4380281690140844,
+    "avg_bandwidth": 0.4464788732394368
+  },
+  "package_versions": {
+    "anthropic": "0.18.0",
+    "dspy-ai": "2.6.27",
+    "pydantic": "2.5.0",
+    "fastapi": "0.109.0",
+    "neo4j": "5.23.1"
+  },
+  "test_results": {
+    "pipeline_tests": "41 passed, 0 failed",
+    "pre_existing_failures": [
+      "test_analytical_read.py::test_apply_lattice_updates - AttributeError: _apply_lattice_updates missing",
+      "test_pipeline_e2e.py - ImportError: mysql module not installed"
+    ]
+  }
+}

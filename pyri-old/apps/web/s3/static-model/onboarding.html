@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pyri Onboarding</title>
+
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <!-- Tabler Icons -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+        <link rel="stylesheet" href="../assets/js/select2/dist/css/select2.min.css">
+
+        <!-- Custom Styles -->
+        <link rel="stylesheet" href="../assets/css/custom-style.css">
+        
+        <!-- Favicon -->
+        <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+    </head>
+
+    <body class="bg-gray-light d-flex align-items-center justify-content-center min-vh-100 p-3">
+        <div class="onboarding-container bg-white rounded-4">
+            
+            <div class="header">
+                <div class="illustration d-none d-sm-block">
+                    <img src="../assets/images/logos/pyri-symbol-dark.png" class="dark-logo" alt="Pyri-Logo" height="32">
+                </div>
+                <h1 class="fw-bold mb-3">Welcome to Pyri!</h1>
+                <p class="fs-6">I'm your reading companion - I learn how you read and help<br class="d-none d-sm-block"> your insights become real change.</p>
+            </div>
+
+            <div class="form-container">
+                
+                <h2 class="text-center fs-4 mb-4">What do you want to grow in?</h2>
+                
+                <div class="topics-grid pt-3 mb-4">
+                    <div class="topic-pill" data-value="philosophy">
+                        <i class="ti ti-eye-question fs-5"></i>
+                        Philosophy
+                    </div>
+                    <div class="topic-pill" data-value="psychology">
+                        <i class="ti ti-scale fs-5"></i>
+                        Psychology
+                    </div>
+                    <div class="topic-pill" data-value="literature">
+                        <i class="ti ti-book-2 fs-5"></i>
+                        Literature
+                    </div>
+                    <div class="topic-pill" data-value="technology">
+                        <i class="ti ti-device-desktop fs-5"></i>
+                        Technology
+                    </div>
+                    <div class="topic-pill" data-value="science">
+                        <i class="ti ti-microscope fs-5"></i>
+                        Science
+                    </div>
+                    <div class="topic-pill" data-value="history">
+                        <i class="ti ti-clock fs-5"></i>
+                        History
+                    </div>
+                    <div class="topic-pill" data-value="selfImprovement">
+                        <i class="ti ti-plant-2 fs-5"></i>
+                        Self-Improvement
+                    </div>
+                    <div class="topic-pill" data-value="parenting">
+                        <i class="ti ti-user-heart fs-5"></i>
+                        Parenting
+                    </div>
+                    <div class="topic-pill" data-value="education">
+                        <i class="ti ti-school fs-5"></i>
+                        Education
+                    </div>
+                </div>
+
+                <select class="select2 form-control block" multiple="multiple" data-placeholder="Select your own area of growth">
+                    <optgroup label="Self-Improvement">
+                        <option value="habits">Habits</option>
+                        <option value="productivity">Productivity</option>
+                        <option value="mindset">Mindset</option>
+                        <option value="personal-growth">Personal growth</option>
+                      </optgroup>
+                      
+                      <optgroup label="Relationships">
+                        <option value="partnerships">Partnerships</option>
+                        <option value="communication">Communication</option>
+                        <option value="emotional-intelligence">Emotional intelligence</option>
+                      </optgroup>
+                      
+                      <optgroup label="Education & Learning">
+                        <option value="teaching-strategies">Teaching strategies</option>
+                        <option value="pedagogy">Pedagogy</option>
+                        <option value="learning-science">Learning science</option>
+                      </optgroup>
+                      
+                      <optgroup label="Health & Wellness">
+                        <option value="mental-health">Mental health</option>
+                        <option value="fitness">Fitness</option>
+                        <option value="nutrition">Nutrition</option>
+                      </optgroup>
+                      
+                      <optgroup label="Spirituality">
+                        <option value="mindfulness">Mindfulness</option>
+                        <option value="purpose">Purpose</option>
+                        <option value="meaning-making">Meaning-making</option>
+                        <option value="faith">Faith</option>
+                      </optgroup>
+                      
+                      <optgroup label="Leadership">
+                        <option value="team-building">Team building</option>
+                        <option value="decision-making">Decision-making</option>
+                        <option value="ethical-leadership">Ethical leadership</option>
+                      </optgroup>
+                      
+                      <optgroup label="Creativity">
+                        <option value="idea-generation">Idea generation</option>
+                        <option value="innovation">Innovation</option>
+                        <option value="artistic-process">Artistic process</option>
+                      </optgroup>
+                      
+                      <optgroup label="Finance & Investing">
+                        <option value="money-management">Money management</option>
+                        <option value="investing-strategies">Investing strategies</option>
+                        <option value="financial-literacy">Financial literacy</option>
+                      </optgroup>
+                      
+                      <optgroup label="Communication">
+                        <option value="public-speaking">Public speaking</option>
+                        <option value="writing">Writing</option>
+                        <option value="persuasion">Persuasion</option>
+                      </optgroup>
+                      
+                      <optgroup label="Social Change & Activism">
+                        <option value="justice">Justice</option>
+                        <option value="equity">Equity</option>
+                        <option value="environmental-issues">Environmental issues</option>
+                        <option value="advocacy">Advocacy</option>
+                      </optgroup>
+                  </select>
+
+                <!--<input type="text" class="form-control" placeholder="Add your own area of growth..." id="customTopic">-->
+
+                <div class="mt-4 pt-3">
+                    <a href="library.html" class="btn btn-primary btn-pyri w-100 py-12 rounded-3 fs-6">Start with your first book →</a>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="#" class="text-link small text-decoration-none" id="skipLink">Skip for now</a>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="../assets/js/select2/dist/js/select2.full.min.js"></script>
+        <script src="../assets/js/select2/dist/js/select2.min.js"></script>
+        <script src="../assets/js/select2.init.js"></script>
+
+        <script>
+            let selectedTopics = [];
+
+            // Click handler za topic pills
+            document.querySelectorAll('.topic-pill').forEach(pill => {
+                pill.addEventListener('click', function() {
+                    const value = this.getAttribute('data-value');
+                    
+                    if (this.classList.contains('selected')) {
+                        // Remove from selection
+                        this.classList.remove('selected');
+                        selectedTopics = selectedTopics.filter(topic => topic !== value);
+                    } else {
+                        // Add to selection
+                        this.classList.add('selected');
+                        selectedTopics.push(value);
+                    }
+                });
+            });
+
+            // Add custom topic functionality
+            document.getElementById('customTopic').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && this.value.trim()) {
+                addCustomTopicPill(this.value.trim());
+                this.value = '';
+            }
+            });
+
+            document.getElementById('customTopic').addEventListener('blur', function() {
+            if (this.value.trim()) {
+                addCustomTopicPill(this.value.trim());
+                this.value = '';
+            }
+            });
+
+            function addCustomTopicPill(topicName) {
+            // Check for duplicates (case insensitive)
+            const normalizedName = topicName.toLowerCase();
+            if (selectedTopics.includes(normalizedName)) return;
+            
+            // Create new pill element
+            const pill = document.createElement('div');
+            pill.className = 'topic-pill selected custom-topic';
+            pill.setAttribute('data-value', normalizedName);
+            pill.innerHTML = `
+                ${topicName}
+                <button class="remove-btn" onclick="removeCustomTopic(this, '${normalizedName}')">×</button>
+            `;
+            
+            // Add to grid and array
+            document.querySelector('.topics-grid').appendChild(pill);
+            selectedTopics.push(normalizedName);
+            }
+
+            function removeCustomTopic(button, topicValue) {
+            // Remove from selectedTopics array
+            selectedTopics = selectedTopics.filter(topic => topic !== topicValue);
+            
+            // Remove the pill element
+            button.parentElement.remove();
+            }
+        </script>
+    </body>
+</html>

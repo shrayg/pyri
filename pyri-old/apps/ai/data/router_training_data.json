@@ -1,0 +1,3752 @@
+[
+  {
+    "query": "What does Johnson-Laird say about syllogistic reasoning?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "Directly asks what the author says about a specific topic \u2014 requires searching book content."
+  },
+  {
+    "query": "Find the passage about mental model construction in chapter 4",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "Explicitly requests a passage from a specific chapter \u2014 straightforward book search."
+  },
+  {
+    "query": "What argument does the author make about inference?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "Asks about the author's argument on a topic \u2014 needs vector search of book content."
+  },
+  {
+    "query": "How does the book define a mental model?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "Asks for a definition from the book itself \u2014 direct book content retrieval."
+  },
+  {
+    "query": "What examples does Johnson-Laird use to illustrate propositional reasoning?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "Asks for specific examples the author uses \u2014 needs book content search."
+  },
+  {
+    "query": "Where in the book does he discuss the difference between deduction and induction?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "Asks for location of a topic in the book \u2014 requires searching book passages."
+  },
+  {
+    "query": "Can you quote the section on spatial reasoning?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "Requests a direct quote from the book \u2014 needs vector search to find the passage."
+  },
+  {
+    "query": "What does chapter 7 cover?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "Asks about a specific chapter's content \u2014 straightforward book content query."
+  },
+  {
+    "query": "Does the book mention anything about cognitive biases?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks whether a topic appears in the book \u2014 requires searching content to confirm."
+  },
+  {
+    "query": "What role does working memory play according to the text?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "References 'the text' meaning the book \u2014 needs search of book content for working memory discussion."
+  },
+  {
+    "query": "How does Johnson-Laird distinguish between necessary and possible conclusions?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks about a specific distinction the author draws \u2014 requires searching book for this comparison."
+  },
+  {
+    "query": "What evidence does the author present for his theory of reasoning?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks about evidence presented in the book \u2014 needs to search book content for empirical support discussed."
+  },
+  {
+    "query": "Tell me about the three-card problem he discusses",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "References a specific problem from the book \u2014 needs vector search to locate and retrieve it."
+  },
+  {
+    "query": "What criticisms of formal logic does the author raise?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks about author's critiques within the book \u2014 requires searching book content."
+  },
+  {
+    "query": "Does he address the Wason selection task?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks whether a specific experiment is discussed in the book \u2014 needs content search."
+  },
+  {
+    "query": "What's the main thesis of the opening chapter?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "Asks about the thesis of a specific chapter \u2014 direct book content query."
+  },
+  {
+    "query": "How are mental models supposed to represent negation?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks about representation of negation in the mental models framework as described in the book."
+  },
+  {
+    "query": "Summarize the argument in chapter 3",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "Requests summary of a specific chapter \u2014 needs to retrieve chapter content."
+  },
+  {
+    "query": "What does the footnote say about truth tables?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks about a specific footnote in the book \u2014 requires detailed content search."
+  },
+  {
+    "query": "Is there a section on conditional reasoning?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "Asks whether a topic exists in the book \u2014 needs content search to verify."
+  },
+  {
+    "query": "Explain the diagram on page 142",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "References specific page content \u2014 needs vector search to find nearby text."
+  },
+  {
+    "query": "What experiments are cited in the chapter on relational reasoning?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks about experiments cited in a particular chapter \u2014 requires book content retrieval."
+  },
+  {
+    "query": "According to the book, why do people make errors in reasoning?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Explicitly references 'according to the book' \u2014 needs to search book for explanations of reasoning errors."
+  },
+  {
+    "query": "What does the author conclude about the nature of human thought?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks about author's conclusion \u2014 likely in final chapters, needs book content search."
+  },
+  {
+    "query": "Walk me through the example about the island with knights and knaves",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "References a specific example from the book \u2014 needs vector search to locate it."
+  },
+  {
+    "query": "How does Johnson-Laird handle quantifiers in his model theory?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "hard",
+    "reasoning": "Technical question about quantifier handling in the book's framework \u2014 requires deep content search."
+  },
+  {
+    "query": "What's the difference between explicit and implicit models as described?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks about a conceptual distinction made in the book \u2014 needs content search."
+  },
+  {
+    "query": "The part about iconicity \u2014 what exactly is the claim?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "hard",
+    "reasoning": "Asks about a nuanced theoretical claim from the book \u2014 needs precise content retrieval."
+  },
+  {
+    "query": "Does Johnson-Laird address creativity anywhere?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks whether creativity is discussed \u2014 needs content search across the book."
+  },
+  {
+    "query": "I remember a passage about how children reason differently \u2014 can you find it?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "User recalls a passage and wants it located \u2014 vector search needed to find it."
+  },
+  {
+    "query": "What assumptions does the mental models theory make about working memory capacity?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "hard",
+    "reasoning": "Asks about theoretical assumptions in the book \u2014 requires careful content retrieval."
+  },
+  {
+    "query": "Show me where the author discusses the principle of parsimony",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks for location of a specific concept discussion in the book."
+  },
+  {
+    "query": "What predictions does the theory make about reasoning with disjunctions?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "hard",
+    "reasoning": "Asks about specific theoretical predictions \u2014 requires detailed book content search."
+  },
+  {
+    "query": "How long is the chapter on probability?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "Asks about a chapter's scope \u2014 needs to find the chapter on probability."
+  },
+  {
+    "query": "Re-read me the part where he talks about Euler circles",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "User wants a specific section re-read \u2014 direct content retrieval needed."
+  },
+  {
+    "query": "What counterexamples does he give to formal rule theories?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "hard",
+    "reasoning": "Asks about specific counterexamples in the book \u2014 needs thorough content search."
+  },
+  {
+    "query": "Is modus ponens discussed in the first half of the book?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks about location of a topic \u2014 needs content search to verify placement."
+  },
+  {
+    "query": "The table comparing mental models with formal rules \u2014 where is it?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "References a specific table in the book \u2014 needs vector search to locate it."
+  },
+  {
+    "query": "What does he mean by 'semantic' in the context of this book?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "hard",
+    "reasoning": "Asks about author's specific use of a term \u2014 needs content search to find definitional context."
+  },
+  {
+    "query": "Give me a list of all the researchers he cites in chapter 5",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "hard",
+    "reasoning": "Asks for a comprehensive list of citations from a specific chapter \u2014 requires thorough content search."
+  },
+  {
+    "query": "What's the very first example given in the book?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "Asks about the opening example \u2014 needs to search beginning of book content."
+  },
+  {
+    "query": "How does the author handle the problem of combinatorial explosion?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "hard",
+    "reasoning": "Asks about a technical challenge addressed in the book \u2014 needs content search."
+  },
+  {
+    "query": "Refresh my memory on what he says about belief bias",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "User wants to recall book content about belief bias \u2014 needs vector search."
+  },
+  {
+    "query": "Did the author acknowledge any limitations of mental model theory?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "hard",
+    "reasoning": "Asks whether limitations are acknowledged \u2014 needs thorough content search."
+  },
+  {
+    "query": "What analogy does he use to explain model construction?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks about a specific rhetorical device used by the author \u2014 needs content search."
+  },
+  {
+    "query": "Chapter 6 felt dense \u2014 can you break down the key points?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks for chapter breakdown \u2014 needs to retrieve and process chapter 6 content."
+  },
+  {
+    "query": "Where does the book first introduce the concept of a mental model?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "Asks for the first introduction of a key concept \u2014 needs content search."
+  },
+  {
+    "query": "What does the author say about the relationship between language and reasoning?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks about a topic as discussed in the book \u2014 needs content retrieval."
+  },
+  {
+    "query": "Pull up the section on spatial representations",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "easy",
+    "reasoning": "Direct request to retrieve a section \u2014 straightforward vector search."
+  },
+  {
+    "query": "How does the final chapter wrap up the theory?",
+    "expected_tools": [
+      "vector_search"
+    ],
+    "question_type": "book_content",
+    "difficulty": "medium",
+    "reasoning": "Asks about the concluding chapter \u2014 needs to retrieve final chapter content."
+  },
+  {
+    "query": "What is the latest research on dual process theory?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks for latest research \u2014 requires web search for current information."
+  },
+  {
+    "query": "Who was Kenneth Craik and what were his contributions?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Biographical question about a historical figure \u2014 needs external information."
+  },
+  {
+    "query": "Current neuroscience findings on predictive coding",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks for current scientific findings \u2014 needs web search for up-to-date research."
+  },
+  {
+    "query": "What do other cognitive scientists think about mental model theory?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks about external scholarly opinion \u2014 needs web search for reviews and critiques."
+  },
+  {
+    "query": "Has Johnson-Laird published anything since this book?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks about author's subsequent work \u2014 requires web search for bibliography."
+  },
+  {
+    "query": "What is the formal definition of modus tollens in logic?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Standard definition from formal logic \u2014 external reference needed."
+  },
+  {
+    "query": "How does Kahneman's System 1/System 2 framework compare to mental models?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about another theorist's framework for comparison \u2014 needs external information."
+  },
+  {
+    "query": "When was this book originally published?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Publication metadata question \u2014 web search for bibliographic information."
+  },
+  {
+    "query": "What's the current status of the debate between mental logic and mental models?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about the current state of an ongoing academic debate \u2014 needs web search."
+  },
+  {
+    "query": "Are there any computational implementations of mental model theory?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about implementations that may exist outside the book \u2014 needs web search."
+  },
+  {
+    "query": "What is Bayesian reasoning and how does it differ from classical logic?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "General knowledge question about a reasoning framework \u2014 external reference needed."
+  },
+  {
+    "query": "Tell me about the replication crisis in psychology",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "General topic about psychology \u2014 needs web search for context."
+  },
+  {
+    "query": "What did Rips say in his critique of mental models?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about a specific external critique \u2014 needs web search for Rips' publications."
+  },
+  {
+    "query": "Is there neuroimaging evidence for mental models?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about neuroimaging research that may exist beyond the book \u2014 needs web search."
+  },
+  {
+    "query": "What university is Johnson-Laird affiliated with?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Biographical detail about the author \u2014 needs web search."
+  },
+  {
+    "query": "How has AI research been influenced by mental model theory?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about the broader influence of the theory \u2014 needs external information."
+  },
+  {
+    "query": "What's the difference between abductive and deductive reasoning in philosophy?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "General philosophy question \u2014 needs external reference material."
+  },
+  {
+    "query": "Are there any recent experiments testing the mental models predictions?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks for recent experiments \u2014 requires web search for current research."
+  },
+  {
+    "query": "What are some good review papers on human reasoning?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks for academic resources \u2014 needs web search for paper recommendations."
+  },
+  {
+    "query": "How do mental models relate to schema theory in education?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "hard",
+    "reasoning": "Cross-domain connection between cognitive science and education theory \u2014 needs external research."
+  },
+  {
+    "query": "What does the Stanford Encyclopedia of Philosophy say about mental models?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Explicitly references an external source \u2014 needs web search to retrieve it."
+  },
+  {
+    "query": "Who were the main critics of Johnson-Laird's work?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about external critics \u2014 needs web search for scholarly discourse."
+  },
+  {
+    "query": "Explain Frege's contribution to modern logic",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Historical philosophy question \u2014 needs external reference."
+  },
+  {
+    "query": "What is the difference between propositional and predicate logic?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Standard logic definitions \u2014 external knowledge needed."
+  },
+  {
+    "query": "Did Piaget have a theory about reasoning in children?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Question about another theorist's work \u2014 needs web search."
+  },
+  {
+    "query": "What do embodied cognition researchers say about mental models?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "hard",
+    "reasoning": "Cross-theoretical comparison requiring external scholarly perspective."
+  },
+  {
+    "query": "How many citations does this book have on Google Scholar?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks for citation metrics from an external platform \u2014 needs web search."
+  },
+  {
+    "query": "What's the relationship between mental models and situation models in text comprehension?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "hard",
+    "reasoning": "Cross-theoretical question linking two research areas \u2014 needs external information."
+  },
+  {
+    "query": "Can you look up what bounded rationality means?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Explicit request to look up a term \u2014 needs web search for definition."
+  },
+  {
+    "query": "Have any experiments disproved mental model theory?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "hard",
+    "reasoning": "Asks about disconfirming evidence from external research \u2014 needs web search."
+  },
+  {
+    "query": "What year did Johnson-Laird receive his PhD?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Biographical fact \u2014 needs web search."
+  },
+  {
+    "query": "Is mental model theory taught in university psychology courses?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about the theory's place in education \u2014 needs external information."
+  },
+  {
+    "query": "What's the connection between Chomsky's linguistics and mental model theory?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "hard",
+    "reasoning": "Cross-theoretical comparison \u2014 needs external scholarly context."
+  },
+  {
+    "query": "Are there open-source tools for teaching mental models?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about tools/resources outside the book \u2014 needs web search."
+  },
+  {
+    "query": "What new developments in reasoning research happened in the last five years?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks for recent developments \u2014 explicitly needs current information via web search."
+  },
+  {
+    "query": "How does the theory compare to probabilistic models of cognition?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "hard",
+    "reasoning": "Comparison with an alternative theoretical framework \u2014 needs external research."
+  },
+  {
+    "query": "What psychological experiments first demonstrated the atmosphere effect?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Historical question about specific experiments \u2014 needs external reference."
+  },
+  {
+    "query": "Find a YouTube lecture by Johnson-Laird",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks for external media resource \u2014 needs web search."
+  },
+  {
+    "query": "What did I highlight about deductive reasoning?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks about user's own highlights \u2014 needs to search personal knowledge store."
+  },
+  {
+    "query": "My notes on mental model construction",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Directly references 'my notes' \u2014 needs personal knowledge retrieval."
+  },
+  {
+    "query": "How does this connect to what I learned about evolution?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about connections to user's prior learning \u2014 needs personal knowledge search."
+  },
+  {
+    "query": "What do I know about Bayesian updating?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Explicitly asks 'what do I know' \u2014 direct personal knowledge query."
+  },
+  {
+    "query": "Show me everything I've saved about reasoning errors",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks for saved content \u2014 needs to search user's personal knowledge store."
+  },
+  {
+    "query": "What connections have I made between this book and Thinking Fast and Slow?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about user's own cross-book connections \u2014 personal knowledge retrieval."
+  },
+  {
+    "query": "Did I bookmark anything about spatial reasoning?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks about bookmarks \u2014 user's personal data in the lattice."
+  },
+  {
+    "query": "What was that insight I had last week about mental models and programming?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about a previous personal insight \u2014 needs lattice search for user's notes."
+  },
+  {
+    "query": "My reading progress so far",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks about personal reading progress \u2014 user-specific data in the lattice."
+  },
+  {
+    "query": "Have I read anything else that contradicts this?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "hard",
+    "reasoning": "Asks about user's reading history for contradictions \u2014 needs personal knowledge search."
+  },
+  {
+    "query": "Pull up my annotations from chapter 2",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Directly asks for personal annotations \u2014 lattice search needed."
+  },
+  {
+    "query": "What themes keep coming up in my notes?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks for patterns in user's own notes \u2014 personal knowledge analysis."
+  },
+  {
+    "query": "How does this relate to the stuff I learned from the Kahneman book?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "References user's prior learning from another book \u2014 personal knowledge connection."
+  },
+  {
+    "query": "What questions have I asked about inference before?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about user's own question history \u2014 personal data query."
+  },
+  {
+    "query": "My understanding of propositional reasoning",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks about 'my understanding' \u2014 personal knowledge retrieval."
+  },
+  {
+    "query": "What did I write about the Wason task in my journal?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "References user's journal entry \u2014 direct personal knowledge query."
+  },
+  {
+    "query": "Show me the passage I starred about cognitive load",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks for a starred passage \u2014 user's personal annotations."
+  },
+  {
+    "query": "Which parts of the book did I find most confusing?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about user's subjective reading experience \u2014 personal data needed."
+  },
+  {
+    "query": "Have I encountered this concept in any other books I've read?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "hard",
+    "reasoning": "Cross-book personal knowledge query \u2014 needs to search across user's reading history."
+  },
+  {
+    "query": "What ideas have I flagged for further investigation?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about flagged items \u2014 user's personal tracking data."
+  },
+  {
+    "query": "Remind me what I thought about the chapter on probability",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks to be reminded of own thoughts \u2014 personal knowledge retrieval."
+  },
+  {
+    "query": "Am I building a consistent picture of reasoning across my reading?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "hard",
+    "reasoning": "Meta-question about coherence of personal learning \u2014 needs broad lattice search."
+  },
+  {
+    "query": "What's the strongest argument I've encountered against formal logic?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "hard",
+    "reasoning": "Asks about best argument across personal reading \u2014 needs personal knowledge analysis."
+  },
+  {
+    "query": "Do I have any notes linking mental models to design thinking?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about specific cross-topic notes \u2014 personal knowledge search."
+  },
+  {
+    "query": "How many books have I read in this domain?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks about personal reading stats \u2014 user-specific data."
+  },
+  {
+    "query": "What concepts from this book have I connected to my work?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about connections to professional life \u2014 personal knowledge."
+  },
+  {
+    "query": "Show me everything I've tagged with 'important'",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Tag-based retrieval from personal annotations \u2014 lattice search."
+  },
+  {
+    "query": "What's my overall impression of the book so far?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about personal impression \u2014 needs to synthesize user's notes and reactions."
+  },
+  {
+    "query": "Compare my early notes with my later ones \u2014 have my views changed?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "hard",
+    "reasoning": "Asks for temporal analysis of personal notes \u2014 complex lattice search."
+  },
+  {
+    "query": "What unresolved questions do I still have from chapter 1?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about user's own unresolved questions \u2014 personal knowledge retrieval."
+  },
+  {
+    "query": "My key takeaways from the first three chapters",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks for personal takeaways \u2014 user's own summaries and notes."
+  },
+  {
+    "query": "What do you think about this idea?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Asks for AI's opinion \u2014 conversational, no tool needed."
+  },
+  {
+    "query": "Can you explain that more simply?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Asks for simpler explanation of something already discussed \u2014 no new search needed."
+  },
+  {
+    "query": "I'm confused about this concept",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Expression of confusion \u2014 needs clarification of prior discussion, not new search."
+  },
+  {
+    "query": "Hello, I'm starting a new reading session",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Greeting \u2014 conversational, no tool needed."
+  },
+  {
+    "query": "Thanks, that was helpful",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Expression of gratitude \u2014 no search needed."
+  },
+  {
+    "query": "Can you summarize what we've discussed so far?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Asks for summary of conversation \u2014 uses conversation context, no tool needed."
+  },
+  {
+    "query": "Wait, go back to what you said about deduction",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Refers to prior conversation turn \u2014 no new search needed."
+  },
+  {
+    "query": "Why does this matter?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "Reflective question about significance \u2014 Socratic dialogue, no tool needed."
+  },
+  {
+    "query": "I think I disagree with the author here",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "User expressing disagreement \u2014 conversational/reflective, no search needed."
+  },
+  {
+    "query": "Could you give me an analogy for that?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Requests an analogy \u2014 creative explanation task, no tool needed."
+  },
+  {
+    "query": "That's really interesting, tell me more",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Request to continue elaboration \u2014 conversational continuation."
+  },
+  {
+    "query": "I don't understand the difference between those two things you mentioned",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Asks for clarification of prior discussion \u2014 no new search needed."
+  },
+  {
+    "query": "So if I understand correctly, mental models are like simulations?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "User testing their understanding \u2014 Socratic dialogue, no tool needed."
+  },
+  {
+    "query": "Can you quiz me on what I've learned?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Asks for a quiz \u2014 interactive learning task, no external search needed."
+  },
+  {
+    "query": "What should I read next?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "Asks for recommendation \u2014 can be answered conversationally based on context."
+  },
+  {
+    "query": "Let's move on to the next chapter",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Navigation request \u2014 conversational, no search needed."
+  },
+  {
+    "query": "How would you explain this to a five-year-old?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Asks for simplified explanation \u2014 creative conversational task."
+  },
+  {
+    "query": "I feel like I'm missing something fundamental here",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "Expression of difficulty \u2014 needs conversational support, not a search."
+  },
+  {
+    "query": "Is this going to be on the exam?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Humorous/meta question \u2014 conversational, no tool needed."
+  },
+  {
+    "query": "Can you rephrase that last point?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Asks to rephrase something already said \u2014 no new search needed."
+  },
+  {
+    "query": "This is harder than I thought it would be",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "User expressing difficulty \u2014 conversational support needed, not search."
+  },
+  {
+    "query": "OK, I think I get it now",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "User confirming understanding \u2014 no tool needed."
+  },
+  {
+    "query": "Why should I care about formal logic?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "Reflective/motivational question \u2014 conversational response appropriate."
+  },
+  {
+    "query": "Can we go slower through this section?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Pacing request \u2014 conversational, no tool needed."
+  },
+  {
+    "query": "What's the most important takeaway from what we just covered?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "Asks for synthesis of recent discussion \u2014 uses conversation context."
+  },
+  {
+    "query": "I'm going to take a break, save my place",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Session management request \u2014 conversational, no search needed."
+  },
+  {
+    "query": "Help me think through this step by step",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "Asks for guided reasoning \u2014 Socratic dialogue, no tool needed."
+  },
+  {
+    "query": "Do you think mental model theory is correct?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "Asks for AI opinion \u2014 reflective conversation, no search needed."
+  },
+  {
+    "query": "Am I overthinking this?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "User seeking reassurance \u2014 conversational support."
+  },
+  {
+    "query": "Good morning, ready to continue where we left off",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Greeting and session continuation \u2014 no tool needed."
+  },
+  {
+    "query": "That example really clicked for me",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Positive feedback \u2014 conversational, no search needed."
+  },
+  {
+    "query": "So basically, reasoning is about building and checking models?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "User synthesizing their understanding \u2014 Socratic verification, no tool needed."
+  },
+  {
+    "query": "I'm struggling with the abstract parts",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Expression of struggle \u2014 needs conversational support."
+  },
+  {
+    "query": "What would be a real-world application of this?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "Asks for practical application \u2014 can be answered conversationally."
+  },
+  {
+    "query": "Can you create a practice problem for me?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Asks for practice content \u2014 creative task, no search needed."
+  },
+  {
+    "query": "I wonder if I use mental models in my daily life without realizing it",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "Reflective musing \u2014 conversational, no tool needed."
+  },
+  {
+    "query": "Let's do a quick review before moving forward",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Review request \u2014 uses conversation context, no search needed."
+  },
+  {
+    "query": "You lost me at the part about truth tables",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "User indicating where they got lost \u2014 needs re-explanation, not search."
+  },
+  {
+    "query": "That makes sense, keep going",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Continuation cue \u2014 conversational, no tool needed."
+  },
+  {
+    "query": "How important is this chapter relative to the rest of the book?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "Meta-question about book structure \u2014 can be answered from conversation context."
+  },
+  {
+    "query": "I want to understand this deeply, not just superficially",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "User expressing learning goal \u2014 conversational, no tool needed."
+  },
+  {
+    "query": "Can you challenge my understanding?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "Asks for Socratic challenge \u2014 conversational, no search needed."
+  },
+  {
+    "query": "Compare what the author says about inference with current cognitive science research",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs book content (author's view) and external current research \u2014 requires both vector and web search."
+  },
+  {
+    "query": "How does the book's view on mental models relate to what I've noted about Bayesian updating?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs book content and user's personal notes \u2014 vector search plus lattice search."
+  },
+  {
+    "query": "Is the author's claim about syllogisms supported by modern experiments?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs the author's specific claim from the book and current experimental evidence from the web."
+  },
+  {
+    "query": "Check if what I highlighted about reasoning errors matches what the book actually says",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs user's highlights (lattice) and the actual book text (vector) for comparison."
+  },
+  {
+    "query": "Does modern neuroscience support the theory as described in chapter 3?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs chapter 3 content from the book and current neuroscience findings from the web."
+  },
+  {
+    "query": "How does what I learned from Kahneman in my notes compare to what this book says about dual processing?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Needs user's notes about Kahneman (lattice) and book's discussion of dual processing (vector)."
+  },
+  {
+    "query": "Find the passage on spatial reasoning and tell me whether recent fMRI studies back it up",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs the specific passage from the book and current fMRI research from the web."
+  },
+  {
+    "query": "Cross-reference my annotations with what Rips published about mental model critiques",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Needs user's annotations (lattice) and Rips' published critiques (web) \u2014 no book content needed directly."
+  },
+  {
+    "query": "Does what I've read in this book align with what Wikipedia says about mental models?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "easy",
+    "reasoning": "Comparison between book content and an external source \u2014 needs both vector and web search."
+  },
+  {
+    "query": "Take what I've highlighted and compare it to the most cited criticisms of the theory",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Needs user highlights (lattice) and external criticisms (web)."
+  },
+  {
+    "query": "Help me connect the author's argument about iconicity with my notes on visual cognition and the latest research",
+    "expected_tools": [
+      "vector_search",
+      "web_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Triple source: book argument (vector), personal notes (lattice), and current research (web)."
+  },
+  {
+    "query": "I want to verify the experimental results the author cites \u2014 are they still considered valid?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs the cited experiments from the book and current replication status from the web."
+  },
+  {
+    "query": "How do my notes on reasoning errors compare to what the book says and what current research shows?",
+    "expected_tools": [
+      "vector_search",
+      "web_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Triple source: personal notes (lattice), book content (vector), and current research (web)."
+  },
+  {
+    "query": "Does the book's position on working memory align with modern cognitive load theory?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs book's position (vector) and modern cognitive load theory (web)."
+  },
+  {
+    "query": "Look at what I've bookmarked and find the corresponding passages in the book",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs user's bookmarks (lattice) and matching book passages (vector)."
+  },
+  {
+    "query": "Has Johnson-Laird updated any of the claims from the chapter I just finished?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Needs the specific claims from the chapter (vector) and author's more recent publications (web)."
+  },
+  {
+    "query": "Synthesize my notes on propositional reasoning with the book's treatment and current textbook definitions",
+    "expected_tools": [
+      "vector_search",
+      "web_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Triple source: personal notes (lattice), book treatment (vector), and external definitions (web)."
+  },
+  {
+    "query": "I noted that the author's view seems outdated \u2014 can you check against recent papers?",
+    "expected_tools": [
+      "vector_search",
+      "web_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Needs user's note about the view (lattice), the actual passage (vector), and recent papers (web)."
+  },
+  {
+    "query": "What's the gap between what the book claims and what Rips argues?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs book claims (vector) and Rips' arguments (web)."
+  },
+  {
+    "query": "Match my reading notes against the actual text to see if I misunderstood anything",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs user's notes (lattice) and actual book text (vector) for accuracy check."
+  },
+  {
+    "query": "How has the concept of mental models evolved since this book? Compare to what I've read elsewhere.",
+    "expected_tools": [
+      "vector_search",
+      "web_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Triple source: book's original conception (vector), evolution since then (web), and user's other reading (lattice)."
+  },
+  {
+    "query": "The author cites Byrne's work \u2014 what has Byrne published since then?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs the citation from the book (vector) and Byrne's subsequent publications (web)."
+  },
+  {
+    "query": "Do my highlights about deduction match the standard definition in logic textbooks?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs user's highlights (lattice) and standard definitions (web)."
+  },
+  {
+    "query": "Compare the experimental evidence in chapter 5 with meta-analyses published in the last decade",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Needs chapter 5 evidence (vector) and recent meta-analyses (web)."
+  },
+  {
+    "query": "I feel like my understanding of mental models has grown \u2014 compare my early notes to my recent ones and the book's own progression",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Needs user's notes across time (lattice) and book's progression of ideas (vector)."
+  },
+  {
+    "query": "How does the book's treatment of conditional reasoning compare to what I found in my logic textbook notes?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs book content on conditionals (vector) and user's other notes (lattice)."
+  },
+  {
+    "query": "Check whether the Wason task results cited in the book have been replicated in recent studies",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs the specific results from the book (vector) and replication studies (web)."
+  },
+  {
+    "query": "Build me a study guide combining the book's key points, my annotations, and external summaries",
+    "expected_tools": [
+      "vector_search",
+      "web_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Triple source: book key points (vector), personal annotations (lattice), and external summaries (web)."
+  },
+  {
+    "query": "What did I think about the probability chapter versus what researchers have found since then?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Needs user's thoughts (lattice) and subsequent research (web)."
+  },
+  {
+    "query": "The author discusses imagery \u2014 how does his view compare to Kosslyn's research that I noted?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Needs author's view from the book (vector) and user's notes on Kosslyn (lattice)."
+  },
+  {
+    "query": "Pull up what the book says about belief bias and compare with what the APA has published on the topic",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs book content on belief bias (vector) and APA publications (web)."
+  },
+  {
+    "query": "I want a comprehensive view: what the book says, what I think, and what the latest science shows about reasoning",
+    "expected_tools": [
+      "vector_search",
+      "web_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Triple source: book content (vector), personal perspective (lattice), and current science (web)."
+  },
+  {
+    "query": "Are the researchers mentioned in chapter 2 still active? What have they published recently?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs researcher names from chapter 2 (vector) and their recent activity (web)."
+  },
+  {
+    "query": "My notes mention something about 'model revision' \u2014 find where the book discusses that and whether it's still the accepted view",
+    "expected_tools": [
+      "vector_search",
+      "web_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Triple source: user's note mentioning the concept (lattice), book discussion (vector), and current status (web)."
+  },
+  {
+    "query": "How does what I've highlighted about modus ponens compare to the book's full discussion?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs user's highlights (lattice) and complete book discussion (vector)."
+  },
+  {
+    "query": "Fact-check the historical claims in chapter 1 against encyclopedic sources",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs the historical claims from the book (vector) and encyclopedic verification (web)."
+  },
+  {
+    "query": "Have my reading notes captured the main points of each chapter accurately?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Needs user's chapter notes (lattice) and actual chapter content (vector) for comparison."
+  },
+  {
+    "query": "What does the book say about disjunction, and has the experimental picture changed since publication?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs book content on disjunction (vector) and newer experimental findings (web)."
+  },
+  {
+    "query": "Connect my highlights on cognitive load with the book's argument and current educational psychology research",
+    "expected_tools": [
+      "vector_search",
+      "web_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Triple source: user highlights (lattice), book argument (vector), and educational psychology research (web)."
+  },
+  {
+    "query": "I think the author is wrong about spatial reasoning \u2014 can you check what the field says now?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs the author's specific claims (vector) and current field consensus (web)."
+  },
+  {
+    "query": "Create a comparison table: book's predictions, my observations, and empirical evidence",
+    "expected_tools": [
+      "vector_search",
+      "web_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Triple source needed for a comprehensive comparison table."
+  },
+  {
+    "query": "Do my notes on the Wason task match what the book says and what follow-up studies found?",
+    "expected_tools": [
+      "vector_search",
+      "web_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Triple source: personal notes (lattice), book content (vector), and follow-up research (web)."
+  },
+  {
+    "query": "How does my personal knowledge graph on reasoning connect to the bibliography at the end of the book?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Needs user's knowledge graph (lattice) and book's bibliography (vector)."
+  },
+  {
+    "query": "The book was written decades ago \u2014 where has the science moved since, and how do my notes reflect that evolution?",
+    "expected_tools": [
+      "vector_search",
+      "web_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Triple source: original book content (vector), scientific evolution (web), and user's notes reflecting changes (lattice)."
+  },
+  {
+    "query": "What is the availability heuristic in behavioral economics?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "General behavioral economics concept \u2014 needs external reference."
+  },
+  {
+    "query": "How does Evans' heuristic-analytic theory work?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about another theorist's framework \u2014 needs web search for details."
+  },
+  {
+    "query": "What are the main differences between System 1 and System 2 thinking?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Standard psychology concept from external source \u2014 needs web search."
+  },
+  {
+    "query": "Is there a TED talk about mental models or reasoning?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks for external media content \u2014 needs web search."
+  },
+  {
+    "query": "What is the confirmation bias and how was it first discovered?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Historical and definitional question \u2014 needs external reference."
+  },
+  {
+    "query": "How do Chinese and Western reasoning styles differ according to cross-cultural psychology?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "hard",
+    "reasoning": "Cross-cultural psychology question \u2014 needs external scholarly sources."
+  },
+  {
+    "query": "What programming languages have been used to simulate reasoning systems?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Technical question about implementations outside the book \u2014 needs web search."
+  },
+  {
+    "query": "Who won the Nobel Prize for work related to human judgment and decision-making?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Factual question about Nobel Prize \u2014 needs web search."
+  },
+  {
+    "query": "What does the cognitive science society say about reasoning research priorities?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about an organization's stated priorities \u2014 needs web search."
+  },
+  {
+    "query": "Are there any podcasts that discuss mental model theory?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks for external media resource \u2014 needs web search."
+  },
+  {
+    "query": "What is the difference between heuristics and algorithms in cognitive psychology?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "easy",
+    "reasoning": "General cognitive psychology definitions \u2014 needs external reference."
+  },
+  {
+    "query": "Has anyone written a popular science book about mental models?",
+    "expected_tools": [
+      "web_search"
+    ],
+    "question_type": "external_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about published books on the topic \u2014 needs web search for recommendations."
+  },
+  {
+    "query": "What patterns do I see across the chapters I've read?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about patterns in personal reading \u2014 needs lattice search across user's notes."
+  },
+  {
+    "query": "Show my highlighted passages from last week",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Time-scoped request for personal highlights \u2014 lattice search."
+  },
+  {
+    "query": "What was my reaction to the section on formal rules?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about personal reaction \u2014 needs personal knowledge retrieval."
+  },
+  {
+    "query": "Do I have any flashcards saved from this book?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks about personal flashcard data \u2014 lattice search."
+  },
+  {
+    "query": "Which chapters have I spent the most time on?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about personal reading time data \u2014 user-specific analytics."
+  },
+  {
+    "query": "Remind me of the question I wanted to research further",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about a personal to-do item \u2014 needs lattice search for flagged questions."
+  },
+  {
+    "query": "What vocabulary terms have I looked up while reading?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks about personal lookup history \u2014 lattice search."
+  },
+  {
+    "query": "My summary of the deduction chapters",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks for personal summary \u2014 direct lattice retrieval."
+  },
+  {
+    "query": "Have I made any connections between this and my philosophy course?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about cross-domain connections in personal learning \u2014 lattice search."
+  },
+  {
+    "query": "What did I disagree with in the first half of the book?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about personal disagreements recorded \u2014 needs lattice search."
+  },
+  {
+    "query": "Show me my most recent annotation",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Asks for most recent personal annotation \u2014 lattice search."
+  },
+  {
+    "query": "What open questions do I still have from my reading?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about personal unresolved questions \u2014 needs lattice search."
+  },
+  {
+    "query": "How has my thinking about reasoning changed since I started the book?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "hard",
+    "reasoning": "Meta-cognitive question about personal intellectual growth \u2014 needs temporal lattice analysis."
+  },
+  {
+    "query": "List all the concepts I've marked as difficult",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "easy",
+    "reasoning": "Tag-based retrieval from personal data \u2014 lattice search."
+  },
+  {
+    "query": "What connections have I drawn between reasoning and creativity?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about personal thematic connections \u2014 lattice search."
+  },
+  {
+    "query": "Am I making progress toward my learning goals for this book?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "hard",
+    "reasoning": "Meta-question about personal goal tracking \u2014 needs lattice search for goals and progress."
+  },
+  {
+    "query": "What examples from the book resonated most with me?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about personal resonance \u2014 needs personal reaction data from lattice."
+  },
+  {
+    "query": "Did I take any notes comparing this to Dennett's work?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about specific cross-author notes \u2014 personal knowledge search."
+  },
+  {
+    "query": "What's my personal ranking of the chapters so far?",
+    "expected_tools": [
+      "lattice_search"
+    ],
+    "question_type": "personal_knowledge",
+    "difficulty": "medium",
+    "reasoning": "Asks about personal chapter preferences \u2014 user-specific data."
+  },
+  {
+    "query": "Hmm, let me think about that for a second",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "User thinking aloud \u2014 no tool needed."
+  },
+  {
+    "query": "Could you use a different metaphor?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Asks for alternative explanation \u2014 creative conversational task."
+  },
+  {
+    "query": "I'm not sure I agree with that interpretation",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "User expressing doubt \u2014 conversational, no search needed."
+  },
+  {
+    "query": "What's the connection between what we discussed earlier and this new point?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "Asks about connections within the conversation \u2014 no external search needed."
+  },
+  {
+    "query": "Wow, that's a really counterintuitive result",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "User reacting to information \u2014 conversational response."
+  },
+  {
+    "query": "Play devil's advocate on this point",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "Asks for argumentative exercise \u2014 Socratic, no tool needed."
+  },
+  {
+    "query": "I need to wrap up soon, what's the one thing I should remember?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "medium",
+    "reasoning": "Asks for prioritized takeaway \u2014 uses conversation context."
+  },
+  {
+    "query": "Sorry, I zoned out \u2014 can you repeat the key point?",
+    "expected_tools": [],
+    "question_type": "conversational",
+    "difficulty": "easy",
+    "reasoning": "Asks to repeat prior discussion \u2014 no new search needed."
+  },
+  {
+    "query": "What did the book say about conditional reasoning and how does that compare to what I wrote in my study notes?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs book content on conditionals (vector) and personal study notes (lattice)."
+  },
+  {
+    "query": "Verify the book's claims about the atmosphere effect against published research and my own observations",
+    "expected_tools": [
+      "vector_search",
+      "web_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "hard",
+    "reasoning": "Triple source: book claims (vector), published research (web), and personal observations (lattice)."
+  },
+  {
+    "query": "How do my study notes on syllogisms line up with recent psychology textbook definitions?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs personal notes (lattice) and textbook definitions (web)."
+  },
+  {
+    "query": "The author references Wason \u2014 find that passage and also look up Wason's original 1966 paper",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs the book passage (vector) and the original paper details (web)."
+  },
+  {
+    "query": "Show me what I noted about the conclusion and whether the book's ending matches my expectations",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "medium",
+    "reasoning": "Needs personal notes about the conclusion (lattice) and actual book conclusion (vector)."
+  },
+  {
+    "query": "I want to see my annotations alongside the original text for the section on truth tables",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "multi_source",
+    "difficulty": "easy",
+    "reasoning": "Side-by-side view requiring personal annotations (lattice) and book text (vector)."
+  },
+  {
+    "query": "What does the author say about climate change and how does that match up with the latest IPCC report?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "comparison",
+    "difficulty": "easy",
+    "reasoning": "Needs the author's climate change arguments from the book and current IPCC findings from the web."
+  },
+  {
+    "query": "The book mentions some stats about inequality - are those numbers still accurate today?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "fact_checking",
+    "difficulty": "medium",
+    "reasoning": "Requires finding the book's statistics and checking current data to verify accuracy."
+  },
+  {
+    "query": "How do the meditation techniques described here compare to what neuroscientists are saying now?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "comparison",
+    "difficulty": "medium",
+    "reasoning": "Needs book's meditation methods and current neuroscientific research on meditation practices."
+  },
+  {
+    "query": "Is the historical timeline the author gives for the industrial revolution still considered accurate by historians?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "verification",
+    "difficulty": "hard",
+    "reasoning": "Needs the book's timeline and current historical consensus, which requires comparing academic sources."
+  },
+  {
+    "query": "Check if the psychology experiments mentioned in chapter 5 have been replicated recently",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "replication_check",
+    "difficulty": "medium",
+    "reasoning": "Requires finding chapter 5 experiments and searching for recent replication studies."
+  },
+  {
+    "query": "The author predicted certain tech trends - which ones actually happened?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "prediction_evaluation",
+    "difficulty": "easy",
+    "reasoning": "Needs the book's predictions and current information about whether they materialized."
+  },
+  {
+    "query": "What's the difference between this book's take on quantum physics vs what physicists are publishing now?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "comparison",
+    "difficulty": "medium",
+    "reasoning": "Requires the book's quantum physics content and current physics research for comparison."
+  },
+  {
+    "query": "Are the economic theories presented here still mainstream or have they been debunked?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "theory_validation",
+    "difficulty": "hard",
+    "reasoning": "Needs book's economic theories and current academic consensus, which can be complex to determine."
+  },
+  {
+    "query": "The marketing strategies from this book - do they still work in today's social media landscape?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "applicability",
+    "difficulty": "medium",
+    "reasoning": "Requires book's marketing strategies and current information about their effectiveness today."
+  },
+  {
+    "query": "How does the author's definition of consciousness stack up against current AI research?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "definition_comparison",
+    "difficulty": "hard",
+    "reasoning": "Needs the book's consciousness definition and current AI consciousness research, which is rapidly evolving."
+  },
+  {
+    "query": "Does the nutritional advice here match what dietitians recommend today?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "professional_consensus",
+    "difficulty": "easy",
+    "reasoning": "Needs book's nutrition advice and current professional dietary recommendations."
+  },
+  {
+    "query": "The author cites some studies on memory - have any been retracted or contradicted since?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "study_validation",
+    "difficulty": "medium",
+    "reasoning": "Requires finding the book's cited studies and checking for retractions or contradictory research."
+  },
+  {
+    "query": "Is this book's explanation of evolution consistent with what biologists teach now?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "scientific_accuracy",
+    "difficulty": "medium",
+    "reasoning": "Needs the book's evolution explanation and current biological education standards."
+  },
+  {
+    "query": "The financial models described - did they hold up during the recent market crashes?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "model_testing",
+    "difficulty": "hard",
+    "reasoning": "Requires book's financial models and analysis of their performance during recent market events."
+  },
+  {
+    "query": "How accurate were the demographic projections mentioned compared to actual census data?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "projection_accuracy",
+    "difficulty": "medium",
+    "reasoning": "Needs book's demographic projections and current census data for accuracy comparison."
+  },
+  {
+    "query": "Does the philosophical argument about free will align with recent neuroscience findings?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "interdisciplinary_comparison",
+    "difficulty": "hard",
+    "reasoning": "Requires philosophical content from book and current neuroscience research, crossing disciplinary boundaries."
+  },
+  {
+    "query": "The leadership principles here - are they backed by current management research?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "principle_validation",
+    "difficulty": "medium",
+    "reasoning": "Needs book's leadership principles and current management research supporting or refuting them."
+  },
+  {
+    "query": "What does this say about cryptocurrency and how's that aged given recent crypto developments?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "temporal_relevance",
+    "difficulty": "easy",
+    "reasoning": "Requires book's cryptocurrency content and current crypto market/regulatory developments."
+  },
+  {
+    "query": "The author's view on mental health treatment - is it still considered best practice?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "best_practice_check",
+    "difficulty": "medium",
+    "reasoning": "Needs book's mental health treatment approach and current clinical best practices."
+  },
+  {
+    "query": "Are the coding practices recommended here still relevant with modern frameworks?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "technology_relevance",
+    "difficulty": "medium",
+    "reasoning": "Requires book's coding recommendations and current programming best practices/frameworks."
+  },
+  {
+    "query": "How does the historical narrative compare to recent archaeological discoveries?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "evidence_update",
+    "difficulty": "hard",
+    "reasoning": "Needs book's historical account and recent archaeological findings that might change the narrative."
+  },
+  {
+    "query": "The environmental data cited - is it outdated compared to recent climate measurements?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "data_currency",
+    "difficulty": "easy",
+    "reasoning": "Requires book's environmental data and current climate measurements for comparison."
+  },
+  {
+    "query": "Does this theoretical framework match what researchers are actually finding in the field?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "theory_practice_gap",
+    "difficulty": "hard",
+    "reasoning": "Needs book's theoretical framework and current empirical research, which may show theory-practice gaps."
+  },
+  {
+    "query": "The medical claims made here - do they align with current clinical guidelines?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "clinical_validation",
+    "difficulty": "medium",
+    "reasoning": "Requires book's medical claims and current clinical practice guidelines for validation."
+  },
+  {
+    "query": "Is the author's interpretation of historical events still accepted by scholars today?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "scholarly_consensus",
+    "difficulty": "hard",
+    "reasoning": "Needs book's historical interpretation and current scholarly consensus, which can be debated."
+  },
+  {
+    "query": "How do the communication strategies here hold up in the age of remote work?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "context_adaptation",
+    "difficulty": "medium",
+    "reasoning": "Requires book's communication strategies and information about remote work communication practices."
+  },
+  {
+    "query": "The scientific methodology described - is it still considered rigorous by today's standards?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "methodological_standards",
+    "difficulty": "hard",
+    "reasoning": "Needs book's methodology and current scientific standards, which evolve and can be complex to assess."
+  },
+  {
+    "query": "What investment advice does this give and how would it have performed recently?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "performance_analysis",
+    "difficulty": "medium",
+    "reasoning": "Requires book's investment advice and recent market data to analyze hypothetical performance."
+  },
+  {
+    "query": "The social theories presented - do they explain current cultural trends?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "explanatory_power",
+    "difficulty": "hard",
+    "reasoning": "Needs book's social theories and current cultural trend analysis to test explanatory capability."
+  },
+  {
+    "query": "Is the author's take on artificial intelligence consistent with how AI has actually developed?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "prediction_accuracy",
+    "difficulty": "medium",
+    "reasoning": "Requires book's AI perspective and current AI development trajectory for accuracy assessment."
+  },
+  {
+    "query": "The educational methods advocated - are they supported by recent learning research?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "research_support",
+    "difficulty": "medium",
+    "reasoning": "Needs book's educational methods and current learning science research for validation."
+  },
+  {
+    "query": "How does the author's political analysis compare to what actually happened in recent elections?",
+    "expected_tools": [
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "predictive_accuracy",
+    "difficulty": "easy",
+    "reasoning": "Requires book's political analysis and recent election results for accuracy comparison."
+  },
+  {
+    "query": "Does my takeaway from the productivity chapter align with what Atomic Habits actually teaches?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "alignment_check",
+    "difficulty": "medium",
+    "reasoning": "Needs user's personal takeaways (lattice) and the actual book content (vector) to verify alignment."
+  },
+  {
+    "query": "Connect my thoughts on stoicism to the passages I marked in Marcus Aurelius",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "concept_connection",
+    "difficulty": "easy",
+    "reasoning": "Requires user's personal thoughts (lattice) and marked passages from the book (vector)."
+  },
+  {
+    "query": "what connections did i make between this chapter and my previous reading on complexity theory?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "cross_reference",
+    "difficulty": "medium",
+    "reasoning": "Needs user's connections and notes (lattice) plus the current chapter content (vector)."
+  },
+  {
+    "query": "Show me where the book discusses creativity and link it to my innovation framework",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "framework_mapping",
+    "difficulty": "easy",
+    "reasoning": "Needs book's creativity discussion (vector) and user's personal framework (lattice)."
+  },
+  {
+    "query": "I think I disagreed with the author on something about leadership - find what I wrote and the original text",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "disagreement_analysis",
+    "difficulty": "medium",
+    "reasoning": "Requires user's disagreement notes (lattice) and the corresponding book passage (vector)."
+  },
+  {
+    "query": "Compare my synthesis of the economics chapters with the actual arguments presented",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "synthesis_verification",
+    "difficulty": "hard",
+    "reasoning": "Needs user's synthesis (lattice) and original book arguments (vector) for comparison."
+  },
+  {
+    "query": "find the quote about resilience and show me how i connected it to my personal experiences",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "personal_connection",
+    "difficulty": "easy",
+    "reasoning": "Needs the book quote (vector) and user's personal connections (lattice)."
+  },
+  {
+    "query": "What did I highlight about narrative structure vs what the book actually explains?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "highlight_comparison",
+    "difficulty": "medium",
+    "reasoning": "Requires user's highlights (lattice) and the book's actual explanations (vector)."
+  },
+  {
+    "query": "Link my business model insights to the relevant sections in the entrepreneurship book",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "insight_mapping",
+    "difficulty": "medium",
+    "reasoning": "Needs user's insights (lattice) and corresponding book sections (vector)."
+  },
+  {
+    "query": "Check if my understanding of quantum mechanics from my notes matches what Feynman describes",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "understanding_verification",
+    "difficulty": "hard",
+    "reasoning": "Requires user's understanding/notes (lattice) and Feynman's descriptions (vector)."
+  },
+  {
+    "query": "Show me the passages I bookmarked about mindfulness and my reflections on them",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "reflection_review",
+    "difficulty": "easy",
+    "reasoning": "Needs bookmarked passages (vector) and user's reflections (lattice)."
+  },
+  {
+    "query": "How do my takeaways from the psychology chapters connect to what I learned from Thinking Fast and Slow?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "cross_book_connection",
+    "difficulty": "hard",
+    "reasoning": "Needs current book's psychology content (vector) and user's notes from another book (lattice)."
+  },
+  {
+    "query": "did i correctly summarize the author's main thesis in my study notes?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "summary_accuracy",
+    "difficulty": "medium",
+    "reasoning": "Requires user's summary (lattice) and the author's actual thesis (vector)."
+  },
+  {
+    "query": "Find where the book talks about decision making and connect it to my mental model diagram",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "model_connection",
+    "difficulty": "easy",
+    "reasoning": "Needs book's decision making content (vector) and user's mental model (lattice)."
+  },
+  {
+    "query": "Match my questions about the methodology section with the author's actual explanations",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "question_matching",
+    "difficulty": "medium",
+    "reasoning": "Requires user's questions (lattice) and author's methodology explanations (vector)."
+  },
+  {
+    "query": "What insights did I capture about social dynamics and how do they relate to the book's examples?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "insight_correlation",
+    "difficulty": "medium",
+    "reasoning": "Needs user's insights (lattice) and book's examples (vector) for correlation."
+  },
+  {
+    "query": "show me my criticism of chapter 5 alongside the actual chapter content",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "criticism_review",
+    "difficulty": "easy",
+    "reasoning": "Requires user's criticism (lattice) and the actual chapter (vector)."
+  },
+  {
+    "query": "How does my interpretation of the historical events compare to the author's narrative?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "interpretation_comparison",
+    "difficulty": "hard",
+    "reasoning": "Needs user's interpretation (lattice) and author's narrative (vector) for comparison."
+  },
+  {
+    "query": "Connect my notes on systems thinking to the relevant passages in this complexity book",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "systems_mapping",
+    "difficulty": "medium",
+    "reasoning": "Requires user's systems thinking notes (lattice) and relevant book passages (vector)."
+  },
+  {
+    "query": "Did I miss any key points when I summarized the philosophy chapter?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "completeness_check",
+    "difficulty": "hard",
+    "reasoning": "Needs user's summary (lattice) and full chapter content (vector) to identify gaps."
+  },
+  {
+    "query": "find my annotations about character development and the scenes they reference",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "annotation_mapping",
+    "difficulty": "easy",
+    "reasoning": "Needs user's annotations (lattice) and referenced book scenes (vector)."
+  },
+  {
+    "query": "How well do my key concepts map to what the neuroscience book actually covers?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "concept_coverage",
+    "difficulty": "medium",
+    "reasoning": "Requires user's key concepts (lattice) and book's coverage (vector) for mapping."
+  },
+  {
+    "query": "Show me where I agreed with the author's political analysis and the original text",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "agreement_tracking",
+    "difficulty": "medium",
+    "reasoning": "Needs user's agreement notes (lattice) and original political analysis (vector)."
+  },
+  {
+    "query": "What patterns did i notice in the data chapter vs what the book explicitly states?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "pattern_analysis",
+    "difficulty": "hard",
+    "reasoning": "Requires user's pattern observations (lattice) and book's explicit statements (vector)."
+  },
+  {
+    "query": "link my personal examples to the theoretical framework discussed in part 2",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "example_framework",
+    "difficulty": "easy",
+    "reasoning": "Needs user's personal examples (lattice) and theoretical framework from book (vector)."
+  },
+  {
+    "query": "Check my interpretation of the research findings against the actual study descriptions",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "research_interpretation",
+    "difficulty": "medium",
+    "reasoning": "Requires user's interpretation (lattice) and actual study descriptions (vector)."
+  },
+  {
+    "query": "How do my ethical concerns about AI connect to what this book argues?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "ethical_connection",
+    "difficulty": "hard",
+    "reasoning": "Needs user's ethical concerns (lattice) and book's AI arguments (vector) for connection."
+  },
+  {
+    "query": "find the marketing strategies i highlighted and my thoughts on their effectiveness",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "strategy_evaluation",
+    "difficulty": "easy",
+    "reasoning": "Needs highlighted strategies (vector) and user's effectiveness thoughts (lattice)."
+  },
+  {
+    "query": "Compare my emotional reactions to the memoir with the actual events described",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "emotional_mapping",
+    "difficulty": "medium",
+    "reasoning": "Requires user's emotional reactions (lattice) and book's event descriptions (vector)."
+  },
+  {
+    "query": "What assumptions did I challenge in my notes vs what the author assumes?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "assumption_challenge",
+    "difficulty": "hard",
+    "reasoning": "Needs user's challenged assumptions (lattice) and author's assumptions (vector)."
+  },
+  {
+    "query": "show me my learning objectives and how they align with the book's teaching points",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "objective_alignment",
+    "difficulty": "medium",
+    "reasoning": "Requires user's learning objectives (lattice) and book's teaching points (vector)."
+  },
+  {
+    "query": "Did my practical applications match what the self-help book recommended?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "application_matching",
+    "difficulty": "medium",
+    "reasoning": "Needs user's practical applications (lattice) and book's recommendations (vector)."
+  },
+  {
+    "query": "Connect my visualization of the plot structure to the actual narrative techniques used",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "structure_analysis",
+    "difficulty": "hard",
+    "reasoning": "Requires user's plot visualization (lattice) and actual narrative techniques (vector)."
+  },
+  {
+    "query": "find my misconceptions about the science and the correct explanations in the text",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "misconception_correction",
+    "difficulty": "easy",
+    "reasoning": "Needs user's misconceptions (lattice) and correct explanations (vector)."
+  },
+  {
+    "query": "How do my implementation ideas relate to the case studies presented?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "implementation_correlation",
+    "difficulty": "medium",
+    "reasoning": "Requires user's implementation ideas (lattice) and book's case studies (vector)."
+  },
+  {
+    "query": "What gaps exist between my understanding of the theory and the author's explanation?",
+    "expected_tools": [
+      "vector_search",
+      "lattice_search"
+    ],
+    "question_type": "gap_analysis",
+    "difficulty": "hard",
+    "reasoning": "Needs user's understanding (lattice) and author's explanation (vector) to identify gaps."
+  },
+  {
+    "query": "Does my understanding of quantum mechanics from these notes match what physicists are saying now?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "knowledge_validation",
+    "difficulty": "easy",
+    "reasoning": "Needs user's understanding from notes (lattice) and current physicist views (web)."
+  },
+  {
+    "query": "Compare my takeaways on existentialism with what's trending in philosophy journals",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "academic_comparison",
+    "difficulty": "medium",
+    "reasoning": "Requires personal takeaways (lattice) and current journal trends (web)."
+  },
+  {
+    "query": "My mental model of capitalism - how does it stack up against recent economic critiques?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "conceptual_validation",
+    "difficulty": "medium",
+    "reasoning": "Needs user's mental model (lattice) and recent critiques (web)."
+  },
+  {
+    "query": "Are my connections between memory and learning supported by new neuroscience research?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "research_validation",
+    "difficulty": "easy",
+    "reasoning": "Requires user's connections (lattice) and new research (web)."
+  },
+  {
+    "query": "Check if my framework for decision-making aligns with current behavioral economics",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "framework_comparison",
+    "difficulty": "medium",
+    "reasoning": "Needs personal framework (lattice) and current field knowledge (web)."
+  },
+  {
+    "query": "What I wrote about climate change vs what the latest IPCC report says",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "fact_checking",
+    "difficulty": "easy",
+    "reasoning": "Requires user's notes (lattice) and latest report data (web)."
+  },
+  {
+    "query": "My interpretation of Foucault's power theory - does it match contemporary discourse analysis?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "theoretical_comparison",
+    "difficulty": "hard",
+    "reasoning": "Needs personal interpretation (lattice) and contemporary analysis (web)."
+  },
+  {
+    "query": "Do my sketches of neural networks reflect how AI researchers define them today?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "technical_validation",
+    "difficulty": "medium",
+    "reasoning": "Requires user's sketches/concepts (lattice) and current definitions (web)."
+  },
+  {
+    "query": "How do my thoughts on storytelling compare to what writers are discussing online?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "creative_comparison",
+    "difficulty": "easy",
+    "reasoning": "Needs personal thoughts (lattice) and online discussions (web)."
+  },
+  {
+    "query": "My synthesis of mindfulness practices vs what meditation apps are teaching",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "practice_comparison",
+    "difficulty": "medium",
+    "reasoning": "Requires user's synthesis (lattice) and app content (web)."
+  },
+  {
+    "query": "Check my understanding of blockchain against recent tech articles",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "technology_validation",
+    "difficulty": "easy",
+    "reasoning": "Needs user's understanding (lattice) and recent articles (web)."
+  },
+  {
+    "query": "Are the patterns I see in historical revolutions consistent with modern historians' views?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "historical_analysis",
+    "difficulty": "medium",
+    "reasoning": "Requires user's pattern recognition (lattice) and historians' views (web)."
+  },
+  {
+    "query": "My notes on cognitive biases - do they align with current psychology research?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "psychological_validation",
+    "difficulty": "easy",
+    "reasoning": "Needs personal notes (lattice) and current research (web)."
+  },
+  {
+    "query": "How does my model of organizational behavior match what business schools teach now?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "business_comparison",
+    "difficulty": "medium",
+    "reasoning": "Requires user's model (lattice) and business school curricula (web)."
+  },
+  {
+    "query": "Compare what I learned about evolution with recent discoveries in genetics",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "scientific_update",
+    "difficulty": "easy",
+    "reasoning": "Needs user's learning (lattice) and recent discoveries (web)."
+  },
+  {
+    "query": "My framework for ethics - is it compatible with contemporary moral philosophy debates?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "philosophical_validation",
+    "difficulty": "hard",
+    "reasoning": "Requires personal framework (lattice) and contemporary debates (web)."
+  },
+  {
+    "query": "Do my connections between art and society reflect what critics are saying today?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "cultural_comparison",
+    "difficulty": "medium",
+    "reasoning": "Needs user's connections (lattice) and critics' views (web)."
+  },
+  {
+    "query": "What I mapped about language acquisition vs current linguistics research",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "linguistic_validation",
+    "difficulty": "medium",
+    "reasoning": "Requires user's mapping (lattice) and current research (web)."
+  },
+  {
+    "query": "Are my insights on social media consistent with recent digital sociology studies?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "sociological_validation",
+    "difficulty": "medium",
+    "reasoning": "Needs user's insights (lattice) and recent studies (web)."
+  },
+  {
+    "query": "How do my thoughts on narrative structure compare to what screenwriters discuss?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "creative_validation",
+    "difficulty": "easy",
+    "reasoning": "Requires personal thoughts (lattice) and screenwriter discussions (web)."
+  },
+  {
+    "query": "My understanding of market psychology vs what traders are saying on forums",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "financial_comparison",
+    "difficulty": "medium",
+    "reasoning": "Needs user's understanding (lattice) and forum discussions (web)."
+  },
+  {
+    "query": "Do my reflections on leadership match what management consultants recommend?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "leadership_validation",
+    "difficulty": "easy",
+    "reasoning": "Requires user's reflections (lattice) and consultant recommendations (web)."
+  },
+  {
+    "query": "Check my ideas about urban planning against what city planners are implementing",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "practical_validation",
+    "difficulty": "medium",
+    "reasoning": "Needs user's ideas (lattice) and implementation examples (web)."
+  },
+  {
+    "query": "My theory of motivation - does it align with recent workplace studies?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "motivational_validation",
+    "difficulty": "medium",
+    "reasoning": "Requires user's theory (lattice) and workplace studies (web)."
+  },
+  {
+    "query": "How do my observations on parenting compare to what child psychologists suggest?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "parenting_comparison",
+    "difficulty": "easy",
+    "reasoning": "Needs user's observations (lattice) and psychologist suggestions (web)."
+  },
+  {
+    "query": "Are my connections between music and emotion supported by neuroscience findings?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "scientific_validation",
+    "difficulty": "medium",
+    "reasoning": "Requires user's connections (lattice) and neuroscience findings (web)."
+  },
+  {
+    "query": "My synthesis of learning theories vs what educational researchers publish",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "educational_comparison",
+    "difficulty": "medium",
+    "reasoning": "Needs user's synthesis (lattice) and published research (web)."
+  },
+  {
+    "query": "Do my thoughts on sustainable design match current environmental engineering?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "environmental_validation",
+    "difficulty": "medium",
+    "reasoning": "Requires user's thoughts (lattice) and current engineering practices (web)."
+  },
+  {
+    "query": "What I understand about consciousness vs recent philosophy of mind papers",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "consciousness_comparison",
+    "difficulty": "hard",
+    "reasoning": "Needs user's understanding (lattice) and recent academic papers (web)."
+  },
+  {
+    "query": "My model of innovation - how does it compare to startup methodology discussions?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "innovation_validation",
+    "difficulty": "medium",
+    "reasoning": "Requires user's model (lattice) and startup discussions (web)."
+  },
+  {
+    "query": "Are my insights on cultural change consistent with anthropological research?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "anthropological_validation",
+    "difficulty": "medium",
+    "reasoning": "Needs user's insights (lattice) and anthropological research (web)."
+  },
+  {
+    "query": "How do my notes on habit formation match what behavior change apps use?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "behavioral_comparison",
+    "difficulty": "easy",
+    "reasoning": "Requires personal notes (lattice) and app methodologies (web)."
+  },
+  {
+    "query": "My understanding of network effects vs what tech analysts write about",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "tech_validation",
+    "difficulty": "medium",
+    "reasoning": "Needs user's understanding (lattice) and analyst writings (web)."
+  },
+  {
+    "query": "Do my ideas about creativity align with what artists discuss in interviews?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "artistic_validation",
+    "difficulty": "easy",
+    "reasoning": "Requires user's ideas (lattice) and artist interviews (web)."
+  },
+  {
+    "query": "Check my framework for decision-making against recent cognitive science",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "cognitive_validation",
+    "difficulty": "medium",
+    "reasoning": "Needs user's framework (lattice) and cognitive science research (web)."
+  },
+  {
+    "query": "My thoughts on political polarization vs what social scientists are finding",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "political_comparison",
+    "difficulty": "medium",
+    "reasoning": "Requires personal thoughts (lattice) and social science findings (web)."
+  },
+  {
+    "query": "How do my observations on team dynamics match organizational psychology research?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "team_validation",
+    "difficulty": "medium",
+    "reasoning": "Needs user's observations (lattice) and psychology research (web)."
+  },
+  {
+    "query": "Are my connections between diet and mood supported by nutritional studies?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "health_validation",
+    "difficulty": "easy",
+    "reasoning": "Requires user's connections (lattice) and nutritional studies (web)."
+  },
+  {
+    "query": "My theory about social movements - does it fit with recent sociology papers?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "social_validation",
+    "difficulty": "medium",
+    "reasoning": "Needs user's theory (lattice) and sociology papers (web)."
+  },
+  {
+    "query": "What I learned about complexity theory vs how mathematicians define it now",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "mathematical_validation",
+    "difficulty": "medium",
+    "reasoning": "Requires user's learning (lattice) and current mathematical definitions (web)."
+  },
+  {
+    "query": "Do my insights on customer behavior align with marketing research trends?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "marketing_validation",
+    "difficulty": "easy",
+    "reasoning": "Needs user's insights (lattice) and marketing trends (web)."
+  },
+  {
+    "query": "My understanding of game theory vs what economists are publishing lately",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "economic_validation",
+    "difficulty": "medium",
+    "reasoning": "Requires user's understanding (lattice) and recent economic publications (web)."
+  },
+  {
+    "query": "How do my thoughts on meditation compare to what neuroscientists measure?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "meditation_validation",
+    "difficulty": "medium",
+    "reasoning": "Needs user's thoughts (lattice) and neuroscience measurements (web)."
+  },
+  {
+    "query": "Are my ideas about technology adoption consistent with diffusion theory research?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "adoption_validation",
+    "difficulty": "hard",
+    "reasoning": "Requires user's ideas (lattice) and diffusion theory research (web)."
+  },
+  {
+    "query": "My framework for critical thinking - how does it match what educators recommend?",
+    "expected_tools": [
+      "lattice_search",
+      "web_search"
+    ],
+    "question_type": "educational_validation",
+    "difficulty": "medium",
+    "reasoning": "Needs user's framework (lattice) and educator recommendations (web)."
+  },
+  {
+    "query": "Can you pull together my highlights on dopamine with what the book actually says and see if there's new studies contradicting it?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "synthesis_verification",
+    "difficulty": "medium",
+    "reasoning": "Requires user highlights (lattice), book content (vector), and current research (web) to verify claims."
+  },
+  {
+    "query": "My reading journal has tons of stuff about power dynamics - how does it mesh with this author's take and modern sociology?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "interdisciplinary_connection",
+    "difficulty": "medium",
+    "reasoning": "Needs personal reading notes (lattice), author's perspective (vector), and current field knowledge (web)."
+  },
+  {
+    "query": "i think there's a pattern between my philosophy notes and what this book argues about consciousness - can you check recent neuroscience too?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "pattern_identification",
+    "difficulty": "hard",
+    "reasoning": "Complex synthesis of personal notes (lattice), book arguments (vector), and scientific updates (web)."
+  },
+  {
+    "query": "What connections can we draw between my thoughts on narrative structure, the author's examples, and how storytelling is used in current marketing?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "cross_domain_analysis",
+    "difficulty": "hard",
+    "reasoning": "Links personal insights (lattice), book examples (vector), and contemporary applications (web)."
+  },
+  {
+    "query": "My margin notes question the author's historical claims - can you fact-check those specific passages against recent scholarship?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "fact_checking",
+    "difficulty": "medium",
+    "reasoning": "Uses margin notes (lattice), specific passages (vector), and current scholarship (web) for verification."
+  },
+  {
+    "query": "Build me a comparison of my takeaways from 3 different books with this author's main thesis and what wikipedia says about the topic",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "comparative_analysis",
+    "difficulty": "easy",
+    "reasoning": "Clear need for personal takeaways (lattice), current book thesis (vector), and reference info (web)."
+  },
+  {
+    "query": "The concepts I've been collecting about emergence seem related to chapter 4 - what's the current state of complexity science?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "concept_development",
+    "difficulty": "medium",
+    "reasoning": "Connects collected concepts (lattice), specific chapter (vector), and field developments (web)."
+  },
+  {
+    "query": "How do my saved quotes about mortality align with the author's treatment and contemporary death anxiety research?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "thematic_alignment",
+    "difficulty": "medium",
+    "reasoning": "Aligns saved quotes (lattice), author's treatment (vector), and current research (web)."
+  },
+  {
+    "query": "My book club notes have critiques of the gender analysis here - can we see how feminist theory has progressed since publication?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "theoretical_progression",
+    "difficulty": "hard",
+    "reasoning": "Uses group notes (lattice), book's analysis (vector), and theoretical developments (web)."
+  },
+  {
+    "query": "Connect my personal framework for decision making with what this book recommends and check against behavioral economics findings",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "framework_comparison",
+    "difficulty": "medium",
+    "reasoning": "Compares personal framework (lattice), book recommendations (vector), and academic findings (web)."
+  },
+  {
+    "query": "Can you trace how my understanding of trauma has evolved using my notes, this book's approach, and current therapeutic practices?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "conceptual_evolution",
+    "difficulty": "hard",
+    "reasoning": "Traces evolution through personal notes (lattice), book approach (vector), and current practices (web)."
+  },
+  {
+    "query": "My commonplace book has observations about language change - how do they relate to the linguistic examples here and recent sociolinguistics?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "linguistic_analysis",
+    "difficulty": "hard",
+    "reasoning": "Links personal observations (lattice), book examples (vector), and current linguistics (web)."
+  },
+  {
+    "query": "Check if my synthesis of creativity research matches what the author claims and see if there's newer studies on flow states",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "research_verification",
+    "difficulty": "medium",
+    "reasoning": "Verifies personal synthesis (lattice) against author claims (vector) and recent studies (web)."
+  },
+  {
+    "query": "My learning notes suggest the author misunderstood Piaget - can you pull the relevant passages and check current developmental psychology?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "scholarly_correction",
+    "difficulty": "medium",
+    "reasoning": "Uses learning notes (lattice), relevant passages (vector), and current field knowledge (web)."
+  },
+  {
+    "query": "what's the relationship between my thoughts on social media addiction, the book's tech criticism, and latest digital wellness research?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "contemporary_relevance",
+    "difficulty": "easy",
+    "reasoning": "Relates personal thoughts (lattice), book criticism (vector), and current research (web)."
+  },
+  {
+    "query": "Map my concept network about justice onto the author's moral framework and see how it compares to current ethical debates",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "ethical_mapping",
+    "difficulty": "hard",
+    "reasoning": "Maps concept network (lattice) onto book framework (vector) and current debates (web)."
+  },
+  {
+    "query": "I've been tracking patterns in how authors discuss climate change - does this book fit and what's the latest IPCC say?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "pattern_tracking",
+    "difficulty": "medium",
+    "reasoning": "Uses tracked patterns (lattice), book discussion (vector), and official reports (web)."
+  },
+  {
+    "query": "My reading list connections suggest this author influenced modern productivity culture - can you verify with the text and current criticism?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "influence_tracing",
+    "difficulty": "hard",
+    "reasoning": "Traces influence through connections (lattice), source text (vector), and contemporary criticism (web)."
+  },
+  {
+    "query": "How do my annotations about systemic thinking connect to the case studies here and current organizational theory?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "systems_analysis",
+    "difficulty": "medium",
+    "reasoning": "Connects annotations (lattice), case studies (vector), and current theory (web)."
+  },
+  {
+    "query": "my idea journal has stuff about collective intelligence that might relate to chapter 7's examples - what's happening in swarm research now?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "emergent_connection",
+    "difficulty": "hard",
+    "reasoning": "Links journal ideas (lattice), specific examples (vector), and cutting-edge research (web)."
+  },
+  {
+    "query": "Can we build a timeline of how my thoughts on identity evolved alongside this book's argument and postmodern theory developments?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "temporal_analysis",
+    "difficulty": "hard",
+    "reasoning": "Builds timeline from personal evolution (lattice), book argument (vector), and theoretical developments (web)."
+  },
+  {
+    "query": "My critical notes point out statistical issues with the research cited - can you find those passages and check if they've been debunked?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "methodological_critique",
+    "difficulty": "medium",
+    "reasoning": "Uses critical notes (lattice), cited passages (vector), and research updates (web)."
+  },
+  {
+    "query": "Connect my insights about paradox from other readings with how this author handles contradictions and current logic research",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "philosophical_synthesis",
+    "difficulty": "hard",
+    "reasoning": "Synthesizes cross-reading insights (lattice), author's approach (vector), and current research (web)."
+  },
+  {
+    "query": "My book notes have a theory about why this author's predictions failed - can you check the specific claims against what actually happened?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "prediction_analysis",
+    "difficulty": "medium",
+    "reasoning": "Tests theory from notes (lattice), specific claims (vector), and actual outcomes (web)."
+  },
+  {
+    "query": "How does my mental model of expertise development compare to what the book describes and current skill acquisition research?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "model_comparison",
+    "difficulty": "easy",
+    "reasoning": "Compares mental model (lattice), book description (vector), and current research (web)."
+  },
+  {
+    "query": "I think there's a contradiction between my saved quotes on freedom and the author's political philosophy - what do modern libertarians say?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "ideological_tension",
+    "difficulty": "hard",
+    "reasoning": "Explores tension between saved quotes (lattice), author's philosophy (vector), and current thought (web)."
+  },
+  {
+    "query": "My study notes suggest this book's methodology is outdated - can you find the methods section and compare to current best practices?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "methodological_update",
+    "difficulty": "medium",
+    "reasoning": "Uses study critique (lattice), methods section (vector), and current practices (web)."
+  },
+  {
+    "query": "Build connections between my collected examples of cognitive bias, this book's treatment, and what's new in dual-process theory",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "theoretical_integration",
+    "difficulty": "medium",
+    "reasoning": "Integrates collected examples (lattice), book treatment (vector), and theoretical updates (web)."
+  },
+  {
+    "query": "My reflection notes wonder if the author's cultural assumptions still hold - can you examine the relevant passages and current anthropology?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "cultural_validity",
+    "difficulty": "hard",
+    "reasoning": "Questions assumptions in notes (lattice), examines passages (vector), and checks current field (web)."
+  },
+  {
+    "query": "Can you show how my understanding of network effects has changed by reading this book and incorporating recent platform economy research?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "learning_trajectory",
+    "difficulty": "medium",
+    "reasoning": "Tracks understanding change through notes (lattice), book content (vector), and recent research (web)."
+  },
+  {
+    "query": "My marginalia questions whether the historical examples are accurate - fact check those against current historical consensus",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "historical_verification",
+    "difficulty": "easy",
+    "reasoning": "Uses marginal questions (lattice), historical examples (vector), and current consensus (web)."
+  },
+  {
+    "query": "How do my collected aphorisms about wisdom relate to the author's philosophical stance and contemporary virtue ethics?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "wisdom_synthesis",
+    "difficulty": "hard",
+    "reasoning": "Relates collected wisdom (lattice), philosophical stance (vector), and current ethics (web)."
+  },
+  {
+    "query": "My cross-reference notes link this to 3 other books - can you pull the relevant passages and see how the field has developed since?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "intertextual_development",
+    "difficulty": "medium",
+    "reasoning": "Uses cross-references (lattice), relevant passages (vector), and field development (web)."
+  },
+  {
+    "query": "I've been mapping how authors define consciousness differently - where does this book fit and what's the latest in philosophy of mind?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "definitional_mapping",
+    "difficulty": "hard",
+    "reasoning": "Maps definitions across sources (lattice), locates book's position (vector), and current field status (web)."
+  },
+  {
+    "query": "My debate prep notes challenge the author's economic assumptions - can you find those arguments and check against recent policy outcomes?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "policy_evaluation",
+    "difficulty": "medium",
+    "reasoning": "Uses debate challenges (lattice), author's arguments (vector), and policy outcomes (web)."
+  },
+  {
+    "query": "What's the relationship between my personal growth insights, the self-help advice in this book, and current positive psychology research?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "personal_development",
+    "difficulty": "easy",
+    "reasoning": "Relates personal insights (lattice), book advice (vector), and current psychology (web)."
+  },
+  {
+    "query": "My concept map shows tensions between ideas from different chapters - can you identify those passages and see if critics have noticed this too?",
+    "expected_tools": [
+      "lattice_search",
+      "vector_search",
+      "web_search"
+    ],
+    "question_type": "internal_consistency",
+    "difficulty": "hard",
+    "reasoning": "Uses concept map tensions (lattice), identifies passages (vector), and checks critical reception (web)."
+  }
+]

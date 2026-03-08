@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pyri - Library</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="../assets/css/custom-style.css">
+  <link rel="stylesheet" href="../assets/css/library-carousel.css">
+</head>
+<body class="bg-gray-light">
+
+  <div class="min-h-screen flex">
+    <!-- Dark overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="left-sidebar" id="left-sidebar">
+      <div class="d-flex flex-column min-vh-100">
+        <div class="brand-logo d-flex align-items-center justify-content-between px-3 py-3">
+          <a href="./home-app-user.html" class="text-nowrap logo-img">
+            <img src="../assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo">
+          </a>
+          <!-- Close button for mobile -->
+          <button class="sidebar-close-btn d-lg-none" id="sidebarCloseBtn" aria-label="Close Sidebar">
+            <i class="ti ti-x"></i>
+          </button>
+        </div>
+        <nav class="sidebar-nav p-3">
+          <ul id="sidebarnav" class="p-0">
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./home-app-user.html">
+                <i class="ti ti-home"></i>
+                <span class="hide-menu">Home</span>
+              </a>
+            </li>
+            
+            <li class="sidebar-item">
+                <a class="sidebar-link active" href="./library.html">
+                <i class="ti ti-book-2"></i>
+                <span class="hide-menu">Library</span>
+                </a>
+            </li>
+                
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="./knowledge-graph.html">
+                <i class="ti ti-hierarchy"></i>
+                <span class="hide-menu">Knowledge Graph</span>
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" href="#" data-submenu="write-submenu">
+                <i class="ti ti-pencil"></i>
+                <span class="hide-menu">Write</span>
+                <i class="ti ti-chevron-down ms-auto"></i>
+              </a>
+              <ul class="sidebar-submenu" id="write-submenu">
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./research-creator.html">
+                    <i class="ti ti-pencil-plus"></i>
+                    <span class="hide-menu">Create</span>
+                  </a>
+                </li>
+                <li class="sidebar-item">
+                  <a class="sidebar-link" href="./research-dashboard.html">
+                    <i class="ti ti-layout-dashboard"></i>
+                    <span class="hide-menu">Dashboard</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 main-content-with-sidebar">
+      <!-- Header -->
+      <header class="app-header bg-white">
+        <div class="container-xxl px-4">
+          <div class="d-flex align-items-center justify-content-between">
+            <!-- Left side - Sidebar toggle -->
+            <div class="d-flex align-items-center">
+              <button class="header-sidebar-toggle" id="headerSidebarToggle" aria-label="Toggle Sidebar">
+                <i class="ti ti-menu-2"></i>
+              </button>
+            </div>
+
+            <!-- Right side - User Profile -->
+            <div class="d-flex align-items-center gap-4">
+              <a href="home-app-user.html" title="Home">
+                  <i class="ti ti-home fs-5"></i>
+              </a>
+              <div class="dropdown">
+                  <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                      <div class="profile-image-wrapper progress-25">
+                          <img src="../assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+                      </div>
+                  </div>
+                  <div class="dropdown-menu dropdown-menu-end">
+                      <!-- Profile Header -->
+                      <div class="p-3">
+                          <h6 class="mb-0 fw-semibold">User Profile</h6>
+                      </div>
+                      <!-- User Info Section -->
+                      <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                          <img src="../assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+                          <div class="ms-3">
+                              <h6 class="mb-1 fw-semibold">Mathew Anderson</h6>
+                              <small class="text-muted d-flex align-items-center gap-1">
+                                  <i class="ti ti-mail"></i> info@modernize.com
+                              </small>
+                          </div>
+                      </div>
+                      <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                          <small class="text-muted">Profile 30% complete</small>
+                          <span>&#8212;</span>
+                          <a href="./personal-goal-setup.html" class="small text-link text-decoration-none">Complete now</a>
+                      </div>
+                      <!-- Menu Items -->
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                          <i class="ti ti-user"></i>
+                          <span>My Profile</span>
+                      </a>
+                      <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                          <i class="ti ti-settings"></i>
+                          <span>Settings</span>
+                      </a>
+                      <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                          <i class="ti ti-chart-line"></i>
+                          <span>Analytics</span>
+                      </a>
+                      <div class="dropdown-divider"></div>
+                      <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="./index.html">
+                          <i class="ti ti-logout"></i>
+                          <span>Logout</span>
+                      </a>
+                  </div>
+              </div>
+          </div>
+          </div>
+        </div>
+      </header>
+      
+        <!-- Main Content -->
+        <div class="container-xxl p-4">
+        
+            <!-- Tabs Navigation -->
+            <div class="d-flex align-items-center mb-4">
+                <ul class="nav nav-underline" id="libraryTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="library-tab" data-bs-toggle="tab" data-bs-target="#library" type="button" role="tab" aria-controls="library" aria-selected="true">
+                            <i class="ti ti-book me-2"></i>Library
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link ms-2" id="adding-tab-nav" data-bs-toggle="tab" href="#adding-tab" role="tab" aria-controls="adding-tab" aria-selected="false" tabindex="-1">
+                            <i class="ti ti-plus me-2"></i>Add New Item
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="libraryTabsContent">
+                <!-- All Items Tab -->
+                <div class="tab-pane fade show active" id="library" role="tabpanel" aria-labelledby="library-tab">
+
+                    <!-- Library Controls -->
+                    <div class="bg-white rounded-3 p-3 shadow-sm mb-5">
+                        <div class="row align-items-center library-filter">
+                            <!-- Filter Tabs -->
+                            <div class="col-lg-4 mb-3 mb-lg-0">
+                                <div class="flex-wrap" role="group">
+                                    <button type="button" class="btn btn-primary btn-pyri btn-sm">All items</button>
+                                    <div class="btn-group" role="group">
+                                        <button type="button" class="btn btn-outline-secondary btn-pyri btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+                                            Filter by Type
+                                        </button>
+                                        <ul class="dropdown-menu p-2">
+                                            <li class="mb-1 ms-2">
+                                                <div class="form-check px-3">
+                                                    <input class="form-check-input" type="checkbox" value="books" id="filterBooks">
+                                                    <label class="form-check-label" for="filterBooks">Books</label>
+                                                </div>
+                                            </li>
+                                            <li class="mb-1 ms-2">
+                                                <div class="form-check px-3">
+                                                    <input class="form-check-input" type="checkbox" value="articles" id="filterArticles">
+                                                    <label class="form-check-label" for="filterArticles">Articles</label>
+                                                </div>
+                                            </li>
+                                            <li class="mb-2 ms-2">
+                                                <div class="form-check px-3">
+                                                    <input class="form-check-input" type="checkbox" value="pdfs" id="filterPDFs">
+                                                    <label class="form-check-label" for="filterPDFs">PDFs</label>
+                                                </div>
+                                            </li>
+                                            <li class="small text-danger">
+                                                <i class="ti ti-x me-1"></i>Clear filters
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="btn-group" role="group">
+                                        <button type="button" class="btn btn-outline-secondary btn-pyri btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+                                            Filter by Meta
+                                        </button>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">By Author</a></li>
+                                            <li><a class="dropdown-item" href="#">By Genre</a></li>
+                                            <li><a class="dropdown-item" href="#">By Rating</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-5">
+                                <form class="d-none d-md-block ms-3">
+                                    <div class="input-group serch-group">
+                                      <input type="search" class="form-control border-end-0 shadow-none" id="searchInput" placeholder="Search across your library and notes" aria-label="Search library">
+                                      <button class="btn border-start-0 search-btn" type="button" id="searchButton">
+                                        <i class="ti ti-search"></i>
+                                      </button>
+                                    </div>
+                                    <div id="searchIndicator" class="small text-muted mt-1" style="display: none;">
+                                      <i class="ti ti-info-circle"></i> Click the search button to find results
+                                    </div>
+                                </form>
+                            </div>
+                        
+                            <!-- View Toggle and Sort -->
+                            <div class="col-lg-3">
+                                <div class="d-flex justify-content-end align-items-center gap-2">
+
+                                    <div class="btn-group list-grid" role="group">
+                                        <button type="button" class="btn btn-outline-secondary btn-pyri btn-sm" id="list-view-btn">
+                                            <i class="ti ti-list fs-5"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-primary btn-pyri btn-sm" id="grid-view-btn">
+                                            <i class="ti ti-layout-grid fs-5"></i>
+                                        </button>
+                                    </div>
+                                
+                                    <div class="dropdown">
+                                        <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                            Recently Added
+                                        </button>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">Recently Added</a></li>
+                                            <li><a class="dropdown-item" href="#">Title (A-Z)</a></li>
+                                            <li><a class="dropdown-item" href="#">Title (Z-A)</a></li>
+                                            <li><a class="dropdown-item" href="#">Author (A-Z)</a></li>
+                                            <li><a class="dropdown-item" href="#">Recently Read</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
+                    <!-- End Library Controls -->
+                
+                    <!-- Book Grid View -->
+                    <div id="grid-view"> 
+                        
+                        <h5>Books You’ve Collected</h5>
+                        <p class="text-muted mb-4">Some are waiting to be read. Others hold thoughts you’ll return to.</p>
+
+                        <div class="row g-4 mb-5">
+
+                            <!-- Book Card 1 -->
+                            <div class="col-sm-6 col-lg-4 col-xl-3">
+                                <a href="reading-interface.html" class="text-decoration-none">
+                                    <div class="card book-card h-100 shadow-sm">
+                                        <div class="position-relative">
+                                            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Book cover">
+                                            <span class="position-absolute top-0 start-0 m-2 badge bg-green-light">
+                                                Favorite
+                                            </span>
+                                        </div>
+                                        <div class="card-body d-flex flex-column">
+                                            <h6 class="card-title">
+                                                Thinking, Fast and Slow
+                                            </h6>
+                                            <p class="card-text text-muted small">Daniel Kahneman</p>
+                                            <div class="mt-auto mb-2">
+                                                <small class="text-muted">75% Complete</small>
+                                                <div class="progress mt-1">
+                                                    <div class="progress-bar bg-purple" style="width: 75%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                    
+                            <!-- Book Card 2 -->
+                            <div class="col-sm-6 col-lg-4 col-xl-3">
+                                <a href="reading-interface.html" class="text-decoration-none">
+                                    <div class="card book-card h-100 shadow-sm">
+                                        <div class="position-relative">
+                                            <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=800&q=80" 
+                                                class="card-img-top" alt="Book cover">
+                                            <span class="position-absolute top-0 start-0 m-2 badge bg-orange-light">
+                                                Recommended
+                                            </span>
+                                        </div>
+                                        <div class="card-body d-flex flex-column">
+                                            <h6 class="card-title">
+                                                Atomic Habits
+                                            </h6>
+                                            <p class="card-text text-muted small">James Clear</p>
+                                            <div class="mt-auto mb-2">
+                                                <small class="text-muted">10% Complete</small>
+                                                <div class="progress mt-1">
+                                                    <div class="progress-bar bg-orange" style="width: 10%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                    
+                            <!-- Book Card 3 - Sapiens (Completed) -->
+                            <div class="col-sm-6 col-lg-4 col-xl-3">
+                                <a href="./reading-interface.html" class="text-decoration-none">
+                                    <div class="card book-card h-100 shadow-sm">
+                                        <div class="position-relative">
+                                            <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=80" 
+                                                class="card-img-top" alt="Book cover">
+                                            <span class="position-absolute top-0 start-0 m-2 badge bg-green-light">
+                                                Favorite
+                                            </span>
+                                        </div>
+                                        <div class="card-body d-flex flex-column">
+                                            <h6 class="card-title">
+                                                Sapiens: A Brief History of Humankind
+                                            </h6>
+                                            <p class="card-text text-muted small">Yuval Noah Harari</p>
+                                            <div class="mt-auto mb-2">
+                                                <small class="text-muted">100% Complete</small>
+                                                <div class="progress mt-1">
+                                                    <div class="progress-bar bg-green" style="width: 100%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                    
+                            <!-- Book Card 4 - The Psychology of Money -->
+                            <div class="col-sm-6 col-lg-4 col-xl-3">
+                                <a href="./reading-interface.html" class="text-decoration-none">
+                                    <div class="card book-card h-100 shadow-sm">
+                                        <div class="position-relative">
+                                            <img src="https://images.unsplash.com/photo-1513001900722-370f803f498d?auto=format&fit=crop&w=800&q=80" 
+                                                class="card-img-top" alt="Book cover">
+                                            <span class="position-absolute top-0 start-0 m-2 badge bg-pink-light">
+                                                New
+                                            </span>
+                                        </div>
+                                        <div class="card-body d-flex flex-column">
+                                            <h6 class="card-title">
+                                                The Psychology of Money
+                                            </h6>
+                                            <p class="card-text text-muted small">Morgan Housel</p>
+                                            <div class="mt-auto mb-2">
+                                                <small class="text-muted">0% Complete</small>
+                                                <div class="progress mt-1">
+                                                <div class="progress-bar" style="width: 0%; background-color: #6366F1;"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- end row -->
+
+                        <div class="books-carousel-container mb-5">
+                            <div class="books-carousel-wrapper" id="books-carousel-wrapper">
+                                <div class="books-carousel-row" id="books-grid">
+                                    <div class="carousel-book-item">
+                                        <a href="/reading-interface?book_id=10" class="text-decoration-none">
+                                            <div class="card book-card h-100 shadow-sm">
+                                                <div class="position-relative">
+                                                    <img src="https://images.unsplash.com/photo-1513001900722-370f803f498d?auto=format&fit=crop&w=800&q=80" 
+                                                    class="card-img-top" alt="Book cover">  
+                                                </div>
+                                                <div class="card-body d-flex flex-column">
+                                                    <h6 class="card-title">Moby Dick; Or, The Whale</h6>
+                                                    <p class="card-text text-muted small">Herman Melville</p>
+                                                    <div class="mt-auto mb-2">
+                                                        <small class="text-muted">0% Complete</small>
+                                                        <div class="progress mt-1">
+                                                            <div class="progress-bar " style="width: 0.33%"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+
+                                    <div class="carousel-book-item">
+                                        <a href="/reading-interface?book_id=12" class="text-decoration-none">
+                                            <div class="card book-card h-100 shadow-sm">
+                                                <div class="position-relative">
+                                                    <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=800&q=80" 
+                                                    class="card-img-top" alt="Book cover">
+                                                </div>
+                                                <div class="card-body d-flex flex-column">
+                                                    <h6 class="card-title">Moby Dick; Or, The Whale</h6>
+                                                    <p class="card-text text-muted small">Herman Melville</p>
+                                                    <div class="mt-auto mb-2">
+                                                        <small class="text-muted">0% Complete</small>
+                                                        <div class="progress mt-1">
+                                                            <div class="progress-bar " style="width: 0.33%"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+
+                                    <div class="carousel-book-item">
+                                        <a href="/reading-interface?book_id=11" class="text-decoration-none">
+                                            <div class="card book-card h-100 shadow-sm">
+                                                <div class="position-relative">
+                                                    <img src="https://images.unsplash.com/photo-1513001900722-370f803f498d?auto=format&fit=crop&w=800&q=80" 
+                                                    class="card-img-top" alt="Book cover">  
+                                                </div>
+                                                <div class="card-body d-flex flex-column">
+                                                    <h6 class="card-title">Moby Dick; Or, The Whale</h6>
+                                                    <p class="card-text text-muted small">Herman Melville</p>
+                                                    <div class="mt-auto mb-2">
+                                                        <small class="text-muted">0% Complete</small>
+                                                        <div class="progress mt-1">
+                                                            <div class="progress-bar " style="width: 0.33%"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+
+                                    <div class="carousel-book-item">
+                                        <a href="/reading-interface?book_id=15" class="text-decoration-none">
+                                            <div class="card book-card h-100 shadow-sm">
+                                                <div class="position-relative">
+                                                    <img src="https://images.unsplash.com/photo-1513001900722-370f803f498d?auto=format&fit=crop&w=800&q=80" 
+                                                    class="card-img-top" alt="Book cover">
+                                                </div>
+                                                <div class="card-body d-flex flex-column">
+                                                    <h6 class="card-title">Moby Dick; Or, The Whale</h6>
+                                                    <p class="card-text text-muted small">Herman Melville</p>
+                                                    <div class="mt-auto mb-2">
+                                                        <small class="text-muted">0% Complete</small>
+                                                        <div class="progress mt-1">
+                                                            <div class="progress-bar " style="width: 0.33%"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                              <button class="carousel-nav-arrow carousel-prev" id="books-prev" aria-label="Previous books">
+                                <i class="ti ti-chevron-left"></i>
+                              </button>
+                              <button class="carousel-nav-arrow carousel-next" id="books-next" aria-label="Next books">
+                                <i class="ti ti-chevron-right"></i>
+                              </button>
+                            </div>
+                        </div>
+
+                        <!-- Notes Results -->
+                        <!--<div class="mb-5">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5>Notes</h5>
+                                <a href="#" class="text-decoration-none text-pyri-primary small">View all 18 results</a>
+                            </div>
+                            
+                            <div class="row g-4">
+
+                                <div class="col-12 col-md-6">
+                                    <div class="card note-card h-100 shadow-sm">
+                                        <div class="card-body d-flex flex-column">
+                                            <div class="mb-3">
+                                                <div class="d-flex align-items-start mb-1">
+                                                    <span class="badge badge-notes concept">
+                                                        Concept
+                                                    </span>
+                                                    <h6 class="ms-2">Machine Learning Algorithms Comparison</h6>
+                                                </div>
+                                                <small class="text-muted fst-italic">Last edited: May 15, 2025</small>
+                                            </div>
+                                            <p class="font-15">
+                                                In supervised <span class="highlight">learning</span>, there are two main categories: classification and regression. SVM, Random Forest, and Neural Networks are commonly used for classification tasks...
+                                            </p>
+                                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                                <div>
+                                                    <span class="badge rounded-pill text-bg-light me-2">
+                                                        <i class="ti ti-tag me-1"></i>ML
+                                                    </span>
+                                                </div>
+                                                <a href="./writing-workspace.html" class="btn btn-sm btn-link">
+                                                    Open Note <i class="ti ti-arrow-right ms-1"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12 col-md-6">
+                                    <div class="card note-card h-100 shadow-sm">
+                                        <div class="card-body d-flex flex-column">
+                                            <div class="mb-3">
+                                                <div class="d-flex align-items-start mb-1">
+                                                    <span class="badge badge-light bg-green-light">Practice</span>
+                                                    <h6 class="ms-2">Reinforcement Learning Basics</h6>
+                                                </div>
+                                                <small class="text-muted fst-italic">Last edited: April 20, 2025</small>
+                                            </div>
+                                            <p class="font-15">
+                                                Reinforcement <span class="highlight">learning</span> is a type of <span class="highlight">machine learning</span> where an agent learns to make decisions by taking actions in an environment to maximize rewards...
+                                            </p>
+                                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                                <div>
+                                                    <span class="badge rounded-pill text-bg-light me-2">
+                                                        <i class="ti ti-tag me-1"></i>RL
+                                                    </span>
+                                                </div>
+                                                <a href="./writing-workspace.html" class="btn btn-sm btn-link">
+                                                    Open Note <i class="ti ti-arrow-right ms-1"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>-->
+
+                        <div class="d-flex align-items-center justify-content-between pt-5">
+                            <h5>What You’ve Already Read</h5>
+                            <button class="btn btn-link text-primary small">Show all completed</button>
+                        </div>
+                        <p class="text-muted mb-4">Books you’ve finished — ready to revisit, reflect, or build on.</p>
+                
+                        <div class="row g-4 mb-5 completed-books">
+                            <!-- Completed Item 1 -->
+                            <div class="col-sm-6 col-lg-4 col-xl-3">
+                                <div class="card book-card h-100 shadow-sm">
+                                <div class="position-relative">
+                                    <img class="card-img-top" src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Book cover">
+                                    <div class="position-absolute top-0 start-0 m-2">
+                                    <span class="badge bg-primary-blue rounded-circle d-flex align-items-center justify-content-center border border-white round-32 fw-bold lh-1 text-white">✓</span>
+                                    </div>
+                                </div>
+                                <div class="card-body d-flex flex-column">
+                                    <h6 class="card-title">The Innovator's Dilemma</h6>
+                                    <p class="card-text text-muted small">Clayton Christensen</p>
+                                    <div class="mt-auto">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="text-muted">
+                                            <i class="ti ti-clock me-1"></i>
+                                            3h 45m
+                                        </div>
+                                        <div>
+                                        <span class="badge bg-green-dark rounded-4 text-white fw-normal">High Insight (9/10)</span>
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <span class="badge badge-secondary me-1">Business</span>
+                                        <span class="badge badge-secondary">Innovation</span>
+                                    </div>
+                                    <div class="d-flex gap-3">
+                                        <a href="reading-interface.html" class="btn btn-sm btn-outline-primary w-50">Revisit</a>
+                                        <a href="writing-workspace.html" class="btn btn-sm btn-primary w-50">Add Notes</a>
+                                    </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Completed Item 2 -->
+                            <div class="col-sm-6 col-lg-4 col-xl-3">
+                                <div class="card book-card h-100 shadow-sm">
+                                    <div class="position-relative">
+                                        <img class="card-img-top" src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Book cover">
+                                        <div class="position-absolute top-0 start-0 m-2">
+                                        <span class="badge bg-primary-blue rounded-circle d-flex align-items-center justify-content-center border border-white round-32 fw-bold lh-1 text-white">✓</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h6 class="card-title">Creativity, Inc.</h6>
+                                        <p class="card-text text-muted small">Ed Catmull</p>
+                                        <div class="mt-auto">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <div class="text-muted">
+                                                <i class="ti ti-clock me-1"></i>
+                                                4h 15m
+                                            </div>
+                                            <div>
+                                            <span class="badge bg-green rounded-4 text-white fw-normal">High Insight (8/10)</span>
+                                            </div>
+                                        </div>
+                                        <div class="mb-4">
+                                            <span class="badge badge-secondary">Creativity</span>
+                                            <span class="badge badge-secondary">Leadership</span>
+                                        </div>
+                                        <div class="d-flex gap-3">
+                                            <a href="reading-interface.html" class="btn btn-sm btn-outline-primary w-50">Revisit</a>
+                                            <a href="writing-workspace.html" class="btn btn-sm btn-primary w-50">Add Notes</a>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Completed Item 3 -->
+                            <div class="col-sm-6 col-lg-4 col-xl-3">
+                                <div class="card book-card h-100 shadow-sm">
+                                    <div class="position-relative">
+                                        <img class="card-img-top" src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Book cover">
+                                        <div class="position-absolute top-0 start-0 m-2">
+                                        <span class="badge bg-primary-blue rounded-circle d-flex align-items-center justify-content-center border border-white round-32 fw-bold lh-1 text-white">✓</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h6 class="card-title">Creativity, Inc.</h6>
+                                        <p class="card-text text-muted small">Ed Catmull</p>
+                                        <div class="mt-auto">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <div class="text-muted">
+                                                <i class="ti ti-clock me-1"></i>
+                                                4h 15m
+                                            </div>
+                                            <div>
+                                            <span class="badge bg-green rounded-4 text-white fw-normal">High Insight (8/10)</span>
+                                            </div>
+                                        </div>
+                                        <div class="mb-4">
+                                            <span class="badge badge-secondary">Creativity</span>
+                                            <span class="badge badge-secondary">Leadership</span>
+                                        </div>
+                                        <div class="d-flex gap-3">
+                                            <a href="reading-interface.html" class="btn btn-sm btn-outline-primary w-50">Revisit</a>
+                                            <a href="writing-workspace.html" class="btn btn-sm btn-primary w-50">Add Notes</a>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Completed Item 4 -->
+                            <div class="col-sm-6 col-lg-4 col-xl-3">
+                                <div class="card book-card h-100 shadow-sm">
+                                    <div class="position-relative">
+                                        <img class="card-img-top" src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Book cover">
+                                        <div class="position-absolute top-0 start-0 m-2">
+                                        <span class="badge bg-primary-blue rounded-circle d-flex align-items-center justify-content-center border border-white round-32 fw-bold lh-1 text-white">✓</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-body d-flex flex-column">
+                                        <h6 class="card-title">Creativity, Inc.</h6>
+                                        <p class="card-text text-muted small">Ed Catmull</p>
+                                        <div class="mt-auto">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <div class="text-muted">
+                                                <i class="ti ti-clock me-1"></i>
+                                                4h 15m
+                                            </div>
+                                            <div>
+                                            <span class="badge bg-green rounded-4 text-white fw-normal">High Insight (8/10)</span>
+                                            </div>
+                                        </div>
+                                        <div class="mb-4">
+                                            <span class="badge badge-secondary">Creativity</span>
+                                            <span class="badge badge-secondary">Leadership</span>
+                                        </div>
+                                        <div class="d-flex gap-3">
+                                            <a href="reading-interface.html" class="btn btn-sm btn-outline-primary w-50">Revisit</a>
+                                            <a href="writing-workspace.html" class="btn btn-sm btn-primary w-50">Add Notes</a>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Book Grid View -->
+                
+                    <!-- List View (Hidden by default) -->
+                    <div id="list-view" class="library-list-view d-none">
+                        <div class="card book-card shadow-sm">
+                            <div class="card-body p-0">
+
+                                <!-- List Item 1 -->
+                                <div class="p-3 border-bottom">
+                                    <!-- Desktop layout -->
+                                    <div class="d-none d-md-flex">
+                                        <div class="flex-shrink-0 me-3">
+                                            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80" 
+                                                class="rounded book-cover" alt="Book cover">
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <div>
+                                                    <div class="d-flex mb-1">
+                                                        <h6 class="mb-0 me-3">Thinking, Fast and Slow</h6>
+                                                        <span class="badge bg-green-light">
+                                                            Favorite
+                                                        </span>
+                                                    </div>
+                                                    <small class="text-muted">Cal Newport</small>
+                                                </div>
+                                                <a href="#" class="btn btn-sm btn-primary btn-pyri">Start Reading</a>
+                                            </div>
+                                            <!-- Desktop metadata -->
+                                            <div class="d-flex align-items-center gap-4 text-muted small mb-3">
+                                                <span class="d-flex align-items-center">
+                                                    <i class="ti ti-star-filled text-warning me-1"></i>
+                                                    4.8 Rating
+                                                </span>
+                                                <span class="d-flex align-items-center">
+                                                    <i class="ti ti-file-text me-1"></i>
+                                                    EPUB
+                                                </span>
+                                                <span class="d-flex align-items-center">
+                                                    <i class="ti ti-calendar me-1"></i>
+                                                    Apr 23, 2025
+                                                </span>
+                                            </div>
+                                            <!-- Desktop progress -->
+                                            <div class="text-muted small">
+                                                <i class="ti ti-clock me-1"></i>
+                                                Last read: Not started
+                                            </div>
+                                        </div>
+                                    </div>
+                    
+                                    <!-- Mobile layout - d-md-none -->
+                                    <div class="d-md-none">
+                                        <div class="d-flex align-items-start mb-2">
+                                            <div class="flex-shrink-0 me-3">
+                                                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80" 
+                                                    class="rounded book-cover" alt="Book cover">
+                                            </div>
+                                            <div class="flex-grow-1 min-w-0">
+                                                <div class="d-flex mb-1">
+                                                    <h6 class="mb-0 me-3">Thinking, Fast and Slow</h6>
+                                                    <span class="badge bg-green-light">
+                                                        Favorite
+                                                    </span>
+                                                </div>
+                                                <small class="text-muted d-block">Cal Newport</small>
+                                                
+                                                <div class="d-flex align-items-center mt-2">
+                                                    <a href="#" class="btn btn-sm btn-primary">Start Reading</a>
+                                                    <button class="btn btn-link p-0 text-link small text-decoration-none ms-3" 
+                                                            onclick="toggleMobileExpand(this)">
+                                                        <i class="ti ti-chevron-down me-1"></i>More info
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Mobile expandable content -->
+                                        <div class="mobile-expandable">
+                                            <div class="pt-3 border-top">
+                                                <div class="d-flex flex-wrap gap-4 text-muted small mb-3">
+                                                    <span class="d-flex align-items-center">
+                                                        <i class="ti ti-star-filled text-warning me-1"></i>
+                                                        4.8 Rating
+                                                    </span>
+                                                    <span class="d-flex align-items-center">
+                                                        <i class="ti ti-file-text me-1"></i>
+                                                        EPUB
+                                                    </span>
+                                                    <span class="d-flex align-items-center">
+                                                        <i class="ti ti-calendar me-1"></i>
+                                                        Apr 23, 2025
+                                                    </span>
+                                                </div>
+                                                
+                                                <!-- Progress bar -->
+                                                <div class="text-muted small">
+                                                    <i class="ti ti-clock me-1"></i>
+                                                    Last read: Not started
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                    
+                                <!-- List Item 2 -->
+                                <div class="p-3 border-bottom">
+                                    <!-- Desktop layout -->
+                                    <div class="d-none d-md-flex">
+                                        <div class="flex-shrink-0 me-3">
+                                            <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=800&q=80" 
+                                                class="rounded book-cover" alt="Book cover">
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <div>
+                                                    <div class="d-flex mb-1">
+                                                        <h6 class="mb-0 me-3">Atomic Habits</h6>
+                                                        <span class="badge bg-orange-light">
+                                                            Recommended
+                                                        </span>
+                                                    </div>
+                                                    <small class="text-muted">James Clear</small>
+                                                </div>
+                                                <a href="#" class="btn btn-sm btn-outline-primary">Continue Reading</a>
+                                            </div>
+                                            <!-- Desktop metadata -->
+                                            <div class="d-flex align-items-center gap-4 text-muted small mb-3">
+                                                <span class="d-flex align-items-center">
+                                                    <i class="ti ti-star-filled text-warning me-1"></i>
+                                                    4.9 Rating
+                                                </span>
+                                                <span class="d-flex align-items-center">
+                                                    <i class="ti ti-file-text me-1"></i>
+                                                    PDF
+                                                </span>
+                                                <span class="d-flex align-items-center">
+                                                    <i class="ti ti-calendar me-1"></i>
+                                                    Apr 24, 2025
+                                                </span>
+                                            </div>
+                                            <!-- Desktop progress -->
+                                            <div class="row align-items-center">
+                                                <div class="col-sm-6">
+                                                    <div class="text-muted small">
+                                                        <i class="ti ti-clock me-1"></i>
+                                                        Last read: 2 days ago
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-5 offset-sm-1">
+                                                    <small class="text-muted">10% Complete</small>
+                                                    <div class="progress">
+                                                        <div class="progress-bar low" style="width: 10%"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Mobile layout -->
+                                    <div class="d-md-none">
+                                        <div class="d-flex align-items-start mb-2">
+                                            <div class="flex-shrink-0 me-3">
+                                                <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=800&q=80" 
+                                                    class="rounded book-cover" alt="Book cover">
+                                            </div>
+                                            <div class="flex-grow-1 min-w-0">
+                                                <div class="d-flex mb-1">
+                                                    <h6 class="mb-0 me-3">Atomic Habits</h6>
+                                                    <span class="badge bg-orange-light">
+                                                        Recommended
+                                                    </span>
+                                                </div>
+                                                <small class="text-muted d-block">James Clear</small>
+                                                
+                                                <div class="d-flex align-items-center mt-2">
+                                                    <a href="#" class="btn btn-sm btn-outline-primary">Continue Reading</a>
+                                                    <button class="btn btn-link p-0 text-link small text-decoration-none ms-3" 
+                                                            onclick="toggleMobileExpand(this)">
+                                                        <i class="ti ti-chevron-down me-1"></i>More info
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Mobile expandable content -->
+                                        <div class="mobile-expandable">
+                                            <div class="pt-3 border-top">
+                                                <div class="d-flex flex-wrap gap-4 text-muted small mb-3">
+                                                    <span class="d-flex align-items-center">
+                                                        <i class="ti ti-star-filled text-warning me-1"></i>
+                                                        4.9 Rating
+                                                    </span>
+                                                    <span class="d-flex align-items-center">
+                                                        <i class="ti ti-file-text me-1"></i>
+                                                        PDF
+                                                    </span>
+                                                    <span class="d-flex align-items-center">
+                                                        <i class="ti ti-calendar me-1"></i>
+                                                        Apr 24, 2025
+                                                    </span>
+                                                </div>
+                                                
+                                                <!-- Progress bar -->
+                                                <div class="row align-items-center">
+                                                    <div class="col-sm-6">
+                                                        <div class="text-muted small">
+                                                            <i class="ti ti-clock me-1"></i>
+                                                            Last read: 2 days ago
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-5 offset-sm-1 mt-2 mt-sm-0">
+                                                        <small class="text-muted">10% Complete</small>
+                                                        <div class="progress">
+                                                            <div class="progress-bar low" style="width: 10%"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                    
+                                <!-- List Item 3 -->
+                                <div class="p-3">
+                                    <!-- Desktop layout -->
+                                    <div class="d-none d-md-flex">
+                                        <div class="flex-shrink-0 me-3">
+                                            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=80" 
+                                                class="rounded book-cover" alt="Book cover">
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <div>
+                                                    <div class="d-flex mb-1">
+                                                        <h6 class="mb-0 me-3">Digital Minimalism</h6>
+                                                        <span class="badge bg-pink-light">
+                                                            New
+                                                        </span>
+                                                    </div>
+                                                    <small class="text-muted">Cal Newport</small>
+                                                </div>
+                                                <a href="#" class="btn btn-sm btn-outline-primary">Continue Reading</a>
+                                            </div>
+                                            <!-- Desktop metadata -->
+                                            <div class="d-flex align-items-center gap-4 text-muted small">
+                                                <span class="d-flex align-items-center">
+                                                    <i class="ti ti-star-filled text-warning me-1"></i>
+                                                    4.7 Rating
+                                                </span>
+                                                <span class="d-flex align-items-center">
+                                                    <i class="ti ti-file-text me-1"></i>
+                                                    EPUB
+                                                </span>
+                                                <span class="d-flex align-items-center">
+                                                    <i class="ti ti-calendar me-1"></i>
+                                                    Apr 23, 2025
+                                                </span>
+                                            </div>
+                                            <!-- Desktop progress -->
+                                            <div class="row align-items-center mt-3">
+                                                <div class="col-sm-6">
+                                                    <div class="text-muted small">
+                                                        <i class="ti ti-clock me-1"></i>
+                                                        Last read: 5 days ago
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-5 offset-sm-1">
+                                                    <small class="text-muted">40% Complete</small>
+                                                    <div class="progress">
+                                                        <div class="progress-bar middle" style="width: 40%"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Mobile layout -->
+                                    <div class="d-md-none">
+                                        <div class="d-flex align-items-start mb-2">
+                                            <div class="flex-shrink-0 me-3">
+                                                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=80" 
+                                                    class="rounded book-cover" alt="Book cover">
+                                            </div>
+                                            <div class="flex-grow-1 min-w-0">
+                                                <div class="d-flex mb-1">
+                                                    <h6 class="mb-0 me-3">Digital Minimalism</h6>
+                                                    <span class="badge bg-pink-light">
+                                                        New
+                                                    </span>
+                                                </div>
+                                                <small class="text-muted d-block">Cal Newport</small>
+                                                
+                                                <div class="d-flex align-items-center mt-2">
+                                                    <a href="#" class="btn btn-sm btn-outline-primary">Continue Reading</a>
+                                                    <button class="btn btn-link p-0 text-link small text-decoration-none ms-3" 
+                                                            onclick="toggleMobileExpand(this)">
+                                                        <i class="ti ti-chevron-down me-1"></i>More info
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Mobile expandable content -->
+                                        <div class="mobile-expandable">
+                                            <div class="pt-3 border-top">
+                                                <div class="d-flex flex-wrap gap-4 text-muted small mb-3">
+                                                    <span class="d-flex align-items-center">
+                                                        <i class="ti ti-star-filled text-warning me-1"></i>
+                                                        4.7 Rating
+                                                    </span>
+                                                    <span class="d-flex align-items-center">
+                                                        <i class="ti ti-file-text me-1"></i>
+                                                        EPUB
+                                                    </span>
+                                                    <span class="d-flex align-items-center">
+                                                        <i class="ti ti-calendar me-1"></i>
+                                                        Apr 23, 2025
+                                                    </span>
+                                                </div>
+                                                
+                                                <!-- Progress bar -->
+                                                <div class="row align-items-center">
+                                                    <div class="col-sm-6">
+                                                        <div class="text-muted small">
+                                                            <i class="ti ti-clock me-1"></i>
+                                                            Last read: 5 days ago
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-5 offset-sm-1 mt-2 mt-sm-0">
+                                                        <small class="text-muted">40% Complete</small>
+                                                        <div class="progress">
+                                                            <div class="progress-bar middle" style="width: 40%"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End List view -->
+
+                    <div>Empty page</div>
+                    <div class="text-center py-5">
+                        <img src="../assets/images/icons/books.png" class="mh-40" alt="Books icon">
+                        <h5 class="mt-4 mb-3">Nothing in your Library yet</h5>
+                        <p class="text-gray-dark fs-6 mb-4">Start by adding a book, article, or PDF — Pyri will help you turn reading into lasting knowledge.</p>
+                        <a href="#" id="add-new-item-btn" class="btn btn-primary btn-pyri">
+                            <i class="ti ti-plus me-2"></i>Add New Item
+                        </a>
+                    </div>
+                </div>
+                <!-- End tab-pane Library -->
+            
+                <!-- Add New Item Tab -->
+                <div class="tab-pane fade" id="adding-tab" role="tabpanel" aria-labelledby="adding-tab-nav">
+                    <div class="mt-5">
+
+                        <div class="text-center">
+                            <h3 class="mb-3">Every insight begins with a book.</h3>
+                            <p class="mb-5 fs-6">Add your own or discover free classics to start reading, thinking, and connecting.</p>
+                        </div>
+
+                        <div class="row mb-5 library-test">
+                            <!-- Bring your EPUBs - File Upload -->
+                            <div class="col-sm-4">
+                                <div class="card h-100 text-center position-relative overflow-hidden cursor-pointer">
+                                    <input type="file" id="epubUpload" class="position-absolute w-100 h-100 opacity-0 cursor-pointer" accept=".epub,.pdf" multiple>
+                                    <div class="card-body d-flex flex-column justify-content-center p-5">
+                                        <div class="mb-4">
+                                            <img src="../assets/images/icons/epub.png">
+                                        </div>
+                                        <h5 class="card-title fw-bold mb-2">Bring your EPUBs</h5>
+                                        <small class="text-muted mt-2">Click to upload files</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Import from Project Gutenberg - Browse Library -->
+                            <div class="col-sm-4">
+                                <div class="card h-100 text-center border-0 cursor-pointer" onclick="openGutenbergLibrary()">
+                                    <div class="card-body d-flex flex-column justify-content-center p-5">
+                                        <div class="mb-4">
+                                            <img src="../assets/images/gutenberg-logo.jpg">
+                                        </div>
+                                        <h5 class="card-title fw-bold mb-2">Import from Project Gutenberg</h5>
+                                        <small class="text-muted mt-2">Browse free books</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tell the admin which book you need - Send Email -->
+                            <div class="col-sm-4">
+                                <div class="card h-100 text-center border-0 cursor-pointer" onclick="sendBookRequest()">
+                                <div class="card-body d-flex flex-column justify-content-center p-5">
+                                    <div class="mb-4">
+                                        <img src="../assets/images/icons/chat.png">
+                                    </div>
+                                    <h5 class="card-title fw-bold mb-2">Tell the admin which book you need</h5>
+                                    <small class="text-muted mt-2">Send book request</small>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- End Favorites Tab -->
+            </div> <!-- End Tab Content -->
+        </div>
+        <!-- End container-xxl -->
+    </div>
+</div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/custom.js"></script>
+
+  <script src="../assets/js/library-carousel.js"></script>
+
+  <script>
+    // Book Request Email
+    function sendBookRequest() {
+        const subject = encodeURIComponent('Book Request');
+        const body = encodeURIComponent('Hi,\n\nI would like to request the following book for the Pyri library:\n\nBook title: \nAuthor: \nISBN (if available): \n\nThank you!');
+        
+        window.location.href = `mailto:admin@pyri.com?subject=${subject}&body=${body}`;
+    }
+
+    document.getElementById('add-new-item-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        var tabTrigger = document.querySelector('a[href="#adding-tab"]');
+        if (tabTrigger) {
+            var tab = new bootstrap.Tab(tabTrigger);
+            tab.show();
+        }
+    });
+  </script>
+</body>
+</html>

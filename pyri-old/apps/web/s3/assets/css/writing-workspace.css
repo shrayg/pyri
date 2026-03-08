@@ -1,0 +1,1727 @@
+/**
+ * Writing Workspace Specific Styles
+ * Styling for the writing workspace that matches the static-model design
+ */
+
+/* Z-Index Stacking Order (Logical Scale 1-100) 
+ * ============================================
+ * 1-10:   Base elements (content, panels, toolbars)
+ * 11-20:  Navigation elements, dropdowns
+ * 21-30:  Floating elements (tooltips, popovers)  
+ * 31-40:  Overlays, selection toolbar
+ * 41-50:  Sidebar toggles, navigation overlays
+ * 51-60:  Modals and modal backdrops
+ * 61-70:  Critical UI elements (notifications)
+ * 71-80:  Loading overlays, progress indicators
+ * 81-90:  Debug/development overlays
+ * 91-100: Emergency/admin overlays
+ */
+
+:root {
+    --pyri-primary: #3b82f6;
+    --pyri-gray-light: #e5e7eb;
+    --pyri-bg-gray-light: #f3f4f6;
+    --pyri-gray-dark: #374151;
+    --pyri-text-secondary: #475569;
+    --pyri-bg-hover: #f8f9fa;
+}
+
+.writing-workspace {
+    font-family: "Inter", sans-serif;
+}
+
+/* Outline Heading Highlight Effect */
+.note-editable .outline-highlight {
+    background-color: rgba(59, 130, 246, 0.2);
+    transition: background-color 0.5s ease-in-out;
+    animation: highlightPulse 2s ease-in-out;
+}
+
+@keyframes highlightPulse {
+    0% {
+        background-color: rgba(59, 130, 246, 0.4);
+    }
+
+    50% {
+        background-color: rgba(59, 130, 246, 0.2);
+    }
+
+    100% {
+        background-color: transparent;
+    }
+}
+
+/* Main Toolbar Styling */
+.write-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: white;
+    margin: 24px 24px 0 24px;
+    /* Top margin to clear app-header */
+    border-radius: 8px 8px 0 0;
+    /* Round only top corners */
+    min-height: 50px;
+    border: 1px solid #e5e7eb;
+    border-bottom: none;
+    /* Remove bottom border for seamless connection */
+    flex-wrap: nowrap;
+    /* Prevent wrapping */
+}
+
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    /* Take available space but don't expand beyond content */
+    min-width: 0;
+    /* Allow shrinking */
+}
+
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    /* Don't shrink, maintain button sizes */
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: #6c757d;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #dc3545;
+}
+
+.doc-title-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Document Title Container */
+.doc-title-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    max-width: 300px;
+    /* Limit title width to prevent taking all space */
+    flex-shrink: 1;
+    /* Allow shrinking if needed */
+}
+
+.doc-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    min-width: 120px;
+}
+
+.doc-title:hover {
+    background-color: #f3f4f6;
+}
+
+.doc-title-input {
+    font-size: 16px;
+    font-weight: 600;
+    color: #374151;
+    background: white;
+    border: 2px solid #3b82f6;
+    border-radius: 4px;
+    padding: 4px 8px;
+    outline: none;
+    min-width: 120px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 15;
+    /* Navigation elements level */
+}
+
+.doc-title-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.dropdown-btn {
+    background: none;
+    border: none;
+    color: #6c757d;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: color 0.2s;
+}
+
+.dropdown-btn:hover {
+    color: #374151;
+}
+
+.toolbar-icon-btn {
+    background: none;
+    border: none;
+    color: #6c757d;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    font-size: 14px;
+}
+
+.toolbar-icon-btn:hover {
+    color: #374151;
+    background: #f3f4f6;
+}
+
+.toolbar-icon-btn.danger:hover {
+    color: #dc3545;
+    background: #fef2f2;
+}
+
+/* Editor Wrapper Styling */
+.editor-wrapper {
+    margin: 0 24px 24px 24px;
+    /* No top margin for seamless connection, bottom margin for spacing */
+    background: white;
+    border-radius: 0 0 8px 8px;
+    /* Round only bottom corners */
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+    border-top: none;
+    overflow: hidden;
+    max-width: none !important;
+    /* Remove any width constraints */
+    width: calc(100% - 48px) !important;
+    /* Full width minus margins */
+    min-width: 0 !important;
+    height: calc(100vh - 160px);
+    /* Fill remaining height minus toolbar and margins */
+    display: flex;
+    flex-direction: column;
+}
+
+.editor-wrapper .note-toolbar.card-header {
+    display: none !important;
+}
+
+/* Editor Content Styling */
+.editor-content {
+    min-height: 500px;
+    max-width: 750px;
+    /* Center with reasonable width for reading */
+    margin: 0 auto;
+    line-height: 1.7;
+    padding: 40px;
+    border: none;
+    transition: border-color 0.2s;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    /* For placeholder positioning */
+}
+
+.editor-content:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
+.editor-content .mw-680 {
+    max-width: 900px;
+    /* Increase from 680px to 900px for better readability */
+    margin: auto;
+}
+
+.editor-content h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #111827;
+}
+
+.editor-content h2 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    margin-top: 32px;
+    color: #111827;
+}
+
+.editor-content h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-top: 32px;
+    margin-bottom: 16px;
+    color: #111827;
+}
+
+.editor-content p {
+    margin-bottom: 20px;
+    color: #374151;
+    font-size: 16px;
+}
+
+.editor-content ul,
+.editor-content ol {
+    margin-bottom: 20px;
+    padding-left: 24px;
+}
+
+.editor-content li {
+    margin-bottom: 8px;
+    color: #374151;
+}
+
+.editor-content strong {
+    font-weight: 600;
+    color: #111827;
+}
+
+.editor-content em {
+    font-style: italic;
+}
+
+/* Summernote Integration */
+.summernote-container {
+    border: none;
+    border-radius: 0;
+}
+
+.summernote-container .note-editor {
+    border: none;
+    box-shadow: none;
+}
+
+.summernote-container .note-toolbar {
+    background: #f8f9fa;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 12px 20px;
+    border-radius: 0;
+}
+
+.summernote-container .note-editable {
+    height: 100%;
+    /* Fill the container height */
+    padding: 40px;
+    line-height: 1.7;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #374151;
+    max-width: none;
+    /* Remove any width constraints */
+    width: 100%;
+    /* Use full available width */
+    box-sizing: border-box;
+}
+
+.summernote-container .note-editable:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+/* Force Summernote editor to use full width and height - override any restrictive CSS */
+.note-editable {
+    width: 100% !important;
+    max-width: 775px;
+    margin: 30px auto 0 auto;
+    min-width: 0 !important;
+    flex: 1 !important;
+    /* Fill remaining height */
+    overflow-y: auto !important;
+    /* Allow scrolling within editor */
+}
+
+/* Position Summernote placeholder to match note-editable positioning */
+.note-placeholder {
+    display: block;
+    position: absolute;
+    top: 70px;
+    /* 30px margin + 40px padding */
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 695px;
+    /* 775px - 80px (40px left + 40px right padding) */
+    width: calc(100% - 80px);
+    color: #9ca3af;
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Ensure the note editor container uses full width and height */
+.note-editor {
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* Override any content width restrictions */
+.note-editable p,
+.note-editable div,
+.note-editable * {
+    max-width: none !important;
+}
+
+/* Remove the mw-680 constraint that's limiting editor width */
+.editor-content .mw-680,
+.note-editable .mw-680 {
+    max-width: none !important;
+    width: 100% !important;
+}
+
+/* Override any margin auto centering that constrains width */
+.note-editable .mw-680 {
+    margin: 0 !important;
+}
+
+/* Google Docs Style Outline */
+.outline-item {
+    padding: 4px 8px;
+    margin: 1px 0;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #3c4043;
+    transition: background-color 0.2s ease;
+}
+
+.outline-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Heading level styles - Google Docs hierarchy */
+.outline-level-1 .outline-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: #202124;
+}
+
+.outline-level-2 .outline-title {
+    font-size: 15px;
+    font-weight: 400;
+    color: #3c4043;
+}
+
+.outline-level-3 .outline-title {
+    font-size: 14px;
+    font-weight: 400;
+    color: #5f6368;
+}
+
+.outline-level-4 .outline-title,
+.outline-level-5 .outline-title,
+.outline-level-6 .outline-title {
+    font-size: 13px;
+    font-weight: 400;
+    color: #5f6368;
+}
+
+.outline-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+/* Aggressive width fixes for Summernote's internal structure */
+.summernote-container,
+.summernote-container * {
+    box-sizing: border-box !important;
+}
+
+.summernote-container .note-editable {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+}
+
+/* Force center pane to use all available space */
+.center-pane {
+    width: 100% !important;
+    max-width: none !important;
+    flex: 1 !important;
+}
+
+/* Remove any flexbox constraints on editor wrapper */
+.editor-wrapper {
+    flex: 1 !important;
+    width: calc(100% - 48px) !important;
+    max-width: none !important;
+}
+
+/* Writing Workspace Layout Overrides */
+
+/* Sidebar toggle button positioning - always positioned outside left pane */
+body.bg-light.reading-page.writing-workspace #sidebar-toggle {
+    position: fixed;
+    left: 16px;
+    z-index: 45;
+    /* Sidebar toggles level */
+    margin: 0;
+}
+
+/* When left pane is visible, position button at left edge of left pane */
+body.bg-light.reading-page.writing-workspace:not(.left-pane-collapsed) #sidebar-toggle {
+    left: 270px;
+    /* At right edge of left pane (300px - 30px margin) */
+    transform: translateX(-50%);
+}
+
+/* When left pane is collapsed, position at far left */
+body.bg-light.reading-page.writing-workspace.left-pane-collapsed #sidebar-toggle {
+    left: 16px;
+    transform: none;
+}
+
+.writing-workspace .app-header {
+    align-items: center;
+}
+
+.writing-workspace.left-pane-collapsed .app-header {
+    left: 0;
+    width: 100% !important;
+}
+
+/* Center pane layout adjustments based on panel states */
+
+/* Default center pane - both panes collapsed */
+.writing-workspace .center-pane {
+    margin-left: 300px;
+    /* Left pane width */
+    margin-right: 0;
+    transition: margin-left 0.3s ease, margin-right 0.3s ease;
+}
+
+/* When left pane is collapsed */
+.writing-workspace .left-pane.collapsed~.center-pane {
+    margin-left: 0;
+}
+
+/* When right pane is open (not collapsed) */
+.writing-workspace .center-pane.with-right-pane {
+    margin-right: 380px;
+    /* Right pane width */
+}
+
+/* When both panes are open */
+.writing-workspace .center-pane.with-left-pane.with-right-pane {
+    margin-left: 300px;
+    margin-right: 380px;
+}
+
+/* When left pane collapsed but right pane open */
+.writing-workspace .left-pane.collapsed~.center-pane.with-right-pane {
+    margin-left: 0;
+    margin-right: 380px;
+}
+
+/* Fix right toggle button positioning and styling */
+/* Default positioning when right pane is closed */
+body.bg-light.reading-page.writing-workspace .external-sidebar-toggle.right.writing-workspace-right-toggle {
+    left: auto;
+}
+
+/* When right pane is open, position button outside right pane */
+body.bg-light.reading-page.writing-workspace.right-pane-open .external-sidebar-toggle.right.writing-workspace-right-toggle {
+    /*right: 396px !important;*/
+    /* Right pane width (380px) + margin (16px) */
+}
+
+/* Match static model button styling */
+body.bg-light.reading-page.writing-workspace .external-sidebar-toggle.right.writing-workspace-right-toggle button {
+    border: none;
+    padding: 0.25rem;
+    background: transparent;
+    color: #6c757d;
+    /* Bootstrap text-secondary */
+}
+
+/* Match static model icon size - larger than left button but proportional */
+body.bg-light.reading-page.writing-workspace .external-sidebar-toggle.right.writing-workspace-right-toggle button i {
+    font-size: 1.5rem;
+}
+
+/* Fix single tab in right pane to not take full width like in static model */
+.right-pane .pane-tabs .pane-tab:only-child {
+    flex: none;
+    width: auto;
+}
+
+/* Left Pane Tab Styling */
+.writing-workspace .pane-tabs {
+    display: flex;
+}
+
+.writing-workspace .pane-tab {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    border-bottom: 1px solid var(--pyri-gray-light);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.2s;
+    background: transparent;
+}
+
+.writing-workspace .pane-tab:hover {
+    color: #374151;
+    background: #f9fafb;
+}
+
+.writing-workspace .pane-tab.active {
+    color: var(--pyri-primary);
+    border-bottom-color: var(--pyri-primary);
+    background: transparent;
+}
+
+/* Tab Content Styling */
+.writing-workspace .tab-content {
+    display: none;
+    overflow-y: auto;
+}
+
+.writing-workspace .tab-content.active {
+    display: block;
+}
+
+.writing-workspace .write-tab-header {
+    margin-bottom: 16px;
+    padding: 0 4px;
+}
+
+.writing-workspace .write-section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+/* Left Pane Outline Styling */
+.writing-workspace .outline-item {
+    padding: 12px;
+    border-left: 2px solid var(--pyri-gray-light);
+    margin-bottom: 12px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+/* Heading level indentation - H1: 8px, H2: 20px, H3: 32px, etc. */
+.writing-workspace .outline-level-1 {
+    padding-left: 8px;
+}
+
+.writing-workspace .outline-level-2 {
+    padding-left: 20px;
+}
+
+.writing-workspace .outline-level-3 {
+    padding-left: 32px;
+}
+
+.writing-workspace .outline-level-4 {
+    padding-left: 44px;
+}
+
+.writing-workspace .outline-level-5 {
+    padding-left: 56px;
+}
+
+.writing-workspace .outline-level-6 {
+    padding-left: 68px;
+}
+
+.writing-workspace .outline-item:hover {
+    background-color: var(--pyri-bg-hover);
+    border-left-color: var(--pyri-primary);
+}
+
+.writing-workspace .outline-item.active {
+    border-left-color: var(--pyri-primary);
+}
+
+.writing-workspace .outline-item.active .outline-title {
+    color: var(--pyri-primary);
+}
+
+.writing-workspace .outline-title {
+    font-size: 14px;
+    color: var(--pyri-text-secondary);
+}
+
+/* Add Section Button Styling */
+.writing-workspace .add-section-btn {
+    display: flex;
+    align-items: center;
+    color: var(--pyri-primary);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 16px;
+    margin-top: 8px;
+    transition: color 0.2s;
+}
+
+.writing-workspace .add-section-btn:hover {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+/* Modal backdrop styling */
+.modal-backdrop {
+    z-index: 54 !important;
+    /* Ensure Bootstrap modal backdrop has correct z-index */
+    background-color: rgba(15, 23, 42, 0.6);
+}
+
+/* Selection Toolbar Z-Index Override */
+#pyri-selection-toolbar {
+    z-index: 35 !important;
+    /* Overlays level - override the 9999 value */
+}
+
+/* Z-Index Fixes for Remaining High Elements */
+
+/* Left Pane Z-Index Override - prevent appearing over modals */
+.left-pane {
+    z-index: 10 !important;
+    /* Base elements level - override high values from reading-interface.css */
+}
+
+/* Write Toolbar Z-Index Override - prevent appearing over modals */
+.write-toolbar {
+    z-index: 8 !important;
+    /* Base elements level - below navigation */
+}
+
+/* Summernote Dropdown Elements - Fix dropdown buttons and menus */
+.note-btn.dropdown-toggle,
+.note-dropdown-menu,
+.note-dropdown-item,
+.dropdown-menu.show {
+    z-index: 18 !important;
+    /* Navigation elements level - below overlays but above base content */
+}
+
+/* Bootstrap Select2 and Dropdown overrides for Summernote */
+.select2-container--bootstrap .select2-dropdown,
+.select2-dropdown,
+.dropdown-menu {
+    z-index: 17 !important;
+    /* Navigation elements level */
+}
+
+/* Summernote toolbar and editor container */
+.note-toolbar,
+.note-editor .note-toolbar {
+    z-index: 12 !important;
+    /* Navigation elements level */
+}
+
+/* Summernote floating elements like color picker, link dialog */
+.note-popover,
+.note-dialog,
+.note-air-popover {
+    z-index: 25 !important;
+    /* Floating elements level */
+}
+
+/* Summernote Icon Fixes - Replace missing font icons with Bootstrap Icons */
+.note-icon-magic:before {
+    content: "\f4a2";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* magic wand -> emoji-sunglasses */
+.note-icon-bold:before {
+    content: "\f22b";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* type-bold */
+.note-icon-italic:before {
+    content: "\f22d";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* type-italic */
+.note-icon-underline:before {
+    content: "\f22e";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* type-underline */
+.note-icon-eraser:before {
+    content: "\f4a6";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* eraser-fill */
+.note-icon-font:before {
+    content: "\f22a";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* fonts */
+.note-icon-align-left:before {
+    content: "\f21e";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* text-left */
+.note-icon-align-center:before {
+    content: "\f21c";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* text-center */
+.note-icon-align-right:before {
+    content: "\f21f";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* text-right */
+.note-icon-align-justify:before {
+    content: "\f223";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* justify */
+.note-icon-orderedlist:before {
+    content: "\f22c";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* list-ol */
+.note-icon-unorderedlist:before {
+    content: "\f229";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* list-ul */
+.note-icon-align-indent:before {
+    content: "\f220";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* text-indent-left */
+.note-icon-align-outdent:before {
+    content: "\f221";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* text-indent-right */
+.note-icon-link:before {
+    content: "\f470";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* link-45deg */
+.note-icon-picture:before {
+    content: "\f200";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* image */
+.note-icon-video:before {
+    content: "\f62e";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* camera-video */
+.note-icon-table:before {
+    content: "\f4fc";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* table */
+.note-icon-undo:before {
+    content: "\f152";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* arrow-counterclockwise */
+.note-icon-redo:before {
+    content: "\f14f";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* arrow-clockwise */
+.note-icon-strikethrough:before {
+    content: "\f22f";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* type-strikethrough */
+.note-icon-subscript:before {
+    content: "\f4fd";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* subscript */
+.note-icon-superscript:before {
+    content: "\f4fe";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* superscript */
+.note-icon-code:before {
+    content: "\f2e7";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* code-slash */
+.note-icon-close:before {
+    content: "\f62a";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* x-lg */
+.note-icon-caret:before {
+    content: "\f148";
+    font-family: 'bootstrap-icons' !important;
+}
+
+/* caret-down-fill */
+
+/* Summernote toolbar styling to match static model selection buttons */
+.note-toolbar {
+    background: white !important;
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+    padding: 8px 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    margin: 16px 20px 0 20px !important;
+}
+
+/* Style individual toolbar buttons to match selection-btn from static model */
+.note-btn-group {
+    margin: 0 !important;
+    display: flex !important;
+    gap: 4px !important;
+}
+
+.note-btn-group .note-btn {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #374151 !important;
+    transition: all 0.2s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    min-height: 32px !important;
+}
+
+.note-btn-group .note-btn:hover {
+    background: #f3f4f6 !important;
+    color: #1f2937 !important;
+}
+
+.note-btn-group .note-btn.active {
+    background: #3b82f6 !important;
+    color: white !important;
+}
+
+/* Replace icon-based buttons with text-based ones like in static model */
+.note-btn-group .note-btn .note-icon-bold:before {
+    content: "B" !important;
+    font-family: inherit !important;
+    font-weight: bold !important;
+    font-size: 16px !important;
+}
+
+.note-btn-group .note-btn .note-icon-italic:before {
+    content: "I" !important;
+    font-family: inherit !important;
+    font-style: italic !important;
+    font-size: 16px !important;
+}
+
+.note-btn-group .note-btn .note-icon-underline:before {
+    content: "U" !important;
+    font-family: inherit !important;
+    text-decoration: underline !important;
+    font-size: 16px !important;
+}
+
+.note-btn-group .note-btn .note-icon-font:before,
+.note-btn-group .note-btn[data-original-title*="Font"]:before {
+    content: "Aa" !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+}
+
+/* Dropdown buttons styling */
+.note-btn-group .dropdown-toggle .note-icon-caret:before {
+    content: "▼" !important;
+    font-family: inherit !important;
+    font-size: 10px !important;
+    margin-left: 4px !important;
+}
+
+/* Custom "Ask Pyri" button styling to match static model */
+.custom-ask-pyri-btn {
+    background: #3b82f6 !important;
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 6px 12px !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    margin-right: 4px !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    transition: all 0.2s ease !important;
+}
+
+.custom-ask-pyri-btn:hover {
+    background: #2563eb !important;
+}
+
+/* Make the yellow "Aa" button look like the static model */
+.note-btn-group .note-btn[data-original-title*="Font Family"] {
+    background: #fbbf24 !important;
+    color: #92400e !important;
+    font-weight: 600 !important;
+}
+
+.note-btn-group .note-btn[data-original-title*="Font Family"]:hover {
+    background: #f59e0b !important;
+}
+
+/* Hide or simplify complex buttons to match the clean static model design */
+.note-color-all,
+.note-para,
+.note-insert {
+    display: flex !important;
+    gap: 2px !important;
+}
+
+/* Hide ALL Summernote elements except Bold and Italic - nuclear approach */
+.note-toolbar .note-btn-group {
+    display: none !important;
+}
+
+/* Show only the font group with bold and italic, and font size control */
+.note-toolbar .note-btn-group.note-font,
+.note-toolbar .note-btn-group.font-size-control {
+    display: flex !important;
+}
+
+/* Within the font group, hide everything except Bold and Italic */
+.note-font .note-btn {
+    display: none !important;
+}
+
+.note-font .note-btn-bold,
+.note-font .note-btn-italic {
+    display: flex !important;
+}
+
+/* Hide dropdown menus and other complex elements */
+.note-dropdown-menu,
+.note-color-all,
+.note-fontname,
+.note-style,
+.note-color,
+.note-para,
+.note-insert,
+.note-table,
+.note-view {
+    display: none !important;
+}
+
+/* Hide the Ask Pyri button since user requested its removal */
+.custom-ask-pyri-btn {
+    display: none !important;
+}
+
+/* Font size control styling - match reading-interface.html design */
+.font-size-control {
+    display: flex !important;
+    align-items: center !important;
+    margin-left: 8px !important;
+    padding: 0 8px !important;
+}
+
+.text-style-btn-group {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+.text-style-btn {
+    width: 24px !important;
+    height: 24px !important;
+    padding: 0 !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 4px !important;
+    background: white !important;
+    color: #6b7280 !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.2s ease !important;
+}
+
+.text-style-btn:hover {
+    background: #f3f4f6 !important;
+    border-color: #9ca3af !important;
+    color: #374151 !important;
+}
+
+#font-size-display {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #6b7280 !important;
+    min-width: 32px !important;
+    text-align: center !important;
+}
+
+/* Ensure toolbar doesn't wrap */
+.note-toolbar .note-btn-group {
+    flex-wrap: nowrap !important;
+}
+
+/* Simplify remaining visible buttons */
+.note-btn-group .note-btn[data-original-title*="Recent Color"] {
+    background: #ef4444 !important;
+    color: white !important;
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+}
+
+.note-btn-group .note-btn[data-original-title*="Recent Color"]:before {
+    content: "●" !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+}
+
+/* Hide Summernote resize bar completely */
+.note-statusbar,
+.note-resizebar {
+    display: none !important;
+}
+
+/* App Header Z-Index Override - prevent appearing over modals */
+.app-header {
+    z-index: 5 !important;
+    /* Base elements level - below everything else */
+}
+
+/* Mobile Responsiveness for Toolbar */
+@media (max-width: 768px) {
+    .write-toolbar {
+        margin: 0 16px;
+        padding: 8px 16px;
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .editor-wrapper {
+        margin: 16px;
+    }
+
+    .editor-content {
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .editor-content {
+        padding: 20px 16px;
+    }
+
+    .editor-content h1 {
+        font-size: 28px;
+    }
+
+    .editor-content h2 {
+        font-size: 24px;
+    }
+
+    .editor-content h3 {
+        font-size: 20px;
+    }
+}
+
+/* ========================================
+   CHATGPT CANVAS LAYOUT STYLES
+   ======================================== */
+
+/* Canvas container - full viewport */
+.canvas-container {
+    min-height: 100vh;
+    width: 100%;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Main writing area - centered like ChatGPT Canvas */
+.canvas-writing-area {
+    width: 100%;
+    max-width: 800px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    min-height: 600px;
+}
+
+/* Editor wrapper within canvas */
+.canvas-writing-area .editor-wrapper {
+    margin: 0;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+}
+
+/* Editor content within canvas */
+.canvas-writing-area .editor-content {
+    min-height: 600px;
+    padding: 60px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #1f2937;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+/* Placeholder styling for canvas editor */
+.canvas-writing-area .editor-content:empty::before {
+    content: "Write something...";
+    color: #9ca3af;
+    font-style: italic;
+    pointer-events: none;
+    position: absolute;
+}
+
+.canvas-writing-area .editor-content[contenteditable]:empty::before {
+    content: "Write something...";
+    color: #9ca3af;
+    font-style: italic;
+    pointer-events: none;
+}
+
+/* Focus state for canvas editor */
+.canvas-writing-area .editor-content:focus {
+    outline: none;
+}
+
+/* Responsive canvas layout */
+@media (max-width: 768px) {
+    .canvas-container {
+        padding: 10px;
+    }
+
+    .canvas-writing-area {
+        max-width: 100%;
+        border-radius: 8px;
+    }
+
+    .canvas-writing-area .editor-content {
+        padding: 30px 20px;
+        min-height: 400px;
+    }
+}
+
+/* ========================================
+   SELECTION TOOLBAR STYLES
+   ======================================== */
+
+/* Selection Toolbar Container */
+.selection-toolbar {
+    position: absolute;
+    z-index: 35;
+    /* Floating elements level */
+    display: none;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    max-width: 90vw;
+}
+
+/* Default buttons container - horizontal layout */
+.selection-toolbar .default-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.selection-toolbar.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Selection Toolbar Buttons */
+.selection-toolbar .selection-btn {
+    background: var(--pyri-gray-light);
+    border: none !important;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--pyri-gray-dark);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    gap: 4px;
+    outline: none;
+    box-shadow: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+}
+
+.selection-toolbar .selection-btn:hover {
+    background: #e5e7eb !important;
+    color: #111827 !important;
+}
+
+.selection-toolbar .selection-btn.primary {
+    background: var(--pyri-primary) !important;
+    color: white !important;
+    width: auto;
+    border-radius: 20px;
+}
+
+.selection-toolbar .selection-btn.primary:hover {
+    background: #2563eb !important;
+}
+
+/* Pyri logo image in Ask Pyri button */
+.selection-toolbar .selection-btn.primary img {
+    width: 14px;
+    height: 14px;
+}
+
+/* Ask Pyri Input Container */
+.ask-pyri-input-container {
+    display: flex;
+    align-items: center;
+}
+
+.ask-pyri-input-wrapper {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+.ask-pyri-input {
+    border: none;
+    outline: none;
+    padding: 6px 8px;
+    font-size: 13px;
+    width: 200px;
+    background: transparent;
+}
+
+.ask-pyri-input::placeholder {
+    color: #9ca3af;
+}
+
+.ask-pyri-send-btn,
+.ask-pyri-cancel-btn {
+    border: none;
+    padding: 6px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.ask-pyri-send-btn {
+    background: var(--pyri-primary);
+    color: white;
+}
+
+.ask-pyri-send-btn:hover:not(:disabled) {
+    background: #2563eb;
+}
+
+.ask-pyri-send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.ask-pyri-cancel-btn {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+.ask-pyri-cancel-btn:hover {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+/* Text Style Menu Container */
+.text-style-menu-container {
+    display: flex;
+    align-items: center;
+}
+
+.text-style-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: white;
+    padding: 4px;
+    border-radius: 8px;
+    min-width: 140px;
+}
+
+.text-style-menu .style-option {
+    background: transparent;
+    border: none;
+    padding: 6px 10px;
+    text-align: left;
+    font-size: 13px;
+    color: #374151;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.text-style-menu .style-option:hover {
+    background: #f3f4f6;
+    color: #111827;
+}
+
+/* Style previews for different text styles */
+.text-style-menu .style-option[data-style="h1"] {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.text-style-menu .style-option[data-style="h2"] {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.text-style-menu .style-option[data-style="h3"] {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.text-style-menu .style-option[data-style="h4"] {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.text-style-menu .style-option[data-style="h5"] {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.text-style-menu .style-option[data-style="h6"] {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.text-style-menu .style-option[data-style="pre"] {
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 12px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+}
+
+.text-style-menu .style-option[data-style="blockquote"] {
+    font-style: italic;
+    border-left: 3px solid #e5e7eb;
+    padding-left: 12px;
+    margin-left: 4px;
+}
+
+/* Responsive Selection Toolbar */
+@media (max-width: 768px) {
+    .selection-toolbar {
+        max-width: calc(100vw - 20px);
+    }
+
+    .ask-pyri-input {
+        width: 150px;
+    }
+
+    .selection-btn {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    .text-style-menu {
+        min-width: 120px;
+    }
+}
+
+/* ========================================
+   EDITOR PLACEHOLDER STYLES
+   ======================================== */
+
+/* Placeholder for empty editor */
+.editor-content:empty::before {
+    content: "Write something...";
+    color: #9ca3af;
+    font-style: italic;
+    pointer-events: none;
+    position: absolute;
+}
+
+/* Ensure placeholder shows when contenteditable is empty */
+.editor-content[contenteditable]:empty::before {
+    content: "Write something...";
+    color: #9ca3af;
+    font-style: italic;
+}
+
+/* Center the writing area */
+.editor-content .mw-680 {
+    max-width: 680px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.note-editor {
+    border: none !important;
+}
+
+/* ========================================
+   VERSION HISTORY MODAL STYLES
+   ======================================== */
+
+/* Version History Modal Styles */
+.version-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.version-item {
+    display: block;
+    padding: 12px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.version-item:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    text-decoration: none;
+    color: inherit;
+}
+
+.version-item.active {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: white;
+}
+
+.version-item.active:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.version-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+}
+
+.version-number {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.version-date {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+.version-info {
+    font-size: 0.8rem;
+    opacity: 0.9;
+    display: flex;
+    gap: 12px;
+}
+
+.version-comment {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-top: 4px;
+    font-style: italic;
+}
+
+.version-type-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.version-type-auto {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.version-type-manual {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.version-type-milestone {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.version-type-pre_operation {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+.version-preview {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    background: #f8fafc;
+}
+
+.version-preview-content {
+    background: white;
+    padding: 20px;
+    border-radius: 4px;
+    min-height: 200px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.version-preview-header {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+.version-preview-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.version-preview-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f4f6;
+    border-top: 2px solid #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   EDITOR CONTENT BLOCKQUOTE AND PRE STYLES
+   ======================================== */
+
+/* Actual blockquote and pre styles in editor content */
+.note-editable blockquote {
+    margin: 16px 0;
+    padding: 12px 20px;
+    border-left: 4px solid #3b82f6;
+    background: #f8fafc;
+    font-style: italic;
+    color: #374151;
+    border-radius: 0 8px 8px 0;
+}
+
+.note-editable pre {
+    margin: 16px 0;
+    padding: 16px;
+    background: #1f2937;
+    color: #f9fafb;
+    border-radius: 8px;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-x: auto;
+    border: 1px solid #374151;
+}

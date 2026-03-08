@@ -1,0 +1,652 @@
+#!/usr/bin/env node
+
+const { JSDOM } = require('jsdom');
+
+/**
+ * Character position calculator using TreeWalker identical to NotesManager.js frontend
+ * This ensures identical text positioning between frontend and backend for highlight matching
+ */
+
+/**
+ * Get text content by character positions - exact copy of NotesManager.getTextContentByPosition
+ */
+function getTextContentByPosition(containerNode, startPos, endPos, document) {
+    const walker = document.createTreeWalker(
+        containerNode,
+        document.defaultView.NodeFilter.SHOW_TEXT,
+        null,
+        false
+    );
+
+    let currentPos = 0;
+    let result = '';
+    let node;
+
+    while (node = walker.nextNode()) {
+        const nodeLength = node.textContent.length;
+        const nodeStart = currentPos;
+        const nodeEnd = currentPos + nodeLength;
+
+        // If this node intersects with our target range
+        if (nodeStart < endPos && nodeEnd > startPos) {
+            const textStart = Math.max(0, startPos - nodeStart);
+            const textEnd = Math.min(nodeLength, endPos - nodeStart);
+            result += node.textContent.substring(textStart, textEnd);
+        }
+
+        currentPos += nodeLength;
+
+        // If we've passed the end position, we're done
+        if (currentPos >= endPos) {
+            break;
+        }
+    }
+
+    return result;
+}
+
+/**
+ * Create range from character positions - exact copy of NotesManager.createRangeFromCharacterPositions
+ */
+function createRangeFromCharacterPositions(containerNode, startPos, endPos, document) {
+    const walker = document.createTreeWalker(
+        containerNode,
+        document.defaultView.NodeFilter.SHOW_TEXT,
+        null,
+        false
+    );
+
+    let currentPos = 0;
+    let startNode = null, endNode = null;
+    let startOffset = 0, endOffset = 0;
+
+    let node;
+    while (node = walker.nextNode()) {
+        const nodeLength = node.textContent.length;
+
+        // Find start position
+        if (!startNode && currentPos + nodeLength > startPos) {
+            startNode = node;
+            startOffset = startPos - currentPos;
+        }
+
+        // Find end position
+        if (!endNode && currentPos + nodeLength >= endPos) {
+            endNode = node;
+            endOffset = endPos - currentPos;
+            break;
+        }
+
+        currentPos += nodeLength;
+    }
+
+    if (!startNode || !endNode) {
+        return null;
+    }
+
+    const range = document.createRange();
+    range.setStart(startNode, startOffset);
+    range.setEnd(endNode, endOffset);
+    return range;
+}
+
+/**
+ * Get selection character positions - exact copy of NotesManager.getSelectionCharacterPositions
+ */
+function getSelectionCharacterPositions(range, container, document) {
+    const walker = document.createTreeWalker(
+        container,
+        document.defaultView.NodeFilter.SHOW_TEXT,
+        null,
+        false
+    );
+
+    let currentPosition = 0;
+    let startPos = 0;
+    let endPos = 0;
+
+    let textNode;
+    while (textNode = walker.nextNode()) {
+        if (textNode === range.startContainer) {
+            startPos = currentPosition + range.startOffset;
+        }
+        
+        if (textNode === range.endContainer) {
+            endPos = currentPosition + range.endOffset;
+            break;
+        }
+
+        currentPosition += textNode.textContent.length;
+    }
+
+    return { startPos, endPos };
+}
+
+/**
+ * Extract full text using TreeWalker (same as NotesManager pattern)
+ */
+function extractFullTextContent(containerNode, document) {
+    const walker = document.createTreeWalker(
+        containerNode,
+        document.defaultView.NodeFilter.SHOW_TEXT,
+        null,
+        false
+    );
+
+    let fullText = '';
+    let node;
+    
+    while (node = walker.nextNode()) {
+        fullText += node.textContent;
+    }
+    
+    return fullText;
+}
+
+/**
+ * Calculate similarity between two strings using Levenshtein distance
+ */
+function calculateLevenshteinSimilarity(str1, str2) {
+    str1 = str1.toLowerCase();
+    str2 = str2.toLowerCase();
+    
+    // Performance protection: skip very long strings
+    if (str1.length > 500 || str2.length > 500) {
+        return 0;
+    }
+    
+    // Use Levenshtein distance for strings up to 100 chars
+    if (str1.length <= 100 && str2.length <= 100) {
+        const distance = levenshteinDistance(str1, str2);
+        const maxLen = Math.max(str1.length, str2.length);
+        if (maxLen === 0) return 1;
+        return 1 - (distance / maxLen);
+    }
+    
+    // For longer strings, use word-based similarity
+    return wordBasedSimilarity(str1, str2);
+}
+
+/**
+ * Calculate Levenshtein distance between two strings
+ */
+function levenshteinDistance(str1, str2) {
+    const matrix = [];
+    
+    // Create matrix
+    for (let i = 0; i <= str2.length; i++) {
+        matrix[i] = [i];
+    }
+    for (let j = 0; j <= str1.length; j++) {
+        matrix[0][j] = j;
+    }
+    
+    // Fill matrix
+    for (let i = 1; i <= str2.length; i++) {
+        for (let j = 1; j <= str1.length; j++) {
+            if (str2.charAt(i - 1) === str1.charAt(j - 1)) {
+                matrix[i][j] = matrix[i - 1][j - 1];
+            } else {
+                matrix[i][j] = Math.min(
+                    matrix[i - 1][j - 1] + 1, // substitution
+                    matrix[i][j - 1] + 1,     // insertion
+                    matrix[i - 1][j] + 1      // deletion
+                );
+            }
+        }
+    }
+    
+    return matrix[str2.length][str1.length];
+}
+
+/**
+ * Calculate similarity based on word overlap
+ */
+function wordBasedSimilarity(str1, str2) {
+    const words1 = new Set(str1.split(' '));
+    const words2 = str2.split(' ');
+    
+    let matches = 0;
+    for (const word of words2) {
+        if (words1.has(word)) {
+            matches++;
+        }
+    }
+    
+    return words2.length > 0 ? matches / words2.length : 0;
+}
+
+
+/**
+ * Perform fast fuzzy matching optimized for batch processing
+ */
+function fuzzyMatchInText(searchText, fullText, titleLength = 0) {
+    // Quick variations for common issues (much faster than comprehensive search)
+    const variations = [];
+    
+    
+    // Add camelCase variation
+    const camelCaseSpaced = searchText.replace(/([a-z])([A-Z])/g, '$1 $2');
+    if (camelCaseSpaced !== searchText) {
+        variations.push(camelCaseSpaced);
+    }
+    
+    // Add Roman numeral variation
+    const romanSpaced = searchText.replace(/([a-z])(II|III|IV|V|VI|VII|VIII|IX|X)([a-z]?)/gi, '$1 $2$3');
+    if (romanSpaced !== searchText) {
+        variations.push(romanSpaced);
+    }
+    
+    // For concatenated words, try simple word boundary insertion
+    if (searchText.length > 12 && /^[a-z]+$/.test(searchText)) {
+        // Try inserting space at common word patterns
+        const commonPatterns = [
+            // Look for -al endings followed by consonant (classical + liberalism)
+            /([a-z]*al)([bcdfghjklmnpqrstvwxyz][a-z]*)/g,
+            // Look for -ic endings followed by consonant (democratic + socialism)
+            /([a-z]*ic)([bcdfghjklmnpqrstvwxyz][a-z]*)/g,
+            // Look for -ed endings followed by consonant (united + states)
+            /([a-z]*ed)([bcdfghjklmnpqrstvwxyz][a-z]*)/g,
+            // Look for consonant clusters followed by vowels (world + war)
+            /([a-z]*[bcdfghjklmnpqrstvwxyz])([aeiou][a-z]*)/g
+        ];
+        
+        for (const pattern of commonPatterns) {
+            let match;
+            const patternCopy = new RegExp(pattern.source, pattern.flags);
+            while ((match = patternCopy.exec(searchText)) !== null) {
+                const spaced = searchText.substring(0, match.index + match[1].length) + ' ' + 
+                             searchText.substring(match.index + match[1].length);
+                if (!variations.includes(spaced)) {
+                    variations.push(spaced);
+                    // Limit variations to prevent performance issues
+                    if (variations.length >= 15) break;
+                }
+            }
+            if (variations.length >= 15) break;
+        }
+        
+        // If no pattern matches found, fall back to vowel-consonant boundaries
+        if (variations.length === 0) {
+            for (let i = 4; i < searchText.length - 3; i++) {
+                const before = searchText[i-1];
+                const current = searchText[i];
+                
+                // Insert space at likely word boundaries
+                if ((/[aeiou]/.test(before) && /[bcdfghjklmnpqrstvwxyz]/.test(current)) ||
+                    (/[bcdfghjklmnpqrstvwxyz]/.test(before) && /[aeiou]/.test(current))) {
+                    const spaced = searchText.substring(0, i) + ' ' + searchText.substring(i);
+                    if (!variations.includes(spaced)) {
+                        variations.push(spaced);
+                        // Limit variations to prevent performance issues
+                        if (variations.length >= 10) break;
+                    }
+                }
+            }
+        }
+    }
+    
+    // Test each variation
+    for (const variation of variations) {
+        const searchIndex = fullText.indexOf(variation);
+        if (searchIndex !== -1) {
+            return {
+                startPos: searchIndex,
+                endPos: searchIndex + variation.length,
+                confidence: 0.9, // High confidence for pattern-based matches
+                matchedText: variation
+            };
+        }
+    }
+    
+    // If no quick matches found, try matching substrings for longer texts
+    if (searchText.length > 50) {
+        // For long texts, try matching individual words that might have concatenation issues
+        const words = searchText.split(' ');
+        for (const word of words) {
+            if (word.length > 12 && /^[a-z]+$/.test(word)) {
+                // Try the same pattern matching on individual concatenated words
+                const wordVariations = [];
+                
+                // Add -al pattern
+                const alPattern = word.match(/([a-z]*al)([bcdfghjklmnpqrstvwxyz][a-z]*)/);
+                if (alPattern) {
+                    wordVariations.push(alPattern[1] + ' ' + alPattern[2]);
+                }
+                
+                // Add -ic pattern  
+                const icPattern = word.match(/([a-z]*ic)([bcdfghjklmnpqrstvwxyz][a-z]*)/);
+                if (icPattern) {
+                    wordVariations.push(icPattern[1] + ' ' + icPattern[2]);
+                }
+                
+                // Try each variation
+                for (const variation of wordVariations) {
+                    const modifiedText = searchText.replace(word, variation);
+                    const searchIndex = fullText.indexOf(modifiedText);
+                    if (searchIndex !== -1) {
+                        return {
+                            startPos: searchIndex,
+                            endPos: searchIndex + modifiedText.length,
+                            confidence: 0.85,
+                            matchedText: modifiedText
+                        };
+                    }
+                }
+            }
+        }
+        
+        return null;
+    }
+    
+    // For medium length texts, use comprehensive matching
+    return comprehensiveFuzzyMatch(searchText, fullText, titleLength);
+}
+
+/**
+ * Comprehensive fuzzy matching (only for short texts to avoid performance issues)
+ */
+function comprehensiveFuzzyMatch(searchText, fullText, titleLength = 0) {
+    const searchWords = searchText.split(' ');
+    const searchWordCount = searchWords.length;
+    
+    const minWords = Math.max(2, Math.floor(searchWordCount * 0.6));
+    const contentWords = fullText.split(' ');
+    const contentWordCount = contentWords.length;
+    
+    // Limit search scope for performance
+    const maxIterations = Math.min(contentWordCount - minWords, 1000);
+    if (maxIterations <= 0) return null;
+    
+    let bestMatch = null;
+    let bestScore = 0;
+    
+    for (let i = 0; i <= maxIterations; i++) {
+        const window = contentWords.slice(i, i + searchWordCount + 2);
+        if (window.length < minWords) break;
+        
+        const windowText = window.join(' ');
+        
+        // Quick length check
+        const lengthRatio = windowText.length / searchText.length;
+        if (lengthRatio < 0.4 || lengthRatio > 2.5) continue;
+        
+        // Use fast word-based similarity instead of Levenshtein for performance
+        const similarity = wordBasedSimilarity(searchText, windowText);
+        
+        if (similarity > bestScore && similarity >= 0.7) {
+            const searchIndex = fullText.indexOf(windowText);
+            if (searchIndex !== -1) {
+                bestMatch = {
+                    startPos: searchIndex,
+                    endPos: searchIndex + windowText.length,
+                    confidence: similarity,
+                    matchedText: windowText
+                };
+                bestScore = similarity;
+            }
+        }
+        
+        // Stop early for good matches
+        if (bestScore >= 0.9) break;
+    }
+    
+    return bestMatch;
+}
+
+/**
+ * Find the best matching substring within the fuzzy match window
+ */
+function findBestSubstringMatch(searchText, windowText, content, contentWords, windowStartIndex) {
+    // Try exact match first
+    const searchPos = windowText.indexOf(searchText);
+    if (searchPos !== -1) {
+        const windowStart = getWordArrayPosition(content, contentWords, windowStartIndex);
+        if (windowStart !== null) {
+            const absoluteStart = windowStart + searchPos;
+            return {
+                start: absoluteStart,
+                end: absoluteStart + searchText.length
+            };
+        }
+    }
+    
+    // Try word-by-word matching
+    const searchWords = searchText.trim().split(' ');
+    const searchLength = searchWords.length;
+    
+    if (searchLength > 0) {
+        const windowWords = windowText.trim().split(' ');
+        let bestMatchStart = -1;
+        let bestSimilarity = 0;
+        
+        for (let i = 0; i <= windowWords.length - searchLength; i++) {
+            const candidateWords = windowWords.slice(i, i + searchLength);
+            const candidateText = candidateWords.join(' ');
+            
+            const similarity = calculateLevenshteinSimilarity(searchText, candidateText);
+            if (similarity > bestSimilarity) {
+                bestSimilarity = similarity;
+                bestMatchStart = i;
+            }
+        }
+        
+        if (bestMatchStart >= 0 && bestSimilarity >= 0.8) {
+            const matchWords = windowWords.slice(bestMatchStart, bestMatchStart + searchLength);
+            const matchText = matchWords.join(' ');
+            
+            const windowStart = getWordArrayPosition(content, contentWords, windowStartIndex);
+            if (windowStart !== null) {
+                const matchPosInWindow = windowText.indexOf(matchText);
+                if (matchPosInWindow !== -1) {
+                    const absoluteStart = windowStart + matchPosInWindow;
+                    
+                    // Try to find exact search text within the match for better boundaries
+                    const searchStart = Math.max(0, absoluteStart - 20);
+                    const searchLength = Math.min(content.length - searchStart, 200);
+                    const searchSubstring = content.substring(searchStart, searchStart + searchLength);
+                    const exactPosInSubstring = searchSubstring.indexOf(searchText);
+                    
+                    if (exactPosInSubstring !== -1) {
+                        const exactPos = searchStart + exactPosInSubstring;
+                        return {
+                            start: exactPos,
+                            end: exactPos + searchText.length
+                        };
+                    }
+                    
+                    return {
+                        start: absoluteStart,
+                        end: absoluteStart + matchText.length
+                    };
+                }
+            }
+        }
+    }
+    
+    return null;
+}
+
+/**
+ * Get character position where a word array index starts
+ */
+function getWordArrayPosition(content, contentWords, wordIndex) {
+    if (wordIndex <= 0) return 0;
+    
+    const targetWord = contentWords[wordIndex] || '';
+    if (!targetWord) return null;
+    
+    // Build search pattern with preceding words for context
+    const searchWords = contentWords.slice(Math.max(0, wordIndex - 2), Math.min(contentWords.length, wordIndex + 3));
+    const searchPattern = searchWords.join(' ');
+    
+    const patternPos = content.indexOf(searchPattern);
+    if (patternPos !== -1) {
+        const precedingInPattern = searchWords.slice(0, Math.min(2, wordIndex)).join(' ');
+        const precedingLength = precedingInPattern ? precedingInPattern.length + 1 : 0;
+        return patternPos + precedingLength;
+    }
+    
+    // Fallback to simple word reconstruction
+    const precedingWords = contentWords.slice(0, wordIndex);
+    const precedingText = precedingWords.join(' ');
+    return precedingText ? precedingText.length + 1 : 0;
+}
+
+
+/**
+ * Find multiple text positions in HTML content - batch processing
+ */
+function findMultipleTextPositions(htmlContent, searchTexts) {
+    try {
+        // Parse the HTML content to extract only body content like browser does
+        // This handles cases where HTML contains complete document structure with <head><title>
+        const tempDom = new JSDOM(htmlContent);
+        const tempDocument = tempDom.window.document;
+        
+        // Extract only the body content if it exists, otherwise use the content as-is
+        let processedContent = htmlContent;
+        const bodyElement = tempDocument.querySelector('body');
+        if (bodyElement) {
+            processedContent = bodyElement.innerHTML;
+        }
+        
+        // Now create DOM with processed content (body only)
+        const dom = new JSDOM(`<!DOCTYPE html><html><body><div id="book-content"></div></body></html>`);
+        const document = dom.window.document;
+        const bookContent = document.getElementById('book-content');
+        
+        if (!bookContent) {
+            return {
+                success: false,
+                error: 'No book-content element found'
+            };
+        }
+        
+        // Use processed content (body only) like the browser would render
+        // Detect chapter number from HTML file path or content
+        let chapterNumber = 1; // Default
+        const pathMatch = htmlContent.match(/chapter[_-](\d+)/i);
+        if (pathMatch) {
+            chapterNumber = parseInt(pathMatch[1]);
+        }
+        bookContent.innerHTML = `<div class="chapter-container" id="chapter-${chapterNumber}" data-chapter-number="${chapterNumber}">${processedContent}</div>`;
+        
+        // Get the chapter container like NotesManager.js does
+        const chapterContainer = document.querySelector(`[data-chapter-number="${chapterNumber}"]`);
+        if (!chapterContainer) {
+            return {
+                success: false,
+                error: 'Chapter container not found'
+            };
+        }
+        
+        // Extract full text content from chapter container using TreeWalker (like NotesManager.js)
+        const fullText = extractFullTextContent(chapterContainer, document);
+        
+        
+        // Process all search texts
+        const results = [];
+        for (const searchItem of searchTexts) {
+            const searchText = searchItem.text || searchItem;
+            const searchId = searchItem.hasOwnProperty('id') ? searchItem.id : null;
+            
+            // Try exact match first
+            let searchIndex = fullText.indexOf(searchText);
+            let matchedText = searchText;
+            let confidence = 1.0;
+            
+            
+            if (searchIndex === -1) {
+                // Use comprehensive fuzzy matching (no titleLength needed since we're using chapter container)
+                const fuzzyResult = fuzzyMatchInText(searchText, fullText, 0);
+                if (fuzzyResult && fuzzyResult.confidence >= 0.85) {
+                    results.push({
+                        id: searchId,
+                        success: true,
+                        searchText: searchText,
+                        matchedText: fuzzyResult.matchedText,
+                        startPos: fuzzyResult.startPos,
+                        endPos: fuzzyResult.endPos,
+                        confidence: fuzzyResult.confidence
+                    });
+                    continue;
+                }
+                
+                results.push({
+                    id: searchId,
+                    success: false,
+                    searchText: searchText
+                });
+                continue;
+            }
+            
+            const startPos = searchIndex;
+            const endPos = searchIndex + matchedText.length;
+            
+            results.push({
+                id: searchId,
+                success: true,
+                searchText: searchText,
+                matchedText: matchedText,
+                startPos: startPos,
+                endPos: endPos,
+                confidence: confidence
+            });
+        }
+        
+        return {
+            success: true,
+            results: results
+        };
+        
+    } catch (error) {
+        return {
+            success: false,
+            error: error.message
+        };
+    }
+}
+
+// Command line usage
+if (require.main === module) {
+    const args = process.argv.slice(2);
+    
+    if (args.length < 2) {
+        console.error('Usage: node calculate-text-positions.js <html_file> <search_text_or_json>');
+        console.error('For batch: node calculate-text-positions.js <html_file> --batch <json_file>');
+        process.exit(1);
+    }
+    
+    const fs = require('fs');
+    const htmlFile = args[0];
+    
+    try {
+        const htmlContent = fs.readFileSync(htmlFile, 'utf8');
+        
+        if (args[1] === '--batch' && args[2]) {
+            // Batch mode: read JSON array from file
+            const searchTexts = JSON.parse(fs.readFileSync(args[2], 'utf8'));
+            const result = findMultipleTextPositions(htmlContent, searchTexts);
+            console.log(JSON.stringify(result));
+        } else {
+            console.log(JSON.stringify({
+                success: false,
+                error: 'Single search mode removed - use batch mode with --batch flag'
+            }));
+        }
+    } catch (error) {
+        console.log(JSON.stringify({
+            success: false,
+            error: error.message
+        }));
+    }
+}
+
+module.exports = {
+    findMultipleTextPositions,
+    getTextContentByPosition,
+    createRangeFromCharacterPositions,
+    getSelectionCharacterPositions,
+    extractFullTextContent
+};

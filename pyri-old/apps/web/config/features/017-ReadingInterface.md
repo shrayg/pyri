@@ -1,0 +1,17 @@
+This is the reading interface for books
+
+Static model: /s3/static-model/reading-interface.html
+
+On this page you can read books from your library. Book data is retrieved with an ajax call from the database. We have a toolbar on top with a link to go back to the library, and a menu to choose your reading theme - text size, colors, line spacing, and width. For the theme colors, follow best ui practices and find the dark equivalents of the current theme.
+Search accross html pages in the s3 folder, and javascript scripts, and api endpoints to unify the book id parameter in the url.
+The svg with concentric circles retrieves data from the api regarding your statistics about this book. Refer to the database to find the user_reading_progress table. Add the missing columns to that table so that you can fill the circles. Add DDL, and test data.
+The reading mode button toggles minimizes all toolbars and sidebars.
+Add some common reading typefaces for reading for the dropdown.
+The settings for System Theme and Text Styles are saved in the database with an ajax call after every change. Make client-side and server-side validation. Limit values to realistic numbers. On the left we have a menu with two tabs: table of contents, and Book Outline. This data is retrieved via an ajax call. Look at the possible book formats in the database. Get information about the formats and make a function in the api endpoint which retrieves the table of contents for each format. If the format does not allow it, then return a status to the frontend and show a relevant message to the user.
+In the Table of Contents menu, the currently active chapter is active. Clicking on another, replaces the text in the main content of the page with the other chapter.
+Decide whether books should be fully loaded to the browser for reading or only the active chapter should be retrieved from the API. Base it on memory usage, and possibility, and time to retrieve the next chapter from the API. The best decision should focus on the end user experience.
+Remove the Book Outlines segment of the menu.
+On the right we have another sidebar with an Ask Pyri chat window which allows you to chat with a reading assistant. This reading assistant is about this particular book only. Do not add anything there yet as design is not yet decided. The notes tab lists all notes for that book with their respective quotes, comments, and color, and location in the book. It also has a filter by color of the note at the top.
+In the middle is the book itself. It should be retrieved via the epub, pdf, or whatever format books are in the directories. This means that we need to show also images and other styling as is visible in the book itself. On the right side of the page you can see notes pertaining to that row that were added by the user. Notes are added by selecting text in the book, in which case a small toolbar opens next to the selected text from which you can either add a note, copy, or dismiss. If you click to add a note, a modal, designed using the design-template, should appear to allow you to add a note. The pyri-breathing-orb element indicates that the AI Agent is making updates to your knowledge graph based on your actions on the page.
+
+Check the current db tables, api endpoints, javascripts, ddl-s, and use the mysql mcp to decide whether alterations in the database are needed. Add any alterations to the ddls. Test all book formats to find out if displaying of books looks well. Make sure that you can only read books you are allowed to access - public, and user books.

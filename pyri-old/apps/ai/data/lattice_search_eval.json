@@ -1,0 +1,242 @@
+[
+  {
+    "query": "What do I know about Bayesian updating?",
+    "expected_nodes": ["Bayesian Updating as Cognitive Foundation"],
+    "match_type": "exact",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Tell me about mental model change requiring practice",
+    "expected_nodes": ["Mental Model Change Requires Practice, Not Theory"],
+    "match_type": "exact",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Explain cognition as model management",
+    "expected_nodes": ["Cognition as Model Management"],
+    "match_type": "exact",
+    "difficulty": "easy"
+  },
+  {
+    "query": "What is predictive coding?",
+    "expected_nodes": ["Predictive Coding: Perception as Controlled Hallucination"],
+    "match_type": "exact",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Dual dependence of knowledge according to Kant",
+    "expected_nodes": ["Dual Dependence of Knowledge (Kant's Thesis)"],
+    "match_type": "exact",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Three levels of discourse comprehension",
+    "expected_nodes": ["Three Levels of Discourse Comprehension"],
+    "match_type": "exact",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Automaticity as operational definition",
+    "expected_nodes": ["Automaticity as Operational Definition of Mental Models"],
+    "match_type": "exact",
+    "difficulty": "medium"
+  },
+  {
+    "query": "Emotions as model revision heuristics",
+    "expected_nodes": ["Emotions as Model-Revision Heuristics"],
+    "match_type": "exact",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Efficiency as evolutionary imperative",
+    "expected_nodes": ["Efficiency as Evolutionary Imperative"],
+    "match_type": "exact",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Inference as counterexample search",
+    "expected_nodes": ["Inference as Counterexample Search (Not Rule Application)"],
+    "match_type": "exact",
+    "difficulty": "medium"
+  },
+  {
+    "query": "Principle of economy one model recursively revised",
+    "expected_nodes": ["Principle of Economy: One Model, Recursively Revised"],
+    "match_type": "exact",
+    "difficulty": "medium"
+  },
+  {
+    "query": "Adler's analytical reading approach",
+    "expected_nodes": ["Adler's Analytical Reading"],
+    "match_type": "exact",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Bloom's taxonomy of learning",
+    "expected_nodes": ["Bloom's Taxonomy"],
+    "match_type": "exact",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Johnson-Laird's mental models theory",
+    "expected_nodes": ["Johnson-Laird's Mental Models"],
+    "match_type": "exact",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Effectiveness over correctness worldview",
+    "expected_nodes": ["Effectiveness Over Correctness (Non-Binary Worldview)"],
+    "match_type": "exact",
+    "difficulty": "medium"
+  },
+  {
+    "query": "brain as prediction machine",
+    "expected_nodes": ["Predictive Coding: Perception as Controlled Hallucination"],
+    "match_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "query": "feelings guiding belief revision",
+    "expected_nodes": ["Emotions as Model-Revision Heuristics"],
+    "match_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "query": "learning through doing not reading",
+    "expected_nodes": ["Mental Model Change Requires Practice, Not Theory"],
+    "match_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "query": "entropy and disorder in thinking",
+    "expected_nodes": ["Cognition as Model Management"],
+    "match_type": "semantic",
+    "difficulty": "hard"
+  },
+  {
+    "query": "perception as controlled hallucination",
+    "expected_nodes": ["Predictive Coding: Perception as Controlled Hallucination"],
+    "match_type": "semantic",
+    "difficulty": "easy"
+  },
+  {
+    "query": "updating beliefs with new evidence",
+    "expected_nodes": ["Bayesian Updating as Cognitive Foundation"],
+    "match_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "query": "knowledge depends on both experience and structure",
+    "expected_nodes": ["Dual Dependence of Knowledge (Kant's Thesis)"],
+    "match_type": "semantic",
+    "difficulty": "hard"
+  },
+  {
+    "query": "when skills become second nature",
+    "expected_nodes": ["Automaticity as Operational Definition of Mental Models"],
+    "match_type": "semantic",
+    "difficulty": "hard"
+  },
+  {
+    "query": "survival favors efficient cognition",
+    "expected_nodes": ["Efficiency as Evolutionary Imperative"],
+    "match_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "query": "reasoning by looking for violations not confirmations",
+    "expected_nodes": ["Inference as Counterexample Search (Not Rule Application)"],
+    "match_type": "semantic",
+    "difficulty": "hard"
+  },
+  {
+    "query": "simplicity in mental representations",
+    "expected_nodes": ["Principle of Economy: One Model, Recursively Revised"],
+    "match_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "query": "deep reading strategies",
+    "expected_nodes": ["Adler's Analytical Reading"],
+    "match_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "query": "hierarchy of educational objectives",
+    "expected_nodes": ["Bloom's Taxonomy"],
+    "match_type": "semantic",
+    "difficulty": "medium"
+  },
+  {
+    "query": "text comprehension at different levels",
+    "expected_nodes": ["Three Levels of Discourse Comprehension", "Kintsch's Construction-Integration Model"],
+    "match_type": "semantic",
+    "difficulty": "hard"
+  },
+  {
+    "query": "cognitive puzzles and paradoxes",
+    "expected_nodes": ["Nine Cognitive Puzzles"],
+    "match_type": "semantic",
+    "difficulty": "easy"
+  },
+  {
+    "query": "mental mdl change practice",
+    "expected_nodes": ["Mental Model Change Requires Practice, Not Theory"],
+    "match_type": "fuzzy",
+    "difficulty": "easy"
+  },
+  {
+    "query": "bayes updating cognition",
+    "expected_nodes": ["Bayesian Updating as Cognitive Foundation"],
+    "match_type": "fuzzy",
+    "difficulty": "easy"
+  },
+  {
+    "query": "predict coding perception",
+    "expected_nodes": ["Predictive Coding: Perception as Controlled Hallucination"],
+    "match_type": "fuzzy",
+    "difficulty": "easy"
+  },
+  {
+    "query": "kant dual depend knowledge",
+    "expected_nodes": ["Dual Dependence of Knowledge (Kant's Thesis)"],
+    "match_type": "fuzzy",
+    "difficulty": "medium"
+  },
+  {
+    "query": "3 levels discourse",
+    "expected_nodes": ["Three Levels of Discourse Comprehension"],
+    "match_type": "fuzzy",
+    "difficulty": "easy"
+  },
+  {
+    "query": "automaticy mental models",
+    "expected_nodes": ["Automaticity as Operational Definition of Mental Models"],
+    "match_type": "fuzzy",
+    "difficulty": "medium"
+  },
+  {
+    "query": "emotion model revision",
+    "expected_nodes": ["Emotions as Model-Revision Heuristics"],
+    "match_type": "fuzzy",
+    "difficulty": "easy"
+  },
+  {
+    "query": "counterexample search inference",
+    "expected_nodes": ["Inference as Counterexample Search (Not Rule Application)"],
+    "match_type": "fuzzy",
+    "difficulty": "medium"
+  },
+  {
+    "query": "bloom taxonmy",
+    "expected_nodes": ["Bloom's Taxonomy"],
+    "match_type": "fuzzy",
+    "difficulty": "easy"
+  },
+  {
+    "query": "johnson laird mental mdls",
+    "expected_nodes": ["Johnson-Laird's Mental Models"],
+    "match_type": "fuzzy",
+    "difficulty": "medium"
+  }
+]

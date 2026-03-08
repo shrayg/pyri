@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Logs & Monitoring - Pyri</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tabler Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../assets/css/custom-style.css">
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/svg" href="../assets/images/20250424-NH-Symbol.svg">
+</head>
+<body class="bg-gray-light">
+    <div class="min-h-screen flex">
+        <!-- Dark overlay for mobile sidebar -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar" id="left-sidebar">
+            <div class="d-flex flex-column min-vh-100">
+                <div class="brand-logo d-flex align-items-center justify-content-between px-3 py-3">
+                    <a href="./index.html" class="text-nowrap logo-img">
+                        <img src="../assets/images/logos/pyri-logo-dark.png" class="dark-logo" alt="Pyri-Logo">
+                    </a>
+                    <!-- Close button for mobile -->
+                    <button class="sidebar-close-btn d-lg-none" id="sidebarCloseBtn" aria-label="Close Sidebar">
+                        <i class="ti ti-x"></i>
+                    </button>
+                </div>
+                <nav class="sidebar-nav p-3">
+                    <ul id="sidebarnav" class="p-0">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-dashboard.html">
+                                <i class="ti ti-layout-dashboard"></i>
+                                <span class="hide-menu">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-user-management.html">
+                                <i class="ti ti-users"></i>
+                                <span class="hide-menu">Users</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-content-management.html">
+                                <i class="ti ti-file-text"></i>
+                                <span class="hide-menu">Content</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-knowledge-graph-management.html">
+                                <i class="ti ti-hierarchy"></i>
+                                <span class="hide-menu">Knowledge Graph</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-AI-performance-metrics.html">
+                                <i class="ti ti-brain"></i>
+                                <span class="hide-menu">AI Metrics</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-usage-analytics.html">
+                                <i class="ti ti-chart-line"></i>
+                                <span class="hide-menu">Usage Analytics</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-feature-flags.html">
+                                <i class="ti ti-flag"></i>
+                                <span class="hide-menu">Feature Flags</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link active" href="./admin-system-logs-monitoring.html">
+                                <i class="ti ti-clipboard-list"></i>
+                                <span class="hide-menu">System Logs</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="./admin-support-ticket-management.html">
+                                <i class="ti ti-headset"></i>
+                                <span class="hide-menu">Support</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="flex-1 main-content-with-sidebar">
+            <!-- Header -->
+            <header class="app-header bg-white">
+                <div class="container-xxl px-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <!-- Left side - Sidebar toggle -->
+                        <div class="d-flex align-items-center">
+                            <button class="header-sidebar-toggle" id="headerSidebarToggle" aria-label="Toggle Sidebar">
+                                <i class="ti ti-menu-2"></i>
+                            </button>
+                        </div>
+
+                        <!-- Right side - User Profile -->
+                        <div class="d-flex align-items-center gap-4">
+                            <div class="dropdown">
+                                <div class="user-profile-img cursor-pointer" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <div class="profile-image-wrapper progress-25">
+                                        <img src="../assets/images/profile/user.png" class="rounded-circle" alt="user-profile-img">
+                                    </div>
+                                </div>
+                                <div class="dropdown-menu dropdown-menu-end">
+                                    <!-- Profile Header -->
+                                    <div class="p-3">
+                                        <h6 class="mb-0 ">Admin Profile</h6>
+                                    </div>
+                                    <!-- User Info Section -->
+                                    <div class="d-flex align-items-center pb-3 px-3 profile-section">
+                                        <img src="../assets/images/profile/user-gray-bg.png" class="rounded-circle" width="50" height="50" alt="User Avatar">
+                                        <div class="ms-3">
+                                            <h6 class="mb-1 fw-semibold">Admin User</h6>
+                                            <small class="text-muted d-flex align-items-center gap-1">
+                                                <i class="ti ti-mail"></i> admin@pyri.com
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="px-3 d-flex align-items-center gap-2 text-nowrap">
+                                        <small class="text-muted">Profile 100% complete</small>
+                                    </div>
+                                    <!-- Menu Items -->
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./settings-user-profile-preferences.html">
+                                        <i class="ti ti-user"></i>
+                                        <span>My Profile</span>
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./settings-notification.html">
+                                        <i class="ti ti-settings"></i>
+                                        <span>Settings</span>
+                                    </a>
+                                    <a class="dropdown-item d-flex align-items-center py-2" href="./analytics-reading.html">
+                                        <i class="ti ti-chart-line"></i>
+                                        <span>Analytics</span>
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <a class="dropdown-item d-flex align-items-center py-2 text-danger" href="./index.html">
+                                        <i class="ti ti-logout"></i>
+                                        <span>Logout</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <div class="container-xxl p-4 mb-4">
+                <!-- Page Title -->
+                <div class="mb-4">
+                    <h1 class="fs-4">System Logs & Monitoring</h1>
+                    <p class="text-muted">Track system health, performance metrics, and error logs</p>
+                </div>
+
+                <!-- Section 1: Error Feed -->
+                <div class="bg-white rounded-3 card p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fs-5 mb-0">Error Feed</h2>
+                        <div class="d-flex gap-2">
+                            <select class="form-select w-auto">
+                                <option>Last 24 hours</option>
+                                <option>Last 7 days</option>
+                                <option>Last 30 days</option>
+                            </select>
+                            <button class="btn btn-sm btn-outline-primary btn-pyri">Refresh</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Timestamp</th>
+                                    <th scope="col">Error Type</th>
+                                    <th scope="col">Affected Module</th>
+                                    <th scope="col">Severity</th>
+                                    <th scope="col" class="text-end">View</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2025-05-12 15:42:18</td>
+                                    <td class="fw-medium">DatabaseConnectionError</td>
+                                    <td>Knowledge Graph Service</td>
+                                    <td><span class="badge badge-light bg-red-light">Critical</span></td>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri" title="View">
+                                            <i class="ti ti-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2025-05-12 14:37:05</td>
+                                    <td class="fw-medium">RateLimitExceeded</td>
+                                    <td>AI Response Engine</td>
+                                    <td><span class="badge badge-light bg-orange-light">Warning</span></td>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri" title="View">
+                                            <i class="ti ti-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2025-05-12 13:52:41</td>
+                                    <td class="fw-medium">FileStorageQuotaExceeded</td>
+                                    <td>Document Processing</td>
+                                    <td><span class="badge badge-light bg-orange-light">Warning</span></td>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri" title="View">
+                                            <i class="ti ti-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2025-05-12 11:30:19</td>
+                                    <td class="fw-medium">APIAuthenticationFailed</td>
+                                    <td>Third-party Integration</td>
+                                    <td><span class="badge badge-light bg-red-light">Critical</span></td>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri" title="View">
+                                            <i class="ti ti-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2025-05-12 09:15:02</td>
+                                    <td class="fw-medium">InvalidDataFormat</td>
+                                    <td>Citation Parser</td>
+                                    <td><span class="badge badge-light bg-blue-light">Info</span></td>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-outline-secondary btn-pyri" title="View">
+                                            <i class="ti ti-eye"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section 2: Performance Stats -->
+                <div class="bg-white rounded-3 card p-4 mb-4">
+                    <h2 class="fs-5 mb-4">Performance Stats</h2>
+                    <div class="row g-4">
+                        <!-- Response Time Graph -->
+                        <div class="col-xl-6">
+                            <div class="rounded-3 p-3 h-50">
+                                <h3 class="fs-6 mb-3">API Response Times</h3>
+                                <div class="bg-orange-light rounded-3 p-4 mb-4 d-flex align-items-center justify-content-center h-100">
+                                    <div class="text-center">
+                                        <p class="text-muted small mb-0">Response time graph would appear here</p>
+                                        <p class="text-muted small mt-1">Showing 95th percentile response times over time</p>
+                                    </div>
+                                </div>
+                                <div class="row mt-4 text-center small g-2">
+                                    <div class="col">
+                                        <p class="mb-1 fw-medium">Read API</p>
+                                        <p class="mb-0 ">124ms</p>
+                                    </div>
+                                    <div class="col">
+                                        <p class="mb-1 fw-medium">Search API</p>
+                                        <p class="mb-0 ">328ms</p>
+                                    </div>
+                                    <div class="col">
+                                        <p class="mb-1 fw-medium">AI API</p>
+                                        <p class="mb-0 ">847ms</p>
+                                    </div>
+                                    <div class="col">
+                                        <p class="mb-1 fw-medium">Auth API</p>
+                                        <p class="mb-0 ">98ms</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- System Load Graph -->
+                        <div class="col-xl-6">
+                            <div class="rounded-3 p-3 h-50">
+                                <h3 class="fs-6 mb-3">System Load Averages</h3>
+                                <div class="bg-green-light rounded-3 p-4 mb-4 d-flex align-items-center justify-content-center h-100">
+                                    <div class="text-center">
+                                        <p class="text-muted small mb-0">System load graph would appear here</p>
+                                        <p class="text-muted small mt-1">Showing CPU, memory, and database load</p>
+                                    </div>
+                                </div>
+                                <div class="row mt-4 text-center small g-2">
+                                    <div class="col">
+                                        <p class="mb-1 fw-medium">CPU Utilization</p>
+                                        <p class="mb-0 ">62%</p>
+                                    </div>
+                                    <div class="col">
+                                        <p class="mb-1 fw-medium">Memory Usage</p>
+                                        <p class="mb-0 ">48%</p>
+                                    </div>
+                                    <div class="col">
+                                        <p class="mb-1 fw-medium">Database Load</p>
+                                        <p class="mb-0 ">35%</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Job Health Status -->
+                <div class="bg-white rounded-3 card p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="fs-5 mb-0">Job Health Status</h2>
+                        <button class="btn btn-primary btn-pyri">
+                            <i class="ti ti-player-play"></i> Run All Jobs
+                        </button>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item py-4">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <h3 class="h6 fw-semibold mb-1">Database Backup</h3>
+                                    <div class="small text-muted mb-2">Daily backup of all system databases</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <div class="small text-muted">Last Run</div>
+                                    <div class="fw-medium">2025-05-12 04:00:12</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <span class="badge badge-light bg-green-light">Success</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-group-item py-4">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <h3 class="h6 fw-semibold mb-1">Knowledge Graph Indexing</h3>
+                                    <div class="small text-muted mb-2">Process and index new content into the knowledge graph</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <div class="small text-muted">Last Run</div>
+                                    <div class="fw-medium">2025-05-12 12:30:05</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <span class="badge badge-light bg-green-light">Success</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-group-item py-4">
+                            <div class="row align-items-center mb-3">
+                                <div class="col-md-6">
+                                    <h3 class="h6 fw-semibold mb-1">User Analytics Processing</h3>
+                                    <div class="small text-muted mb-2">Aggregate and process user activity data</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <div class="small text-muted">Last Run</div>
+                                    <div class="fw-medium">2025-05-12 06:15:32</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <span class="badge badge-light bg-red-light">Failed</span>
+                                </div>
+                            </div>
+                            <div class="mt-2 text-end text-red">
+                                Error: Timeout exceeded while processing large dataset
+                            </div>
+                        </li>
+                        <li class="list-group-item py-4">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <h3 class="h6 fw-semibold mb-1">Content Cache Refresh</h3>
+                                    <div class="small text-muted mb-2">Refresh frequently accessed content cache</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <div class="small text-muted">Last Run</div>
+                                    <div class="fw-medium">2025-05-12 10:00:18</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <span class="badge badge-light bg-green-light">Success</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="list-group-item py-4">
+                            <div class="row align-items-center mb-3">
+                                <div class="col-md-6">
+                                    <h3 class="h6 fw-semibold mb-1">AI Model Training</h3>
+                                    <div class="small text-muted mb-2">Incremental training of recommendation models</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <div class="small text-muted">Last Run</div>
+                                    <div class="fw-medium">2025-05-11 23:45:00</div>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <span class="badge badge-light bg-orange-light">Partial</span>
+                                </div>
+                            </div>
+                            <div class="mt-2 text-end text-orange">
+                                Warning: Completed with reduced dataset due to resource constraints
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/custom.js"></script>
+</body>
+</html> 

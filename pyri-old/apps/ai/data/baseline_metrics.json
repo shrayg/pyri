@@ -1,0 +1,65 @@
+{
+  "router_pattern_layer": {
+    "total": 400,
+    "correct": 27,
+    "accuracy": 0.0675,
+    "miss_rate": 0.7075,
+    "wrong_rate": 0.225,
+    "per_class": {
+      "['vector_search']": {
+        "correct": 15,
+        "total": 50,
+        "miss": 35,
+        "wrong": 0
+      },
+      "['web_search']": {
+        "correct": 6,
+        "total": 50,
+        "miss": 44,
+        "wrong": 0
+      },
+      "['lattice_search']": {
+        "correct": 6,
+        "total": 50,
+        "miss": 38,
+        "wrong": 6
+      },
+      "[]": {
+        "correct": 0,
+        "total": 50,
+        "miss": 47,
+        "wrong": 3
+      },
+      "['vector_search', 'web_search']": {
+        "correct": 0,
+        "total": 50,
+        "miss": 26,
+        "wrong": 24
+      },
+      "['vector_search', 'lattice_search']": {
+        "correct": 0,
+        "total": 50,
+        "miss": 31,
+        "wrong": 19
+      },
+      "['lattice_search', 'web_search']": {
+        "correct": 0,
+        "total": 50,
+        "miss": 28,
+        "wrong": 22
+      },
+      "['vector_search', 'web_search', 'lattice_search']": {
+        "correct": 0,
+        "total": 13,
+        "miss": 8,
+        "wrong": 5
+      },
+      "['lattice_search', 'vector_search', 'web_search']": {
+        "correct": 0,
+        "total": 37,
+        "miss": 26,
+        "wrong": 11
+      }
+    }
+  }
+}
